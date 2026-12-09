@@ -3,14 +3,16 @@ const scopes = "openid email profile https://www.googleapis.com/auth/drive.file"
 const storageKey = "quiz-room-google-session-v1";
 const frame = document.getElementById("site-frame");
 const navigationStage = document.getElementById("navigation-stage");
-const loginStage = document.getElementById("login-stage");
-const loginButton = document.getElementById("google-login");
-const loginProgress = document.getElementById("login-progress");
-const statusMessage = document.getElementById("login-status");
+const loginStage = document.getElementById("loginCard");
+const loginButton = document.getElementById("login");
+const statusMessage = document.getElementById("status");
 
 let tokenClient;
 let accessToken = null;
+let tokenExpiresAt = 0;
 let signedInUserId = null;
+let loginProgress = 0, loginProgressLimit = 0, loginProgressTimer = null;
+let loginInFlight = false;
 
 function scaleFrame() {
   const width = parseFloat(getComputedStyle(frame).width);
@@ -28,12 +30,10 @@ function alignStage3() {
 }
 
 function clearSavedLogin() {
-  try {
-    localStorage.removeItem(storageKey);
-  } catch (error) {
-    // The browser may have storage disabled.
-  }
+  // Remove the legacy cached access token; current sessions are memory-only.
+  try { localStorage.removeItem(storageKey); } catch (error) {}
   accessToken = null;
+  tokenExpiresAt = 0;
   homeScoresCache = null;
   homeScoresCacheUserId = null;
   homeScoresRequest = null;
@@ -41,60 +41,52 @@ function clearSavedLogin() {
 }
 
 function getSavedLogin() {
-  try {
-    const raw = localStorage.getItem(storageKey);
-    if (!raw) return null;
-
-    const saved = JSON.parse(raw);
-    if (
-      typeof saved.token !== "string" ||
-      !saved.token ||
-      !Number.isFinite(saved.expiresAt) ||
-      saved.expiresAt <= Date.now() + 60000
-    ) {
-      clearSavedLogin();
-      return null;
-    }
-    return saved.token;
-  } catch (error) {
-    clearSavedLogin();
-    return null;
-  }
+  return accessToken && tokenExpiresAt > Date.now() + 60000 ? accessToken : null;
 }
 
 function saveLogin(response) {
-  const lifetime = Number(response.expires_in);
-  if (!Number.isFinite(lifetime) || lifetime <= 60) return;
-
-  try {
-    localStorage.setItem(storageKey, JSON.stringify({
-      token: response.access_token,
-      expiresAt: Date.now() + lifetime * 1000
-    }));
-  } catch (error) {
-    // Login still works if browser storage is unavailable.
-  }
+  const seconds = Number(response.expires_in);
+  accessToken = response.access_token;
+  tokenExpiresAt = Date.now() + (Number.isFinite(seconds) && seconds > 0 ? seconds : 3600) * 1000;
 }
 
-function showLoginProgress() {
-  loginStage.style.display = "flex";
-  loginButton.disabled = true;
-  loginProgress.hidden = false;
+function paintLoginProgress(){loginButton.style.setProperty('--login-progress',loginProgress.toFixed(2)+'%');}
+function setProgress(value){
+ statusMessage.classList.remove('error');statusMessage.textContent=value<25?'Connecting to Google…':value<100?'Getting your Quiz Room ready…':'All ready!';
+ loginButton.setAttribute('data-saving-fill','');loginButton.setAttribute('aria-busy','true');
+ loginProgress=Math.max(loginProgress,value);loginProgressLimit=value>=100?100:value>=55?94:value>=25?54:24;
+ paintLoginProgress();
+ if(value>=100){clearInterval(loginProgressTimer);loginProgressTimer=null;return;}
+ if(loginProgressTimer===null)loginProgressTimer=setInterval(()=>{loginProgress=Math.min(loginProgressLimit,loginProgress+Math.max(.12,(loginProgressLimit-loginProgress)*.09));paintLoginProgress();},100);
+}
+
+function resetProgress() {
+  clearInterval(loginProgressTimer);
+  loginProgressTimer = null;
+  loginProgress = 0;
+  loginProgressLimit = 0;
+  loginButton.style.removeProperty("--login-progress");
+  loginButton.removeAttribute("data-saving-fill");
+  loginButton.removeAttribute("aria-busy");
 }
 
 function showError(message) {
-  loginStage.style.display = "flex";
-  loginButton.disabled = false;
-  loginProgress.hidden = true;
+  loginInFlight = false;
+  resetProgress();
+  statusMessage.classList.add("error");
   statusMessage.textContent = message;
-  statusMessage.hidden = false;
+  loginButton.disabled = !tokenClient;
 }
 
 function showMainPage() {
-  loginStage.remove();
+  loginStage.hidden = true;
+  frame.hidden = false;
   document.getElementById("main-page").hidden = false;
+  scaleFrame();
   openHomePage();
   alignStage3();
+  statusMessage.textContent = "";
+  resetProgress();
 }
 
 async function checkGoogleToken(token) {
@@ -118,6 +110,7 @@ async function checkGoogleToken(token) {
 // Show Home only after the signed-in user's saved quiz results have loaded.
 async function prepareHomeAfterLogin(token) {
   const userId = await checkGoogleToken(token);
+  setProgress(55);
   const scores = await getHomeScores(token);
   signedInUserId = userId;
   accessToken = token;
@@ -126,66 +119,68 @@ async function prepareHomeAfterLogin(token) {
 }
 
 async function finishLogin(response) {
+  if (!loginInFlight) return;
   if (response.error || !response.access_token) {
-    showError("Google sign-in was not completed.");
+    showError("Google authorization was not completed.");
     return;
   }
-
-  showLoginProgress();
+  if (!google.accounts.oauth2.hasGrantedAllScopes(response, ...scopes.split(" "))) {
+    showError("Drive permission is required.");
+    return;
+  }
+  setProgress(25);
   try {
     await prepareHomeAfterLogin(response.access_token);
     saveLogin(response);
+    if (document.fonts) await document.fonts.ready;
+    setProgress(100);
+    await new Promise(resolve => setTimeout(resolve, 220));
     showMainPage();
+    loginInFlight = false;
   } catch (error) {
     clearSavedLogin();
+    signedInUserId = null;
     showError("Could not load Quiz Room. Please try again.");
   }
 }
 
-async function restoreLogin() {
-  const savedToken = getSavedLogin();
-  if (!savedToken) {
-    loginStage.style.display = "flex";
+function initializeLogin() {
+  if (!window.google?.accounts?.oauth2) {
+    showError("Google login could not load. Refresh and try again.");
     return;
   }
-
-  showLoginProgress();
-  try {
-    await prepareHomeAfterLogin(savedToken);
-    showMainPage();
-  } catch (error) {
-    clearSavedLogin();
-    showError("Could not load Quiz Room. Please sign in again.");
-  }
+  tokenClient = google.accounts.oauth2.initTokenClient({
+    client_id: clientId,
+    scope: scopes,
+    include_granted_scopes: false,
+    callback: finishLogin,
+    error_callback: () => {
+      if (loginInFlight) showError("Google login was closed or blocked. Try again.");
+    }
+  });
+  loginButton.disabled = false;
 }
 
 loginButton.addEventListener("click", () => {
-  statusMessage.hidden = true;
-
-  if (!window.google || !google.accounts || !google.accounts.oauth2) {
-    showError("Google sign-in is not ready. Please try again.");
-    return;
-  }
-
-  if (!tokenClient) {
-    tokenClient = google.accounts.oauth2.initTokenClient({
-      client_id: clientId,
-      scope: scopes,
-      callback: finishLogin,
-      error_callback: () => showError("Google sign-in was not completed.")
-    });
-  }
-
-  showLoginProgress();
+  if (!tokenClient || loginInFlight) return;
+  loginInFlight = true;
+  loginButton.disabled = true;
+  statusMessage.textContent = "";
+  setProgress(10);
   try {
     tokenClient.requestAccessToken({ prompt: "select_account" });
   } catch (error) {
-    showError("Google sign-in is not ready. Please try again.");
+    showError("Could not connect to Google. Try again.");
   }
 });
 
 document.getElementById("logout").addEventListener("click", () => {
+  const previous = accessToken;
   clearSavedLogin();
+  signedInUserId = null;
+  if (previous && window.google?.accounts?.oauth2) {
+    try { google.accounts.oauth2.revoke(previous, () => {}); } catch (error) {}
+  }
   window.location.reload();
 });
 
@@ -379,20 +374,27 @@ function freshScoreToken() {
     const client = google.accounts.oauth2.initTokenClient({
       client_id: clientId,
       scope: scopes,
-      callback: response => {
-        if (response.error || !response.access_token) {
+      include_granted_scopes: false,
+      callback: async response => {
+        if (response.error || !response.access_token ||
+            !google.accounts.oauth2.hasGrantedAllScopes(response, ...scopes.split(" "))) {
           reject(new Error("Google sign-in was not completed."));
           return;
         }
-        accessToken = response.access_token;
-        saveLogin(response);
-        resolve(response.access_token);
+        try {
+          const userId = await checkGoogleToken(response.access_token);
+          if (userId !== signedInUserId) throw new Error("Reconnect using the original Google account.");
+          saveLogin(response);
+          resolve(response.access_token);
+        } catch (error) {
+          reject(error);
+        }
       },
       error_callback: () => reject(new Error("Google sign-in was not completed."))
     });
 
     try {
-      client.requestAccessToken({ prompt: "select_account" });
+      client.requestAccessToken({ prompt: "", ...(signedInUserId ? { login_hint: signedInUserId } : {}) });
     } catch (error) {
       reject(error);
     }
@@ -1117,8 +1119,10 @@ quizMenuButton.addEventListener("click", openQuizMenu);
 
 window.addEventListener("resize", scaleFrame);
 new ResizeObserver(alignStage3).observe(navigationStage);
-scaleFrame();
-restoreLogin();
+// Clear the previous version's persisted session once on page startup.
+clearSavedLogin();
+if (document.readyState === "complete") initializeLogin();
+else window.addEventListener("load", initializeLogin, { once: true });
 
 
 /* PM3 Math Basics: independent questions and answer styles; no stage resizing. */
