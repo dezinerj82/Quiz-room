@@ -1098,7 +1098,7 @@ function pm3CommitAnswer(correct) {
 
 function pm3ChoiceOptions(question, imageOptions) {
   const choices = document.createElement("div");
-  choices.className = imageOptions ? "math-basics-image-options menu-buttons" :
+  choices.className = imageOptions ? "math-basics-image-options" :
     "quiz-choice-answers";
   for (const value of shufflePM3(question.options)) {
     const button = document.createElement("button");
@@ -1106,7 +1106,7 @@ function pm3ChoiceOptions(question, imageOptions) {
     button.dataset.value = value;
     const mark = pm3AnswerMark();
     if (imageOptions) {
-      button.append(pm3Shape(value), mark);
+      button.append(pm3Shape(value));
       button.setAttribute("aria-label", "Picture option");
     } else {
       const unit = question.type === "image-question"
@@ -1127,19 +1127,13 @@ function pm3ChoiceOptions(question, imageOptions) {
       const correct = value === question.answer;
       button.classList.add(correct ? "is-right" : "is-wrong");
       pm3SetMark(mark, correct);
-      if (!imageOptions) {
-        mark.innerHTML = correct ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
-      }
+      mark.innerHTML = correct ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
       pm3CommitAnswer(correct);
     });
-    if (imageOptions) {
-      choices.append(button);
-    } else {
-      const line = document.createElement("div");
-      line.className = "math-basics-option-line";
-      line.append(button, mark);
-      choices.append(line);
-    }
+    const line = document.createElement("div");
+    line.className = "math-basics-option-line";
+    line.append(button, mark);
+    choices.append(line);
   }
   return choices;
 }
@@ -1338,13 +1332,15 @@ function createQuizQuestionForm(question, prompt, answers) {
   const additionExample = question.type === "typing" && question.prompt === "What is 300 more than 2,400?" && question.answer === "2700";
   const numberOrderExample = question.type === "sort" && question.prompt === "Order the numbers from smallest to biggest."
     && question.answer.every(value => /^\d[\d,]*$/.test(value));
-  const shapeFacts = question.type === "image-question" ? {
+  const revisionShape = question.type === "image-question" ? question.image : question.type === "image-choice" ? question.answer : null;
+  const shapeFacts = revisionShape ? {
     triangle: {title:"Triangles", sides:3, corners:3, concept:"A triangle is a flat shape with three straight sides and three corners."},
+    square: {title:"Squares", sides:4, corners:4, concept:"A square has four equal straight sides and four square corners."},
     rectangle: {title:"Rectangles", sides:4, corners:4, concept:"A rectangle has four straight sides and four square corners. Opposite sides are the same length."},
     pentagon: {title:"Pentagons", sides:5, corners:5, concept:"A pentagon is a flat shape with five straight sides and five corners."},
     hexagon: {title:"Hexagons", sides:6, corners:6, concept:"A hexagon is a flat shape with six straight sides and six corners."},
     circle: {title:"Circles", sides:0, corners:0, concept:"A circle has one continuous curved edge. There are no straight sides or corners."}
-  }[question.image] : null;
+  }[revisionShape] : null;
   title.textContent = placeValue ? "Place Value" : additionExample ? "Addition" : numberOrderExample ? "Number Order" : shapeFacts ? shapeFacts.title : question.topic;
   heading.append(title);
   const explanation = document.createElement("div");
@@ -1398,7 +1394,7 @@ function createQuizQuestionForm(question, prompt, answers) {
     addEnglishWordHints(concept, shapeFacts.concept);
     const row = document.createElement("div");
     row.className = "quiz-tip-figure";
-    const figure = pm3Shape(question.image);
+    const figure = pm3Shape(revisionShape);
     figure.setAttribute("viewBox", "-22 -18 164 136");
     figure.setAttribute("aria-label", shapeFacts.title + ": " + shapeFacts.corners + " corners");
     const ns = "http://www.w3.org/2000/svg";
@@ -1439,7 +1435,7 @@ function createQuizQuestionForm(question, prompt, answers) {
     }
     row.append(figure, notes);
     tip.append(concept, row);
-    if (question.image === "triangle") addEnglishWordHints(explanation, "It is still a triangle even if we turn it around or change its size.");
+    if (revisionShape === "triangle") addEnglishWordHints(explanation, question.type === "image-choice" ? "Look at the number of sides, not the size or direction of the shape." : "It is still a triangle even if we turn it around or change its size.");
   }
   tip.append(explanation);
   form.append(prompt, answers, tip);
@@ -1458,9 +1454,7 @@ function renderPM3Question() {
   const prompt = document.createElement("div");
   prompt.className = "math-basics-question-text";
   addEnglishWordHints(prompt, question.prompt);
-  if (question.type === "image-choice") card.append(prompt);
-
-  if (question.type === "image-question") {
+   if (question.type === "image-question") {
     const row = document.createElement("div");
     row.className = "math-basics-visual-row";
     const picture = document.createElement("div");
@@ -1469,7 +1463,7 @@ function renderPM3Question() {
     row.append(prompt, picture);
     card.append(createQuizQuestionForm(question, row, pm3ChoiceOptions(question, false)));
   } else if (question.type === "image-choice") {
-    card.append(pm3ChoiceOptions(question, true));
+    card.append(createQuizQuestionForm(question, prompt, pm3ChoiceOptions(question, true)));
   } else if (question.type === "choice") {
     card.append(createQuizQuestionForm(question, prompt, pm3ChoiceOptions(question, false)));
   } else if (question.type === "typing") {
