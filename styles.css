@@ -554,7 +554,7 @@ h1 {
   font-size:var(--design-tertiary-font);
   line-height:var(--design-body-leading);
 }
-.quiz-question-form .math-basics-question-text {
+:is(.quiz-question-form,.math-quiz) .math-basics-question-text {
   font-size:var(--subtitle);
   font-weight:var(--design-heading-weight);
   line-height:var(--design-title-leading);
@@ -619,6 +619,7 @@ h1 {
 .quiz-match-line.incorrect { stroke-dasharray:5 4; }
 .quiz-match-arrow { fill:currentColor; }
 .quiz-tip-sheet {
+  font-size:var(--design-tertiary-font);
   display:flex;
   flex-direction:column;
   gap:var(--compact-gap);
@@ -887,6 +888,31 @@ h1 {
   font-size:var(--subtitle);
 }
 .quiz-tip-sequence > span:nth-child(even) { color:var(--design-blue); }
+.quiz-tip-groups {
+  display:flex;
+  flex-wrap:wrap;
+  gap:var(--gap);
+}
+.quiz-tip-group {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:var(--compact-gap);
+}
+.quiz-tip-dots {
+  display:grid;
+  grid-template-columns:repeat(3,0.76em);
+  gap:0.38em;
+}
+.quiz-tip-dots span {
+  display:block;
+  width:0.76em;
+  height:0.76em;
+  box-sizing:border-box;
+  background:var(--marker);
+  border:var(--design-card-border) solid var(--accent,var(--design-green));
+  border-radius:50%;
+}
 
 /* Privacy page: reuse Quiz Room typography and the existing stylesheet. */
 body:has(#privacy-page) {
