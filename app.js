@@ -335,7 +335,6 @@ const quizNextButton = document.getElementById("quiz-next");
 const quizToolbarName = document.getElementById("quiz-toolbar-name");
 const quizToolbarMiddle = document.getElementById("quiz-toolbar-middle");
 const quizToolbarActions = document.getElementById("quiz-toolbar-actions");
-const quizToolbarReserve = quizToolbar.querySelector(":scope > .quiz-advance-reserve");
 const quizFinishButton = document.getElementById("quiz-finish");
 let quizRenderRun = 0;
 let activeQuiz = null;
@@ -364,7 +363,6 @@ function resetQuizContent() {
   quizToolbar.hidden = true;
   quizToolbarMiddle.style.removeProperty("display");
   quizToolbarActions.style.removeProperty("display");
-  quizToolbarReserve.hidden = false;
   quizFinishButton.hidden = true;
   quizNextButton.hidden = true;
   quizNextButton.disabled = true;
@@ -434,8 +432,8 @@ function startQuiz(questions, answers) {
     completed: false,
     expired: false
   };
+  quizToolbar.dataset.subjectGroup = String(subjectGroup(navigationSubject));
   quizToolbar.hidden = false;
-  quizToolbarReserve.hidden = false;
   quizToolbarMiddle.style.removeProperty("display");
   quizToolbarActions.style.removeProperty("display");
   quizExitButton.disabled = false;
