@@ -1084,10 +1084,12 @@ function pm3CommitAnswer(correct) {
   const answer = session.answers[session.currentIndex];
   answer.dataset.checked = "true";
   answer.dataset.correct = String(correct);
-  const explanation = createAnswerExplanation(
-    session.questions[session.currentIndex].explanation
-  );
-  quizContent.append(explanation);
+  const tipSheet = quizContent.querySelector(".quiz-tip-sheet");
+  if (tipSheet) {
+    tipSheet.setAttribute("aria-hidden", "false");
+  } else {
+    quizContent.append(createAnswerExplanation(session.questions[session.currentIndex].explanation));
+  }
   quizContent.querySelectorAll("button, input").forEach(control => {
     control.disabled = true;
   });
@@ -1097,7 +1099,7 @@ function pm3CommitAnswer(correct) {
 function pm3ChoiceOptions(question, imageOptions) {
   const choices = document.createElement("div");
   choices.className = imageOptions ? "math-basics-image-options menu-buttons" :
-    "math-basics-answer-row menu-buttons";
+    question.type === "choice" ? "quiz-choice-answers" : "math-basics-answer-row menu-buttons";
   for (const value of shufflePM3(question.options)) {
     const button = document.createElement("button");
     button.type = "button";
@@ -1110,13 +1112,26 @@ function pm3ChoiceOptions(question, imageOptions) {
       const unit = question.type === "image-question"
         ? question.prompt.includes("sides") ? " sides" : " corners"
         : "";
-      addEnglishWordHints(button, value + unit);
+      if (question.type === "choice") {
+        const label = document.createElement("span");
+        label.className = "shared-focus-text";
+        const text = document.createElement("span");
+        text.className = "shared-label-text";
+        addEnglishWordHints(text, value + unit);
+        label.append(text);
+        button.append(label);
+      } else {
+        addEnglishWordHints(button, value + unit);
+      }
     }
     button.addEventListener("click", () => {
       if (!pm3CanAnswer()) return;
       const correct = value === question.answer;
       button.classList.add(correct ? "is-right" : "is-wrong");
       pm3SetMark(mark, correct);
+      if (question.type === "choice") {
+        mark.innerHTML = correct ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
+      }
       pm3CommitAnswer(correct);
     });
     if (imageOptions) {
@@ -1288,6 +1303,49 @@ function pm3SortAnswer(question) {
   return region;
 }
 
+// Shared three-panel question form. Other answer types can opt into this layout.
+function createQuizQuestionForm(question, prompt, answers) {
+  const form = document.createElement("div");
+  form.className = "quiz-question-form";
+  form.dataset.subjectGroup = String(subjectGroup("Math"));
+  const tip = document.createElement("section");
+  tip.className = "quiz-tip-sheet";
+  tip.setAttribute("aria-label", "Tip sheet");
+  tip.setAttribute("aria-hidden", "true");
+  tip.setAttribute("aria-live", "polite");
+  const heading = document.createElement("h4");
+  const title = document.createElement("span");
+  title.className = "marker";
+  const placeValue = /^Which number has \d+ thousands, \d+ hundreds and \d+ ones\?$/.test(question.prompt)
+    && /^\d,\d{3}$/.test(question.answer);
+  title.textContent = placeValue ? "Place Value" : question.topic;
+  heading.append(title);
+  const explanation = document.createElement("div");
+  addEnglishWordHints(explanation, question.explanation);
+  tip.append(heading);
+  if (placeValue) {
+    const concept = document.createElement("div");
+    addEnglishWordHints(concept, "Each digit has a value depending on its position.");
+    const table = document.createElement("div");
+    table.className = "quiz-tip-values";
+    const digits = question.answer.replace(",", "").split("");
+    ["Thousands", "Hundreds", "Tens", "Ones"].forEach((label, i) => {
+      const cell = document.createElement("div");
+      const name = document.createElement("span");
+      addEnglishWordHints(name, label);
+      const digit = document.createElement("strong");
+      digit.textContent = digits[i];
+      cell.append(name, digit);
+      table.append(cell);
+    });
+    tip.append(concept, table);
+    explanation.textContent = digits.map((digit, i) => (Number(digit) * 10 ** (3 - i)).toLocaleString("en-GB")).join(" + ") + " = " + question.answer;
+  }
+  tip.append(explanation);
+  form.append(prompt, answers, tip);
+  return form;
+}
+
 function renderPM3Question() {
   const session = activeQuiz;
   if (!session || session.kind !== "pm3-basics") return;
@@ -1300,7 +1358,7 @@ function renderPM3Question() {
   const prompt = document.createElement("div");
   prompt.className = "math-basics-question-text";
   addEnglishWordHints(prompt, question.prompt);
-  card.append(prompt);
+  if (question.type !== "choice") card.append(prompt);
 
   if (question.type === "image-question") {
     const row = document.createElement("div");
@@ -1315,7 +1373,7 @@ function renderPM3Question() {
   } else if (question.type === "image-choice") {
     card.append(pm3ChoiceOptions(question, true));
   } else if (question.type === "choice") {
-    card.append(pm3ChoiceOptions(question, false));
+    card.append(createQuizQuestionForm(question, prompt, pm3ChoiceOptions(question, false)));
   } else if (question.type === "typing") {
     card.append(pm3TypingAnswer(question));
   } else if (question.type === "sort") {
