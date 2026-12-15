@@ -197,6 +197,40 @@ const quizCatalog = [
   { level: "Primary 3", subject: "Math", name: "Basic Knowledge", open: loadPM3MathBasics }
 ];
 const homeSubjects = ["Math", "English", "Malay", "Korean", "Science", "History", "Geography"];
+// Subject identity is independent of the number of saved results.
+// The existing PP group order is the initial assignment; all three views use it.
+const subjectGroupOverrides = Object.create(null);
+const subjectGroupClasses = ["green", "orange", "pink", "purple", "yellow", ""];
+function subjectGroup(subject) {
+  if (Number.isInteger(subjectGroupOverrides[subject]) && subjectGroupOverrides[subject]>=1 && subjectGroupOverrides[subject]<=6) return subjectGroupOverrides[subject];
+  const names = [...new Set([...homeSubjects, ...quizCatalog.map(q=>q.subject), ...(homeScoresCache||[]).map(r=>r.subject)])];
+  return Math.max(0,names.indexOf(subject))%6+1;
+}
+function scoreLevel(record) {
+  if(typeof record.level==="string" && record.level.trim()) return record.level.trim();
+  const matches=[...new Set(quizCatalog.filter(q=>q.subject===record.subject && q.name===record.quiz).map(q=>q.level))];
+  return matches.length===1 ? matches[0] : "Other";
+}
+function compareQuizLevels(a,b) {
+  return a===b?0:a==="Basic"?-1:b==="Basic"?1:a==="Other"?1:b==="Other"?-1:a.localeCompare(b,"en-GB",{numeric:true});
+}
+function subjectScoreRecords() {
+  return signedInUserId && homeScoresCacheUserId===signedInUserId && Array.isArray(homeScoresCache) ? homeScoresCache : [];
+}
+function scoreSubjects(records=subjectScoreRecords()) {
+  const available=new Set([...quizCatalog.map(q=>q.subject),...records.map(r=>r.subject)]);
+  return [...new Set([...homeSubjects,...available])].filter(s=>available.has(s));
+}
+function groupedScoreRecords(subject,records=subjectScoreRecords()) {
+  const groups=new Map();
+  for(const record of records){
+    if(record.subject!==subject || !Number.isFinite(record.score) || !Number.isFinite(record.total) || record.total<=0 || record.score<0 || record.score>record.total) continue;
+    const level=scoreLevel(record);
+    if(!groups.has(level)) groups.set(level,[]);
+    groups.get(level).push(record);
+  }
+  return [...groups].sort(([a],[b])=>compareQuizLevels(a,b)).map(([level,rows])=>[level,rows.sort((a,b)=>(Date.parse(b.date)||0)-(Date.parse(a.date)||0))]);
+}
 let homeSubject = "Math";
 let homeScores = null;
 let homeRun = 0;
@@ -217,6 +251,7 @@ function renderSubjectNavigation() {
     const button = document.createElement("button");
     button.type = "button";
     button.dataset.subject = subject;
+    button.dataset.subjectGroup = String(subjectGroup(subject));
     button.setAttribute("data-shared-text", "");
     button.setAttribute("data-rest-text-pill", "");
     const selected = subject === navigationSubject;
@@ -242,7 +277,7 @@ let selectedQuizEntry = null;
 function renderQuizList() {
   quizListTitle.textContent = navigationSubject || "";
   const available = quizCatalog.filter(quiz => quiz.subject === navigationSubject);
-  const levels = [...new Set(available.map(quiz => quiz.level))].sort((a,b) => a === b ? 0 : a === "Basic" ? -1 : b === "Basic" ? 1 : a.localeCompare(b, undefined, {numeric:true}));
+  const levels = [...new Set(available.map(quiz => quiz.level))].sort(compareQuizLevels);
   const groups = levels.map(level => {
     const group = document.createElement("div");
     group.className = "record-date-group";
@@ -590,6 +625,7 @@ async function finishMathQuiz() {
     session.finalScore = {
       subject: "Math",
       quiz: session.quizName || "Times Tables",
+      level: scoreLevel({subject:"Math",quiz:session.quizName || "Times Tables"}),
       score: session.answers.filter(answer => answer.dataset.correct === "true").length,
       total: session.answers.length,
       questionIds: session.questions.map(question => question.id),
@@ -609,6 +645,7 @@ async function finishMathQuiz() {
       homeScoresCache.push({
         subject: session.finalScore.subject,
         quiz: session.finalScore.quiz,
+        level: session.finalScore.level,
         score: session.finalScore.score,
         total: session.finalScore.total,
         date: session.finalScore.completedAt
@@ -644,13 +681,14 @@ function renderSubjectSummary() {
   }
   const names = [...new Set([...homeSubjects, ...subjects.keys()])].filter(name => subjects.has(name));
   const count = Math.max(5, names.length);
-  const colors = ["green", "orange", "pink", "purple", "yellow", ""];
   summary.style.setProperty("--subject-count", String(count));
   const cards = Array.from({length:count}, (_, index) => {
     const name = names[index];
     const totals = subjects.get(name);
     const card = document.createElement("div");
-    card.className = ["wallet-card", "wallet-stat", colors[index % colors.length]].filter(Boolean).join(" ");
+    const group = name ? subjectGroup(name) : index%6+1;
+    card.className = ["wallet-card", "wallet-stat", subjectGroupClasses[group-1]].filter(Boolean).join(" ");
+    card.dataset.subjectGroup = String(group);
     const label = document.createElement("span");
     label.className = "marker";
     label.textContent = name || "-";
@@ -661,6 +699,7 @@ function renderSubjectSummary() {
   });
   summary.replaceChildren(...cards);
   alignStage3();
+  document.dispatchEvent(new Event("quiz-scores-updated"));
 }
 
 async function getHomeScores(token) {
@@ -693,7 +732,7 @@ async function getHomeScores(token) {
       if (typeof score.subject!=="string" || typeof score.quiz!=="string" ||
           !Number.isFinite(score.score) || !Number.isFinite(score.total) ||
           score.total<=0 || score.score<0 || score.score>score.total) return null;
-      return {subject:score.subject,quiz:score.quiz,score:score.score,total:score.total,
+      return {subject:score.subject,quiz:score.quiz,level:scoreLevel(score),score:score.score,total:score.total,
         date:score.completedAt||file.createdTime||""};
     }));
     items.push(...batch.filter(Boolean));
