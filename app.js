@@ -853,6 +853,7 @@ function makeMathQuiz(questions) {
   quizToolbarName.textContent = "Times Tables";
   const quiz = document.createElement("div");
   quiz.className = "math-quiz";
+  quiz.dataset.subjectGroup = String(subjectGroup("Math"));
 
   const grid = document.createElement("div");
   grid.className = "math-quiz-grid";
@@ -913,7 +914,7 @@ function makeMathQuiz(questions) {
       input.classList.remove("is-right", "is-wrong");
       input.classList.add(state);
       mark.className = "math-quiz-mark " + state;
-      mark.textContent = correct ? "✓" : "✕";
+      mark.innerHTML = correct ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
       mark.setAttribute("aria-label", correct ? "Correct" : "Incorrect");
 
       const current = answers.indexOf(input);
