@@ -1099,7 +1099,7 @@ function pm3CommitAnswer(correct) {
 function pm3ChoiceOptions(question, imageOptions) {
   const choices = document.createElement("div");
   choices.className = imageOptions ? "math-basics-image-options menu-buttons" :
-    question.type === "choice" ? "quiz-choice-answers" : "math-basics-answer-row menu-buttons";
+    "quiz-choice-answers";
   for (const value of shufflePM3(question.options)) {
     const button = document.createElement("button");
     button.type = "button";
@@ -1112,7 +1112,7 @@ function pm3ChoiceOptions(question, imageOptions) {
       const unit = question.type === "image-question"
         ? question.prompt.includes("sides") ? " sides" : " corners"
         : "";
-      if (question.type === "choice") {
+      {
         const label = document.createElement("span");
         label.className = "shared-focus-text";
         const text = document.createElement("span");
@@ -1120,8 +1120,6 @@ function pm3ChoiceOptions(question, imageOptions) {
         addEnglishWordHints(text, value + unit);
         label.append(text);
         button.append(label);
-      } else {
-        addEnglishWordHints(button, value + unit);
       }
     }
     button.addEventListener("click", () => {
@@ -1129,7 +1127,7 @@ function pm3ChoiceOptions(question, imageOptions) {
       const correct = value === question.answer;
       button.classList.add(correct ? "is-right" : "is-wrong");
       pm3SetMark(mark, correct);
-      if (question.type === "choice") {
+      if (!imageOptions) {
         mark.innerHTML = correct ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
       }
       pm3CommitAnswer(correct);
@@ -1340,7 +1338,14 @@ function createQuizQuestionForm(question, prompt, answers) {
   const additionExample = question.type === "typing" && question.prompt === "What is 300 more than 2,400?" && question.answer === "2700";
   const numberOrderExample = question.type === "sort" && question.prompt === "Order the numbers from smallest to biggest."
     && question.answer.every(value => /^\d[\d,]*$/.test(value));
-  title.textContent = placeValue ? "Place Value" : additionExample ? "Addition" : numberOrderExample ? "Number Order" : question.topic;
+  const shapeFacts = question.type === "image-question" ? {
+    triangle: {title:"Triangles", sides:3, corners:3, concept:"A triangle is a flat shape with three straight sides and three corners."},
+    rectangle: {title:"Rectangles", sides:4, corners:4, concept:"A rectangle has four straight sides and four square corners. Opposite sides are the same length."},
+    pentagon: {title:"Pentagons", sides:5, corners:5, concept:"A pentagon is a flat shape with five straight sides and five corners."},
+    hexagon: {title:"Hexagons", sides:6, corners:6, concept:"A hexagon is a flat shape with six straight sides and six corners."},
+    circle: {title:"Circles", sides:0, corners:0, concept:"A circle has one continuous curved edge. There are no straight sides or corners."}
+  }[question.image] : null;
+  title.textContent = placeValue ? "Place Value" : additionExample ? "Addition" : numberOrderExample ? "Number Order" : shapeFacts ? shapeFacts.title : question.topic;
   heading.append(title);
   const explanation = document.createElement("div");
   addEnglishWordHints(explanation, question.explanation);
@@ -1388,6 +1393,54 @@ function createQuizQuestionForm(question, prompt, answers) {
     tip.append(concept, sequence);
     addEnglishWordHints(explanation, "When the thousands are the same, compare the hundreds, then the tens and ones.");
   }
+  if (shapeFacts) {
+    const concept = document.createElement("div");
+    addEnglishWordHints(concept, shapeFacts.concept);
+    const row = document.createElement("div");
+    row.className = "quiz-tip-figure";
+    const figure = pm3Shape(question.image);
+    figure.setAttribute("viewBox", "-22 -18 164 136");
+    figure.setAttribute("aria-label", shapeFacts.title + ": " + shapeFacts.corners + " corners");
+    const ns = "http://www.w3.org/2000/svg";
+    const shape = figure.firstElementChild;
+    let points = [];
+    if (shape.tagName.toLowerCase() === "polygon") {
+      points = shape.getAttribute("points").split(/\s+/).map(pair => pair.split(",").map(Number));
+    } else if (shape.tagName.toLowerCase() === "rect") {
+      const x = Number(shape.getAttribute("x")), y = Number(shape.getAttribute("y"));
+      const w = Number(shape.getAttribute("width")), h = Number(shape.getAttribute("height"));
+      points = [[x,y],[x+w,y],[x+w,y+h],[x,y+h]];
+    }
+    const corners = document.createElementNS(ns, "g");
+    corners.classList.add("quiz-shape-corners");
+    const labels = document.createElementNS(ns, "g");
+    labels.classList.add("quiz-shape-labels");
+    points.forEach(([x,y], i) => {
+      const dot = document.createElementNS(ns, "circle");
+      dot.setAttribute("cx", x); dot.setAttribute("cy", y); dot.setAttribute("r", "2.5");
+      corners.append(dot);
+      const [nx,ny] = points[(i+1)%points.length];
+      const mx=(x+nx)/2, my=(y+ny)/2;
+      const dx=mx-60,dy=my-50,d=Math.hypot(dx,dy)||1;
+      const label = document.createElementNS(ns, "text");
+      label.setAttribute("x", mx+11*dx/d);
+      label.setAttribute("y", my+11*dy/d+3);
+      label.textContent = String(i+1);
+      labels.append(label);
+    });
+    figure.append(corners, labels);
+    const notes = document.createElement("div");
+    notes.className = "quiz-tip-figure-notes";
+    const sideText = shapeFacts.sides ? shapeFacts.sides + " straight sides" : "One curved edge";
+    for (const note of [sideText, shapeFacts.corners + " corners", shapeFacts.sides ? "Count each " + (question.prompt.includes("corners") ? "corner" : "side") + " once." : "The edge curves all the way around."]) {
+      const line = document.createElement("div");
+      addEnglishWordHints(line, note);
+      notes.append(line);
+    }
+    row.append(figure, notes);
+    tip.append(concept, row);
+    if (question.image === "triangle") addEnglishWordHints(explanation, "It is still a triangle even if we turn it around or change its size.");
+  }
   tip.append(explanation);
   form.append(prompt, answers, tip);
   return form;
@@ -1405,7 +1458,7 @@ function renderPM3Question() {
   const prompt = document.createElement("div");
   prompt.className = "math-basics-question-text";
   addEnglishWordHints(prompt, question.prompt);
-  if (!["choice", "typing", "sort"].includes(question.type)) card.append(prompt);
+  if (question.type === "image-choice") card.append(prompt);
 
   if (question.type === "image-question") {
     const row = document.createElement("div");
@@ -1413,10 +1466,8 @@ function renderPM3Question() {
     const picture = document.createElement("div");
     picture.className = "math-basics-picture";
     picture.append(pm3Shape(question.image));
-    const options = pm3ChoiceOptions(question, false);
-    options.className = "math-basics-answer-column menu-buttons";
-    row.append(picture, options);
-    card.append(row);
+    row.append(prompt, picture);
+    card.append(createQuizQuestionForm(question, row, pm3ChoiceOptions(question, false)));
   } else if (question.type === "image-choice") {
     card.append(pm3ChoiceOptions(question, true));
   } else if (question.type === "choice") {
