@@ -35,17 +35,14 @@
           <button id="score-button" type="button" disabled data-shared-text data-rest-text-pill><span class="shared-focus-text"><span class="shared-label-text">Score</span></span></button>
         </div>
       </section>
-      <section id="question-stage" class="stage" aria-label="Content">
-        <div id="quiz-selection-steps" class="wallet-row" hidden>
-          <div class="menu-buttons">
-            <span id="quiz-step-label" class="brand"></span>
-            <nav id="quiz-step-actions" class="menu-buttons" aria-label="Quiz choices"></nav>
-          </div>
-          <nav id="quiz-step-back" class="menu-buttons" aria-label="Back navigation"></nav>
-        </div>
+      <section id="question-stage" class="wallet-card wallet-view" aria-label="Quizzes">
+        <aside id="quiz-list" class="wallet-panel">
+          <div class="wallet-row"><h3 id="quiz-list-title"></h3></div>
+          <div id="quiz-levels" class="wallet-scroll"></div>
+        </aside>
+        <div id="quiz-workspace">
           <div id="quiz-toolbar" hidden>
             <span id="quiz-toolbar-name" class="math-quiz-title">Times Tables</span>
-            <nav id="quiz-type-actions" class="menu-buttons" aria-label="Quiz types" hidden></nav>
             <span class="quiz-advance-reserve" aria-hidden="true">Retry save</span>
             <div id="quiz-toolbar-middle">
               <span id="quiz-count">0 / 10</span>
@@ -64,6 +61,7 @@
             </nav>
           </div>
           <div id="quiz-content"></div>
+        </div>
       </section>
     </div>
   </main>
