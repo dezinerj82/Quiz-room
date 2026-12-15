@@ -615,7 +615,7 @@ walletContent.addEventListener('submit',async e=>{
  try{await commitAdmin(data=>appendAdminComment(data,taskId,subId,todoId,comment));adminDrafts.delete(targetId);adminTitleDrafts.delete(targetId);adminCommentForms.delete(targetId);if(viewName==='Admin')renderAdmin();}
  catch(err){error.textContent=err.message;error.hidden=false;field.readOnly=false;titleField.readOnly=false;button.disabled=false;button.removeAttribute('data-saving-fill');button.removeAttribute('aria-busy');}
 });
-const sharedTextSelector='#quiz-list .entry-row:not([data-category-toggle]),#planner-content :is(button,summary):not([data-popup-icon],[role="switch"],[data-design-colour],.wallet-arrow),.wallet-dialog[data-quiz-planner] :is(button,summary):not([data-popup-icon],[role="switch"],[data-design-colour],.wallet-arrow)';
+const sharedTextSelector='#quiz-toolbar-actions button,#quiz-list .entry-row:not([data-category-toggle]),#planner-content :is(button,summary):not([data-popup-icon],[role="switch"],[data-design-colour],.wallet-arrow),.wallet-dialog[data-quiz-planner] :is(button,summary):not([data-popup-icon],[role="switch"],[data-design-colour],.wallet-arrow)';
 let wordFocus=null,wordHover=null,wordKeyboard=null;
 function setWordTarget(previous,next,attr){if(previous!==next){previous?.removeAttribute(attr);next?.setAttribute(attr,'');}return next;}
 function prepareSharedText(root){
