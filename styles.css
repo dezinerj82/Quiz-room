@@ -732,6 +732,21 @@ h1 {
   width:100%;
   text-align:left;
 }
+.quiz-fill-sentence {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:var(--compact-gap);
+  font-size:var(--small-heading);
+  min-height:calc(var(--design-icon-size) + 2 * var(--compact-gap));
+}
+.quiz-fill-field {
+  display:inline-grid;
+  grid-template-columns:minmax(0,var(--quiz-blank-width,4ch)) var(--design-icon-size);
+  align-items:center;
+  gap:var(--compact-gap);
+  max-width:100%;
+}
 .quiz-tip-calculation {
   display:grid;
   grid-template-columns:4.27em auto 3.2em auto 4.27em;
