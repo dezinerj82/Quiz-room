@@ -873,6 +873,41 @@ function makeMathQuiz(questions) {
   const grid = document.createElement("div");
   grid.className = "math-quiz-grid";
   const answers = [];
+  const tip = document.createElement("section");
+  tip.className = "quiz-tip-sheet";
+  tip.setAttribute("aria-label", "Tip sheet");
+  tip.setAttribute("aria-hidden", "true");
+  tip.setAttribute("aria-live", "polite");
+  const heading = document.createElement("h4");
+  const title = document.createElement("span");
+  title.className = "marker";
+  title.textContent = "Multiplication";
+  heading.append(title);
+  const concept = document.createElement("div");
+  const groups = document.createElement("div");
+  groups.className = "quiz-tip-groups";
+  const calculation = document.createElement("strong");
+  calculation.className = "quiz-tip-sequence";
+  const reason = document.createElement("div");
+  tip.append(heading, concept, groups, calculation, reason);
+  function revise(question) {
+    const {a,b,blank} = question;
+    addEnglishWordHints(concept, "Multiplication means adding equal groups. " + a + " × " + b + " means " + a + " groups of " + b + ".");
+    groups.replaceChildren();
+    for (let i = 0; i < a; i++) {
+      const group = document.createElement("div");
+      group.className = "quiz-tip-group";
+      const dots = document.createElement("div");
+      dots.className = "quiz-tip-dots";
+      dots.setAttribute("aria-hidden", "true");
+      for (let j = 0; j < b; j++) dots.append(document.createElement("span"));
+      group.append(dots, textPart(b));
+      groups.append(group);
+    }
+    calculation.textContent = Array(a).fill(b).join(" + ") + " = " + (a * b);
+    addEnglishWordHints(reason, "So " + a + " × " + b + " = " + (a * b) + ". The missing number is " + (blank === "a" ? a : b) + ".");
+  }
+  revise(questions[0]);
   questions.forEach(question => {
     const card = document.createElement("div");
     card.className = "math-quiz-card";
@@ -931,6 +966,8 @@ function makeMathQuiz(questions) {
       mark.className = "math-quiz-mark " + state;
       mark.innerHTML = correct ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
       mark.setAttribute("aria-label", correct ? "Correct" : "Incorrect");
+      revise(question);
+      tip.setAttribute("aria-hidden", "false");
 
       const current = answers.indexOf(input);
       const next = [...answers.slice(current + 1), ...answers.slice(0, current)]
@@ -947,8 +984,14 @@ function makeMathQuiz(questions) {
 
   const instruction = document.createElement("div");
   instruction.className = "math-basics-question-text";
-  instruction.textContent = "Fill in the missing number. Press Enter to check.";
-  quiz.append(instruction, grid);
+  instruction.textContent = "Fill in the missing number.";
+  const questionPanel = document.createElement("div");
+  questionPanel.className = "quiz-question-panel";
+  const guide = document.createElement("div");
+  guide.className = "quiz-question-guide";
+  guide.textContent = "Type your answer and press Enter to check.";
+  questionPanel.append(instruction, guide);
+  quiz.append(questionPanel, grid, tip);
   quizContent.replaceChildren(quiz);
   quizContent.scrollTop = 0;
   startQuiz(questions, answers);
