@@ -1644,11 +1644,17 @@ function createQuizQuestionForm(question, prompt, answers) {
     hexagon: {title:"Hexagons", sides:6, corners:6, concept:"A hexagon is a flat shape with six straight sides and six corners."},
     circle: {title:"Circles", sides:0, corners:0, concept:"A circle has one continuous curved edge. There are no straight sides or corners."}
   }[revisionShape] : null;
-  title.textContent = placeValue ? "Place Value" : additionExample ? "Addition" : numberOrderExample ? "Number Order" : shapeFacts ? shapeFacts.title : question.topic;
+  const revision = question.tip;
+  title.textContent = revision?.title || (placeValue ? "Place Value" : additionExample ? "Addition" : numberOrderExample ? "Number Order" : shapeFacts ? shapeFacts.title : question.topic);
   heading.append(title);
   const explanation = document.createElement("div");
   addEnglishWordHints(explanation, question.explanation);
   tip.append(heading);
+  if (revision?.concept) {
+    const concept = document.createElement("div");
+    addEnglishWordHints(concept, revision.concept);
+    tip.append(concept);
+  }
   if (placeValue) {
     const concept = document.createElement("div");
     addEnglishWordHints(concept, "Each digit has a value depending on its position.");
@@ -1664,8 +1670,14 @@ function createQuizQuestionForm(question, prompt, answers) {
       cell.append(name, digit);
       table.append(cell);
     });
-    tip.append(concept, table);
-    explanation.textContent = digits.map((digit, i) => (Number(digit) * 10 ** (3 - i)).toLocaleString("en-GB")).join(" + ") + " = " + question.answer;
+    if (!revision?.concept) tip.append(concept);
+    tip.append(table);
+    const equation = digits.map((digit, i) => (Number(digit) * 10 ** (3 - i)).toLocaleString("en-GB")).join(" + ") + " = " + question.answer;
+    if (revision?.concept) {
+      const example = document.createElement("div");
+      example.textContent = equation;
+      tip.append(example);
+    } else explanation.textContent = equation;
   }
   if (additionExample) {
     const concept = document.createElement("div");
@@ -1677,8 +1689,9 @@ function createQuizQuestionForm(question, prompt, answers) {
       part.textContent = value;
       calculation.append(part);
     }
-    tip.append(concept, calculation);
-    addEnglishWordHints(explanation, "The thousands, tens and ones remain unchanged.");
+    if (!revision?.concept) tip.append(concept);
+    tip.append(calculation);
+    if (!revision?.concept) addEnglishWordHints(explanation, "The thousands, tens and ones remain unchanged.");
   }
   if (numberOrderExample) {
     const concept = document.createElement("div");
@@ -1689,8 +1702,9 @@ function createQuizQuestionForm(question, prompt, answers) {
       if (index) sequence.append(textPart("<"));
       sequence.append(textPart(value));
     });
-    tip.append(concept, sequence);
-    addEnglishWordHints(explanation, "When the thousands are the same, compare the hundreds, then the tens and ones.");
+    if (!revision?.concept) tip.append(concept);
+    tip.append(sequence);
+    if (!revision?.concept) addEnglishWordHints(explanation, "When the thousands are the same, compare the hundreds, then the tens and ones.");
   }
   if (shapeFacts) {
     const concept = document.createElement("div");
@@ -1737,8 +1751,14 @@ function createQuizQuestionForm(question, prompt, answers) {
       notes.append(line);
     }
     row.append(figure, notes);
-    tip.append(concept, row);
-    if (revisionShape === "triangle") addEnglishWordHints(explanation, question.type === "image-choice" ? "Look at the number of sides, not the size or direction of the shape." : "It is still a triangle even if we turn it around or change its size.");
+    if (!revision?.concept) tip.append(concept);
+    tip.append(row);
+    if (!revision?.concept && revisionShape === "triangle") addEnglishWordHints(explanation, question.type === "image-choice" ? "Look at the number of sides, not the size or direction of the shape." : "It is still a triangle even if we turn it around or change its size.");
+  }
+  if (revision?.example) {
+    const example = document.createElement("div");
+    addEnglishWordHints(example, revision.example);
+    tip.append(example);
   }
   tip.append(explanation);
   if (question.type === "written-answer" && question.exampleAnswer) {
