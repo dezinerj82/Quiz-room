@@ -312,7 +312,7 @@ function stopQuizTimer() {
 }
 
 function setStageNavigationDisabled(disabled) {
-  document.querySelectorAll("#menu-stage button:not(#adminSettings), #subject-navigation button, #quiz-levels button[aria-pressed]")
+  document.querySelectorAll("#menu-stage button, #subject-navigation button, #planner-tab, #quiz-levels button[aria-pressed]")
     .forEach(button => { button.disabled = disabled; });
 }
 
