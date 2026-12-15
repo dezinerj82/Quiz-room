@@ -1187,6 +1187,61 @@ function pm3TypingAnswer(question) {
   return row;
 }
 
+// Fill-in-blanks: sentence contains [[blank]] for each entry in answer.
+// Each answer entry is a string or an array of accepted alternatives.
+function pm3FillBlanksAnswer(question) {
+  const parts = String(question.sentence || "").split("[[blank]]");
+  const expected = question.answer;
+  if (!Array.isArray(expected) || !expected.length || parts.length !== expected.length + 1) {
+    throw new Error("Fill-in-the-blanks sentence and answers do not match.");
+  }
+  const sentence = document.createElement("div");
+  sentence.className = "quiz-fill-sentence";
+  const fields = [], marks = [];
+  const normalize = value => String(value).normalize("NFC").trim().replace(/\s+/g, " ").toLowerCase();
+  parts.forEach((part, index) => {
+    if (part) {
+      const text = document.createElement("span");
+      addEnglishWordHints(text, part);
+      sentence.append(text);
+    }
+    if (index >= expected.length) return;
+    const alternatives = Array.isArray(expected[index]) ? expected[index] : [expected[index]];
+    const length = Math.max(...alternatives.map(value => String(value).length));
+    const field = document.createElement("span");
+    field.className = "quiz-fill-field";
+    field.style.setProperty("--quiz-blank-width", Math.max(4, Math.min(24, length + 2)) + "ch");
+    const input = document.createElement("input");
+    input.type = "text";
+    input.className = "math-quiz-answer";
+    input.autocomplete = "off";
+    input.setAttribute("aria-label", "Blank " + (index + 1));
+    const mark = pm3AnswerMark();
+    fields.push(input);
+    marks.push(mark);
+    input.addEventListener("keydown", event => {
+      if (event.key !== "Enter" || event.isComposing) return;
+      event.preventDefault();
+      if (!pm3CanAnswer()) return;
+      const empty = fields.find(field => !field.value.trim());
+      if (empty) { empty.focus(); return; }
+      let correct = true;
+      fields.forEach((field, i) => {
+        const accepted = Array.isArray(expected[i]) ? expected[i] : [expected[i]];
+        const matched = accepted.some(value => normalize(value) === normalize(field.value));
+        correct = correct && matched;
+        pm3SetMark(marks[i], matched);
+        marks[i].innerHTML = matched ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
+      });
+      input.blur();
+      pm3CommitAnswer(correct);
+    });
+    field.append(input, mark);
+    sentence.append(field);
+  });
+  return sentence;
+}
+
 function pm3SortAnswer(question) {
   const region = document.createElement("div");
   region.className = "math-basics-sort";
@@ -1616,7 +1671,8 @@ function createQuizQuestionForm(question, prompt, answers) {
     "multiple-choice": "Select all the correct answers, then press Check.",
     "sort": "Click or drag each option into the correct position.",
     "matching": "Click or drag each item to its matching answer, then press Check.",
-    "typing": "Type your answer and press Enter to check."
+    "typing": "Type your answer and press Enter to check.",
+    "fill-blanks": "Fill in the blanks, then press Enter to check."
   };
   if (guides[question.type]) {
     const questionPanel = document.createElement("div");
@@ -1664,6 +1720,8 @@ function renderPM3Question() {
     card.append(createQuizQuestionForm(question, prompt, pm3SortAnswer(question)));
   } else if (question.type === "matching") {
     card.append(createQuizQuestionForm(question, prompt, pm3MatchingAnswer(question)));
+  } else if (question.type === "fill-blanks") {
+    card.append(createQuizQuestionForm(question, prompt, pm3FillBlanksAnswer(question)));
   } else {
     throw new Error("Unknown question style.");
   }
