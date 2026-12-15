@@ -25,6 +25,8 @@ function scaleFrame() {
 
 // Keep Stage 3 exactly one default card gap below the auto-height Stage 2.
 function alignStage3() {
+  const summary = document.getElementById("subject-summary");
+  if (summary.offsetHeight) frame.style.setProperty("--summary-bottom", `${summary.offsetTop + summary.offsetHeight + parseFloat(getComputedStyle(frame).getPropertyValue("--gap"))}px`);
   if (!navigationStage.offsetHeight) return;
   frame.style.setProperty("--stage-2-bottom", `${navigationStage.offsetTop + navigationStage.offsetHeight}px`);
 }
@@ -38,6 +40,7 @@ function clearSavedLogin() {
   homeScoresCacheUserId = null;
   homeScoresRequest = null;
   homeScoresVersion += 1;
+  renderSubjectSummary();
 }
 
 function getSavedLogin() {
@@ -83,6 +86,7 @@ function showMainPage() {
   frame.hidden = false;
   document.getElementById("main-page").hidden = false;
   scaleFrame();
+  renderSubjectSummary();
   openHomePage();
   alignStage3();
   statusMessage.textContent = "";
@@ -566,6 +570,7 @@ async function finishMathQuiz() {
         date: session.finalScore.completedAt
       });
     }
+    renderSubjectSummary();
     session.completed = true;
     quizFinishButton.disabled = true;
     quizExitButton.disabled = false;
@@ -581,6 +586,39 @@ async function finishMathQuiz() {
 
 
 /* Home scores use only saved records from the signed-in Google Drive. */
+function renderSubjectSummary() {
+  const summary = document.getElementById("subject-summary");
+  const scores = signedInUserId && homeScoresCacheUserId === signedInUserId && Array.isArray(homeScoresCache) ? homeScoresCache : [];
+  const subjects = new Map();
+  for (const entry of scores) {
+    if (typeof entry.subject !== "string" || !entry.subject.trim() || !Number.isFinite(entry.score) || !Number.isFinite(entry.total) || entry.total <= 0 || entry.score < 0 || entry.score > entry.total) continue;
+    const subject = entry.subject.trim();
+    const totals = subjects.get(subject) || { score: 0, total: 0 };
+    totals.score += entry.score;
+    totals.total += entry.total;
+    subjects.set(subject, totals);
+  }
+  const names = [...new Set([...homeSubjects, ...subjects.keys()])].filter(name => subjects.has(name));
+  const count = Math.max(5, names.length);
+  const colors = ["green", "orange", "pink", "purple", "yellow", ""];
+  summary.style.setProperty("--subject-count", String(count));
+  const cards = Array.from({length:count}, (_, index) => {
+    const name = names[index];
+    const totals = subjects.get(name);
+    const card = document.createElement("div");
+    card.className = ["wallet-card", "wallet-stat", colors[index % colors.length]].filter(Boolean).join(" ");
+    const label = document.createElement("span");
+    label.className = "marker";
+    label.textContent = name || "-";
+    const value = document.createElement("strong");
+    value.textContent = totals ? Math.round(100 * totals.score / totals.total) + "%" : "-";
+    card.append(label, value);
+    return card;
+  });
+  summary.replaceChildren(...cards);
+  alignStage3();
+}
+
 function showHomeSubject() {
   if (!quizContent.classList.contains("home-dashboard")) return;
   const availableSubjects = Array.isArray(homeScores)
@@ -678,6 +716,7 @@ function openHomePage() {
     if (signedInUserId !== userId || homeScoresVersion !== version) return;
     homeScoresCache = result;
     homeScoresCacheUserId = userId;
+    renderSubjectSummary();
     if (run!==homeRun || !quizContent.classList.contains("home-dashboard")) return;
     homeScores=result;
     showHomeSubject();
