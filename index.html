@@ -43,8 +43,7 @@
         </aside>
         <div id="quiz-workspace">
           <div id="quiz-toolbar" hidden>
-            <span id="quiz-toolbar-name" class="math-quiz-title">Times Tables</span>
-            <span class="quiz-advance-reserve" aria-hidden="true">Retry save</span>
+            <h3><span id="quiz-toolbar-name" class="marker">Times Tables</span></h3>
             <div id="quiz-toolbar-middle">
               <span id="quiz-count">0 / 10</span>
               <span id="quiz-progress-track" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
@@ -52,13 +51,13 @@
               </span>
               <span id="quiz-clock" role="timer">30:00</span>
             </div>
-            <nav id="quiz-toolbar-actions" class="menu-buttons" aria-label="Quiz actions">
+            <nav id="quiz-toolbar-actions" class="wallet-nav" aria-label="Quiz actions">
               <span id="quiz-advance-slot">
                 <span class="quiz-advance-reserve" aria-hidden="true">Retry save</span>
-                <button id="quiz-next" type="button" hidden disabled>Next</button>
-                <button id="quiz-finish" type="button" hidden>Finish</button>
+                <button id="quiz-next" type="button" hidden disabled data-shared-text data-rest-text-pill><span class="shared-focus-text"><span class="shared-label-text">Next</span></span></button>
+                <button id="quiz-finish" type="button" hidden data-shared-text data-rest-text-pill><span class="shared-focus-text"><span class="shared-label-text">Finish</span></span></button>
               </span>
-              <button id="quiz-exit" type="button">Exit</button>
+              <button id="quiz-exit" type="button" data-shared-text data-rest-text-pill><span class="shared-focus-text"><span class="shared-label-text">Exit</span></span></button>
             </nav>
           </div>
           <div id="quiz-content"></div>
