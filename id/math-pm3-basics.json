@@ -1260,10 +1260,10 @@
       "rectangle",
       "triangle"
     ],
-    "explanation": "The expected picture has two long sides and two short sides. A square is also a special kind of rectangle.",
+    "explanation": "A square has four sides of equal length. The rectangle we are looking for has two long sides and two short sides. Both shapes have four right angles.",
     "tip": {
       "title": "Rectangles",
-      "concept": "A rectangle has four right angles. Its opposite sides are equal in length."
+      "concept": "A rectangle has four right angles. In this picture, it has two long sides and two short sides."
     }
   },
   {
