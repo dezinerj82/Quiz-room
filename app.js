@@ -188,8 +188,8 @@ document.getElementById("logout").addEventListener("click", () => {
   window.location.reload();
 });
 
-const homeMenuButton = document.getElementById("menu-home");
-const quizMenuButton = document.getElementById("menu-quiz");
+const subjectNavigation = document.getElementById("subject-navigation");
+const quizSelectionSteps = document.getElementById("quiz-selection-steps");
 const quizStepLabel = document.getElementById("quiz-step-label");
 const quizStepActions = document.getElementById("quiz-step-actions");
 const quizStepBack = document.getElementById("quiz-step-back");
@@ -217,13 +217,32 @@ function quizChoices(key, matches) {
   return [...new Set(quizCatalog.filter(matches).map(quiz => quiz[key]))];
 }
 
-function setMainMenu(activeButton) {
-  for (const button of [homeMenuButton, quizMenuButton]) {
-    const active = button === activeButton;
-    button.classList.toggle("is-active", active);
-    if (active) button.setAttribute("aria-current", "page");
-    else button.removeAttribute("aria-current");
-  }
+let navigationSubject = null;
+function renderSubjectNavigation() {
+  const names = quizChoices("subject", () => true);
+  subjectNavigation.replaceChildren(...names.map(subject => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.subject = subject;
+    button.setAttribute("data-shared-text", "");
+    button.setAttribute("data-rest-text-pill", "");
+    const selected = subject === navigationSubject;
+    button.setAttribute("aria-pressed", String(selected));
+    const label = document.createElement("span");
+    label.className = "shared-focus-text";
+    const text = document.createElement("span");
+    text.className = "shared-label-text";
+    text.textContent = subject;
+    label.append(text);
+    button.append(label);
+    button.addEventListener("click", () => openSubject(subject));
+    return button;
+  }));
+}
+function openSubject(subject) {
+  navigationSubject = subject;
+  renderSubjectNavigation();
+  openQuizMenu();
 }
 
 function quizOption(text, onClick, selected = false) {
@@ -264,7 +283,7 @@ function stopQuizTimer() {
 }
 
 function setStageNavigationDisabled(disabled) {
-  document.querySelectorAll("#menu-stage button:not(#adminSettings), #navigation-stage button")
+  document.querySelectorAll("#menu-stage button:not(#adminSettings), #subject-navigation button, #quiz-selection-steps button")
     .forEach(button => { button.disabled = disabled; });
 }
 
@@ -619,28 +638,6 @@ function renderSubjectSummary() {
   alignStage3();
 }
 
-function showHomeSubject() {
-  if (!quizContent.classList.contains("home-dashboard")) return;
-  const availableSubjects = Array.isArray(homeScores)
-    ? homeSubjects.filter(subject => homeScores.some(item => item.subject === subject))
-    : [];
-  const noRecords = Array.isArray(homeScores) && availableSubjects.length === 0;
-  if (availableSubjects.length && !availableSubjects.includes(homeSubject)) {
-    homeSubject = availableSubjects[0];
-  }
-  quizStepLabel.textContent = noRecords ? "Let's get quizzing!" : "Choose a subject";
-  quizToolbar.hidden = availableSubjects.length === 0;
-  quizToolbarName.textContent = availableSubjects.length ? homeSubject : "";
-  quizStepActions.replaceChildren(...availableSubjects.map(subject =>
-    quizOption(subject, () => {
-      homeSubject = subject;
-      showHomeSubject();
-    }, subject === homeSubject)
-  ));
-
-  quizContent.replaceChildren();
-}
-
 async function getHomeScores(token) {
   const base="https://www.googleapis.com/drive/v3/files";
   const mime="application/vnd.google-apps.folder";
@@ -680,53 +677,11 @@ async function getHomeScores(token) {
 }
 
 function openHomePage() {
-  quizLevel=null;
-  quizMode=null;
-  quizSubject=null;
-  homeSubject="Math";
-  homeScores=homeScoresCacheUserId===signedInUserId ? homeScoresCache : null;
-  resetQuizContent();
-  const run=homeRun;
-  setMainMenu(homeMenuButton);
-  quizStepLabel.textContent="Choose a subject";
-  quizStepBack.replaceChildren();
-  quizToolbarReserve.hidden=true;
-  quizToolbarMiddle.style.display="none";
-  quizToolbarActions.style.display="none";
-  quizTypeActions.hidden=true;
-  quizTypeActions.style.display="none";
-  quizToolbar.hidden=false;
-  quizContent.classList.add("home-dashboard");
-  quizContent.setAttribute("aria-label","Home dashboard");
-  showHomeSubject();
-
-  if (homeScores !== null) return;
-
-  const userId = signedInUserId;
-  const version = homeScoresVersion;
-  const pending = homeScoresRequest &&
-    homeScoresRequest.userId === userId &&
-    homeScoresRequest.version === version;
-  const request = pending
-    ? homeScoresRequest.promise
-    : freshScoreToken().then(getHomeScores);
-  if (!pending) homeScoresRequest = { userId, version, promise: request };
-
-  request.then(result => {
-    if (signedInUserId !== userId || homeScoresVersion !== version) return;
-    homeScoresCache = result;
-    homeScoresCacheUserId = userId;
-    renderSubjectSummary();
-    if (run!==homeRun || !quizContent.classList.contains("home-dashboard")) return;
-    homeScores=result;
-    showHomeSubject();
-  }).catch(() => {
-    if (run!==homeRun || !quizContent.classList.contains("home-dashboard")) return;
-    homeScores=false;
-    showHomeSubject();
-  }).finally(() => {
-    if (homeScoresRequest?.promise === request) homeScoresRequest = null;
-  });
+  navigationSubject = null;
+  renderSubjectNavigation();
+  const first = quizChoices("subject", () => true)[0];
+  if (first) openSubject(first);
+  else { resetQuizContent(); quizSelectionSteps.hidden = true; }
 }
 
 quizExitButton.addEventListener("click", showMathQuizList);
@@ -737,12 +692,11 @@ function openQuizMenu() {
   quizMode = null;
   quizSubject = null;
   resetQuizContent();
-  setMainMenu(quizMenuButton);
-  quizStepLabel.textContent = "Choose a level";
-  quizStepActions.replaceChildren(
-    ...quizChoices("level", () => true).map(level =>
-      quizOption(level, () => selectQuizLevel(level)))
-  );
+  const levels = quizChoices("level", quiz => quiz.subject === navigationSubject);
+  if (levels.length === 1) { selectQuizLevel(levels[0]); return; }
+  quizSelectionSteps.hidden = false;
+  quizStepLabel.textContent = "Level";
+  quizStepActions.replaceChildren(...levels.map(level => quizOption(level, () => selectQuizLevel(level))));
   quizStepBack.replaceChildren();
 }
 
@@ -751,35 +705,28 @@ function selectQuizLevel(level) {
   quizMode = null;
   quizSubject = null;
   resetQuizContent();
-  quizStepLabel.textContent = "Choose an activity";
-  quizStepActions.replaceChildren(
-    ...quizChoices("activity", quiz => quiz.level === level).map(activity =>
-      quizOption(activity, () => chooseMode(activity)))
-  );
+  const activities = quizChoices("activity", quiz => quiz.subject === navigationSubject && quiz.level === level);
+  if (activities.length === 1) { chooseMode(activities[0]); return; }
+  quizSelectionSteps.hidden = false;
+  quizStepLabel.textContent = "Activity";
+  quizStepActions.replaceChildren(...activities.map(activity => quizOption(activity, () => chooseMode(activity))));
   quizStepBack.replaceChildren(quizOption("Back", openQuizMenu));
 }
 
 function chooseMode(mode) {
   quizMode = mode;
-  quizSubject = null;
-  resetQuizContent();
-  quizStepLabel.textContent = "Choose a subject";
-  quizStepActions.replaceChildren(
-    ...quizChoices("subject", quiz =>
-      quiz.level === quizLevel && quiz.activity === mode).map(subject =>
-      quizOption(subject, () => selectQuizSubject(subject)))
-  );
-  quizStepBack.replaceChildren(quizOption("Back", () => selectQuizLevel(quizLevel)));
+  selectQuizSubject(navigationSubject);
 }
 
 function selectQuizSubject(subject) {
   quizSubject = subject;
-  selectedQuizType = "Skill Builder";
-  quizStepLabel.textContent = "Choose a subject";
-  quizStepActions.replaceChildren(
-    quizOption(subject, () => {}, true)
-  );
-  quizStepBack.replaceChildren(quizOption("Back", () => chooseMode(quizMode)));
+  selectedQuizType = quizCatalog.find(quiz => quiz.subject === subject && quiz.level === quizLevel && quiz.activity === quizMode)?.type || "Skill Builder";
+  const levelCount = quizChoices("level", quiz => quiz.subject === subject).length;
+  const activityCount = quizChoices("activity", quiz => quiz.subject === subject && quiz.level === quizLevel).length;
+  quizSelectionSteps.hidden = levelCount <= 1 && activityCount <= 1;
+  quizStepLabel.textContent = "";
+  quizStepActions.replaceChildren();
+  quizStepBack.replaceChildren(...(levelCount > 1 || activityCount > 1 ? [quizOption("Back", activityCount > 1 ? () => selectQuizLevel(quizLevel) : openQuizMenu)] : []));
   showMathQuizList();
 }
 
@@ -1020,8 +967,6 @@ async function loadMathQuiz() {
   }
 }
 
-homeMenuButton.addEventListener("click", openHomePage);
-quizMenuButton.addEventListener("click", openQuizMenu);
 
 window.addEventListener("resize", scaleFrame);
 new ResizeObserver(alignStage3).observe(navigationStage);
