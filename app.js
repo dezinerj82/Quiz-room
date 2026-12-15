@@ -341,6 +341,7 @@ let activeQuiz = null;
 let quizTimerId = null;
 let quizDeadline = 0;
 let quizSaving = false;
+let matchingCleanup = null;
 
 function stopQuizTimer() {
   if (quizTimerId !== null) {
@@ -355,6 +356,8 @@ function setStageNavigationDisabled(disabled) {
 }
 
 function resetQuizContent() {
+  matchingCleanup?.();
+  matchingCleanup = null;
   stopQuizTimer();
   setStageNavigationDisabled(false);
   quizRenderRun += 1;
@@ -394,7 +397,8 @@ function updateQuizProgress() {
   if (activeQuiz.kind === "pm3-basics") {
     const current = activeQuiz.currentIndex;
     const answered = activeQuiz.answers[current].dataset.checked === "true";
-    const checking = !answered && activeQuiz.questions[current].type === "multiple-choice";
+    const questionType = activeQuiz.questions[current].type;
+    const checking = !answered && ["multiple-choice", "matching"].includes(questionType);
     const nextLabel = checking ? "Check" : "Next";
     if (quizNextButton.textContent !== nextLabel) {
       const label = quizNextButton.querySelector(".shared-label-text");
@@ -403,7 +407,9 @@ function updateQuizProgress() {
     }
     quizNextButton.hidden = activeQuiz.completed || activeQuiz.expired ||
       (!checking && (current === total - 1 || !answered));
-    quizNextButton.disabled = checking && !quizContent.querySelector(".quiz-choice-answers button[aria-pressed='true']");
+    quizNextButton.disabled = checking && (questionType === "matching"
+      ? quizContent.querySelector(".quiz-matching")?.dataset.ready !== "true"
+      : !quizContent.querySelector(".quiz-choice-answers button[aria-pressed='true']"));
     quizFinishButton.hidden = activeQuiz.expired ||
       !(current === total - 1 && checked === total);
   } else {
@@ -1328,6 +1334,157 @@ function pm3SortAnswer(question) {
   return region;
 }
 
+// Matching pairs use {left: string or {shape: "triangle"}, right: string or {shape: "triangle"}}.
+function pm3MatchingAnswer(question) {
+  const pairs = question.pairs;
+  if (!Array.isArray(pairs) || pairs.length < 2) throw new Error("Matching pairs are missing.");
+  const area = document.createElement("div");
+  area.className = "quiz-matching";
+  area.dataset.ready = "false";
+  area.style.setProperty("--quiz-match-rows", String(pairs.length));
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.classList.add("quiz-match-lines");
+  svg.setAttribute("aria-hidden", "true");
+  const defs = document.createElementNS(ns, "defs");
+  const group = document.createElementNS(ns, "g");
+  for (const state of ["pending", "correct", "incorrect"]) {
+    const marker = document.createElementNS(ns, "marker");
+    marker.setAttribute("id", "quiz-match-arrow-" + state);
+    marker.setAttribute("viewBox", "0 0 10 10");
+    marker.setAttribute("refX", "9");
+    marker.setAttribute("refY", "5");
+    marker.setAttribute("markerWidth", "5");
+    marker.setAttribute("markerHeight", "5");
+    marker.setAttribute("orient", "auto");
+    const arrow = document.createElementNS(ns, "path");
+    arrow.setAttribute("d", "M0 0 L10 5 L0 10 Z");
+    arrow.setAttribute("class", "quiz-match-arrow " + state);
+    marker.append(arrow);
+    defs.append(marker);
+  }
+  svg.append(defs, group);
+  const connections = new Map();
+  const leftCells = [], rightCells = [];
+  let selected = null, submitted = false;
+  function draw() {
+    const bounds = area.getBoundingClientRect();
+    if (!bounds.width || !bounds.height) return;
+    const width = area.clientWidth, height = area.clientHeight;
+    svg.setAttribute("viewBox", "0 0 " + width + " " + height);
+    function point(cell) {
+      const rect = cell.querySelector(".quiz-match-anchor").getBoundingClientRect();
+      return [(rect.left + rect.width / 2 - bounds.left) * width / bounds.width,
+        (rect.top + rect.height / 2 - bounds.top) * height / bounds.height];
+    }
+    function connectLine(left, right, state) {
+      const [x,y] = point(leftCells[left]), [u,v] = point(rightCells[right]);
+      const line = document.createElementNS(ns, "path");
+      line.setAttribute("d", "M" + x + " " + y + " L" + u + " " + v);
+      line.setAttribute("class", "quiz-match-line " + state);
+      line.setAttribute("marker-end", "url(#quiz-match-arrow-" + state + ")");
+      group.append(line);
+    }
+    group.replaceChildren();
+    if (submitted) {
+      for (const [left,right] of connections) if (left !== right) connectLine(left,right,"incorrect");
+      for (let i=0; i<pairs.length; i++) connectLine(i,i,"correct");
+    } else {
+      for (const [left,right] of connections) connectLine(left,right,"pending");
+    }
+  }
+  function select(i) {
+    if (!pm3CanAnswer() || submitted) return;
+    selected = i;
+    leftCells.forEach((cell,index) => cell.querySelector("button").setAttribute("aria-pressed", String(index===i)));
+  }
+  function connect(i) {
+    if (!pm3CanAnswer() || submitted || selected === null) return;
+    // Each target belongs to one connection. Reassigning it frees the old source.
+    for (const [left,right] of connections) if (right === i && left !== selected) connections.delete(left);
+    connections.set(selected,i);
+    selected = null;
+    leftCells.forEach(cell => cell.querySelector("button").setAttribute("aria-pressed","false"));
+    area.dataset.ready = String(connections.size === pairs.length);
+    draw();
+    updateQuizProgress();
+  }
+  function makeCell(side, index, row) {
+    const cell = document.createElement("div");
+    cell.className = "quiz-match-cell " + side;
+    cell.style.gridRow = String(row+1);
+    const button = document.createElement("button");
+    button.type = "button";
+    const value = pairs[index][side];
+    if (value && typeof value === "object" && value.shape) {
+      button.append(pm3Shape(value.shape));
+      button.setAttribute("aria-label", (side === "left" ? "Left" : "Right") + " picture " + (row+1));
+    } else {
+      const label = document.createElement("span");
+      label.className = "shared-focus-text";
+      const text = document.createElement("span");
+      text.className = "shared-label-text";
+      addEnglishWordHints(text, String(value));
+      label.append(text);
+      button.append(label);
+    }
+    const anchor = document.createElement("span");
+    anchor.className = "quiz-match-anchor";
+    anchor.setAttribute("aria-hidden","true");
+    cell.append(button,anchor);
+    if (side === "left") {
+      button.setAttribute("aria-pressed","false");
+      button.draggable = true;
+      button.addEventListener("click", () => select(index));
+      button.addEventListener("dragstart", event => {
+        if (!pm3CanAnswer() || submitted) { event.preventDefault(); return; }
+        select(index);
+        event.dataTransfer.setData("application/x-quiz-match", String(index));
+        event.dataTransfer.effectAllowed = "link";
+      });
+      leftCells[index] = cell;
+    } else {
+      button.addEventListener("click", () => connect(index));
+      cell.addEventListener("dragover", event => {
+        if (!pm3CanAnswer() || submitted || selected === null || !Array.from(event.dataTransfer.types).includes("application/x-quiz-match")) return;
+        event.preventDefault();
+        event.dataTransfer.dropEffect = "link";
+        cell.classList.add("drop-hover");
+      });
+      cell.addEventListener("dragleave", () => cell.classList.remove("drop-hover"));
+      cell.addEventListener("drop", event => {
+        cell.classList.remove("drop-hover");
+        if (!pm3CanAnswer() || submitted) return;
+        const raw = event.dataTransfer.getData("application/x-quiz-match");
+        if (!/^\d+$/.test(raw) || Number(raw) >= pairs.length) return;
+        event.preventDefault();
+        select(Number(raw));
+        connect(index);
+      });
+      rightCells[index] = cell;
+    }
+    area.append(cell);
+  }
+  pairs.forEach((_,i) => makeCell("left",i,i));
+  shufflePM3(pairs.map((_,i)=>i)).forEach((i,row)=>makeCell("right",i,row));
+  area.append(svg);
+  area.checkAnswer = () => {
+    if (!pm3CanAnswer() || submitted || connections.size !== pairs.length) return;
+    submitted = true;
+    const correct = [...connections].every(([left,right]) => left === right);
+    area.querySelectorAll("button").forEach(button => {
+      button.draggable = false;
+      button.removeAttribute("aria-pressed");
+    });
+    draw();
+    pm3CommitAnswer(correct);
+  };
+  const observer = new ResizeObserver(draw);
+  observer.observe(area);
+  matchingCleanup = () => observer.disconnect();
+  return area;
+}
+
 // Shared three-panel question form. Other answer types can opt into this layout.
 // Tip sheet rule for every subject: explain the concept in simple, child-friendly words,
 // show a short worked example or useful visual, then explain why the answer is correct.
@@ -1455,7 +1612,23 @@ function createQuizQuestionForm(question, prompt, answers) {
     if (revisionShape === "triangle") addEnglishWordHints(explanation, question.type === "image-choice" ? "Look at the number of sides, not the size or direction of the shape." : "It is still a triangle even if we turn it around or change its size.");
   }
   tip.append(explanation);
-  form.append(prompt, answers, tip);
+  const guides = {
+    "multiple-choice": "Select all the correct answers, then press Check.",
+    "sort": "Click or drag each option into the correct position.",
+    "matching": "Click or drag each item to its matching answer, then press Check.",
+    "typing": "Type your answer and press Enter to check."
+  };
+  if (guides[question.type]) {
+    const questionPanel = document.createElement("div");
+    questionPanel.className = "quiz-question-panel";
+    const guide = document.createElement("div");
+    guide.className = "quiz-question-guide";
+    addEnglishWordHints(guide, guides[question.type]);
+    questionPanel.append(prompt, guide);
+    form.append(questionPanel, answers, tip);
+  } else {
+    form.append(prompt, answers, tip);
+  }
   return form;
 }
 
@@ -1463,6 +1636,8 @@ function renderPM3Question() {
   const session = activeQuiz;
   if (!session || session.kind !== "pm3-basics") return;
   hideEnglishTooltip();
+  matchingCleanup?.();
+  matchingCleanup = null;
   const question = session.questions[session.currentIndex];
   const card = quizContent;
   card.classList.add("math-basics-card");
@@ -1487,6 +1662,8 @@ function renderPM3Question() {
     card.append(createQuizQuestionForm(question, prompt, pm3TypingAnswer(question)));
   } else if (question.type === "sort") {
     card.append(createQuizQuestionForm(question, prompt, pm3SortAnswer(question)));
+  } else if (question.type === "matching") {
+    card.append(createQuizQuestionForm(question, prompt, pm3MatchingAnswer(question)));
   } else {
     throw new Error("Unknown question style.");
   }
@@ -1558,6 +1735,7 @@ quizNextButton.addEventListener("click", () => {
   if (session.answers[session.currentIndex].dataset.checked !== "true") {
     const question = session.questions[session.currentIndex];
     if (question.type === "multiple-choice") checkMultipleChoice(question);
+    else if (question.type === "matching") quizContent.querySelector(".quiz-matching")?.checkAnswer();
     return;
   }
   if (session.currentIndex >= session.questions.length - 1) return;
