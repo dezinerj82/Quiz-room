@@ -1108,7 +1108,8 @@ function pm3ChoiceOptions(question, imageOptions) {
   const multiple = question.type === "multiple-choice";
   choices.className = imageOptions ? "math-basics-image-options" :
     "quiz-choice-answers";
-  for (const value of shufflePM3(question.options)) {
+  const values = question.type === "true-false" ? ["True", "False"] : shufflePM3(question.options);
+  for (const value of values) {
     const button = document.createElement("button");
     button.type = "button";
     button.dataset.value = value;
@@ -1138,7 +1139,9 @@ function pm3ChoiceOptions(question, imageOptions) {
         updateQuizProgress();
         return;
       }
-      const correct = value === question.answer;
+      const correct = question.type === "true-false"
+        ? value.toLowerCase() === String(question.answer).trim().toLowerCase()
+        : value === question.answer;
       button.classList.add(correct ? "is-right" : "is-wrong");
       pm3SetMark(mark, correct);
       mark.innerHTML = correct ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
@@ -1478,7 +1481,7 @@ function renderPM3Question() {
     card.append(createQuizQuestionForm(question, row, pm3ChoiceOptions(question, false)));
   } else if (question.type === "image-choice") {
     card.append(createQuizQuestionForm(question, prompt, pm3ChoiceOptions(question, true)));
-  } else if (question.type === "choice" || question.type === "multiple-choice") {
+  } else if (["choice", "multiple-choice", "true-false"].includes(question.type)) {
     card.append(createQuizQuestionForm(question, prompt, pm3ChoiceOptions(question, false)));
   } else if (question.type === "typing") {
     card.append(createQuizQuestionForm(question, prompt, pm3TypingAnswer(question)));
