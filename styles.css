@@ -1,5 +1,5 @@
 :root {
-  /* Approved layout defaults. All sizes scale with the 1024 × 768 site frame. */
+  /* Approved layout defaults. Desktop site frame maximum is 1392 × 900. */
   --font-size: 14px;
   --equation-font-size: 14px;
   --main-frame-padding: 32px;
@@ -59,8 +59,8 @@ button {
 }
 
 #site-frame {
-  --frame-width: 1024px;
-  --frame-height: 768px;
+  --frame-width: 1392px;
+  --frame-height: 900px;
   --scale: 1;
   position: fixed;
   left: 50%;
