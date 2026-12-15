@@ -1176,11 +1176,11 @@ function pm3SortAnswer(question) {
   const region = document.createElement("div");
   region.className = "math-basics-sort";
   const source = document.createElement("div");
-  source.className = "math-basics-source-row menu-buttons";
+  source.className = "math-basics-source-row";
   const targetRow = document.createElement("div");
   targetRow.className = "math-basics-target-row";
   const targets = document.createElement("div");
-  targets.className = "math-basics-source-row menu-buttons";
+  targets.className = "math-basics-source-row";
   const mark = pm3AnswerMark();
   targetRow.append(targets, mark);
   region.append(source, targetRow);
@@ -1188,6 +1188,7 @@ function pm3SortAnswer(question) {
   if (order.every((value, index) => value === question.answer[index])) {
     order.push(order.shift()); // The starting pieces must not already be solved.
   }
+  region.style.setProperty("--quiz-sort-columns", String(question.answer.length));
   const placed = Array(question.answer.length).fill(null);
 
   function place(value, index) {
@@ -1205,6 +1206,7 @@ function pm3SortAnswer(question) {
         button.classList.add(placed[i] === question.answer[i] ? "is-right" : "is-wrong");
       });
       pm3SetMark(mark, correct);
+      mark.innerHTML = correct ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
       pm3CommitAnswer(correct);
     }
   }
@@ -1231,12 +1233,19 @@ function pm3SortAnswer(question) {
         const context = canvas.getContext("2d");
         if (context) {
           context.scale(2, 2);
-          context.fillStyle = "#f1f1f1";
+          const theme = getComputedStyle(button);
+          const formTheme = getComputedStyle(region.closest(".quiz-question-form") || region);
+          context.fillStyle = formTheme.getPropertyValue("--marker").trim() || "#d0e1b9";
           context.beginPath();
-          context.roundRect(0, 0, width, height, height / 2);
+          const label = button.querySelector(".shared-focus-text");
+          const labelWidth = label?.offsetWidth || Math.min(width, value.length * 8);
+          const bleed = parseFloat(theme.fontSize) * 0.65;
+          const pillWidth = Math.min(width, labelWidth + 2 * bleed);
+          const pillHeight = Math.min(height, parseFloat(theme.fontSize));
+          context.roundRect((width-pillWidth)/2, (height-pillHeight)/2, pillWidth, pillHeight, pillHeight/2);
           context.fill();
-          context.fillStyle = "#171717";
-          context.font = '14px "Google Sans", sans-serif';
+          context.fillStyle = theme.color;
+          context.font = theme.font;
           context.textAlign = "center";
           context.textBaseline = "middle";
           context.fillText(value, width / 2, height / 2);
@@ -1252,7 +1261,13 @@ function pm3SortAnswer(question) {
     for (const value of order) {
       const button = document.createElement("button");
       button.type = "button";
-      addEnglishWordHints(button, value);
+      const label = document.createElement("span");
+      label.className = "shared-focus-text";
+      const text = document.createElement("span");
+      text.className = "shared-label-text";
+      addEnglishWordHints(text, value);
+      label.append(text);
+      button.append(label);
       const used = placed.includes(value);
       button.className = used ? "math-basics-used" : "";
       button.disabled = used;
@@ -1305,6 +1320,9 @@ function pm3SortAnswer(question) {
 }
 
 // Shared three-panel question form. Other answer types can opt into this layout.
+// Tip sheet rule for every subject: explain the concept in simple, child-friendly words,
+// show a short worked example or useful visual, then explain why the answer is correct.
+// Revision, not merely an answer key. Keep it concise, clear and specific to the question.
 function createQuizQuestionForm(question, prompt, answers) {
   const form = document.createElement("div");
   form.className = "quiz-question-form";
@@ -1320,7 +1338,9 @@ function createQuizQuestionForm(question, prompt, answers) {
   const placeValue = /^Which number has \d+ thousands, \d+ hundreds and \d+ ones\?$/.test(question.prompt)
     && /^\d,\d{3}$/.test(question.answer);
   const additionExample = question.type === "typing" && question.prompt === "What is 300 more than 2,400?" && question.answer === "2700";
-  title.textContent = placeValue ? "Place Value" : additionExample ? "Addition" : question.topic;
+  const numberOrderExample = question.type === "sort" && question.prompt === "Order the numbers from smallest to biggest."
+    && question.answer.every(value => /^\d[\d,]*$/.test(value));
+  title.textContent = placeValue ? "Place Value" : additionExample ? "Addition" : numberOrderExample ? "Number Order" : question.topic;
   heading.append(title);
   const explanation = document.createElement("div");
   addEnglishWordHints(explanation, question.explanation);
@@ -1356,6 +1376,18 @@ function createQuizQuestionForm(question, prompt, answers) {
     tip.append(concept, calculation);
     addEnglishWordHints(explanation, "The thousands, tens and ones remain unchanged.");
   }
+  if (numberOrderExample) {
+    const concept = document.createElement("div");
+    addEnglishWordHints(concept, "Compare the digits from left to right, starting with the thousands.");
+    const sequence = document.createElement("div");
+    sequence.className = "quiz-tip-sequence";
+    question.answer.forEach((value, index) => {
+      if (index) sequence.append(textPart("<"));
+      sequence.append(textPart(value));
+    });
+    tip.append(concept, sequence);
+    addEnglishWordHints(explanation, "When the thousands are the same, compare the hundreds, then the tens and ones.");
+  }
   tip.append(explanation);
   form.append(prompt, answers, tip);
   return form;
@@ -1373,7 +1405,7 @@ function renderPM3Question() {
   const prompt = document.createElement("div");
   prompt.className = "math-basics-question-text";
   addEnglishWordHints(prompt, question.prompt);
-  if (!["choice", "typing"].includes(question.type)) card.append(prompt);
+  if (!["choice", "typing", "sort"].includes(question.type)) card.append(prompt);
 
   if (question.type === "image-question") {
     const row = document.createElement("div");
@@ -1392,7 +1424,7 @@ function renderPM3Question() {
   } else if (question.type === "typing") {
     card.append(createQuizQuestionForm(question, prompt, pm3TypingAnswer(question)));
   } else if (question.type === "sort") {
-    card.append(pm3SortAnswer(question));
+    card.append(createQuizQuestionForm(question, prompt, pm3SortAnswer(question)));
   } else {
     throw new Error("Unknown question style.");
   }
