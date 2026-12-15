@@ -215,14 +215,12 @@ h1 {
 .shared-focus-text { display:inline-block; position:relative; isolation:isolate; padding:0; min-width:0; max-width:100%; white-space:inherit; text-overflow:ellipsis; overflow:visible; }
 .shared-label-text { display:block; max-width:100%; overflow:clip visible; white-space:inherit; text-overflow:inherit; }
 .marker::before,
-#planner-content .shared-focus-text:is([data-word-focus],[data-word-hover],[data-word-keyboard])::before,
+:is(#planner-content,#quiz-list) .shared-focus-text:is([data-word-focus],[data-word-hover],[data-word-keyboard])::before,
 .wallet-dialog .shared-focus-text:is([data-word-focus],[data-word-hover],[data-word-keyboard])::before,
-:is(#planner-content,.wallet-dialog) button:is([aria-pressed="true"],[aria-selected="true"]) > .shared-focus-text::before,
+:is(#planner-content,#quiz-list,.wallet-dialog) button:is([aria-pressed="true"],[aria-selected="true"]) > .shared-focus-text::before,
 :is(#planner-content,.wallet-dialog) :is(.shared-focus-text[data-saving-fill],button[data-saving-fill] .shared-focus-text,.admin-comment-date[data-saving-fill],.admin-design-field > label[data-saving-fill])::after,
-:is(.wallet-header,.wallet-nav) button[data-rest-text-pill] > .shared-focus-text::before,
-#quiz-list .entry-row:not([data-category-toggle]):is(:not(:disabled):is(:hover,:focus-visible),[aria-pressed="true"]) > .shared-focus-text::before { content:""; position:absolute; inset-inline:calc(-1 * var(--design-marker-bleed)); top:50%; height:var(--design-marker-height); transform:translateY(-50%); z-index:-1; background:var(--word-focus-colour,var(--marker,var(--orange))); border-radius:9999px; }
-:is(.wallet-header,.wallet-nav) button:not(:disabled):is(:hover,:active,:focus-visible,[aria-pressed="true"]) > .shared-focus-text,
-#quiz-list .entry-row:not([data-category-toggle]):is(:not(:disabled):is(:hover,:focus-visible),[aria-pressed="true"]) > .shared-focus-text { --word-focus-colour:var(--design-hover); }
+:is(.wallet-header,.wallet-nav) button[data-rest-text-pill] > .shared-focus-text::before { content:""; position:absolute; inset-inline:calc(-1 * var(--design-marker-bleed)); top:50%; height:var(--design-marker-height); transform:translateY(-50%); z-index:-1; background:var(--word-focus-colour,var(--marker,var(--orange))); border-radius:9999px; }
+:is(.wallet-header,.wallet-nav) button:not(:disabled):is(:hover,:active,:focus-visible,[aria-pressed="true"]) > .shared-focus-text { --word-focus-colour:var(--design-hover); }
 :is(.wallet-header,.wallet-nav) button:focus-visible { outline:1px solid transparent; outline-offset:1px; }
 #main-page #adminSettings[aria-pressed="false"] { color:var(--design-inactive-button-text); }
 #main-page #adminSettings[aria-pressed="false"] > .shared-focus-text { --marker:var(--design-past); }
@@ -265,10 +263,9 @@ h1 {
 #question-stage { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,4fr); }
 #quiz-list,#quiz-workspace { display:flex; flex-direction:column; min-width:0; min-height:0; }
 #quiz-list { gap:var(--gap); font-family:var(--design-font); color:var(--teal); font-size:var(--normal); line-height:var(--design-body-leading); }
-#quiz-list h3 { margin:0; font-size:var(--subtitle); font-weight:var(--design-heading-weight,600); }
 .wallet-scroll { flex:1; min-height:0; overflow:auto; scrollbar-width:none; min-width:0; }
 .wallet-scroll::-webkit-scrollbar { display:none; }
-#quiz-levels { padding-inline:var(--design-marker-bleed); margin-inline:calc(-1 * var(--design-marker-bleed)); }
+#quiz-levels { padding-inline-start:var(--card); margin-inline-start:calc(-1 * var(--card)); }
 .entry-row { font:inherit; color:inherit; border:0; line-height:var(--design-body-leading); font-weight:var(--design-regular-weight,400); display:flex; align-items:center; justify-content:space-between; gap:var(--gap); padding:0; min-width:0; width:100%; text-align:left; background:none; border-radius:0; }
 .entry-row > * { position:relative; isolation:isolate; min-width:0; }
 .entry-row > span:first-child:not([data-bill-marker]) { text-decoration:underline; text-decoration-color:var(--accent,var(--design-blue)); text-underline-offset:var(--design-underline-offset); text-decoration-thickness:var(--design-underline-thickness); }
@@ -816,10 +813,10 @@ body:has(#privacy-page) {
 
 #planner-content[hidden],#question-stage[hidden],#planner-tab[hidden],.wallet-dialog [hidden],.wallet-picker-options[hidden] { display:none!important; }
 #planner-content,.wallet-dialog,.wallet-picker-options { font-family:var(--design-font); font-size:var(--normal); font-weight:var(--design-regular-weight); line-height:var(--design-body-leading); color:var(--teal); }
-#planner-content h3,.wallet-dialog h2,.wallet-dialog h3,.wallet-dialog p { margin:0; }
-#planner-content > .wallet-row > h3,.wallet-dialog h2 { font-size:var(--subtitle); font-weight:var(--design-heading-weight); line-height:var(--design-title-leading); }
-:is(#planner-content,.wallet-dialog,.wallet-picker-options) button { font:inherit; line-height:1; font-weight:var(--design-regular-weight); color:var(--button-color,inherit); border:0; border-radius:var(--button-radius,9999px); padding:var(--action-padding,var(--design-button-pad-y) var(--design-control-pad-x)); background:var(--button-bg,var(--orange)); cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:var(--gap); }
-:is(#planner-content,.wallet-dialog) [data-popup-icon],:is(#planner-content,.wallet-dialog) .wallet-arrow,:is(#planner-content,.wallet-dialog) .scroll-buttons button { background:transparent; padding:var(--design-icon-padding); border-radius:var(--small-radius); flex:none; }
+#quiz-list h3,#planner-content h3,.wallet-dialog h2,.wallet-dialog h3,.wallet-dialog p { margin:0; }
+#quiz-list > .wallet-row > h3,#planner-content > .wallet-row > h3,.wallet-dialog h2 { font-size:var(--subtitle); font-weight:var(--design-heading-weight); line-height:var(--design-title-leading); }
+:is(#planner-content,.wallet-dialog,.wallet-picker-options,#quiz-list .scroll-buttons) button { font:inherit; line-height:1; font-weight:var(--design-regular-weight); color:var(--button-color,inherit); border:0; border-radius:var(--button-radius,9999px); padding:var(--action-padding,var(--design-button-pad-y) var(--design-control-pad-x)); background:var(--button-bg,var(--orange)); cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:var(--gap); }
+:is(#planner-content,.wallet-dialog) [data-popup-icon],:is(#planner-content,.wallet-dialog) .wallet-arrow,:is(#planner-content,#quiz-list,.wallet-dialog) .scroll-buttons button { background:transparent; padding:var(--design-icon-padding); border-radius:var(--small-radius); flex:none; }
 :is(#planner-content,.wallet-dialog) button:disabled { cursor:default; opacity:.65; }
 #planner-content .admin-list .entry-row > span { text-decoration:none; }
 #planner-content .admin-split::-webkit-scrollbar { display:none; }
@@ -833,7 +830,7 @@ body:has(#privacy-page) {
 #score-dialog [data-score-pin][aria-pressed="true"] { background:var(--button-outline); }
 .wallet-dialog[data-theme-popup] .wallet-form [data-theme-text] { border:0; border-bottom:var(--design-underline-thickness) solid var(--design-blue); border-radius:0; background:transparent; padding:0; }
 #planner-content .admin-split { padding-inline:var(--design-marker-bleed); margin-inline:calc(-1 * var(--design-marker-bleed)); }
-#planner-content .shared-focus-text:is([data-word-focus],[data-word-hover],[data-word-keyboard]),.wallet-dialog .shared-focus-text:is([data-word-focus],[data-word-hover],[data-word-keyboard]),:is(#planner-content,.wallet-dialog) button:is([aria-pressed="true"],[aria-selected="true"]) > .shared-focus-text { --word-focus-colour:var(--design-hover); }
+:is(#planner-content,#quiz-list) .shared-focus-text:is([data-word-focus],[data-word-hover],[data-word-keyboard]),.wallet-dialog .shared-focus-text:is([data-word-focus],[data-word-hover],[data-word-keyboard]),:is(#planner-content,#quiz-list,.wallet-dialog) button:is([aria-pressed="true"],[aria-selected="true"]) > .shared-focus-text { --word-focus-colour:var(--design-hover); }
 .wallet-panel[aria-label="Project Planner"] { --admin-gap:var(--design-admin-gap); gap:var(--admin-gap); }
 .admin-task-tabs { display:flex; flex-direction:column; align-items:stretch; gap:0; min-width:0; min-height:0; padding:0; flex:none; }
 #main-page .admin-task-tabs button[data-admin-task] { font-size:var(--design-task-font); font-weight:var(--design-planner-bold-weight,700); flex:none; }
