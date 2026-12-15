@@ -1164,6 +1164,7 @@ function pm3TypingAnswer(question) {
     const correct = Number(input.value.trim()) === Number(question.answer);
     input.classList.add(correct ? "is-right" : "is-wrong");
     pm3SetMark(mark, correct);
+    mark.innerHTML = correct ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
     pm3CommitAnswer(correct);
     input.blur();
   });
@@ -1318,7 +1319,8 @@ function createQuizQuestionForm(question, prompt, answers) {
   title.className = "marker";
   const placeValue = /^Which number has \d+ thousands, \d+ hundreds and \d+ ones\?$/.test(question.prompt)
     && /^\d,\d{3}$/.test(question.answer);
-  title.textContent = placeValue ? "Place Value" : question.topic;
+  const additionExample = question.type === "typing" && question.prompt === "What is 300 more than 2,400?" && question.answer === "2700";
+  title.textContent = placeValue ? "Place Value" : additionExample ? "Addition" : question.topic;
   heading.append(title);
   const explanation = document.createElement("div");
   addEnglishWordHints(explanation, question.explanation);
@@ -1341,6 +1343,19 @@ function createQuizQuestionForm(question, prompt, answers) {
     tip.append(concept, table);
     explanation.textContent = digits.map((digit, i) => (Number(digit) * 10 ** (3 - i)).toLocaleString("en-GB")).join(" + ") + " = " + question.answer;
   }
+  if (additionExample) {
+    const concept = document.createElement("div");
+    addEnglishWordHints(concept, "Adding 300 means increasing the number by three hundreds.");
+    const calculation = document.createElement("div");
+    calculation.className = "quiz-tip-calculation";
+    for (const value of ["2,400", "+", "300", "=", "2,700"]) {
+      const part = document.createElement(value === "2,700" ? "strong" : "span");
+      part.textContent = value;
+      calculation.append(part);
+    }
+    tip.append(concept, calculation);
+    addEnglishWordHints(explanation, "The thousands, tens and ones remain unchanged.");
+  }
   tip.append(explanation);
   form.append(prompt, answers, tip);
   return form;
@@ -1358,7 +1373,7 @@ function renderPM3Question() {
   const prompt = document.createElement("div");
   prompt.className = "math-basics-question-text";
   addEnglishWordHints(prompt, question.prompt);
-  if (question.type !== "choice") card.append(prompt);
+  if (!["choice", "typing"].includes(question.type)) card.append(prompt);
 
   if (question.type === "image-question") {
     const row = document.createElement("div");
@@ -1375,7 +1390,7 @@ function renderPM3Question() {
   } else if (question.type === "choice") {
     card.append(createQuizQuestionForm(question, prompt, pm3ChoiceOptions(question, false)));
   } else if (question.type === "typing") {
-    card.append(pm3TypingAnswer(question));
+    card.append(createQuizQuestionForm(question, prompt, pm3TypingAnswer(question)));
   } else if (question.type === "sort") {
     card.append(pm3SortAnswer(question));
   } else {
