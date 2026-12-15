@@ -290,7 +290,7 @@ h1 {
 #score-dialog .score-record { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,2fr); gap:var(--compact-gap); align-items:center; min-width:0; }
 #score-dialog .score-record > span { min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 #score-dialog .score-record > :first-child { display:flex; align-items:center; gap:var(--compact-gap); }
-#score-dialog .score-record > :first-child::before,.math-quiz-card::before,:is(.quiz-choice-answers,.math-basics-image-options) .math-basics-option-line::before,.quiz-question-form .math-basics-input-row::before { content:""; background:var(--marker); border-radius:9999px; height:var(--design-calendar-bar-height,1.15em); width:var(--design-calendar-bar-width); flex:none; }
+#score-dialog .score-record > :first-child::before,.math-quiz-card::before,:is(.quiz-choice-answers,.math-basics-image-options) .math-basics-option-line::before,.quiz-question-form .math-basics-input-row::before,.quiz-written-answer::before { content:""; background:var(--marker); border-radius:9999px; height:var(--design-calendar-bar-height,1.15em); width:var(--design-calendar-bar-width); flex:none; }
 #score-dialog .score-record .cell-text { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 #score-dialog .score-record > :last-child { text-align:right; }
 #quiz-list [hidden] { display:none!important; }
@@ -739,6 +739,26 @@ h1 {
   gap:var(--compact-gap);
   font-size:var(--small-heading);
   min-height:calc(var(--design-icon-size) + 2 * var(--compact-gap));
+}
+.quiz-written-answer {
+  display:grid;
+  grid-template-columns:var(--design-calendar-bar-width) minmax(0,65%) max-content;
+  justify-content:start;
+  align-items:start;
+  gap:var(--compact-gap);
+}
+.quiz-written-answer textarea {
+  box-sizing:border-box;
+  min-height:calc(var(--design-note-min-lines,2) * 1lh + var(--design-underline-thickness));
+  max-height:calc(var(--design-note-max-lines,5) * 1lh + var(--design-underline-thickness));
+  line-height:var(--design-note-leading,2);
+  text-align:left;
+  resize:none;
+  overflow-y:auto;
+}
+.quiz-written-review {
+  font-size:var(--system-text);
+  color:var(--design-inactive-button-text);
 }
 .quiz-fill-field {
   display:inline-grid;
