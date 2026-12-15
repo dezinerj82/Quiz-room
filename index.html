@@ -20,20 +20,20 @@
 </main>
   <main id="site-frame" hidden>
     <div id="main-page" hidden>
-      <section id="menu-stage" class="stage" aria-label="Main menu">
-        <div class="brand">
-            <span class="brand-mark" aria-hidden="true">Q</span>
-            <span>Quiz Room</span>
-          </div>
+      <header id="menu-stage" class="wallet-header wallet-row">
+        <h1>Quiz Room</h1>
+        <div class="wallet-actions">
+          <button type="button" id="adminSettings" aria-label="Show Project Planner" title="Show Project Planner" aria-pressed="false" data-shared-text data-rest-text-pill disabled><span class="shared-focus-text"><span class="shared-label-text">Planner</span></span></button>
+          <button id="logout" type="button" data-shared-text data-rest-text-pill><span class="shared-focus-text"><span class="shared-label-text">Sign out</span></span></button>
+        </div>
+      </header>
+      <section id="navigation-stage" class="stage" aria-label="Navigation">
           <nav class="menu-buttons" aria-label="Pages">
             <button id="menu-home" type="button" class="is-active" aria-current="page">Home</button>
             <button id="menu-quiz" type="button">Quiz</button>
             <button type="button" hidden>Note</button>
             <button type="button" hidden>Profile</button>
-            <button id="logout" type="button">Log out</button>
           </nav>
-      </section>
-      <section id="navigation-stage" class="stage" aria-label="Navigation">
           <div class="menu-buttons">
             <span id="quiz-step-label" class="brand"></span>
             <nav id="quiz-step-actions" class="menu-buttons" aria-label="Quiz choices"></nav>
