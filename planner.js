@@ -669,7 +669,7 @@ function visibleDesignField(group,key){
  const sub=adminData?.tasks.find(t=>t.id==='design')?.subtasks.find(s=>s.formGroup===group||s.id===group);
  return !Array.isArray(sub?.fields)||sub.fields.includes(key)||(group==='backup-todo-design-defaults-typography'&&key.startsWith('mobile-'));
 }
-// Only use the existing signed-in Quiz account, and never create a replacement planner.
+// Use the existing signed-in Quiz account and preserve its existing folder.
 const DRIVE='https://www.googleapis.com/drive/v3/files';
 let adminOwner=null;
 async function request(url,access,owner,options={}){
@@ -680,19 +680,40 @@ async function request(url,access,owner,options={}){
  return response.json();
 }
 async function readAdmin(access,owner,file){return validateAdmin(await request(DRIVE+'/'+encodeURIComponent(file)+'?alt=media',access,owner));}
+// Reuse Wallet Room's folder lookup, locked file creation and multipart Drive upload.
 async function findAdmin(access,owner){
- let page='',matches=[];
- do{const query=new URLSearchParams({q:"trashed = false and name = 'quiz-admin.json'",fields:'nextPageToken,files(id,name,parents,mimeType)',pageSize:'100'});if(page)query.set('pageToken',page);const result=await request(DRIVE+'?'+query,access,owner);matches.push(...(result.files||[]));page=result.nextPageToken||'';}while(page);
- const found=[];
- for(const file of matches){if(file.mimeType!=='application/json')continue;for(const parent of file.parents||[]){const folder=await request(DRIVE+'/'+encodeURIComponent(parent)+'?fields=name,mimeType,trashed',access,owner);if(!folder.trashed&&folder.mimeType==='application/vnd.google-apps.folder'&&folder.name.toLowerCase()==='quiz room'){found.push(file.id);break;}}}
- if(found.length!==1)throw Error(found.length?'More than one Quiz planner found.':'Existing quiz-admin.json is not visible to this Google sign-in. No replacement was created.');
- return found[0];
+ async function list(q,fields){
+  let page='',matches=[];
+  do{const query=new URLSearchParams({q,fields:'nextPageToken,files('+fields+')',pageSize:'100'});if(page)query.set('pageToken',page);const result=await request(DRIVE+'?'+query,access,owner);matches.push(...(result.files||[]));page=result.nextPageToken||'';}while(page);
+  return matches;
+ }
+ const folders=await list("trashed = false and mimeType = 'application/vnd.google-apps.folder' and (name = 'Quiz Room' or name = 'Quiz room')","id,name");
+ if(folders.length!==1)throw Error(folders.length?'More than one Quiz Room folder found. No changes made.':'Existing Quiz Room folder is not accessible. No replacement folder was created.');
+ const folder=folders[0].id;
+ const ensure=async()=>{
+  const matches=await list("trashed = false and '"+folder+"' in parents and name = 'quiz-admin.json'","id,name,mimeType");
+  if(matches.length>1)throw Error('Multiple planner files found. No changes made.');
+  if(matches.length===1){
+   if(matches[0].mimeType!=='application/json')throw Error('Existing planner has an unexpected file type. No changes made.');
+   return matches[0].id;
+  }
+  // Temporary migration seed. The existing private JSON is transferred through Drive.
+  const boundary='quiz_admin_'+crypto.randomUUID();
+  const metadata={name:'quiz-admin.json',mimeType:'application/json',parents:[folder],appProperties:{quizRoom:'admin-v1'}};
+  const seed={schemaVersion:1,showAdmin:true,tasks:[],designSettings:{values:{},merges:{},labels:{}},migrationPending:true};
+  const body=['--'+boundary,'Content-Type: application/json; charset=UTF-8','',JSON.stringify(metadata),'--'+boundary,'Content-Type: application/json; charset=UTF-8','',JSON.stringify(seed),'--'+boundary+'--',''].join('\r\n');
+  const created=await request('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id',access,owner,{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+boundary},body});
+  if(!created.id)throw Error('Planner file creation could not be confirmed.');
+  return created.id;
+ };
+ if(!navigator.locks)throw Error('Open Quiz Room in a browser that supports safe file creation.');
+ return navigator.locks.request('quiz-room-admin:'+folder,ensure);
 }
 async function loadAdmin(retry=false){
  if(adminLoading)return adminLoading;if(adminData&&!retry&&adminOwner===signedInUserId)return;
  const owner=signedInUserId;adminError='';
  tab.setAttribute('data-saving-fill','');tab.setAttribute('aria-busy','true');
- adminLoading=(async()=>{try{const access=await freshScoreToken(),id=await findAdmin(access,owner),data=await readAdmin(access,owner,id);if(owner!==signedInUserId)return;adminData=data;adminId=id;adminOwner=owner;applyAdminDesign();}catch(e){adminError=e.message;adminData=null;adminId=null;}finally{adminLoading=null;tab.removeAttribute('data-saving-fill');tab.removeAttribute('aria-busy');if(viewName==='Admin')renderAdmin();}})();
+ adminLoading=(async()=>{try{const access=await freshScoreToken(),id=await findAdmin(access,owner),data=await readAdmin(access,owner,id);if(owner!==signedInUserId)return;if(data.migrationPending===true)throw Error('Planner file connected. Existing settings need to be transferred before editing.');adminData=data;adminId=id;adminOwner=owner;applyAdminDesign();}catch(e){adminError=e.message;adminData=null;adminId=null;}finally{adminLoading=null;tab.removeAttribute('data-saving-fill');tab.removeAttribute('aria-busy');if(viewName==='Admin')renderAdmin();}})();
  return adminLoading;
 }
 async function commitAdmin(change){
