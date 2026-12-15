@@ -28,20 +28,21 @@
         </div>
       </header>
       <section id="subject-summary" class="wallet-stats" aria-label="Subject average scores"></section>
-      <section id="navigation-stage" class="stage" aria-label="Navigation">
-          <nav class="menu-buttons" aria-label="Pages">
-            <button id="menu-home" type="button" class="is-active" aria-current="page">Home</button>
-            <button id="menu-quiz" type="button">Quiz</button>
-            <button type="button" hidden>Note</button>
-            <button type="button" hidden>Profile</button>
-          </nav>
+      <section id="navigation-stage" class="wallet-row wallet-nav" aria-label="Navigation">
+        <nav id="subject-navigation" class="wallet-nav" aria-label="Subjects"></nav>
+        <div class="wallet-actions">
+          <button id="note-button" type="button" disabled data-shared-text data-rest-text-pill><span class="shared-focus-text"><span class="shared-label-text">Note</span></span></button>
+          <button id="score-button" type="button" disabled data-shared-text data-rest-text-pill><span class="shared-focus-text"><span class="shared-label-text">Score</span></span></button>
+        </div>
+      </section>
+      <section id="question-stage" class="stage" aria-label="Content">
+        <div id="quiz-selection-steps" class="wallet-row" hidden>
           <div class="menu-buttons">
             <span id="quiz-step-label" class="brand"></span>
             <nav id="quiz-step-actions" class="menu-buttons" aria-label="Quiz choices"></nav>
           </div>
           <nav id="quiz-step-back" class="menu-buttons" aria-label="Back navigation"></nav>
-      </section>
-      <section id="question-stage" class="stage" aria-label="Content">
+        </div>
           <div id="quiz-toolbar" hidden>
             <span id="quiz-toolbar-name" class="math-quiz-title">Times Tables</span>
             <nav id="quiz-type-actions" class="menu-buttons" aria-label="Quiz types" hidden></nav>
