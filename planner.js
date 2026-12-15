@@ -641,7 +641,7 @@ function prepareSharedText(root){
    if(label){label.classList.add('shared-focus-text');const nested=label.querySelector(':scope > .shared-focus-text');if(nested&&label.childNodes.length===1)nested.replaceWith(document.createTextNode(nested.textContent));}
   }
   for(const label of button.querySelectorAll('.shared-focus-text:not(.nav-icon)')){
-   if(button.matches('[data-form-tab]'))label.classList.add('marker');
+   if(button.matches('[data-form-tab]'))label.classList.toggle('marker',!button.hasAttribute('data-score-subject')||button.getAttribute('aria-pressed')==='true');
    if(label.querySelector(':scope > .shared-label-text'))continue;
    if(label.childNodes.length!==1||!(label.firstChild.nodeType===Node.TEXT_NODE||label.firstElementChild?.matches('s')))continue;
    const text=document.createElement('span');text.className='shared-label-text';text.append(label.firstChild);label.append(text);
@@ -716,7 +716,7 @@ function applyAdminDesign(values=effectiveAdminDesign(),merges=effectiveDesignMe
  root.setProperty('--design-t2-radius',designValue('field-style',values,merges)==='boxed'?'var(--field-padding)':'0');
  root.setProperty('--design-t2-bg',designValue('field-style',values,merges)==='boxed'?'var(--paper)':'transparent');
  // Existing absolute frame uses this shared gap for navigation alignment.
- frame.style.setProperty('--gap',getComputedStyle(mainPage).getPropertyValue('--gap'));alignStage3();
+ frame.style.setProperty('--gap',getComputedStyle(mainPage).getPropertyValue('--gap'));alignStage3();renderScoreWindow();
 }
 function refreshDetail(win){if(win.open){const opacity=win.querySelector('[data-mirror-opacity]')?.value||'100';win.innerHTML='<div class="wallet-form">'+renderAdminMirror(win.detailSpec.args[0])+'</div>';const range=win.querySelector('[data-mirror-opacity]');if(range)range.value=opacity;prepareSharedText(win);}}
 function openAdminMirror(group){if(!group)return;for(const win of adminMirrorWindows())win.close();const win=document.createElement('dialog');win.className='wallet-dialog admin-design-mirror';win.dataset.quizPlanner='';win.detailSpec={kind:'adminDesign',args:[group]};win.innerHTML='<div class="wallet-form">'+renderAdminMirror(group)+'</div>';mainPage.append(win);detailWindows.set(group,win);win.addEventListener('close',()=>{detailWindows.delete(group);win.remove();});win.show();raiseWindow(win);installPopupDrag(win);prepareSharedText(win);}
@@ -750,5 +750,76 @@ gear.addEventListener('click',async()=>{if(saving||adminLoading)return;if(design
 tab.addEventListener('click',async()=>{if(saving)return;viewName='Admin';walletContent.hidden=false;quizPanel.hidden=true;tab.setAttribute('aria-pressed','true');for(const b of document.querySelectorAll('#subject-navigation button'))b.setAttribute('aria-pressed','false');renderAdmin();await loadAdmin();});
 document.getElementById('subject-navigation').addEventListener('click',async e=>{if(viewName!=='Admin')return;const b=e.target.closest('button[data-subject]');if(!b)return;e.stopImmediatePropagation();if(await leaveAdmin())openSubject(b.dataset.subject);},true);
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!b.closest('#planner-content,.wallet-dialog[data-quiz-planner]'))return;if(b.hasAttribute('data-close')){b.closest('dialog')?.close();return;}if(b.hasAttribute('data-design-merge-undo')){undoAdminDesignMerge();return;}if(b.dataset.scroll!==undefined){const win=b.closest('dialog');if(win){win.querySelector('.admin-note-scroll,[data-popup-scroll-body]')?.scrollBy({top:Number(b.dataset.scroll)*180,behavior:'smooth'});}else scrollAdmin(Number(b.dataset.scroll));return;}handleAdminClick(b);});
+
+
+/* Score window: reuse the PP dialog, B1 labels, icon actions and centred scroll controls. */
+const scoreButton=document.getElementById('score-button');
+let scoreWindow=null,scoreSubject=null,scoreOwner=null;
+const scoreFolds=new Map();
+function setScorePin(win,pinned){
+ win.dataset.pinned=String(pinned);
+ const pin=win.querySelector('[data-score-pin]');
+ pin.setAttribute('aria-pressed',String(pinned));
+ pin.setAttribute('aria-label',pinned?'Unpin window':'Pin window');
+ pin.title=pinned?'Unpin window':'Pin window';
+ pin.classList.toggle('selected',pinned);
+ win.querySelector('[data-close]').hidden=!pinned;
+}
+function renderScoreWindow(){
+ const win=scoreWindow;
+ if(!win?.open)return;
+ if(!signedInUserId||signedInUserId!==scoreOwner||homeScoresCacheUserId!==scoreOwner){win.close();return;}
+ const records=subjectScoreRecords(),names=scoreSubjects(records);
+ if(!names.includes(scoreSubject))scoreSubject=names.includes(navigationSubject)?navigationSubject:names[0]||null;
+ const tabs=win.querySelector('[data-score-tabs]'),body=win.querySelector('[data-popup-scroll-body]');
+ const top=body.scrollTop;
+ tabs.innerHTML=names.map(subject=>{
+  const active=subject===scoreSubject;
+  return '<button type="button" data-form-tab="'+esc(subject)+'" data-score-subject="'+esc(subject)+'" data-subject-group="'+subjectGroup(subject)+'" class="'+(active?'selected':'')+'" aria-pressed="'+active+'"><span class="shared-focus-text'+(active?' marker':'')+'"><span class="shared-label-text">'+esc(subject)+'</span></span></button>';
+ }).join('');
+ const groups=groupedScoreRecords(scoreSubject,records);
+ body.dataset.subjectGroup=String(subjectGroup(scoreSubject));
+ body.innerHTML=groups.length?groups.map(([level,rows])=>{
+  const key=JSON.stringify([scoreSubject,level]),open=scoreFolds.get(key)??true;
+  return '<section class="record-date-group"><button class="entry-row" type="button" data-category-toggle="'+esc(level)+'" data-score-level="'+esc(level)+'" aria-expanded="'+open+'"><strong>'+esc(level)+'</strong><span aria-hidden="true">'+popupIcon('right')+'</span></button><div role="table" aria-label="'+esc(level+' scores')+'" data-category-rows'+(open?'':' hidden')+'>'+rows.map(record=>{
+   const date=adminDesignDate(String(record.date||'').slice(0,10))||'-',percent=Math.round(100*record.score/record.total)+'%';
+   return '<div class="score-record" role="row"><span role="cell"><span class="cell-text" title="'+esc(record.quiz)+'">'+esc(record.quiz)+'</span></span><span role="cell" title="'+esc(date)+'">'+esc(date)+'</span><span role="cell">'+esc(percent)+'</span></div>';
+  }).join('')+'</div></section>';
+ }).join(''):'<p>-</p>';
+ body.scrollTop=top;
+ prepareSharedText(win);
+}
+function positionScoreWindow(win,left,top){
+ const bounds=mainPage.getBoundingClientRect(),frameBounds=frame.getBoundingClientRect();
+ const scale=frameBounds.width/frame.offsetWidth||1;
+ Object.assign(win.style,{margin:'0',right:'auto',bottom:'auto',left:Math.max(0,Math.min((left-bounds.left)/scale,mainPage.clientWidth-win.offsetWidth))+'px',top:Math.max(0,Math.min((top-bounds.top)/scale,mainPage.clientHeight-win.offsetHeight))+'px'});
+}
+function openScoreWindow(){
+ if(!signedInUserId||homeScoresCacheUserId!==signedInUserId)return;
+ if(scoreWindow?.open){raiseWindow(scoreWindow);return;}
+ scoreOwner=signedInUserId;scoreSubject=navigationSubject;scoreFolds.clear();
+ const win=document.createElement('dialog');win.id='score-dialog';win.className='wallet-dialog';win.dataset.quizPlanner='';win.setAttribute('aria-label','Score');
+ win.innerHTML='<div class="wallet-form"><div class="wallet-row"><h2>Score</h2><div class="wallet-actions">'+popupAction('pin','Pin window','data-score-pin aria-pressed="false"')+popupAction('close','Close','data-close hidden')+'</div></div><div class="wallet-actions score-tabs" data-score-tabs aria-label="Subjects"></div><div class="wallet-scroll" data-popup-scroll-body></div>'+arrows+'</div>';
+ mainPage.append(win);scoreWindow=win;
+ win.addEventListener('close',()=>{if(scoreWindow===win){scoreWindow=null;scoreOwner=null;scoreButton.setAttribute('aria-expanded','false');}win.remove();},{once:true});
+ win.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.hasAttribute('data-score-pin')){setScorePin(win,win.dataset.pinned!=='true');return;}
+  if(b.hasAttribute('data-score-subject')){scoreSubject=b.dataset.scoreSubject;win.querySelector('[data-popup-scroll-body]').scrollTop=0;renderScoreWindow();return;}
+  if(b.hasAttribute('data-score-level')){
+   const open=b.getAttribute('aria-expanded')!=='true';
+   scoreFolds.set(JSON.stringify([scoreSubject,b.dataset.scoreLevel]),open);b.setAttribute('aria-expanded',String(open));b.nextElementSibling.hidden=!open;
+  }
+ });
+ win.show();raiseWindow(win);setScorePin(win,false);installPopupDrag(win,(left,top)=>positionScoreWindow(win,left,top));
+ scoreButton.setAttribute('aria-expanded','true');
+ renderScoreWindow();
+}
+scoreButton.addEventListener('click',openScoreWindow);
+document.addEventListener('click',e=>{
+ if(scoreWindow?.open&&scoreWindow.dataset.pinned!=='true'&&!scoreWindow.contains(e.target)&&!scoreButton.contains(e.target))scoreWindow.close();
+},true);
+document.addEventListener('quiz-scores-updated',renderScoreWindow);
+document.getElementById('logout').addEventListener('click',()=>{if(scoreWindow?.open)scoreWindow.close();});
 
 })();
