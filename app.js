@@ -189,20 +189,13 @@ document.getElementById("logout").addEventListener("click", () => {
 });
 
 const subjectNavigation = document.getElementById("subject-navigation");
-const quizSelectionSteps = document.getElementById("quiz-selection-steps");
-const quizStepLabel = document.getElementById("quiz-step-label");
-const quizStepActions = document.getElementById("quiz-step-actions");
-const quizStepBack = document.getElementById("quiz-step-back");
-// Only show levels, activities and subjects that have quizzes available.
+const quizLevels = document.getElementById("quiz-levels");
+const quizListTitle = document.getElementById("quiz-list-title");
+// Only show subjects and school levels that have quizzes available.
 const quizCatalog = [
-  { level: "Basic", activity: "Quiz", subject: "Math", type: "Skill Builder", name: "Times Tables", open: loadMathQuiz },
-  { level: "Basic", activity: "Quiz", subject: "Math", type: "Brain Challenge", name: "Basic Knowledge", open: loadPM3MathBasics }
+  { level: "Basic", subject: "Math", name: "Times Tables", open: loadMathQuiz },
+  { level: "Primary 3", subject: "Math", name: "Basic Knowledge", open: loadPM3MathBasics }
 ];
-let quizLevel = null;
-let quizMode = null;
-let quizSubject = null;
-let selectedQuizType = "Skill Builder";
-const quizTypes = ["Skill Builder", "Brain Booster", "Brain Challenge"];
 const homeSubjects = ["Math", "English", "Malay", "Korean", "Science", "History", "Geography"];
 let homeSubject = "Math";
 let homeScores = null;
@@ -245,14 +238,51 @@ function openSubject(subject) {
   openQuizMenu();
 }
 
-function quizOption(text, onClick, selected = false) {
-  const button = document.createElement("button");
-  button.type = "button";
-  button.textContent = text;
-  button.classList.toggle("is-active", selected);
-  if (selected) button.setAttribute("aria-pressed", "true");
-  button.addEventListener("click", onClick);
-  return button;
+let selectedQuizEntry = null;
+function renderQuizList() {
+  quizListTitle.textContent = navigationSubject || "";
+  const available = quizCatalog.filter(quiz => quiz.subject === navigationSubject);
+  const levels = [...new Set(available.map(quiz => quiz.level))].sort((a,b) => a === b ? 0 : a === "Basic" ? -1 : b === "Basic" ? 1 : a.localeCompare(b, undefined, {numeric:true}));
+  const groups = levels.map(level => {
+    const group = document.createElement("div");
+    group.className = "record-date-group";
+    const toggle = document.createElement("button");
+    toggle.type = "button";
+    toggle.className = "entry-row";
+    toggle.dataset.categoryToggle = level;
+    toggle.setAttribute("aria-expanded", "true");
+    const title = document.createElement("strong");
+    title.textContent = level;
+    const arrow = document.createElement("span");
+    arrow.setAttribute("aria-hidden", "true");
+    arrow.innerHTML = '<svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg>';
+    const rows = document.createElement("div");
+    rows.dataset.categoryRows = "";
+    toggle.append(title, arrow);
+    toggle.addEventListener("click", () => {
+      rows.hidden = !rows.hidden;
+      toggle.setAttribute("aria-expanded", String(!rows.hidden));
+    });
+    for (const quiz of available.filter(item => item.level === level)) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "entry-row";
+      button.setAttribute("aria-pressed", String(quiz === selectedQuizEntry));
+      const label = document.createElement("span");
+      label.className = "shared-focus-text";
+      label.textContent = quiz.name;
+      button.append(label);
+      button.addEventListener("click", () => {
+        selectedQuizEntry = quiz;
+        quizLevels.querySelectorAll("[aria-pressed]").forEach(row => row.setAttribute("aria-pressed", String(row === button)));
+        quiz.open();
+      });
+      rows.append(button);
+    }
+    group.append(toggle, rows);
+    return group;
+  });
+  quizLevels.replaceChildren(...groups);
 }
 
 const quizContent = document.getElementById("quiz-content");
@@ -264,7 +294,6 @@ const quizClock = document.getElementById("quiz-clock");
 const quizExitButton = document.getElementById("quiz-exit");
 const quizNextButton = document.getElementById("quiz-next");
 const quizToolbarName = document.getElementById("quiz-toolbar-name");
-const quizTypeActions = document.getElementById("quiz-type-actions");
 const quizToolbarMiddle = document.getElementById("quiz-toolbar-middle");
 const quizToolbarActions = document.getElementById("quiz-toolbar-actions");
 const quizToolbarReserve = quizToolbar.querySelector(":scope > .quiz-advance-reserve");
@@ -283,7 +312,7 @@ function stopQuizTimer() {
 }
 
 function setStageNavigationDisabled(disabled) {
-  document.querySelectorAll("#menu-stage button:not(#adminSettings), #subject-navigation button, #quiz-selection-steps button")
+  document.querySelectorAll("#menu-stage button:not(#adminSettings), #subject-navigation button, #quiz-levels button[aria-pressed]")
     .forEach(button => { button.disabled = disabled; });
 }
 
@@ -294,8 +323,6 @@ function resetQuizContent() {
   activeQuiz = null;
   quizSaving = false;
   quizToolbar.hidden = true;
-  quizTypeActions.hidden = true;
-  quizTypeActions.style.display = "none";
   quizToolbarMiddle.style.removeProperty("display");
   quizToolbarActions.style.removeProperty("display");
   quizToolbarReserve.hidden = false;
@@ -369,8 +396,6 @@ function startQuiz(questions, answers) {
     expired: false
   };
   quizToolbar.hidden = false;
-  quizTypeActions.hidden = true;
-  quizTypeActions.style.display = "none";
   quizToolbarReserve.hidden = false;
   quizToolbarMiddle.style.removeProperty("display");
   quizToolbarActions.style.removeProperty("display");
@@ -681,86 +706,22 @@ function openHomePage() {
   renderSubjectNavigation();
   const first = quizChoices("subject", () => true)[0];
   if (first) openSubject(first);
-  else { resetQuizContent(); quizSelectionSteps.hidden = true; }
+  else { resetQuizContent(); renderQuizList(); }
 }
 
 quizExitButton.addEventListener("click", showMathQuizList);
 quizFinishButton.addEventListener("click", finishMathQuiz);
 
 function openQuizMenu() {
-  quizLevel = null;
-  quizMode = null;
-  quizSubject = null;
+  selectedQuizEntry = null;
   resetQuizContent();
-  const levels = quizChoices("level", quiz => quiz.subject === navigationSubject);
-  if (levels.length === 1) { selectQuizLevel(levels[0]); return; }
-  quizSelectionSteps.hidden = false;
-  quizStepLabel.textContent = "Level";
-  quizStepActions.replaceChildren(...levels.map(level => quizOption(level, () => selectQuizLevel(level))));
-  quizStepBack.replaceChildren();
-}
-
-function selectQuizLevel(level) {
-  quizLevel = level;
-  quizMode = null;
-  quizSubject = null;
-  resetQuizContent();
-  const activities = quizChoices("activity", quiz => quiz.subject === navigationSubject && quiz.level === level);
-  if (activities.length === 1) { chooseMode(activities[0]); return; }
-  quizSelectionSteps.hidden = false;
-  quizStepLabel.textContent = "Activity";
-  quizStepActions.replaceChildren(...activities.map(activity => quizOption(activity, () => chooseMode(activity))));
-  quizStepBack.replaceChildren(quizOption("Back", openQuizMenu));
-}
-
-function chooseMode(mode) {
-  quizMode = mode;
-  selectQuizSubject(navigationSubject);
-}
-
-function selectQuizSubject(subject) {
-  quizSubject = subject;
-  selectedQuizType = quizCatalog.find(quiz => quiz.subject === subject && quiz.level === quizLevel && quiz.activity === quizMode)?.type || "Skill Builder";
-  const levelCount = quizChoices("level", quiz => quiz.subject === subject).length;
-  const activityCount = quizChoices("activity", quiz => quiz.subject === subject && quiz.level === quizLevel).length;
-  quizSelectionSteps.hidden = levelCount <= 1 && activityCount <= 1;
-  quizStepLabel.textContent = "";
-  quizStepActions.replaceChildren();
-  quizStepBack.replaceChildren(...(levelCount > 1 || activityCount > 1 ? [quizOption("Back", activityCount > 1 ? () => selectQuizLevel(quizLevel) : openQuizMenu)] : []));
-  showMathQuizList();
+  renderQuizList();
 }
 
 function showMathQuizList() {
+  selectedQuizEntry = null;
   resetQuizContent();
-  quizToolbarName.textContent = "Choose quiz type";
-  quizTypeActions.replaceChildren(...quizTypes.map(type =>
-    quizOption(type, () => {
-      selectedQuizType = type;
-      showMathQuizList();
-    }, type === selectedQuizType)
-  ));
-  quizToolbarReserve.hidden = true;
-  quizToolbarMiddle.style.display = "none";
-  quizToolbarActions.style.display = "none";
-  quizTypeActions.hidden = false;
-  quizTypeActions.style.removeProperty("display");
-  quizToolbar.hidden = false;
-
-  const available = quizCatalog.filter(quiz =>
-    quiz.level === quizLevel &&
-    quiz.activity === quizMode &&
-    quiz.subject === quizSubject &&
-    quiz.type === selectedQuizType
-  );
-  quizContent.classList.add("menu-buttons");
-  quizContent.setAttribute("role", "navigation");
-  quizContent.setAttribute("aria-label", "Quizzes");
-  quizContent.style.overflow = "visible";
-  quizContent.style.alignItems = "flex-start";
-  quizContent.style.alignContent = "flex-start";
-  quizContent.style.flexWrap = "wrap";
-  quizContent.replaceChildren(...available.map(quiz => quizOption(quiz.name, quiz.open)));
-  quizContent.scrollTop = 0;
+  quizLevels.querySelectorAll("[aria-pressed]").forEach(row => row.setAttribute("aria-pressed", "false"));
 }
 
 /* Reusable English word explanations; add Malay/Korean entries here later. */
