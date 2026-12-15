@@ -615,7 +615,7 @@ walletContent.addEventListener('submit',async e=>{
  try{await commitAdmin(data=>appendAdminComment(data,taskId,subId,todoId,comment));adminDrafts.delete(targetId);adminTitleDrafts.delete(targetId);adminCommentForms.delete(targetId);if(viewName==='Admin')renderAdmin();}
  catch(err){error.textContent=err.message;error.hidden=false;field.readOnly=false;titleField.readOnly=false;button.disabled=false;button.removeAttribute('data-saving-fill');button.removeAttribute('aria-busy');}
 });
-const sharedTextSelector='#planner-content :is(button,summary):not([data-popup-icon],[role="switch"],[data-design-colour],.wallet-arrow),.wallet-dialog[data-quiz-planner] :is(button,summary):not([data-popup-icon],[role="switch"],[data-design-colour],.wallet-arrow)';
+const sharedTextSelector='#quiz-list .entry-row:not([data-category-toggle]),#planner-content :is(button,summary):not([data-popup-icon],[role="switch"],[data-design-colour],.wallet-arrow),.wallet-dialog[data-quiz-planner] :is(button,summary):not([data-popup-icon],[role="switch"],[data-design-colour],.wallet-arrow)';
 let wordFocus=null,wordHover=null,wordKeyboard=null;
 function setWordTarget(previous,next,attr){if(previous!==next){previous?.removeAttribute(attr);next?.setAttribute(attr,'');}return next;}
 function prepareSharedText(root){
@@ -655,6 +655,9 @@ function prepareSharedText(root){
 
 const sharedTextObserver=new MutationObserver(records=>{const roots=new Set();for(const record of records){if(record.target.nodeType===1)roots.add(record.target);for(const node of record.addedNodes)if(node.nodeType===1)roots.add(node);}for(const root of roots)prepareSharedText(root);});
 sharedTextObserver.observe(mainPage,{childList:true,subtree:true});
+const quizListPanel=document.getElementById("quiz-list");
+quizListPanel.insertAdjacentHTML("beforeend",arrows);
+quizListPanel.addEventListener("click",e=>{const button=e.target.closest(".scroll-buttons button[data-scroll]");if(button)document.getElementById("quiz-levels").scrollBy({top:Number(button.dataset.scroll)*180,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});});
 function wordTarget(target){let label=target.closest?.('.shared-focus-text');const button=target.closest?.(sharedTextSelector);if(!label&&button){const labels=[...button.querySelectorAll('.shared-focus-text')].filter(el=>el.getClientRects().length);if(labels.length===1)label=labels[0];}return label&&label.closest(sharedTextSelector)&&!label.closest('button:disabled,[data-saving-fill]')?label:null;}
 document.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.pointerType==='pen')wordHover=setWordTarget(wordHover,e.target.closest('.shared-focus-text')?wordTarget(e.target):null,'data-word-hover');});
 document.addEventListener('pointerout',e=>{if(wordHover&&(!e.relatedTarget||!wordHover.contains(e.relatedTarget)))wordHover=setWordTarget(wordHover,null,'data-word-hover');});
