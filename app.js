@@ -276,6 +276,7 @@ function openSubject(subject) {
 let selectedQuizEntry = null;
 function renderQuizList() {
   quizListTitle.textContent = navigationSubject || "";
+  quizListTitle.dataset.subjectGroup = String(subjectGroup(navigationSubject));
   const available = quizCatalog.filter(quiz => quiz.subject === navigationSubject);
   const levels = [...new Set(available.map(quiz => quiz.level))].sort(compareQuizLevels);
   const groups = levels.map(level => {
@@ -305,7 +306,10 @@ function renderQuizList() {
       button.setAttribute("aria-pressed", String(quiz === selectedQuizEntry));
       const label = document.createElement("span");
       label.className = "shared-focus-text";
-      label.textContent = quiz.name;
+      const text = document.createElement("span");
+      text.className = "shared-label-text";
+      text.textContent = quiz.name;
+      label.append(text);
       button.append(label);
       button.addEventListener("click", () => {
         selectedQuizEntry = quiz;
