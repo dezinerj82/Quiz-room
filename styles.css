@@ -178,6 +178,7 @@ h1 {
   --design-paid:#c4c4c4;
   --design-focus:#8aaab7;
   --design-field-border:#d6d6d6;
+  --design-grid:#ededed;
   --design-pending:#ebdbff;
   --design-pending-text:#194b59;
   --design-complete:#d0f5df;
@@ -316,32 +317,6 @@ h1 {
 
 #main-page .menu-buttons button:focus-visible {
   opacity: .72;
-}
-
-/* Stage 2 / toolbar navigation; quiz content stays untouched. */
-
-
-#main-page #quiz-toolbar .menu-buttons button {
-  background: #171717;
-  color: #fff;
-  transition: box-shadow .25s ease, transform .2s ease;
-}
-
-#main-page #quiz-toolbar .menu-buttons button:disabled {
-  background: #e2e2e2;
-  color: #a1a1a1;
-  opacity: 1;
-  cursor: default;
-}
-
-/* Soft glow for actions only. Question and answer buttons are untouched. */
-#main-page #quiz-toolbar .menu-buttons button:hover:not(:disabled) {
-  box-shadow: 0 0 0 5px rgba(130, 217, 183, .32), 0 0 20px rgba(130, 217, 183, .5);
-}
-
-#main-page #quiz-toolbar .menu-buttons button:active:not(:disabled) {
-  box-shadow: 0 0 0 9px rgba(130, 217, 183, .24), 0 0 24px rgba(130, 217, 183, .45);
-  transform: scale(.97);
 }
 
 /* Math quiz: instruction and equations share a scrolling bottom panel. */
@@ -500,68 +475,46 @@ h1 {
   color: #df3939;
 }
 
-/* Fixed top panel; only the question instruction and equations scroll. */
+/* Quiz toolbar: one invisible grid, shared heading, B1 actions and PP gaps. */
 #quiz-toolbar:not([hidden]) {
-  flex: 0 0 auto;
-  display: flex;
-  align-items: center;
-  gap: var(--item-gap);
-  margin-bottom: var(--card-padding);
+  flex:0 0 auto;
+  display:grid;
+  grid-template-columns:max-content minmax(0,1fr) max-content;
+  align-items:center;
+  gap:var(--gap);
+  margin-bottom:var(--gap);
+  font-family:var(--design-font);
+  color:var(--teal);
+  font-size:var(--normal);
+  line-height:var(--design-body-leading);
 }
-
-#quiz-toolbar-name {
-  flex: none;
-  background: #d8f3e7;
-  color: #145740;
-}
-
 #quiz-toolbar-middle {
-  display: flex;
-  align-items: center;
-  flex: 1 1 auto;
-  gap: var(--item-gap);
-  min-width: 0;
+  display:flex;
+  align-items:center;
+  gap:var(--gap);
+  min-width:0;
 }
-
-#quiz-count,
-#quiz-clock {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: var(--pill-padding-y) var(--pill-padding-x);
-  background: #d8f3e7;
-  color: #145740;
-  border-radius: 999px;
-  font-size: var(--font-size);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+#quiz-count,#quiz-clock {
+  flex:none;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
 }
-
 #quiz-progress-track {
-  flex: 1 1 auto;
-  display: flex;
-  align-items: center;
-  min-width: 30px;
-  height: 20px;
-  padding: var(--pill-padding-y) var(--pill-padding-x);
-  overflow: hidden;
-  border-radius: 999px;
-  background: #f1f1f1;
+  flex:1 1 auto;
+  min-width:0;
+  height:var(--design-calendar-bar-width);
+  overflow:hidden;
+  border-radius:9999px;
+  background:var(--design-grid,var(--design-past));
 }
-
 #quiz-progress-fill {
-  display: block;
-  flex: none;
-  width: 0;
-  height: 8px;
-  border-radius: 999px;
-  background: #171717;
+  display:block;
+  width:0;
+  height:100%;
+  border-radius:inherit;
+  background:var(--accent,var(--design-green));
 }
-
-#quiz-toolbar .menu-buttons {
-  flex: none;
-}
+#quiz-toolbar-actions { flex:none; white-space:nowrap; }
 
 /* Reserve the Next / Finish position without showing an unused button. */
 #quiz-advance-slot {
@@ -575,10 +528,12 @@ h1 {
 }
 
 .quiz-advance-reserve {
-  visibility: hidden;
-  padding: var(--pill-padding-y) var(--pill-padding-x);
-  font-size: var(--font-size);
-  white-space: nowrap;
+  visibility:hidden;
+  padding:var(--design-button-pad-y) var(--design-control-pad-x);
+  font-size:var(--design-tertiary-2-font);
+  font-weight:var(--design-heading-weight);
+  line-height:1;
+  white-space:nowrap;
 }
 
 #quiz-content {
@@ -813,8 +768,8 @@ body:has(#privacy-page) {
 
 #planner-content[hidden],#question-stage[hidden],#planner-tab[hidden],.wallet-dialog [hidden],.wallet-picker-options[hidden] { display:none!important; }
 #planner-content,.wallet-dialog,.wallet-picker-options { font-family:var(--design-font); font-size:var(--normal); font-weight:var(--design-regular-weight); line-height:var(--design-body-leading); color:var(--teal); }
-#quiz-list h3,#planner-content h3,.wallet-dialog h2,.wallet-dialog h3,.wallet-dialog p { margin:0; }
-#quiz-list > .wallet-row > h3,#planner-content > .wallet-row > h3,.wallet-dialog h2 { font-size:var(--subtitle); font-weight:var(--design-heading-weight); line-height:var(--design-title-leading); }
+#quiz-toolbar h3,#quiz-list h3,#planner-content h3,.wallet-dialog h2,.wallet-dialog h3,.wallet-dialog p { margin:0; }
+#quiz-toolbar > h3,#quiz-list > .wallet-row > h3,#planner-content > .wallet-row > h3,.wallet-dialog h2 { font-size:var(--subtitle); font-weight:var(--design-heading-weight); line-height:var(--design-title-leading); }
 :is(#planner-content,.wallet-dialog,.wallet-picker-options,#quiz-list .scroll-buttons) button { font:inherit; line-height:1; font-weight:var(--design-regular-weight); color:var(--button-color,inherit); border:0; border-radius:var(--button-radius,9999px); padding:var(--action-padding,var(--design-button-pad-y) var(--design-control-pad-x)); background:var(--button-bg,var(--orange)); cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:var(--gap); }
 :is(#planner-content,.wallet-dialog) [data-popup-icon],:is(#planner-content,.wallet-dialog) .wallet-arrow,:is(#planner-content,#quiz-list,.wallet-dialog) .scroll-buttons button { background:transparent; padding:var(--design-icon-padding); border-radius:var(--small-radius); flex:none; }
 :is(#planner-content,.wallet-dialog) button:disabled { cursor:default; opacity:.65; }
