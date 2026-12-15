@@ -220,6 +220,7 @@ h1 {
 .wallet-dialog .shared-focus-text:is([data-word-focus],[data-word-hover],[data-word-keyboard])::before,
 :is(#planner-content,#quiz-list,.wallet-dialog) button:is([aria-pressed="true"],[aria-selected="true"]) > .shared-focus-text::before,
 :is(#planner-content,.wallet-dialog) :is(.shared-focus-text[data-saving-fill],button[data-saving-fill] .shared-focus-text,.admin-comment-date[data-saving-fill],.admin-design-field > label[data-saving-fill])::after,
+.math-basics-sort > .math-basics-source-row button > .shared-focus-text::before,
 .quiz-choice-answers button:is(:not(:disabled):hover,:not(:disabled):focus-visible,.is-right,.is-wrong) > .shared-focus-text::before,
 :is(.wallet-header,.wallet-nav) button[data-rest-text-pill] > .shared-focus-text::before { content:""; position:absolute; inset-inline:calc(-1 * var(--design-marker-bleed)); top:50%; height:var(--design-marker-height); transform:translateY(-50%); z-index:-1; background:var(--word-focus-colour,var(--marker,var(--orange))); border-radius:9999px; }
 :is(.wallet-header,.wallet-nav) button:not(:disabled):is(:hover,:active,:focus-visible,[aria-pressed="true"]) > .shared-focus-text { --word-focus-colour:var(--design-hover); }
@@ -598,7 +599,7 @@ h1 {
   gap:var(--compact-gap);
   min-height:calc(var(--design-icon-size) + var(--compact-gap));
 }
-.quiz-choice-answers button {
+.quiz-choice-answers button,.math-basics-sort button {
   border:0;
   padding:0;
   min-width:0;
@@ -609,7 +610,7 @@ h1 {
   white-space:normal;
   cursor:pointer;
 }
-.quiz-choice-answers button:not(:disabled):is(:hover,:focus-visible) > .shared-focus-text { --word-focus-colour:var(--design-hover); }
+.quiz-choice-answers button:not(:disabled):is(:hover,:focus-visible) > .shared-focus-text,.math-basics-sort button:not(:disabled):is(:hover,:focus-visible) > .shared-focus-text { --word-focus-colour:var(--design-hover); }
 .quiz-choice-answers button.is-right > .shared-focus-text { --word-focus-colour:var(--marker); }
 .quiz-choice-answers button.is-wrong > .shared-focus-text { --word-focus-colour:var(--design-pink-marker); }
 .quiz-question-form .math-basics-mark { width:var(--design-icon-size); height:var(--design-icon-size); }
@@ -746,39 +747,40 @@ h1 {
 }
 
 .math-basics-sort {
-  display: flex;
-  flex-direction: column;
-  gap: var(--item-gap);
+  display:flex;
+  flex-direction:column;
+  gap:var(--gap);
 }
-
-#main-page .math-basics-card .menu-buttons button.math-basics-used {
-  background: #e2e2e2;
-  color: #999;
+.math-basics-sort .math-basics-source-row {
+  display:grid;
+  grid-template-columns:repeat(var(--quiz-sort-columns,4),minmax(0,7.6em));
+  gap:var(--gap);
+  flex-wrap:nowrap;
 }
-
-#main-page .math-basics-card .menu-buttons button.math-basics-slot {
-  min-width: 64px;
-  min-height: 34px;
-  background: #e5e5e5;
+.math-basics-sort .math-basics-target-row {
+  display:flex;
+  flex-wrap:nowrap;
+  gap:var(--compact-gap);
 }
-
-#main-page .math-basics-card .menu-buttons button.math-basics-slot.is-filled {
-  background: #f1f1f1;
+.math-basics-sort button {
+  min-height:calc(var(--design-icon-size) + var(--compact-gap));
+  text-align:center;
 }
-
-#main-page .math-basics-card .menu-buttons button.math-basics-slot.is-right {
-  background: #d8f4df;
-  color: #137837;
+.math-basics-sort button.math-basics-used { visibility:hidden; }
+.math-basics-sort button.math-basics-slot {
+  border-bottom:var(--design-t2-bottom,var(--design-underline-thickness) solid var(--design-blue));
 }
-
-#main-page .math-basics-card .menu-buttons button.math-basics-slot.is-wrong {
-  background: #f9dada;
-  color: #b52b2b;
+.math-basics-sort button.math-basics-slot.is-right { border-color:var(--design-green); }
+.math-basics-sort button.math-basics-slot.is-wrong { border-color:var(--design-error); }
+.math-basics-sort button.math-basics-drag-over { background:var(--design-blue-marker); }
+.quiz-tip-sequence {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:var(--gap);
+  font-size:var(--subtitle);
 }
-
-#main-page .math-basics-card .menu-buttons button.math-basics-drag-over {
-  background: #d4e7f8;
-}
+.quiz-tip-sequence > span:nth-child(even) { color:var(--design-blue); }
 
 /* Privacy page: reuse Quiz Room typography and the existing stylesheet. */
 body:has(#privacy-page) {
