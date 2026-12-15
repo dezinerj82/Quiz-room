@@ -398,7 +398,7 @@ function updateQuizProgress() {
     const current = activeQuiz.currentIndex;
     const answered = activeQuiz.answers[current].dataset.checked === "true";
     const questionType = activeQuiz.questions[current].type;
-    const checking = !answered && ["multiple-choice", "matching"].includes(questionType);
+    const checking = !answered && ["multiple-choice", "matching", "written-answer"].includes(questionType);
     const nextLabel = checking ? "Check" : "Next";
     if (quizNextButton.textContent !== nextLabel) {
       const label = quizNextButton.querySelector(".shared-label-text");
@@ -409,7 +409,9 @@ function updateQuizProgress() {
       (!checking && (current === total - 1 || !answered));
     quizNextButton.disabled = checking && (questionType === "matching"
       ? quizContent.querySelector(".quiz-matching")?.dataset.ready !== "true"
-      : !quizContent.querySelector(".quiz-choice-answers button[aria-pressed='true']"));
+      : questionType === "written-answer"
+        ? !quizContent.querySelector(".quiz-written-answer textarea")?.value.trim()
+        : !quizContent.querySelector(".quiz-choice-answers button[aria-pressed='true']"));
     quizFinishButton.hidden = activeQuiz.expired ||
       !(current === total - 1 && checked === total);
   } else {
@@ -429,7 +431,7 @@ function updateQuizClock() {
     stopQuizTimer();
     activeQuiz.expired = true;
     activeQuiz.answers.forEach(answer => { answer.disabled = true; });
-    quizContent.querySelectorAll("button, input").forEach(control => { control.disabled = true; });
+    quizContent.querySelectorAll("button, input, textarea").forEach(control => { control.disabled = true; });
     quizNextButton.hidden = true;
     quizFinishButton.hidden = true;
   }
@@ -615,7 +617,7 @@ function showMathQuizScore(score) {
 
   const value = document.createElement("span");
   value.className = "math-quiz-title math-quiz-score-value";
-  value.textContent = score.score + " / " + score.total;
+  value.textContent = score.total ? score.score + " / " + score.total : "Review only";
 
   result.append(label, dots, value);
   quizContent.classList.remove("math-basics-card");
@@ -642,7 +644,7 @@ async function finishMathQuiz() {
       quiz: session.quizName || "Times Tables",
       level: scoreLevel({subject:"Math",quiz:session.quizName || "Times Tables"}),
       score: session.answers.filter(answer => answer.dataset.correct === "true").length,
-      total: session.answers.length,
+      total: session.answers.filter(answer => answer.dataset.correct !== "ungraded").length,
       questionIds: session.questions.map(question => question.id),
       startedAt: session.startedAt,
       completedAt: new Date().toISOString()
@@ -1096,7 +1098,7 @@ function pm3CommitAnswer(correct) {
   const session = activeQuiz;
   const answer = session.answers[session.currentIndex];
   answer.dataset.checked = "true";
-  answer.dataset.correct = String(correct);
+  answer.dataset.correct = correct === null ? "ungraded" : String(correct);
   const tipSheet = quizContent.querySelector(".quiz-tip-sheet");
   if (tipSheet) {
     tipSheet.setAttribute("aria-hidden", "false");
@@ -1106,6 +1108,7 @@ function pm3CommitAnswer(correct) {
   quizContent.querySelectorAll("button, input").forEach(control => {
     control.disabled = true;
   });
+  quizContent.querySelectorAll("textarea").forEach(field => { field.readOnly = true; });
   updateQuizProgress();
 }
 
@@ -1240,6 +1243,34 @@ function pm3FillBlanksAnswer(question) {
     sentence.append(field);
   });
   return sentence;
+}
+
+// Written answers are ungraded self-review. No keywords, exact-match test or automatic grade.
+function pm3WrittenAnswer() {
+  const row = document.createElement("div");
+  row.className = "quiz-written-answer";
+  const input = document.createElement("textarea");
+  input.className = "math-quiz-answer";
+  input.rows = 2;
+  input.spellcheck = false;
+  input.setAttribute("aria-label", "Write your answer in your own words");
+  input.addEventListener("input", () => {
+    input.style.height = "auto";
+    input.style.height = input.scrollHeight + "px";
+    updateQuizProgress();
+  });
+  const mark = document.createElement("span");
+  mark.className = "quiz-written-review";
+  mark.setAttribute("role", "status");
+  row.append(input, mark);
+  row.checkAnswer = () => {
+    if (!pm3CanAnswer() || !input.value.trim()) return;
+    input.readOnly = true;
+    mark.textContent = "Review";
+    pm3CommitAnswer(null);
+    input.blur();
+  };
+  return row;
 }
 
 function pm3SortAnswer(question) {
@@ -1667,12 +1698,18 @@ function createQuizQuestionForm(question, prompt, answers) {
     if (revisionShape === "triangle") addEnglishWordHints(explanation, question.type === "image-choice" ? "Look at the number of sides, not the size or direction of the shape." : "It is still a triangle even if we turn it around or change its size.");
   }
   tip.append(explanation);
+  if (question.type === "written-answer" && question.exampleAnswer) {
+    const example = document.createElement("div");
+    addEnglishWordHints(example, "Example answer: " + question.exampleAnswer);
+    tip.append(example);
+  }
   const guides = {
     "multiple-choice": "Select all the correct answers, then press Check.",
     "sort": "Click or drag each option into the correct position.",
     "matching": "Click or drag each item to its matching answer, then press Check.",
     "typing": "Type your answer and press Enter to check.",
-    "fill-blanks": "Fill in the blanks, then press Enter to check."
+    "fill-blanks": "Fill in the blanks, then press Enter to check.",
+    "written-answer": "Write your answer in your own words, then press Check."
   };
   if (guides[question.type]) {
     const questionPanel = document.createElement("div");
@@ -1722,6 +1759,8 @@ function renderPM3Question() {
     card.append(createQuizQuestionForm(question, prompt, pm3MatchingAnswer(question)));
   } else if (question.type === "fill-blanks") {
     card.append(createQuizQuestionForm(question, prompt, pm3FillBlanksAnswer(question)));
+  } else if (question.type === "written-answer") {
+    card.append(createQuizQuestionForm(question, prompt, pm3WrittenAnswer()));
   } else {
     throw new Error("Unknown question style.");
   }
@@ -1794,6 +1833,7 @@ quizNextButton.addEventListener("click", () => {
     const question = session.questions[session.currentIndex];
     if (question.type === "multiple-choice") checkMultipleChoice(question);
     else if (question.type === "matching") quizContent.querySelector(".quiz-matching")?.checkAnswer();
+    else if (question.type === "written-answer") quizContent.querySelector(".quiz-written-answer")?.checkAnswer();
     return;
   }
   if (session.currentIndex >= session.questions.length - 1) return;
