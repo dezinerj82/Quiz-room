@@ -581,19 +581,6 @@ async function finishMathQuiz() {
 
 
 /* Home scores use only saved records from the signed-in Google Drive. */
-function makeHomeElement(tag, cls, text) {
-  const node = document.createElement(tag);
-  if (cls) node.className = cls;
-  if (text !== undefined) node.textContent = text;
-  return node;
-}
-
-function makeHomeSvg(tag, props) {
-  const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
-  Object.entries(props).forEach(([name, value]) => node.setAttribute(name, String(value)));
-  return node;
-}
-
 function showHomeSubject() {
   if (!quizContent.classList.contains("home-dashboard")) return;
   const availableSubjects = Array.isArray(homeScores)
@@ -613,127 +600,7 @@ function showHomeSubject() {
     }, subject === homeSubject)
   ));
 
-  const historyCard = makeHomeElement("section", "home-dashboard-card");
-  historyCard.setAttribute("aria-label", "Quiz history");
-  const historyHeader = makeHomeElement("div", "home-dashboard-history-header");
-  const historyControls = makeHomeElement("div", "menu-buttons home-dashboard-history-controls");
-  const historyUp = makeHomeElement("button", "", "▲");
-  const historyDown = makeHomeElement("button", "", "▼");
-  historyUp.type = "button";
-  historyDown.type = "button";
-  historyUp.setAttribute("aria-label", "Scroll quiz history up");
-  historyDown.setAttribute("aria-label", "Scroll quiz history down");
-  historyControls.append(historyUp, historyDown);
-  historyHeader.append(makeHomeElement("div", "math-basics-question-text", "Quiz history"), historyControls);
-  historyCard.append(historyHeader);
-  const history = makeHomeElement("div", "home-dashboard-history");
-  historyCard.append(history);
-
-  const updateHistoryControls = () => {
-    const bottom = Math.max(0, history.scrollHeight - history.clientHeight);
-    historyUp.disabled = history.scrollTop <= 1;
-    historyDown.disabled = history.scrollTop >= bottom - 1;
-  };
-  const scrollHistory = direction => {
-    const first = history.querySelector(".home-dashboard-history-row");
-    if (!first) return;
-    const gap = parseFloat(getComputedStyle(history).rowGap) || 0;
-    history.scrollBy({ top: direction * (first.offsetHeight + gap), behavior: "smooth" });
-  };
-  historyUp.addEventListener("click", () => scrollHistory(-1));
-  historyDown.addEventListener("click", () => scrollHistory(1));
-  history.addEventListener("scroll", updateHistoryControls);
-
-  const chartCard = makeHomeElement("section", "home-dashboard-card");
-  chartCard.setAttribute("aria-label", "Quiz score average");
-  const chartTitle = makeHomeElement("div", "math-basics-question-text", "Quiz score average");
-  chartCard.append(chartTitle);
-  const chart = makeHomeElement("div", "home-dashboard-chart");
-  const svg = makeHomeSvg("svg", {viewBox:"0 0 200 200", class:"home-dashboard-donut", role:"img", "aria-label":"Overall subject average"});
-  const circumference = 2 * Math.PI * 73;
-  svg.append(makeHomeSvg("circle", {cx:100,cy:100,r:73,fill:"none",stroke:"#ffffff","stroke-width":20}));
-  const ring = makeHomeSvg("circle", {cx:100,cy:100,r:73,fill:"none",stroke:"#a4dfc4","stroke-width":20,"stroke-linecap":"round",transform:"rotate(-90 100 100)","stroke-dasharray":"0 "+circumference});
-  svg.append(ring);
-  const number = makeHomeSvg("text", {x:100,y:104,"text-anchor":"middle","font-size":38,"font-weight":700,fill:"#171717"});
-  number.textContent = "—";
-  const label = makeHomeSvg("text", {x:100,y:127,"text-anchor":"middle","font-size":13,fill:"#777"});
-  label.textContent = homeSubject + " average";
-  svg.append(number,label);
-  const note = makeHomeElement("div","home-dashboard-note");
-  chart.append(svg,note);
-  chartCard.append(chart);
-  const shortcuts = makeHomeElement("div","menu-buttons home-dashboard-shortcuts");
-  chartCard.append(shortcuts);
-  quizContent.replaceChildren(historyCard,chartCard);
-
-  if (noRecords) {
-    const emptyMessage = "Your results will pop up here after your first quiz.";
-    historyControls.remove();
-    history.append(makeHomeElement("span","home-dashboard-detail",emptyMessage));
-    chartCard.replaceChildren(chartTitle,makeHomeElement("span","home-dashboard-detail",emptyMessage));
-    updateHistoryControls();
-    return;
-  }
-  if (homeScores === null) {
-    updateHistoryControls();
-    return;
-  }
-  if (homeScores === false) {
-    history.append(makeHomeElement("span","","Could not load scores."));
-    updateHistoryControls();
-    return;
-  }
-  const entries = homeScores.filter(item => item.subject === homeSubject)
-    .sort((a,b) => new Date(b.date) - new Date(a.date));
-  if (!entries.length) {
-    history.append(makeHomeElement("span","","No quiz scores yet."));
-    note.append(makeHomeElement("span","home-dashboard-detail","No scores yet to suggest a focus area."));
-    updateHistoryControls();
-    return;
-  }
-  let earned=0,possible=0;
-  const byQuiz=new Map();
-  for (const entry of entries) {
-    earned+=entry.score;
-    possible+=entry.total;
-    const row=makeHomeElement("div","home-dashboard-history-row");
-    row.append(makeHomeElement("span","home-dashboard-history-name",entry.quiz));
-    const date=new Date(entry.date);
-    row.append(makeHomeElement("span","home-dashboard-detail",Number.isNaN(date.getTime())?"":date.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})));
-    row.append(makeHomeElement("span","home-dashboard-score",entry.score+" / "+entry.total));
-    history.append(row);
-    const aggregate=byQuiz.get(entry.quiz)||{score:0,total:0};
-    aggregate.score+=entry.score;
-    aggregate.total+=entry.total;
-    byQuiz.set(entry.quiz,aggregate);
-  }
-  updateHistoryControls();
-  const average=Math.round(100*earned/possible);
-  number.textContent=average+"%";
-  ring.setAttribute("stroke-dasharray",(circumference*average/100)+" "+circumference);
-  const needsPractice=[...byQuiz.entries()]
-    .filter(([,totals]) => totals.total > 0 && totals.score < totals.total)
-    .sort((a,b) => (a[1].score/a[1].total)-(b[1].score/b[1].total));
-  if (needsPractice.length) {
-    note.append(makeHomeElement("span","home-dashboard-focus","Focus on: "+needsPractice[0][0]));
-    note.append(makeHomeElement("span","home-dashboard-detail","Practice this quiz again to improve."));
-    for (const [name] of needsPractice) {
-      const quiz=quizCatalog.find(item => item.subject === homeSubject && item.name === name);
-      if (!quiz) continue;
-      const button=makeHomeElement("button","","▶ "+quiz.name);
-      button.type="button";
-      button.setAttribute("aria-label","Start "+quiz.name+" quiz");
-      button.addEventListener("click", () => {
-        openQuizMenu();
-        selectQuizLevel(quiz.level);
-        chooseMode(quiz.activity);
-        selectQuizSubject(quiz.subject);
-        selectedQuizType=quiz.type;
-        quiz.open();
-      });
-      shortcuts.append(button);
-    }
-  }
+  quizContent.replaceChildren();
 }
 
 async function getHomeScores(token) {
