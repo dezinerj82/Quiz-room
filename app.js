@@ -394,9 +394,16 @@ function updateQuizProgress() {
   if (activeQuiz.kind === "pm3-basics") {
     const current = activeQuiz.currentIndex;
     const answered = activeQuiz.answers[current].dataset.checked === "true";
+    const checking = !answered && activeQuiz.questions[current].type === "multiple-choice";
+    const nextLabel = checking ? "Check" : "Next";
+    if (quizNextButton.textContent !== nextLabel) {
+      const label = quizNextButton.querySelector(".shared-label-text");
+      if (label) label.textContent = nextLabel;
+      else quizNextButton.textContent = nextLabel;
+    }
     quizNextButton.hidden = activeQuiz.completed || activeQuiz.expired ||
-      current === total - 1 || !answered;
-    quizNextButton.disabled = false;
+      (!checking && (current === total - 1 || !answered));
+    quizNextButton.disabled = checking && !quizContent.querySelector(".quiz-choice-answers button[aria-pressed='true']");
     quizFinishButton.hidden = activeQuiz.expired ||
       !(current === total - 1 && checked === total);
   } else {
@@ -1098,12 +1105,14 @@ function pm3CommitAnswer(correct) {
 
 function pm3ChoiceOptions(question, imageOptions) {
   const choices = document.createElement("div");
+  const multiple = question.type === "multiple-choice";
   choices.className = imageOptions ? "math-basics-image-options" :
     "quiz-choice-answers";
   for (const value of shufflePM3(question.options)) {
     const button = document.createElement("button");
     button.type = "button";
     button.dataset.value = value;
+    if (multiple) button.setAttribute("aria-pressed", "false");
     const mark = pm3AnswerMark();
     if (imageOptions) {
       button.append(pm3Shape(value));
@@ -1124,6 +1133,11 @@ function pm3ChoiceOptions(question, imageOptions) {
     }
     button.addEventListener("click", () => {
       if (!pm3CanAnswer()) return;
+      if (multiple) {
+        button.setAttribute("aria-pressed", String(button.getAttribute("aria-pressed") !== "true"));
+        updateQuizProgress();
+        return;
+      }
       const correct = value === question.answer;
       button.classList.add(correct ? "is-right" : "is-wrong");
       pm3SetMark(mark, correct);
@@ -1464,7 +1478,7 @@ function renderPM3Question() {
     card.append(createQuizQuestionForm(question, row, pm3ChoiceOptions(question, false)));
   } else if (question.type === "image-choice") {
     card.append(createQuizQuestionForm(question, prompt, pm3ChoiceOptions(question, true)));
-  } else if (question.type === "choice") {
+  } else if (question.type === "choice" || question.type === "multiple-choice") {
     card.append(createQuizQuestionForm(question, prompt, pm3ChoiceOptions(question, false)));
   } else if (question.type === "typing") {
     card.append(createQuizQuestionForm(question, prompt, pm3TypingAnswer(question)));
@@ -1512,12 +1526,38 @@ async function loadPM3MathBasics() {
   }
 }
 
+// Multiple choice uses the existing Next/Finish slot: Check first, then advance.
+function checkMultipleChoice(question) {
+  if (!pm3CanAnswer()) return;
+  const options = [...quizContent.querySelectorAll(".quiz-choice-answers button")];
+  if (!options.some(button => button.getAttribute("aria-pressed") === "true")) return;
+  const expected = new Set(question.answer.map(String));
+  let correct = true;
+  for (const button of options) {
+    const chosen = button.getAttribute("aria-pressed") === "true";
+    const required = expected.has(button.dataset.value);
+    if (chosen !== required) correct = false;
+    if (!chosen && !required) continue;
+    const matched = chosen === required;
+    button.classList.add(matched ? "is-right" : "is-wrong");
+    const mark = button.parentElement.querySelector(".math-basics-mark");
+    pm3SetMark(mark, matched);
+    mark.innerHTML = matched ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
+    mark.setAttribute("aria-label", matched ? "Correct selection" : chosen ? "Incorrect selection" : "Missed correct answer");
+  }
+  pm3CommitAnswer(correct);
+}
+
 quizNextButton.addEventListener("click", () => {
   const session = activeQuiz;
   if (!session || session.kind !== "pm3-basics" ||
-      session.completed || session.expired ||
-      session.answers[session.currentIndex].dataset.checked !== "true" ||
-      session.currentIndex >= session.questions.length - 1) return;
+      session.completed || session.expired || quizSaving) return;
+  if (session.answers[session.currentIndex].dataset.checked !== "true") {
+    const question = session.questions[session.currentIndex];
+    if (question.type === "multiple-choice") checkMultipleChoice(question);
+    return;
+  }
+  if (session.currentIndex >= session.questions.length - 1) return;
   session.currentIndex += 1;
   renderPM3Question();
 });
