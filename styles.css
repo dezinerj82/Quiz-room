@@ -144,12 +144,35 @@ h1 {
   overflow: hidden;
 }
 
+/* Shared PP header; retain the existing frame until the other levels migrate. */
 #main-page #menu-stage {
-  top: 50px;
-  height: 96px;
-  border-radius: 0;
-  background: transparent;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  --design-marker-bleed: .65em;
+  --design-control-pad-x: .18em;
+  --design-highlight-vertical: 0px;
+  --design-marker-height: calc(1em + 2 * var(--design-highlight-vertical));
+  --design-tertiary-2-font: 13px;
+  --design-inactive-button-text: #828282;
+  --design-past: #d6d6d6;
+  --design-hover: var(--button-outline);
+  font-family: var(--design-font);
 }
+.wallet-row { display:flex; align-items:center; justify-content:space-between; gap:var(--gap); }
+.wallet-header { background:transparent; color:var(--teal); border:0; padding:0; }
+.wallet-header h1 { margin:0; font-size:var(--title); font-weight:var(--design-heading-weight,600); line-height:var(--design-title-leading,1.2); letter-spacing:normal; }
+.wallet-actions { display:flex; align-items:center; justify-content:flex-end; gap:var(--gap); flex-wrap:wrap; }
+.wallet-header button { font:inherit; color:var(--teal); border:0; font-size:var(--design-tertiary-2-font); font-weight:var(--design-heading-weight,600); line-height:1; gap:var(--gap); padding:var(--design-button-pad-y) var(--design-control-pad-x); border-radius:9999px; display:inline-flex; align-items:center; justify-content:center; background:transparent; }
+.wallet-header .shared-focus-text { display:inline-block; position:relative; isolation:isolate; padding:0; min-width:0; max-width:100%; white-space:inherit; text-overflow:ellipsis; overflow:visible; }
+.wallet-header .shared-label-text { display:block; max-width:100%; overflow:clip visible; white-space:inherit; text-overflow:inherit; }
+.wallet-header button[data-rest-text-pill] > .shared-focus-text::before { content:""; position:absolute; inset-inline:calc(-1 * var(--design-marker-bleed)); top:50%; height:var(--design-marker-height); transform:translateY(-50%); z-index:-1; background:var(--word-focus-colour,var(--marker,var(--orange))); border-radius:9999px; }
+.wallet-header button:not(:disabled):is(:hover,:active,:focus-visible,[aria-pressed="true"]) > .shared-focus-text { --word-focus-colour:var(--design-hover); }
+.wallet-header button:focus-visible { outline:1px solid transparent; outline-offset:1px; }
+#main-page #adminSettings[aria-pressed="false"] { color:var(--design-inactive-button-text); }
+#main-page #adminSettings[aria-pressed="false"] > .shared-focus-text { --marker:var(--design-past); }
+.wallet-header button:disabled { cursor:default; }
 
 #navigation-stage {
   top: 152px;
@@ -164,7 +187,6 @@ h1 {
   flex-direction: column;
 }
 
-#main-page #menu-stage,
 #main-page #navigation-stage {
   display: flex;
   align-items: center;
@@ -198,19 +220,13 @@ h1 {
   opacity: .72;
 }
 
-/* Stage 1 branding and Stage 2 / toolbar navigation; quiz content stays untouched. */
-#menu-stage .brand,
-#menu-stage .brand-mark {
-  font-size: 32px;
-  font-weight: 700;
-}
+/* Stage 2 / toolbar navigation; quiz content stays untouched. */
 
 #quiz-step-label:not(:empty) {
   --pill-background: #d8f3e7;
   color: #145740;
 }
 
-#main-page #menu-stage .menu-buttons button,
 #main-page #navigation-stage .menu-buttons button,
 #main-page #quiz-toolbar .menu-buttons:not([aria-label="Quiz types"]) button {
   background: #171717;
@@ -218,7 +234,6 @@ h1 {
   transition: box-shadow .25s ease, transform .2s ease;
 }
 
-#main-page #menu-stage .menu-buttons button:disabled,
 #main-page #navigation-stage .menu-buttons button:disabled,
 #main-page #quiz-toolbar .menu-buttons:not([aria-label="Quiz types"]) button:disabled {
   background: #e2e2e2;
@@ -228,14 +243,12 @@ h1 {
 }
 
 /* Soft glow for actions only. Question and answer buttons are untouched. */
-#main-page #menu-stage .menu-buttons button:hover:not(:disabled),
 #main-page #navigation-stage .menu-buttons button:hover:not(:disabled),
 #main-page #quiz-toolbar .menu-buttons button:hover:not(:disabled),
 #main-page #quiz-content[aria-label="Quizzes"] button:hover:not(:disabled) {
   box-shadow: 0 0 0 5px rgba(130, 217, 183, .32), 0 0 20px rgba(130, 217, 183, .5);
 }
 
-#main-page #menu-stage .menu-buttons button:active:not(:disabled),
 #main-page #navigation-stage .menu-buttons button:active:not(:disabled),
 #main-page #quiz-toolbar .menu-buttons button:active:not(:disabled),
 #main-page #quiz-content[aria-label="Quizzes"] button:active:not(:disabled) {
