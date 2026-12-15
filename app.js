@@ -260,7 +260,7 @@ function stopQuizTimer() {
 }
 
 function setStageNavigationDisabled(disabled) {
-  document.querySelectorAll("#menu-stage button, #navigation-stage button")
+  document.querySelectorAll("#menu-stage button:not(#adminSettings), #navigation-stage button")
     .forEach(button => { button.disabled = disabled; });
 }
 
