@@ -399,24 +399,25 @@ function updateQuizProgress() {
     const answered = activeQuiz.answers[current].dataset.checked === "true";
     const questionType = activeQuiz.questions[current].type;
     const checking = !answered && ["multiple-choice", "matching", "written-answer"].includes(questionType);
-    const nextLabel = checking ? "Check" : "Next";
+    const nextLabel = checking && questionType !== "multiple-choice" ? "Check" : "Next";
     if (quizNextButton.textContent !== nextLabel) {
       const label = quizNextButton.querySelector(".shared-label-text");
       if (label) label.textContent = nextLabel;
       else quizNextButton.textContent = nextLabel;
     }
-    quizNextButton.hidden = activeQuiz.completed || activeQuiz.expired ||
-      (!checking && (current === total - 1 || !answered));
-    quizNextButton.disabled = checking && (questionType === "matching"
-      ? quizContent.querySelector(".quiz-matching")?.dataset.ready !== "true"
+    const ready = checking && (questionType === "matching"
+      ? quizContent.querySelector(".quiz-matching")?.dataset.ready === "true"
       : questionType === "written-answer"
-        ? !quizContent.querySelector(".quiz-written-answer textarea")?.value.trim()
-        : !quizContent.querySelector(".quiz-choice-answers button[aria-pressed='true']"));
-    quizFinishButton.hidden = activeQuiz.expired ||
-      !(current === total - 1 && checked === total);
+        ? !!quizContent.querySelector(".quiz-written-answer textarea")?.value.trim()
+        : !!quizContent.querySelector(".quiz-choice-answers button[aria-pressed='true']"));
+    const finished = checked === total;
+    quizNextButton.hidden = activeQuiz.completed || activeQuiz.expired || finished ||
+      !(answered || ready);
+    quizNextButton.disabled = !answered && !ready;
+    quizFinishButton.hidden = activeQuiz.completed || activeQuiz.expired || !finished;
   } else {
     quizNextButton.hidden = true;
-    quizFinishButton.hidden = checked !== total || activeQuiz.expired;
+    quizFinishButton.hidden = checked !== total || activeQuiz.expired || activeQuiz.completed;
   }
 }
 
@@ -740,6 +741,7 @@ async function finishMathQuiz() {
     }
     renderSubjectSummary();
     session.completed = true;
+    quizFinishButton.hidden = true;
     quizFinishButton.disabled = true;
     quizExitButton.disabled = false;
   } catch (error) {
@@ -1853,7 +1855,7 @@ function createQuizQuestionForm(question, prompt, answers) {
     tip.append(example);
   }
   const guides = {
-    "multiple-choice": "Select all the correct answers, then press Check.",
+    "multiple-choice": "Select all the correct answers, then press Next.",
     "sort": "Click or drag each option into the correct position.",
     "matching": "Click or drag each item to its matching answer, then press Check.",
     "typing": "Type your answer and press Enter to check.",
