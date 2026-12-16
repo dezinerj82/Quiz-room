@@ -297,6 +297,7 @@ h1 {
   font-family:var(--design-font);
   color:var(--teal);
   font-size:var(--normal);
+  font-weight:var(--design-regular-weight);
   line-height:var(--design-body-leading);
 }
 
@@ -383,7 +384,7 @@ h1 {
   align-items:center;
   gap:var(--compact-gap);
   text-align:center;
-  font-size:var(--design-tertiary-font);
+  font-size:var(--normal);
   font-weight:var(--design-regular-weight);
   white-space:nowrap;
 }
@@ -508,7 +509,8 @@ h1 {
   min-width:0;
   font-family:var(--design-font);
   color:var(--teal);
-  font-size:var(--design-tertiary-font);
+  font-size:var(--normal);
+  font-weight:var(--design-regular-weight);
   line-height:var(--design-body-leading);
 }
 :is(.quiz-question-form,.math-quiz) .math-basics-question-text {
@@ -679,7 +681,7 @@ h1 {
   flex-wrap:wrap;
   align-items:center;
   gap:var(--compact-gap);
-  font-size:var(--small-heading);
+  font-size:var(--normal);
   min-height:calc(var(--design-icon-size) + 2 * var(--compact-gap));
 }
 .quiz-written-answer {
