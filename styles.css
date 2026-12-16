@@ -355,11 +355,11 @@ h1 {
   width:1em;
   height:1em;
   border-radius:9999px;
-  background:var(--design-past);
+  background:var(--design-pending);
 }
 
 .math-quiz-score-dots > .is-correct {
-  background:var(--design-green);
+  background:var(--design-complete);
 }
 
 .math-quiz-score-value {
