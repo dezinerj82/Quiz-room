@@ -949,8 +949,8 @@ body:has(#privacy-page) {
 .admin-list td:last-child:not([colspan]) { text-align:center; white-space:nowrap; }
 .admin-list td[colspan="2"] { text-align:left; }
 .admin-list .entry-row { font-size:var(--design-tertiary-2-font); }
-#main-page .admin-subject { font-weight:var(--design-planner-bold-weight,700); font-size:var(--design-tertiary-font); }
-#main-page .admin-task-tabs button[data-admin-task],#main-page .admin-subject,#main-page .admin-list .entry-row { display:block; background:transparent; padding:0; max-width:100%; min-width:0; text-align:left; border-radius:0; box-shadow:none; }
+#main-page .admin-list button[data-admin-sub] { font-weight:var(--design-planner-bold-weight,700); font-size:var(--design-tertiary-font); }
+#main-page .admin-task-tabs button[data-admin-task],#main-page .admin-list button[data-admin-sub],#main-page .admin-list .entry-row { display:block; background:transparent; padding:0; max-width:100%; min-width:0; text-align:left; border-radius:0; box-shadow:none; }
 .admin-task-tabs button[data-admin-task] > span,.admin-list button > span { display:inline-block; position:relative; isolation:isolate; min-width:0; max-width:100%; overflow:visible; text-overflow:ellipsis; white-space:nowrap; vertical-align:middle; text-decoration:none; padding:0; }
 .admin-task-tabs button[data-admin-task] > span { --marker:var(--design-secondary); }
 .admin-list .admin-subject > span { text-decoration:underline; text-decoration-color:var(--design-tertiary); text-decoration-thickness:var(--design-underline-thickness); text-underline-offset:var(--design-underline-offset); }
