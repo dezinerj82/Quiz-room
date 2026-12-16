@@ -2,24 +2,24 @@
   /* Approved layout defaults. Desktop site frame maximum is 1392 × 900. */
   /* Shared login appearance: approved fresh-project values. */
   --teal: #194b59;
-  --orange: #d0f5df;
+  --orange: #dfe6e5;
   --button-outline: #feffb3;
   --paper: #f4f6f5;
   --unit: .75px;
   --title: 28px;
-  --small-heading: 16px;
+  --small-heading: 18px;
   --normal: 13px;
   --system-text: 13px;
   --page: 0px;
   --card: 20px;
   --gap: 16px;
-  --design-wide-gap:20px;
+  --design-wide-gap:24px;
   --design-font: 'Google Sans',Arial,sans-serif;
   --design-heading-weight: 600;
   --design-regular-weight: 400;
   --design-title-leading: 1;
   --design-body-leading: 1;
-  --design-error: #ff5c5c;
+  --design-error: #f5003d;
   --design-marker-bleed: 0.38em;
   --design-button-pad-y: 2px;
   --design-google-mark-size: 24px;
@@ -31,13 +31,13 @@
   --design-login-button-height: 56px;
   --design-login-message-height: 16px;
   --subtitle:18px;
-  --compact-gap:10px;
+  --compact-gap:14px;
   --radius:calc(32 * var(--unit));
-  --white:#fff;
-  --design-tertiary-font:13px;
+  --white:#ffffff;
+  --design-tertiary-font:16px;
   --design-green-marker:#c4d8e4;
   --design-blue:#8aaab7;
-  --design-animation:#76d6b8;
+  --design-animation:#feffb3;
   --design-inactive-button-text: #828282;
   font-family:var(--design-font);
   font-size:var(--normal);
@@ -141,7 +141,7 @@ h1 {
   --design-group-5:#c7e13e;
   --design-score-marker-width:12px;
   --design-score-marker-height:28px;
-  --small-heading:16px;
+  --small-heading:18px;
   --design-animation:#feffb3;
   --design-error:#f5003d;
   --design-group-6:#f6f37e;
@@ -149,9 +149,9 @@ h1 {
   --design-control-pad-x: .18em;
   --design-highlight-vertical: 0px;
   --design-marker-height: calc(1em + 2 * var(--design-highlight-vertical));
-  --design-tertiary-2-font: 14px;
+  --design-tertiary-2-font: 16px;
   --design-past: #dfe6e5;
-  --design-hover: var(--button-outline);
+  --design-hover: #feffb3;
   --design-card-border:1px;
   --design-blue-marker:#bad9e5;
   --design-group-6-border:#f6f37e;
@@ -171,7 +171,7 @@ h1 {
   --design-underline-thickness:2px;
   --design-underline-offset:.3em;
   --small-text:13px;
-  --row-padding:8px;
+  --row-padding:14px;
   --small-radius:5px;
   --field-padding:16px;
   --design-secondary:#ebdbff;
@@ -188,8 +188,8 @@ h1 {
   --design-cancelled-text:#828282;
   --design-icon:#8aaab7;
   --design-timed:#7caac3;
-  --design-task-font:16px;
-  --design-todo-font:14px;
+  --design-task-font:18px;
+  --design-todo-font:16px;
   --design-icon-gap:0px;
   --design-icon-padding:10px;
   --design-note-leading:2;
@@ -197,7 +197,7 @@ h1 {
   --design-comment-height:40px;
   --design-preview-min-width:400px;
   --design-preview-max-height:500px;
-  --design-planner-bold-weight:var(--design-heading-weight);
+  --design-planner-bold-weight:600;
   --design-status-font:13px;
 }
 #main-page #menu-stage {
