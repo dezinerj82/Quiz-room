@@ -796,9 +796,13 @@ h1 {
 .math-basics-image-options button:not(:disabled):is(:hover,:focus-visible) svg > :first-child {
   fill:var(--design-hover);
 }
+.math-basics-image-options button.is-right svg > :first-child {
+  fill:var(--design-complete);
+  stroke:var(--design-complete-text);
+}
 .math-basics-image-options button.is-wrong svg > :first-child {
   fill:var(--design-pending);
-  stroke:var(--design-pink);
+  stroke:var(--design-pending-text);
 }
 
 .math-basics-sort {
