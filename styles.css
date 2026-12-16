@@ -467,7 +467,7 @@ h1 {
   grid-template-columns:max-content minmax(0,1fr) max-content;
   align-items:center;
   gap:var(--gap);
-  margin-bottom:var(--gap);
+  margin-bottom:var(--design-wide-gap);
   font-family:var(--design-font);
   color:var(--teal);
   font-size:var(--normal);
@@ -558,7 +558,7 @@ h1 {
   font-weight:var(--design-heading-weight);
   line-height:var(--design-title-leading);
 }
-:is(.math-quiz,.quiz-question-form) > :first-child { margin-bottom:calc(var(--design-wide-gap) - var(--gap)); }
+
 .quiz-question-panel {
   display:flex;
   flex-direction:column;
