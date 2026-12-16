@@ -132,6 +132,8 @@ h1 {
 
 /* Shared PP header and design controls. */
 #main-page {
+  --design-score-marker-width:12px;
+  --design-score-marker-height:28px;
   --small-heading:18px;
   --design-animation:#feffb3;
   --design-error:#f5003d;
@@ -339,7 +341,7 @@ h1 {
   pointer-events: none;
 }
 
-/* Centered final score: shared font, gap and colours. */
+/* Centered final score: shared font, gap, colours and independent score markers. */
 .math-quiz-score {
   display: flex;
   min-height: 100%;
@@ -347,19 +349,31 @@ h1 {
   justify-content: center;
   flex-direction: column;
   gap: var(--gap);
-  font-size: var(--design-tertiary-font);
+  font-family:var(--design-font);
+  font-size:var(--normal);
+  font-weight:var(--design-regular-weight);
+  line-height:var(--design-body-leading);
+  color:var(--teal);
+}
+
+.math-quiz-score-heading {
+  font-size:var(--subtitle);
+  font-weight:var(--design-heading-weight);
+  line-height:var(--design-title-leading);
 }
 
 .math-quiz-score-dots {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: var(--gap);
+  flex-wrap:wrap;
+  gap: var(--compact-gap);
 }
 
 .math-quiz-score-dots > span {
-  width:1em;
-  height:1em;
+  width:var(--design-score-marker-width);
+  height:var(--design-score-marker-height);
+  flex:none;
   border-radius:9999px;
   background:var(--design-pending);
 }
@@ -369,9 +383,9 @@ h1 {
 }
 
 .math-quiz-score-value {
-  font-size:var(--subtitle);
-  --marker:var(--design-green-marker);
-  color:var(--teal);
+  font-size:var(--title);
+  font-weight:var(--design-heading-weight);
+  line-height:var(--design-title-leading);
 }
 
 .math-quiz-grid {
