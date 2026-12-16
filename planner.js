@@ -753,10 +753,26 @@ function applyAdminDesign(values=effectiveAdminDesign(),merges=effectiveDesignMe
 function refreshDetail(win){if(win.open){const opacity=win.querySelector('[data-mirror-opacity]')?.value||'100';win.innerHTML='<div class="wallet-form">'+renderAdminMirror(win.detailSpec.args[0])+'</div>';const range=win.querySelector('[data-mirror-opacity]');if(range)range.value=opacity;setScorePin(win,win.dataset.pinned==='true');prepareSharedText(win);}}
 function openAdminMirror(group){if(!group)return;for(const win of adminMirrorWindows())win.close();const win=document.createElement('dialog');win.className='wallet-dialog admin-design-mirror';win.dataset.quizPlanner='';win.detailSpec={kind:'adminDesign',args:[group]};win.innerHTML='<div class="wallet-form">'+renderAdminMirror(group)+'</div>';mainPage.append(win);detailWindows.set(group,win);win.addEventListener('close',()=>{detailWindows.delete(group);win.remove();});win.show();raiseWindow(win);setScorePin(win,false);installPopupDrag(win,(left,top)=>positionScoreWindow(win,left,top));prepareSharedText(win);}
 function redrawDesignMerge(){clearAdminDesignPoint();applyAdminDesign();if(viewName==='Admin')renderAdmin();for(const w of adminMirrorWindows())refreshDetail(w);}
-async function mergeAdminDesign(from,to){if(saving||!canEditDesign())return;const plan=proposedDesignMerge(from,to);if(!plan){showError(Error('These settings cannot be merged at the selected value.'));return;}if(!await themeConfirm('Merge '+plan.members.map(k=>adminDesignLabel(k)).join(', ')+' into '+adminDesignLabel(plan.b)+'?'))return;beginDesignDraft();adminDesignMergeUndo.push({...adminDesignMergeDraft});adminDesignMergeDraft=plan.next;redrawDesignMerge();}
-document.addEventListener('dragstart',e=>{const el=e.target.closest('[data-design-merge-key]');if(!el||saving||!e.dataTransfer)return;adminDesignDragging=el.dataset.designMergeKey;e.dataTransfer.setData('text/plain',adminDesignDragging);e.dataTransfer.effectAllowed='move';});
-document.addEventListener('dragover',e=>{if(!adminDesignDragging)return;clearDesignDrop();const row=e.target.closest('[data-design-merge-row]');if(!row||!proposedDesignMerge(adminDesignDragging,row.dataset.designMergeRow))return;e.preventDefault();row.setAttribute('data-design-drop','');});
-document.addEventListener('drop',e=>{if(!adminDesignDragging)return;const from=adminDesignDragging,row=e.target.closest('[data-design-merge-row]');adminDesignDragging=null;clearDesignDrop();if(row){e.preventDefault();mergeAdminDesign(from,row.dataset.designMergeRow);}});
+async function mergeAdminDesign(from,to){
+ if(saving||!canEditDesign())return false;
+ const plan=proposedDesignMerge(from,to);if(!plan){showError(Error('These settings cannot be merged at the selected value. Use matching types, units and allowed values in the same form.'));return false;}
+ const {a,b,members,next,v}=plan;
+ if(!await themeConfirm('Merge '+members.map(k=>adminDesignLabel(k)).join(', ')+' into '+adminDesignLabel(b)+' ('+adminDesignDisplay(b)+')? All linked elements will follow '+adminDesignLabel(b)+'. Save to keep the merge.'))return false;
+ beginDesignDraft();adminDesignMergeUndo.push({...adminDesignMergeDraft});adminDesignMergeDraft=next;
+ redrawDesignMerge();return true;
+}
+document.addEventListener('dragstart',e=>{
+ const el=e.target.closest('[data-design-merge-key]');if(!el||saving||!canEditDesign()||!e.dataTransfer)return;
+ adminDesignDragging=el.dataset.designMergeKey;e.dataTransfer.setData('text/plain',adminDesignDragging);e.dataTransfer.effectAllowed='move';clearAdminDesignPoint();
+});
+document.addEventListener('dragover',e=>{
+ if(!adminDesignDragging)return;clearDesignDrop();const row=e.target.closest('[data-design-merge-row]');if(!row||!proposedDesignMerge(adminDesignDragging,row.dataset.designMergeRow))return;
+ e.preventDefault();e.dataTransfer.dropEffect='move';row.setAttribute('data-design-drop','');
+});
+document.addEventListener('drop',e=>{
+ if(!adminDesignDragging)return;const from=adminDesignDragging,row=e.target.closest('[data-design-merge-row]');adminDesignDragging=null;clearDesignDrop();if(!row||!proposedDesignMerge(from,row.dataset.designMergeRow))return;
+ e.preventDefault();mergeAdminDesign(from,row.dataset.designMergeRow);
+});
 document.addEventListener('dragend',()=>{adminDesignDragging=null;clearDesignDrop();});
 async function saveAdminDesign(button,restore=false){
  if(saving||!canEditDesign())return;
