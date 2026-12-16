@@ -299,19 +299,19 @@ const quizDesignReferences={"Button & highlight":[["Text padding","0px","Text hi
 function quizDesignTitle(key){const members=designMembers(key);const items=members.map(k=>quizDesignUsage[k]).filter(Boolean);if(!items.length)return 'Used by: Not linked yet';return 'Used by: '+[...new Set(items.flatMap(x=>x.areas))].join(', ');}
 function quizDesignReferenceRows(section){return (quizDesignReferences[section]||[]).map(([label,value,detail])=>'<div class="admin-design-field admin-inactive"><label tabindex="0">'+esc(label)+'</label><span class="admin-locked-value" aria-disabled="true">'+esc(value)+'</span></div>').join('');}
 function sharedSettingsForm(section,prefix='design-'){
- const rows=[...editableSharedSections,['Effects',[]]].filter(([name])=>!section||name===section).map(([name,fields])=>(section?'':'<div class="wallet-row"><strong class="marker">'+esc(name)+'</strong></div>')+'<div class="admin-design-fields" data-kind="font">'+fields.map(([label,key,value])=>{
+ const rows=[...editableSharedSections,['Effects',[]]].filter(([name])=>!section||name===section).map(([name,fields])=>(section?'':'<div class="wallet-row"><strong class="marker">'+esc(name)+'</strong></div>')+'<div class="admin-design-fields" data-kind="font">'+fields.filter(([,key])=>key&&!adminDesignIsLocked(key)).map(([label,key,value])=>{
   label=shortCssLabel(label); if(!key)return '<div class="admin-design-field admin-inactive"><label>'+esc(label)+'</label><span class="admin-locked-value" aria-disabled="true">'+esc(value)+'</span></div>';
   const f=mergedDesignField(key),v=designValue(key),id=prefix+key,unit=designUnit(f),help=esc(quizDesignTitle(key));
   if(f[2]==='select')return '<div class="admin-design-field"><label for="'+esc(id)+'" title="'+help+'">'+esc(label)+'</label>'+adminDesignSelect(f,prefix)+'</div>';
   return '<div class="admin-design-field"><label for="'+esc(id)+'" tabindex="0" title="'+help+'">'+esc(label)+'</label><span class="design-value"><input type="number" id="'+esc(id)+'" data-design-key="'+esc(key)+'" aria-label="'+esc(label)+'" value="'+esc(v)+'" min="'+f[6]+'" max="'+f[7]+'" step="'+f[8]+'" required>'+(unit?'<span>'+esc(unit)+'</span>':'')+'</span></div>';
- }).join('')+quizDesignReferenceRows(name)+'</div>').join('');
+ }).join('')+'</div>').join('');
  return '<form class="wallet-form admin-design-form" data-admin-design-form>'+rows+'</form>';
 }
 function adminDesignForm(todo,prefix='design-'){
  const groupId=todo?.formGroup||todo?.id,section=todo?.formSection;
  if(groupId===sharedSettingsId)return sharedSettingsForm(section,prefix);
  if(groupId==='backup-todo-design-defaults-shapes')return '';
- const groupFields=adminDesignGroups[groupId];if(!groupFields)return '';const fields=groupFields.filter(f=>visibleDesignField(groupId,f[0])&&!elementFieldMeta[f[0]]&&resolveDesignKey(f[0])===f[0]&&!adminDesignHidden.has(f[0])&&f[0]!=='summary-count');
+ const groupFields=adminDesignGroups[groupId];if(!groupFields)return '';const fields=groupFields.filter(f=>visibleDesignField(groupId,f[0])&&!elementFieldMeta[f[0]]&&resolveDesignKey(f[0])===f[0]&&!adminDesignHidden.has(f[0])&&f[0]!=='summary-count'&&!adminDesignIsLocked(f[0]));
  const mergeAttrs=f=>['font','secondary','tertiary','tertiary-font','google-mark-weight'].includes(f[0])||f[2]==='locked'||adminDesignLockedSizing.has(f[0])||adminDesignSections[f[0]]==='Group color'?'':' draggable="true" data-design-merge-key="'+esc(f[0])+'"';
  const rowAttrs=f=>['font','secondary','tertiary','tertiary-font','google-mark-weight'].includes(f[0])||f[2]==='locked'||adminDesignLockedSizing.has(f[0])||adminDesignSections[f[0]]==='Group color'?'':' data-design-merge-row="'+esc(f[0])+'"';
  const uniqueLabel=f=>adminDesignUnique.has(f[0])||['yellow-marker','lavender'].includes(f[0])?' data-keep-separate':'';
