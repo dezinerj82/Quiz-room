@@ -13,6 +13,7 @@
   --page: 0px;
   --card: 20px;
   --gap: 16px;
+  --design-wide-gap:20px;
   --design-font: 'Google Sans',Arial,sans-serif;
   --design-heading-weight: 600;
   --design-regular-weight: 400;
@@ -272,7 +273,7 @@ h1 {
 }
 #question-stage { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,4fr); }
 #quiz-list,#quiz-workspace { display:flex; flex-direction:column; min-width:0; min-height:0; }
-#quiz-list { gap:var(--gap); font-family:var(--design-font); color:var(--teal); font-size:var(--normal); line-height:var(--design-body-leading); overflow:visible; }
+#quiz-list { gap:var(--design-wide-gap); font-family:var(--design-font); color:var(--teal); font-size:var(--normal); line-height:var(--design-body-leading); overflow:visible; }
 .wallet-scroll { flex:1; min-height:0; overflow:auto; scrollbar-width:none; min-width:0; }
 .wallet-scroll::-webkit-scrollbar { display:none; }
 #quiz-levels { padding-inline-start:var(--card); margin-inline-start:calc(-1 * var(--card)); }
@@ -552,6 +553,7 @@ h1 {
   font-weight:var(--design-heading-weight);
   line-height:var(--design-title-leading);
 }
+:is(.math-quiz,.quiz-question-form) > :first-child { margin-bottom:calc(var(--design-wide-gap) - var(--gap)); }
 .quiz-question-panel {
   display:flex;
   flex-direction:column;
