@@ -259,6 +259,8 @@ h1 {
   top:var(--summary-bottom,152px);
   left:0;
   width:100%;
+  font-size:var(--design-tertiary-2-font);
+  padding-inline:calc(var(--card) + var(--design-card-border,1px) - var(--design-control-pad-x));
   font-family:var(--design-font);
   color:var(--teal);
   line-height:var(--design-body-leading);
