@@ -63,6 +63,23 @@ function setProgress(value){
  if(loginProgressTimer===null)loginProgressTimer=setInterval(()=>{loginProgress=Math.min(loginProgressLimit,loginProgress+Math.max(.12,(loginProgressLimit-loginProgress)*.09));paintLoginProgress();},100);
 }
 
+let loginAppearance=null;
+function freezeLoginAppearance(){
+ if(loginAppearance)return;
+ const root=getComputedStyle(document.documentElement),style=getComputedStyle(loginStage),bodyStyle=getComputedStyle(document.body);
+ loginAppearance=[];
+ const capture=(node,name,value)=>{loginAppearance.push([node,name,node.style.getPropertyValue(name),node.style.getPropertyPriority(name)]);node.style.setProperty(name,value.trim()||'initial');};
+ const properties=new Set(loginStyleCache.allowed);
+ for(const name of root)if(name.startsWith('--'))properties.add(name);
+ for(const name of ['font-family','font-size','font-weight','line-height','color'])properties.add(name);
+ for(const name of properties)capture(loginStage,name,(name.startsWith('--')?root:style).getPropertyValue(name));
+ for(const name of ['padding-top','padding-right','padding-bottom','padding-left','background-color','font-family','font-size','font-weight','line-height','color'])capture(document.body,name,bodyStyle.getPropertyValue(name));
+}
+function releaseLoginAppearance(){
+ if(!loginAppearance)return;
+ for(const [node,name,value,priority] of loginAppearance){if(value)node.style.setProperty(name,value,priority);else node.style.removeProperty(name);}
+ loginAppearance=null;
+}
 function resetProgress() {
   clearInterval(loginProgressTimer);
   loginProgressTimer = null;
@@ -71,6 +88,7 @@ function resetProgress() {
   loginButton.style.removeProperty("--login-progress");
   loginButton.removeAttribute("data-saving-fill");
   loginButton.removeAttribute("aria-busy");
+  releaseLoginAppearance();
 }
 
 function showError(message) {
@@ -137,6 +155,7 @@ async function finishLogin(response) {
     await prepareHomeAfterLogin(response.access_token);
     saveLogin(response);
     if (document.fonts) await document.fonts.ready;
+    freezeLoginAppearance();
     await window.quizPlannerLoad();
     if (document.fonts) await document.fonts.ready;
     setProgress(100);
