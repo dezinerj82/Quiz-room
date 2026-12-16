@@ -829,8 +829,8 @@ h1 {
 .math-basics-sort button.math-basics-slot {
   border-bottom:var(--design-t2-bottom,var(--design-underline-thickness) solid var(--design-blue));
 }
-.math-basics-sort button.math-basics-slot.is-right { border-color:var(--design-green); }
-.math-basics-sort button.math-basics-slot.is-wrong { border-color:var(--design-error); }
+.math-basics-sort button.math-basics-slot.is-right { border-color:var(--design-complete-text); }
+.math-basics-sort button.math-basics-slot.is-wrong { border-color:var(--design-pending-text); }
 .math-basics-sort button.math-basics-drag-over { background:var(--design-blue-marker); }
 .quiz-tip-sequence {
   display:flex;
