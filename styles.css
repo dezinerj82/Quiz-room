@@ -9,7 +9,7 @@
   --title: 28px;
   --small-heading: 16px;
   --normal: 13px;
-  --system-text: 11px;
+  --system-text: 13px;
   --page: 0px;
   --card: 20px;
   --gap: 16px;
@@ -20,7 +20,7 @@
   --design-title-leading: 1;
   --design-body-leading: 1;
   --design-error: #ff5c5c;
-  --design-marker-bleed: .65em;
+  --design-marker-bleed: 0.38em;
   --design-button-pad-y: 2px;
   --design-google-mark-size: 24px;
   --design-google-mark-weight: 600;
@@ -30,11 +30,11 @@
   --design-login-height: 390px;
   --design-login-button-height: 56px;
   --design-login-message-height: 16px;
-  --subtitle:20px;
+  --subtitle:18px;
   --compact-gap:10px;
   --radius:calc(32 * var(--unit));
   --white:#fff;
-  --design-tertiary-font:16px;
+  --design-tertiary-font:13px;
   --design-green-marker:#c4d8e4;
   --design-blue:#8aaab7;
   --design-animation:#76d6b8;
@@ -141,11 +141,11 @@ h1 {
   --design-group-5:#c7e13e;
   --design-score-marker-width:12px;
   --design-score-marker-height:28px;
-  --small-heading:18px;
+  --small-heading:16px;
   --design-animation:#feffb3;
   --design-error:#f5003d;
   --design-group-6:#f6f37e;
-  --design-marker-bleed:0.4em;
+  --design-marker-bleed:0.38em;
   --design-control-pad-x: .18em;
   --design-highlight-vertical: 0px;
   --design-marker-height: calc(1em + 2 * var(--design-highlight-vertical));
@@ -170,7 +170,7 @@ h1 {
   --design-icon-stroke:1.8;
   --design-underline-thickness:2px;
   --design-underline-offset:.3em;
-  --small-text:11px;
+  --small-text:13px;
   --row-padding:8px;
   --small-radius:5px;
   --field-padding:16px;
@@ -188,7 +188,7 @@ h1 {
   --design-cancelled-text:#828282;
   --design-icon:#8aaab7;
   --design-timed:#7caac3;
-  --design-task-font:18px;
+  --design-task-font:16px;
   --design-todo-font:14px;
   --design-icon-gap:0px;
   --design-icon-padding:10px;
@@ -198,6 +198,7 @@ h1 {
   --design-preview-min-width:400px;
   --design-preview-max-height:500px;
   --design-planner-bold-weight:var(--design-heading-weight);
+  --design-status-font:13px;
 }
 #main-page #menu-stage {
   position: absolute;
@@ -983,7 +984,7 @@ body:has(#privacy-page) {
 :is(#planner-content,.wallet-dialog[data-quiz-planner]) button[data-shared-text]:is([data-saving-fill],:not(:disabled):is(:hover,:active,:focus-visible,[aria-selected="true"],[aria-pressed="true"],[aria-expanded="true"],.selected,:has(.shared-focus-text[data-word-focus]))) { opacity:1; background-color:var(--shared-control-background,transparent); box-shadow:none; }
 .admin-task-tabs { display:flex; flex-direction:column; align-items:stretch; gap:0; min-width:0; min-height:0; padding:0; flex:none; }
 #main-page .admin-task-tabs button[data-admin-task] { font-size:var(--design-task-font); font-weight:var(--design-planner-bold-weight,700); flex:none; }
-.admin-status { display:inline-block; flex:none; width:var(--design-calendar-bar-width); height:var(--design-calendar-bar-height,1.15em); font-size:inherit; line-height:1; border-radius:0; padding:0; background:var(--marker,var(--design-blue-marker)); vertical-align:middle; }
+.admin-status { display:inline-block; flex:none; width:var(--design-calendar-bar-width); height:var(--design-calendar-bar-height,1.15em); font-size:inherit; line-height:1; border-radius:9999px; padding:0; background:var(--marker,var(--design-blue-marker)); vertical-align:middle; }
 .admin-status[data-status="Pending"] { background:var(--design-pending); color:var(--design-pending-text); }
 .admin-status[data-status="Complete"] { background:var(--design-complete); color:var(--design-complete-text); }
 .admin-status[data-status="Cancel"],.admin-status[data-status="Cancelled"] { background:var(--design-cancelled); color:var(--design-cancelled-text); }
