@@ -1623,7 +1623,7 @@ function pm3MatchingAnswer(question) {
 function createQuizQuestionForm(question, prompt, answers) {
   const form = document.createElement("div");
   form.className = "quiz-question-form";
-  form.dataset.subjectGroup = String(subjectGroup("Math"));
+  form.dataset.subjectGroup = String(subjectGroup(navigationSubject || "Math"));
   const tip = document.createElement("section");
   tip.className = "quiz-tip-sheet";
   tip.setAttribute("aria-label", "Tip sheet");
