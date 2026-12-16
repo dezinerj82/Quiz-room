@@ -149,7 +149,7 @@ h1 {
   --design-control-pad-x: .18em;
   --design-highlight-vertical: 0px;
   --design-marker-height: calc(1em + 2 * var(--design-highlight-vertical));
-  --design-tertiary-2-font: 13px;
+  --design-tertiary-2-font: 14px;
   --design-past: #dfe6e5;
   --design-hover: var(--button-outline);
   --design-card-border:1px;
@@ -189,7 +189,7 @@ h1 {
   --design-icon:#8aaab7;
   --design-timed:#7caac3;
   --design-task-font:18px;
-  --design-todo-font:13px;
+  --design-todo-font:14px;
   --design-icon-gap:0px;
   --design-icon-padding:10px;
   --design-note-leading:2;
@@ -1147,4 +1147,3 @@ button[data-saving-fill]:not(#login,:has(.shared-focus-text)) { animation:wallet
 @keyframes walletSaving { from { background-size:0% 100%; } to { background-size:100% 100%; } }
 @keyframes walletHighlightSaving { from { clip-path:inset(0 100% 0 0 round 9999px); } to { clip-path:inset(0 0 0 0 round 9999px); } }
 @media(prefers-reduced-motion:reduce){button[data-saving-fill]:not(#login,:has(.shared-focus-text)){animation:none;background-size:100% 100%;}:is(.shared-focus-text[data-saving-fill],button[data-saving-fill]:not(#login) .shared-focus-text,.admin-comment-date[data-saving-fill],.admin-design-field > label[data-saving-fill])::after{animation:none;clip-path:inset(0 0 0 0 round 9999px);}#login[data-saving-fill]{transition:none;}}
-
