@@ -822,9 +822,9 @@ function renderScoreWindow(){
  prepareSharedText(win);
 }
 function positionScoreWindow(win,left,top){
- const bounds=mainPage.getBoundingClientRect(),frameBounds=frame.getBoundingClientRect();
- const scale=frameBounds.width/frame.offsetWidth||1;
- Object.assign(win.style,{margin:'0',right:'auto',bottom:'auto',left:Math.max(0,Math.min((left-bounds.left)/scale,mainPage.clientWidth-win.offsetWidth))+'px',top:Math.max(0,Math.min((top-bounds.top)/scale,mainPage.clientHeight-win.offsetHeight))+'px'});
+ const bounds=frame.getBoundingClientRect();
+ const scale=bounds.width/frame.offsetWidth||1;
+ Object.assign(win.style,{margin:'0',right:'auto',bottom:'auto',left:Math.max(0,Math.min((left-bounds.left)/scale,frame.clientWidth-win.offsetWidth))+'px',top:Math.max(0,Math.min((top-bounds.top)/scale,frame.clientHeight-win.offsetHeight))+'px'});
 }
 function openScoreWindow(){
  if(!signedInUserId||homeScoresCacheUserId!==signedInUserId)return;
