@@ -30,7 +30,7 @@
   --design-login-height: 390px;
   --design-login-button-height: 56px;
   --design-login-message-height: 16px;
-  --subtitle:18px;
+  --subtitle:20px;
   --compact-gap:14px;
   --radius:calc(32 * var(--unit));
   --white:#ffffff;
