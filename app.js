@@ -461,9 +461,42 @@ function startQuiz(questions, answers) {
   quizTimerId = setInterval(updateQuizClock, 1000);
 }
 
+async function refreshHomeScores(token, owner = signedInUserId) {
+  if (!owner || owner !== signedInUserId || token !== accessToken) return false;
+  const version = homeScoresVersion;
+  if (homeScoresRequest?.token === token && homeScoresRequest.owner === owner && homeScoresRequest.version === version) {
+    return homeScoresRequest.promise;
+  }
+  const request = { token, owner, version };
+  request.promise = (async () => {
+    try {
+      const scores = await getHomeScores(token);
+      if (signedInUserId !== owner || accessToken !== token || homeScoresVersion !== version) return false;
+      homeScoresCache = scores;
+      homeScoresCacheUserId = owner;
+      renderSubjectSummary();
+      return true;
+    } catch (error) {
+      // A history read must not turn a confirmed score save into a failed save.
+      return false;
+    } finally {
+      if (homeScoresRequest === request) homeScoresRequest = null;
+    }
+  })();
+  homeScoresRequest = request;
+  return request.promise;
+}
+
 function freshScoreToken() {
+  const owner = signedInUserId;
   const cached = getSavedLogin();
-  if (cached) return Promise.resolve(cached);
+  if (cached) {
+    if (homeScoresCacheUserId === owner && Array.isArray(homeScoresCache)) return Promise.resolve(cached);
+    return refreshHomeScores(cached, owner).then(() => {
+      if (signedInUserId !== owner || accessToken !== cached) throw new Error("Reconnect using the original Google account.");
+      return cached;
+    });
+  }
 
   return new Promise((resolve, reject) => {
     if (!window.google || !google.accounts || !google.accounts.oauth2) {
@@ -483,8 +516,10 @@ function freshScoreToken() {
         }
         try {
           const userId = await checkGoogleToken(response.access_token);
-          if (userId !== signedInUserId) throw new Error("Reconnect using the original Google account.");
+          if (!owner || userId !== owner || signedInUserId !== owner) throw new Error("Reconnect using the original Google account.");
           saveLogin(response);
+          await refreshHomeScores(response.access_token, owner);
+          if (signedInUserId !== owner || accessToken !== response.access_token) throw new Error("Reconnect using the original Google account.");
           resolve(response.access_token);
         } catch (error) {
           reject(error);
@@ -504,7 +539,7 @@ function freshScoreToken() {
 async function scoreDriveRequest(url, token, options = {}) {
   const headers = { Authorization: "Bearer " + token, ...options.headers };
   const response = await fetch(url, { ...options, headers });
-  if (response.status === 401) clearSavedLogin();
+  if (response.status === 401 && accessToken === token) clearSavedLogin();
   if (!response.ok) {
     const error = new Error("Google Drive could not save the score.");
     error.status = response.status;
@@ -686,6 +721,11 @@ async function finishMathQuiz() {
     await saveCompletedScore(token, session.finalScore);
     if (activeQuiz !== session) return;
     homeScoresVersion += 1;
+    const owner = signedInUserId;
+    if (homeScoresCacheUserId !== owner || !Array.isArray(homeScoresCache)) {
+      await refreshHomeScores(token, owner);
+      if (activeQuiz !== session || signedInUserId !== owner) return;
+    }
     if (homeScoresCacheUserId === signedInUserId && Array.isArray(homeScoresCache) &&
         !homeScoresCache.some(record => record.attemptId === session.finalScore.attemptId)) {
       homeScoresCache.push({
