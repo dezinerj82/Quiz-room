@@ -328,7 +328,7 @@ function adminDesignForm(todo,prefix='design-'){
   const key=groupId+':'+name,id=prefix+'section-'+index,collapsed=collapsedDesignSections.has(key);
   return '<div class="wallet-row"><strong class="marker">'+esc(name)+'</strong><button type="button" class="wallet-arrow" data-design-section-fold="'+esc(key)+'" data-section-name="'+esc(name)+'" aria-label="'+esc((collapsed?'Expand ':'Fold ')+name)+'" aria-controls="'+esc(id)+'" aria-expanded="'+(!collapsed)+'">'+popupIcon(collapsed?'right':'down','var(--design-icon-size)')+'</button></div>'+grid(items,kind,' id="'+esc(id)+'" data-design-section-body="'+esc(key)+'"'+(collapsed?' hidden':''));
  }).join(''):grid(fields,kind);
- return '<form class="wallet-form admin-design-form" data-admin-design-form>'+rows+(adminDesignMergeUndo.length?'<div class="wallet-actions"><button type="button" class="admin-action" data-design-merge-undo aria-label="Undo merge" title="Undo merge" style="--button-bg:transparent;--action-padding:var(--compact-gap) 0"><span>Undo merge</span>'+popupIcon('restore')+'</button></div>':'')+'</form>';
+ return '<form class="wallet-form admin-design-form" data-admin-design-form>'+rows+'</form>';
 }
 document.addEventListener('dblclick',async e=>{
  const el=e.target.closest('[data-design-rename]');if(!canEditDesign()||!el||saving||adminDesignIsLocked(el.dataset.designRename))return;
@@ -456,7 +456,7 @@ function renderAdmin(){
  clearAdminDesignPoint();walletContent.classList.add('wallet-card','wallet-panel');
  const oldTop=walletContent.querySelector('[data-admin-scroll]')?.scrollTop||0;
  if(wordHover&&walletContent.contains(wordHover))wordHover=setWordTarget(wordHover,null,'data-word-hover');
- const heading='<div class="wallet-row">'+title('Project Planner')+'</div>';
+ const heading='<div class="wallet-row">'+title('Project Planner')+(adminDesignMergeUndo.length?'<div class="wallet-actions">'+popupAction('restore','Undo merge','data-design-merge-undo')+'</div>':'')+'</div>';
  if(!adminData){walletContent.innerHTML=heading+(adminError?'<p role="status">'+esc(adminError)+'</p><div class="wallet-actions">'+popupAction('restore','Retry','data-admin-retry')+'</div>':'')+arrows;return;}
  if(!adminTask())adminTaskId=adminOrderedTasks()[0]?.id||'';
  adminSelection();
