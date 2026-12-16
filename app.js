@@ -297,6 +297,7 @@ function openSubject(subject) {
 let selectedQuizEntry = null;
 function renderQuizList() {
   quizListTitle.textContent = navigationSubject || "";
+  quizListTitle.closest('#quiz-list').dataset.subjectGroup = String(subjectGroup(navigationSubject));
   quizListTitle.dataset.subjectGroup = String(subjectGroup(navigationSubject));
   const available = quizCatalog.filter(quiz => quiz.subject === navigationSubject);
   const levels = [...new Set(available.map(quiz => quiz.level))].sort(compareQuizLevels);
@@ -309,6 +310,7 @@ function renderQuizList() {
     toggle.dataset.categoryToggle = level;
     toggle.setAttribute("aria-expanded", "true");
     const title = document.createElement("strong");
+    title.className = 'marker';
     title.textContent = level;
     const arrow = document.createElement("span");
     arrow.setAttribute("aria-hidden", "true");
