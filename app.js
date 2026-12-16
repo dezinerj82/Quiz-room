@@ -603,8 +603,8 @@ function showMathQuizScore(score) {
   result.className = "math-quiz-score";
 
   const label = document.createElement("span");
-  label.className = "math-quiz-title";
-  label.textContent = "Score";
+  label.className = "math-quiz-score-heading";
+  label.textContent = "Quiz complete";
 
   const dots = document.createElement("div");
   dots.className = "math-quiz-score-dots";
@@ -616,10 +616,15 @@ function showMathQuizScore(score) {
   }
 
   const value = document.createElement("span");
-  value.className = "math-quiz-title math-quiz-score-value";
+  value.className = "math-quiz-score-value";
   value.textContent = score.total ? score.score + " / " + score.total : "Review only";
 
-  result.append(label, dots, value);
+  result.append(label, value);
+  if (score.total > 0) {
+    const breakdown = document.createElement("span");
+    breakdown.textContent = score.score + " correct · " + (score.total - score.score) + " incorrect";
+    result.append(dots, breakdown);
+  }
   quizContent.classList.remove("math-basics-card");
   quizContent.removeAttribute("data-question-id");
   quizContent.replaceChildren(result);
