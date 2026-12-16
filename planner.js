@@ -193,7 +193,7 @@ function cleanDesignMerges(raw){
  if(raw==null)return {};
  if(typeof raw!=='object'||Array.isArray(raw))throw Error('Invalid CSS merge settings.');
  const out={};
- for(const [a,b] of Object.entries(raw)){if(typeof b!=='string'||!Object.hasOwn(adminDesignFields,a)||!Object.hasOwn(adminDesignFields,b)||!designMergeCompatible(a,b))throw Error('Incompatible saved CSS merge: '+a);out[a]=b;}
+ for(const [a,b] of Object.entries(raw)){if(a==='subtask-font'||b==='subtask-font')continue;if(typeof b!=='string'||!Object.hasOwn(adminDesignFields,a)||!Object.hasOwn(adminDesignFields,b)||!designMergeCompatible(a,b))throw Error('Incompatible saved CSS merge: '+a);out[a]=b;}
  for(const a of Object.keys(out)){const seen=new Set([a]);let k=a;while(Object.hasOwn(out,k)){k=out[k];if(seen.has(k))throw Error('Circular CSS merge.');seen.add(k);}if(!designMergeCompatible(a,k))throw Error('Incompatible CSS merge chain.');out[a]=k;}
  return out;
 }
