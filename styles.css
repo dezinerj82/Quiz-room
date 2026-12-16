@@ -205,6 +205,8 @@ h1 {
   top: 0;
   left: 0;
   width: 100%;
+  font-size:var(--design-tertiary-2-font);
+  padding-inline:calc(var(--card) + var(--design-card-border,1px)) calc(var(--card) + var(--design-card-border,1px) - var(--design-control-pad-x));
   font-family: var(--design-font);
 }
 .wallet-row { display:flex; align-items:center; justify-content:space-between; gap:var(--gap); }
