@@ -373,7 +373,7 @@ function resetQuizContent() {
   quizFinishButton.textContent = "Finish";
   quizExitButton.disabled = false;
   hideEnglishTooltip();
-  quizContent.classList.remove("math-basics-card", "menu-buttons", "home-dashboard");
+  quizContent.classList.remove("math-basics-card");
   quizContent.removeAttribute("data-question-id");
   quizContent.removeAttribute("role");
   quizContent.removeAttribute("aria-label");
@@ -822,8 +822,12 @@ function showEnglishTooltip(word, x, y) {
     englishTooltip = document.createElement("span");
     englishTooltip.className = "math-quiz-title foreign-translation";
     englishTooltip.setAttribute("role", "tooltip");
-    englishTooltip.style.setProperty("--pill-background", "#d8f3e7");
     document.body.append(englishTooltip);
+  }
+  const design = getComputedStyle(document.getElementById("main-page"));
+  for (const key of ["--teal","--normal","--design-font","--design-regular-weight","--design-marker-bleed","--design-marker-height","--design-tertiary","--design-green-marker"]) {
+    const value = design.getPropertyValue(key).trim();
+    if (value) englishTooltip.style.setProperty(key, value);
   }
   englishTooltip.textContent = word.dataset.englishMeaning;
   englishTooltip.style.display = "inline-flex";
@@ -849,9 +853,7 @@ quizContent.addEventListener("focusout", hideEnglishTooltip);
 
 function createAnswerExplanation(text = "") {
   const pill = document.createElement("div");
-  pill.className = "math-quiz-title";
-  pill.style.setProperty("--pill-background", "#d8f3e7");
-  pill.style.color = "#145740";
+  pill.className = "quiz-tip-sheet";
   pill.style.maxWidth = "100%";
   pill.setAttribute("role", "status");
   addEnglishWordHints(pill, text);
