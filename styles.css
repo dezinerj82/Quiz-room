@@ -530,7 +530,7 @@ h1 {
   gap:var(--compact-gap);
 }
 .quiz-question-guide {
-  font-size:var(--system-text);
+  font-size:var(--small-text);
   color:var(--design-inactive-button-text);
 }
 .quiz-matching {
@@ -706,7 +706,7 @@ h1 {
   overflow-y:auto;
 }
 .quiz-written-review {
-  font-size:var(--system-text);
+  font-size:var(--small-text);
   color:var(--design-inactive-button-text);
 }
 .quiz-fill-field {
@@ -772,7 +772,7 @@ h1 {
   gap:var(--compact-gap);
 }
 .quiz-shape-corners { fill:var(--design-pink); }
-.quiz-shape-labels { fill:var(--teal); font-size:var(--system-text); text-anchor:middle; }
+.quiz-shape-labels { fill:var(--teal); font-size:var(--small-text); text-anchor:middle; }
 
 .math-basics-image-options {
   display:grid;
