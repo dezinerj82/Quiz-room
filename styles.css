@@ -1099,16 +1099,16 @@ body:has(#privacy-page) {
 .admin-split .admin-comments .wallet-form input[name="title"]{height:auto;min-height:1lh}
 .wallet-panel[aria-label="Project Planner"] > .wallet-row:has(> h3){align-items:center}
 .admin-split [data-admin-rename-wrap]{display:inline-flex;align-items:center;gap:var(--compact-gap);min-width:0;max-width:100%;justify-self:start}
-.admin-split input[data-admin-rename]{border:0;border-bottom:var(--design-underline-thickness) solid var(--design-blue);border-radius:0;background:transparent;color:inherit;font:inherit;min-width:0;width:auto;max-width:100%;field-sizing:content;outline:0;padding:0;flex:0 1 auto}
+.admin-split [data-admin-rename]{border:0;border-bottom:var(--design-underline-thickness) solid var(--design-blue);border-radius:0;background:transparent;color:inherit;font:inherit;min-width:0;width:auto;max-width:100%;field-sizing:content;outline:0;padding:0;flex:0 1 auto}
 .admin-split button[data-admin-rename-save]{flex:none}
 .admin-split .admin-preview:has(.admin-design-form){container-type:inline-size}
 @container (width < 600px){.admin-split .admin-design-fields,.admin-split .admin-design-fields:not([data-kind="colour"]){grid-template-columns:minmax(0,1fr)}}
 
-button[data-saving-fill]:not(:has(.shared-focus-text)),.admin-split input[data-admin-rename][data-saving-fill],:is(.shared-focus-text[data-saving-fill],button[data-saving-fill]:not(#login) .shared-focus-text,.admin-comment-date[data-saving-fill],.admin-design-field > label[data-saving-fill])::after { opacity:1; background-image:linear-gradient(var(--design-animation),var(--design-animation)); background-repeat:no-repeat; background-position:left center; }
+button[data-saving-fill]:not(:has(.shared-focus-text)),:is(.shared-focus-text[data-saving-fill],button[data-saving-fill]:not(#login) .shared-focus-text,.admin-comment-date[data-saving-fill],.admin-design-field > label[data-saving-fill])::after { opacity:1; background-image:linear-gradient(var(--design-animation),var(--design-animation)); background-repeat:no-repeat; background-position:left center; }
 :is(.shared-focus-text[data-saving-fill],button[data-saving-fill]:not(#login) .shared-focus-text,.admin-comment-date[data-saving-fill],.admin-design-field > label[data-saving-fill])::after { background-color:var(--design-animation); background-image:none; clip-path:inset(0 100% 0 0 round 9999px); }
-button[data-saving-fill]:not(#login,:has(.shared-focus-text)),.admin-split input[data-admin-rename][data-saving-fill] { animation:walletSaving 3s linear forwards; }
+button[data-saving-fill]:not(#login,:has(.shared-focus-text)) { animation:walletSaving 3s linear forwards; }
 :is(.shared-focus-text[data-saving-fill],button[data-saving-fill]:not(#login) .shared-focus-text,.admin-comment-date[data-saving-fill],.admin-design-field > label[data-saving-fill])::after { animation:walletHighlightSaving 3s linear forwards; }
 @keyframes walletSaving { from { background-size:0% 100%; } to { background-size:100% 100%; } }
 @keyframes walletHighlightSaving { from { clip-path:inset(0 100% 0 0 round 9999px); } to { clip-path:inset(0 0 0 0 round 9999px); } }
-@media(prefers-reduced-motion:reduce){button[data-saving-fill]:not(#login,:has(.shared-focus-text)),.admin-split input[data-admin-rename][data-saving-fill]{animation:none;background-size:100% 100%;}:is(.shared-focus-text[data-saving-fill],button[data-saving-fill]:not(#login) .shared-focus-text,.admin-comment-date[data-saving-fill],.admin-design-field > label[data-saving-fill])::after{animation:none;clip-path:inset(0 0 0 0 round 9999px);}#login[data-saving-fill]{transition:none;}}
+@media(prefers-reduced-motion:reduce){button[data-saving-fill]:not(#login,:has(.shared-focus-text)){animation:none;background-size:100% 100%;}:is(.shared-focus-text[data-saving-fill],button[data-saving-fill]:not(#login) .shared-focus-text,.admin-comment-date[data-saving-fill],.admin-design-field > label[data-saving-fill])::after{animation:none;clip-path:inset(0 0 0 0 round 9999px);}#login[data-saving-fill]{transition:none;}}
 
