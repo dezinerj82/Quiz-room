@@ -136,6 +136,7 @@ async function finishLogin(response) {
   try {
     await prepareHomeAfterLogin(response.access_token);
     saveLogin(response);
+    await loadAdmin(false,true);
     if (document.fonts) await document.fonts.ready;
     setProgress(100);
     await new Promise(resolve => setTimeout(resolve, 220));
@@ -144,7 +145,7 @@ async function finishLogin(response) {
   } catch (error) {
     clearSavedLogin();
     signedInUserId = null;
-    showError("Could not load Quiz Room. Please try again.");
+    showError(error?.message || "Could not load Quiz Room. Please try again.");
   }
 }
 
