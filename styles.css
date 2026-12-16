@@ -130,7 +130,7 @@ h1 {
 
 /* Main page — fixed-size stages, independently locked in place. */
 
-/* Shared PP header; retain the existing frame until the other levels migrate. */
+/* Shared PP header and design controls. */
 #main-page {
   --design-control-pad-x: .18em;
   --design-highlight-vertical: 0px;
@@ -310,7 +310,7 @@ h1 {
   --marker:var(--design-tertiary,var(--design-green-marker));
 }
 
-/* Hover translation: existing pill shape, 13px text, 85% opacity. */
+/* Hover translation: shared text highlight and Normal font. */
 .foreign-word {
   text-decoration: underline dotted;
   text-underline-offset:var(--design-underline-offset);
@@ -328,7 +328,7 @@ h1 {
   pointer-events: none;
 }
 
-/* Centered final score: approved dots design with default 18px text. */
+/* Centered final score: shared font, gap and colours. */
 .math-quiz-score {
   display: flex;
   min-height: 100%;
@@ -492,7 +492,7 @@ h1 {
   overflow-x: hidden;
 }
 
-/* PM3 Math Basics: fixed question card, reusing approved padding and pill rules. */
+/* PM3 Math Basics: shared question layout and gap. */
 .math-basics-card {
   display:flex;
   flex-direction:column;
@@ -633,18 +633,9 @@ h1 {
 .quiz-choice-answers button:not(:disabled):is(:hover,:focus-visible) > .shared-focus-text,.math-basics-sort button:not(:disabled):is(:hover,:focus-visible) > .shared-focus-text,.quiz-matching button:is(:not(:disabled):hover,:not(:disabled):focus-visible,[aria-pressed="true"]) > .shared-focus-text,.quiz-match-cell.drop-hover button > .shared-focus-text { --word-focus-colour:var(--design-hover); }
 .quiz-choice-answers button.is-right > .shared-focus-text { --word-focus-colour:var(--marker); }
 .quiz-choice-answers button.is-wrong > .shared-focus-text { --word-focus-colour:var(--design-pink-marker); }
-.quiz-question-form .math-basics-mark { width:var(--design-icon-size); height:var(--design-icon-size); }
 
 
-.math-basics-slot.is-right {
-  background:var(--design-green-marker);
-  color:var(--teal);
-}
 
-.math-basics-slot.is-wrong {
-  background:var(--design-pink-marker);
-  color:var(--design-error);
-}
 
 #main-page .math-basics-card button:disabled {
   cursor: default;
@@ -665,11 +656,9 @@ h1 {
 }
 
 .math-quiz-mark.math-basics-mark {
-  position: static;
-  transform: none;
-  flex: none;
-  width: var(--design-icon-size);
-  height: var(--design-icon-size);
+  position:static;
+  transform:none;
+  flex:none;
 }
 
 .math-basics-input-row {
