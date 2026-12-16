@@ -815,7 +815,7 @@ h1 {
 .math-basics-sort .math-basics-target-row {
   display:flex;
   flex-wrap:nowrap;
-  gap:var(--compact-gap);
+  gap:var(--gap);
 }
 .math-basics-sort button {
   min-height:calc(var(--design-icon-size) + var(--compact-gap));
