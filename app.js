@@ -505,11 +505,22 @@ async function scoreDriveRequest(url, token, options = {}) {
   const headers = { Authorization: "Bearer " + token, ...options.headers };
   const response = await fetch(url, { ...options, headers });
   if (response.status === 401) clearSavedLogin();
-  if (!response.ok) throw new Error("Google Drive could not save the score.");
+  if (!response.ok) {
+    const error = new Error("Google Drive could not save the score.");
+    error.status = response.status;
+    throw error;
+  }
   return response.json();
 }
 
 async function saveCompletedScore(token, score) {
+  // Reserve the Drive file ID once, before any upload. Retain it on retries.
+  if (!score.attemptId) {
+    const generated = await scoreDriveRequest("https://www.googleapis.com/drive/v3/files/generateIds?count=1&space=drive&type=files", token);
+    const id = generated.ids?.[0];
+    if (typeof id !== "string" || !id) throw new Error("Google Drive did not reserve a score ID.");
+    score.attemptId = id;
+  }
   const q = encodeURIComponent(
     "name = 'Quiz Room' and mimeType = 'application/vnd.google-apps.folder' and trashed = false"
   );
@@ -569,6 +580,7 @@ async function saveCompletedScore(token, score) {
 
   const boundary = "quiz_room_" + Date.now() + "_" + Math.floor(Math.random() * 1000000);
   const metadata = {
+    id: score.attemptId,
     name: "Math " + score.quiz + " " + score.completedAt.replace(/[:.]/g, "-") + ".json",
     mimeType: "application/json",
     parents: [scoresFolderId]
@@ -586,16 +598,27 @@ async function saveCompletedScore(token, score) {
     ""
   ].join("\r\n");
 
-  const saved = await scoreDriveRequest(
-    "https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id",
-    token,
-    {
-      method: "POST",
-      headers: { "Content-Type": "multipart/related; boundary=" + boundary },
-      body
-    }
-  );
-  if (!saved.id) throw new Error("Google Drive did not confirm the score.");
+  try {
+    const saved = await scoreDriveRequest(
+      "https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id",
+      token,
+      {
+        method: "POST",
+        headers: { "Content-Type": "multipart/related; boundary=" + boundary },
+        body
+      }
+    );
+    if (saved.id !== score.attemptId) throw new Error("Google Drive did not confirm the score ID.");
+  } catch (error) {
+    if (error.status !== 409) throw error;
+    // A retry may conflict because the previous upload actually succeeded.
+    // Confirm the original file, its folder and its full score before accepting it.
+    const url = "https://www.googleapis.com/drive/v3/files/" + encodeURIComponent(score.attemptId);
+    const existing = await scoreDriveRequest(url + "?fields=id,parents,trashed", token);
+    if (existing.id !== score.attemptId || existing.trashed || !existing.parents?.includes(scoresFolderId)) throw error;
+    const stored = await scoreDriveRequest(url + "?alt=media", token);
+    if (JSON.stringify(stored) !== JSON.stringify(score)) throw error;
+  }
 }
 
 function showMathQuizScore(score) {
@@ -663,8 +686,10 @@ async function finishMathQuiz() {
     await saveCompletedScore(token, session.finalScore);
     if (activeQuiz !== session) return;
     homeScoresVersion += 1;
-    if (homeScoresCacheUserId === signedInUserId && Array.isArray(homeScoresCache)) {
+    if (homeScoresCacheUserId === signedInUserId && Array.isArray(homeScoresCache) &&
+        !homeScoresCache.some(record => record.attemptId === session.finalScore.attemptId)) {
       homeScoresCache.push({
+        attemptId: session.finalScore.attemptId,
         subject: session.finalScore.subject,
         quiz: session.finalScore.quiz,
         level: session.finalScore.level,
@@ -754,7 +779,7 @@ async function getHomeScores(token) {
       if (typeof score.subject!=="string" || typeof score.quiz!=="string" ||
           !Number.isFinite(score.score) || !Number.isFinite(score.total) ||
           score.total<=0 || score.score<0 || score.score>score.total) return null;
-      return {subject:score.subject,quiz:score.quiz,level:scoreLevel(score),score:score.score,total:score.total,
+      return {attemptId:file.id,subject:score.subject,quiz:score.quiz,level:scoreLevel(score),score:score.score,total:score.total,
         date:score.completedAt||file.createdTime||""};
     }));
     items.push(...batch.filter(Boolean));
