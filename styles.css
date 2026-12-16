@@ -1073,6 +1073,8 @@ body:has(#privacy-page) {
 .admin-design-fields[data-kind="format"] { --design-field-tracks:minmax(0,4fr) minmax(0,6fr); }
 .admin-design-fields[data-kind="font-family"] { grid-template-columns:minmax(0,1fr); --design-field-tracks:minmax(0,1fr) minmax(0,2fr); }
 .admin-design-field { display:grid; grid-template-columns:var(--design-field-tracks,minmax(0,7fr) minmax(0,3fr)); align-items:center; gap:var(--compact-gap); min-width:0; max-width:100%; }
+[data-design-merge-key] { cursor:grab; }
+[data-design-merge-key]:active { cursor:grabbing; }
 .admin-design-field > label { min-width:0; width:fit-content; max-width:100%; justify-self:start; position:relative; isolation:isolate; overflow-wrap:anywhere; cursor:help; }
 .admin-design-field > label[data-saving-fill],.admin-comment-date[data-saving-fill] { justify-self:start; width:fit-content; max-width:100%; opacity:1; }
 .admin-design-field > label:is(:hover,:focus-visible,[data-keep-separate]) { text-decoration:underline; text-decoration-color:var(--design-icon); text-underline-offset:var(--design-underline-offset); text-decoration-thickness:var(--design-underline-thickness); }
