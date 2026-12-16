@@ -33,7 +33,7 @@
   --compact-gap:10px;
   --radius:calc(32 * var(--unit));
   --white:#fff;
-  --design-tertiary-font:14px;
+  --design-tertiary-font:16px;
   --design-green-marker:#d0e1b9;
   --design-blue:#8aaab7;
   --design-animation:#76d6b8;
@@ -132,6 +132,11 @@ h1 {
 
 /* Shared PP header and design controls. */
 #main-page {
+  --small-heading:18px;
+  --design-animation:#feffb3;
+  --design-error:#f5003d;
+  --design-group-6:#dad2ef;
+  --design-marker-bleed:0.4em;
   --design-control-pad-x: .18em;
   --design-highlight-vertical: 0px;
   --design-marker-height: calc(1em + 2 * var(--design-highlight-vertical));
@@ -140,8 +145,8 @@ h1 {
   --design-hover: var(--button-outline);
   --design-card-border:1px;
   --design-blue-marker:#bad9e5;
-  --design-group-6-border:#8aaab7;
-  --design-group-6-highlight:#bad9e5;
+  --design-group-6-border:#ab9ada;
+  --design-group-6-highlight:#dad2ef;
   --design-green:#9bb887;
   --design-gold:#d5a268;
   --design-gold-marker:#f3d29d;
@@ -152,7 +157,7 @@ h1 {
   --design-yellow:#c6ae59;
   --design-yellow-marker:#f2e2a3;
   --design-workspace-height:672px;
-  --design-icon-size:22px;
+  --design-icon-size:16px;
   --design-icon-stroke:1.8;
   --design-underline-thickness:2px;
   --design-underline-offset:.3em;
@@ -162,11 +167,11 @@ h1 {
   --field-padding:16px;
   --design-secondary:#ebdbff;
   --design-tertiary:#d0e1b9;
-  --design-paid:#c4c4c4;
+  --design-paid:#828282;
   --design-focus:#8aaab7;
   --design-field-border:#d6d6d6;
   --design-grid:#ededed;
-  --design-pending:#ebdbff;
+  --design-pending:#ffdbe4;
   --design-pending-text:#194b59;
   --design-complete:#d0f5df;
   --design-complete-text:#194b59;
@@ -174,9 +179,9 @@ h1 {
   --design-cancelled-text:#828282;
   --design-icon:#8aaab7;
   --design-timed:#d0e1b9;
-  --design-task-font:16px;
+  --design-task-font:18px;
   --design-todo-font:13px;
-  --design-icon-gap:10px;
+  --design-icon-gap:0px;
   --design-icon-padding:10px;
   --design-note-leading:2;
   --design-calendar-bar-width:5px;
