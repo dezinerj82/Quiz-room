@@ -1369,35 +1369,42 @@ function pm3SortAnswer(question) {
       if (!pm3CanAnswer()) { event.preventDefault(); return; }
       event.dataTransfer.setData("text/plain", value);
       event.dataTransfer.effectAllowed = "move";
-      // Draw only the pill, without the browser's white drag rectangle.
+      // Read the existing B1 paint rather than reproducing its dimensions.
+      button.classList.add("math-basics-dragging");
       if (event.dataTransfer.setDragImage) {
-        const width = button.offsetWidth;
-        const height = button.offsetHeight;
-        const canvas = document.createElement("canvas");
-        canvas.width = width * 2;
-        canvas.height = height * 2;
-        const context = canvas.getContext("2d");
-        if (context) {
-          context.scale(2, 2);
-          const theme = getComputedStyle(button);
-          const formTheme = getComputedStyle(region.closest(".quiz-question-form") || region);
-          context.fillStyle = formTheme.getPropertyValue("--marker").trim() || "#d0e1b9";
-          context.beginPath();
-          const label = button.querySelector(".shared-focus-text");
-          const labelWidth = label?.offsetWidth || Math.min(width, value.length * 8);
-          const bleed = parseFloat(theme.fontSize) * 0.65;
-          const pillWidth = Math.min(width, labelWidth + 2 * bleed);
-          const pillHeight = Math.min(height, parseFloat(theme.fontSize));
-          context.roundRect((width-pillWidth)/2, (height-pillHeight)/2, pillWidth, pillHeight, pillHeight/2);
-          context.fill();
-          context.fillStyle = theme.color;
-          context.font = theme.font;
-          context.textAlign = "center";
-          context.textBaseline = "middle";
-          context.fillText(value, width / 2, height / 2);
-          event.dataTransfer.setDragImage(canvas, width / 2, height / 2);
+        const label = button.querySelector(".shared-focus-text");
+        if (label) {
+          const paint = getComputedStyle(label, "::before");
+          const theme = getComputedStyle(label);
+          const pillWidth = parseFloat(paint.width);
+          const pillHeight = parseFloat(paint.height);
+          if (pillWidth > 0 && pillHeight > 0) {
+            const width = Math.ceil(Math.max(button.offsetWidth, pillWidth));
+            const height = Math.ceil(Math.max(button.offsetHeight, pillHeight));
+            const canvas = document.createElement("canvas");
+            canvas.width = width * 2;
+            canvas.height = height * 2;
+            const context = canvas.getContext("2d");
+            if (context) {
+              context.scale(2, 2);
+              context.fillStyle = paint.backgroundColor;
+              context.beginPath();
+              context.roundRect((width-pillWidth)/2, (height-pillHeight)/2, pillWidth, pillHeight, pillHeight/2);
+              context.fill();
+              context.fillStyle = theme.color;
+              context.font = theme.font || (theme.fontWeight + " " + theme.fontSize + " " + theme.fontFamily);
+              context.textAlign = "center";
+              context.textBaseline = "middle";
+              context.fillText(String(value), width / 2, height / 2);
+              event.dataTransfer.setDragImage(canvas, width / 2, height / 2);
+            }
+          }
         }
       }
+    });
+    button.addEventListener("dragend", () => {
+      button.classList.remove("math-basics-dragging");
+      targets.querySelectorAll(".math-basics-drag-over").forEach(slot => slot.classList.remove("math-basics-drag-over"));
     });
   }
 
@@ -1430,7 +1437,15 @@ function pm3SortAnswer(question) {
       const button = document.createElement("button");
       button.type = "button";
       button.className = "math-basics-slot" + (value === null ? "" : " is-filled");
-      addEnglishWordHints(button, value === null ? "" : value);
+      if (value !== null) {
+        const label = document.createElement("span");
+        label.className = "shared-focus-text";
+        const text = document.createElement("span");
+        text.className = "shared-label-text";
+        addEnglishWordHints(text, value);
+        label.append(text);
+        button.append(label);
+      }
       button.setAttribute("aria-label",
         value === null ? "Empty answer place " + (index + 1) :
           "Number " + value + " in place " + (index + 1) + ". Click to remove.");
