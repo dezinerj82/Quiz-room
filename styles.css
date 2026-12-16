@@ -139,7 +139,6 @@ h1 {
   --design-past: #d6d6d6;
   --design-hover: var(--button-outline);
   --design-card-border:1px;
-  --design-summary-weight:var(--design-heading-weight);
   --design-blue-marker:#bad9e5;
   --design-group-6-border:#8aaab7;
   --design-group-6-highlight:#bad9e5;
@@ -233,7 +232,7 @@ h1 {
 [data-subject-group="6"] { --accent:var(--design-group-6-border); --subject-colour:var(--design-group-6,var(--design-group-6-highlight)); --marker:var(--design-group-6-highlight); }
 .wallet-stats { display:grid; grid-template-columns:repeat(var(--subject-count,5),minmax(0,1fr)); gap:var(--summary-panel-gap,var(--gap)); background:var(--summary-panel-bg,transparent); border:var(--summary-panel-border,0); border-radius:var(--summary-panel-radius,0); padding:var(--summary-panel-padding,0); }
 .wallet-stat { display:flex; font-weight:var(--design-heading-weight,600); flex-direction:column; gap:var(--summary-card-gap,var(--gap)); grid-column:var(--summary-span,auto); background:var(--summary-card-bg,var(--white)); border:var(--summary-card-border,var(--design-card-border,1px) solid var(--accent)); border-right:var(--summary-card-divider,var(--design-card-border,1px) solid var(--accent)); border-radius:var(--summary-card-radius,var(--radius)); padding:var(--summary-card-padding,var(--card)); --stat-label-size:var(--design-tertiary-2-font); --stat-label-align:var(--summary-label-align,auto);     --stat-value-align:var(--summary-value-align,right); }
-.wallet-stat strong { font-size:var(--subtitle); font-weight:var(--design-summary-weight,500); color:var(--summary-value-color,var(--subject-colour,var(--marker))); }
+.wallet-stat strong { font-size:var(--subtitle); font-weight:var(--design-heading-weight,600); color:var(--summary-value-color,var(--subject-colour,var(--marker))); }
 #subject-summary { position:absolute; top:calc(var(--title) * var(--design-title-leading) + var(--gap)); left:0; width:100%; color:var(--teal); font-family:var(--design-font); font-size:var(--normal); line-height:var(--design-body-leading); }
 .wallet-stat .marker { width:fit-content; font-size:var(--stat-label-size,inherit); align-self:var(--stat-label-align,auto); background:transparent; max-width:100%; white-space:nowrap; }
 .wallet-stat strong { text-align:var(--stat-value-align,right); }
