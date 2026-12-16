@@ -615,9 +615,10 @@ h1 {
 .quiz-match-arrow { fill:currentColor; }
 .quiz-tip-sheet {
   font-size:var(--small-text);
+  line-height:var(--design-body-leading);
   display:flex;
   flex-direction:column;
-  gap:var(--compact-gap);
+  gap:var(--gap);
   border-top:var(--design-card-border) solid var(--design-field-border);
   padding-top:var(--gap);
   min-width:0;
@@ -632,17 +633,17 @@ h1 {
 .quiz-tip-values {
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:var(--compact-gap);
+  gap:var(--gap);
   width:55%;
 }
 .quiz-tip-values > div {
   display:flex;
   flex-direction:column;
   align-items:center;
-  gap:var(--compact-gap);
+  gap:var(--gap);
   border-bottom:var(--design-card-border) solid var(--design-blue);
 }
-.quiz-tip-values strong { font-size:var(--subtitle); font-weight:var(--design-heading-weight); }
+.quiz-tip-values strong { font-size:var(--small-text); font-weight:var(--design-heading-weight); }
 .quiz-choice-answers {
   display:grid;
   grid-template-columns:minmax(0,1fr);
@@ -751,8 +752,8 @@ h1 {
   grid-template-columns:4.27em auto 3.2em auto 4.27em;
   align-items:center;
   justify-content:start;
-  gap:var(--compact-gap);
-  font-size:var(--subtitle);
+  gap:var(--gap);
+  font-size:var(--small-text);
   text-align:center;
 }
 .quiz-tip-calculation strong { font-weight:var(--design-heading-weight); }
@@ -799,7 +800,7 @@ h1 {
 .quiz-tip-figure-notes {
   display:flex;
   flex-direction:column;
-  gap:var(--compact-gap);
+  gap:var(--gap);
 }
 .quiz-shape-corners { fill:var(--design-pink); }
 .quiz-shape-labels { fill:var(--teal); font-size:var(--small-text); text-anchor:middle; }
@@ -866,7 +867,7 @@ h1 {
   flex-wrap:wrap;
   align-items:center;
   gap:var(--gap);
-  font-size:var(--subtitle);
+  font-size:var(--small-text);
 }
 .quiz-tip-sequence > span:nth-child(even) { color:var(--design-blue); }
 .quiz-tip-groups {
@@ -878,7 +879,7 @@ h1 {
   display:flex;
   flex-direction:column;
   align-items:center;
-  gap:var(--compact-gap);
+  gap:var(--gap);
 }
 .quiz-tip-dots {
   display:grid;
