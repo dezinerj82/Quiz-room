@@ -1126,7 +1126,6 @@ function pm3AnswerMark() {
 }
 
 function pm3SetMark(mark, correct) {
-  mark.textContent = correct ? "✓" : "✕";
   mark.classList.add(correct ? "is-right" : "is-wrong");
   mark.setAttribute("aria-label", correct ? "Correct" : "Incorrect");
 }
