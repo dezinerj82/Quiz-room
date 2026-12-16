@@ -136,7 +136,8 @@ async function finishLogin(response) {
   try {
     await prepareHomeAfterLogin(response.access_token);
     saveLogin(response);
-    await loadAdmin(false,true);
+    if (document.fonts) await document.fonts.ready;
+    await window.quizPlannerLoad();
     if (document.fonts) await document.fonts.ready;
     setProgress(100);
     await new Promise(resolve => setTimeout(resolve, 220));
