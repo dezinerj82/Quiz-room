@@ -216,6 +216,7 @@ h1 {
 .shared-focus-text { display:inline-block; position:relative; isolation:isolate; padding:0; min-width:0; max-width:100%; white-space:inherit; text-overflow:ellipsis; overflow:visible; }
 .shared-label-text { display:block; max-width:100%; overflow:clip visible; white-space:inherit; text-overflow:inherit; }
 .marker::before,
+[data-design-drop] > label::before,
 .math-quiz-title:not([hidden])::before,
 :is(#planner-content,#quiz-list) .shared-focus-text:is([data-word-focus],[data-word-hover],[data-word-keyboard])::before,
 .wallet-dialog .shared-focus-text:is([data-word-focus],[data-word-hover],[data-word-keyboard])::before,
@@ -967,7 +968,7 @@ body:has(#privacy-page) {
 #score-dialog .wallet-row > .wallet-actions { gap:var(--design-icon-gap); }
 #score-dialog [data-score-pin][aria-pressed="true"] { background:var(--button-outline); }
 .wallet-dialog[data-theme-popup] .wallet-form [data-theme-text] { border:0; border-bottom:var(--design-underline-thickness) solid var(--design-blue); border-radius:0; background:transparent; padding:0; }
-#planner-content .admin-split { padding-inline:var(--design-marker-bleed); margin-inline:calc(-1 * var(--design-marker-bleed)); }
+#planner-content .admin-split { padding:var(--design-marker-bleed); margin:calc(-1 * var(--design-marker-bleed)); }
 :is(#planner-content,#quiz-list) .shared-focus-text:is([data-word-focus],[data-word-hover],[data-word-keyboard]),.wallet-dialog .shared-focus-text:is([data-word-focus],[data-word-hover],[data-word-keyboard]),:is(#planner-content,#quiz-list,.wallet-dialog) button:is([aria-pressed="true"],[aria-selected="true"]) > .shared-focus-text, .wallet-picker-options button.wallet-choice:is(:hover,:focus-visible,[aria-selected="true"]) > .shared-focus-text { --word-focus-colour:var(--design-hover); }
 :is(#planner-content,.wallet-dialog[data-quiz-planner]) button[data-shared-text]:is([data-saving-fill],:not(:disabled):is(:hover,:active,:focus-visible,[aria-selected="true"],[aria-pressed="true"],[aria-expanded="true"],.selected,:has(.shared-focus-text[data-word-focus]))) { opacity:1; background-color:var(--shared-control-background,transparent); box-shadow:none; }
 .admin-task-tabs { display:flex; flex-direction:column; align-items:stretch; gap:0; min-width:0; min-height:0; padding:0; flex:none; }
@@ -989,7 +990,7 @@ body:has(#privacy-page) {
 .admin-list .entry-row { font-size:var(--design-tertiary-2-font); }
 #main-page .admin-list button[data-admin-sub] { font-weight:var(--design-planner-bold-weight,700); font-size:var(--design-tertiary-font); }
 #main-page .admin-task-tabs button[data-admin-task],#main-page .admin-list button[data-admin-sub],#main-page .admin-list .entry-row { display:block; background:transparent; padding:0; max-width:100%; min-width:0; text-align:left; border-radius:0; box-shadow:none; }
-.admin-task-tabs button[data-admin-task] > span,.admin-list button > span { display:inline-block; position:relative; isolation:isolate; min-width:0; max-width:100%; overflow:visible; text-overflow:ellipsis; white-space:nowrap; vertical-align:middle; text-decoration:none; padding:0; }
+.admin-task-tabs button[data-admin-task] > span,.admin-list button > span { display:inline-block; position:relative; isolation:isolate; z-index:1; width:fit-content; min-width:0; max-width:100%; overflow:visible; text-overflow:ellipsis; white-space:nowrap; vertical-align:middle; text-decoration:none; padding:0; }
 .admin-task-tabs button[data-admin-task] > span { --marker:var(--design-secondary); }
 .admin-list .admin-subject > span { text-decoration:underline; text-decoration-color:var(--design-tertiary); text-decoration-thickness:var(--design-underline-thickness); text-underline-offset:var(--design-underline-offset); }
 #main-page .admin-task-tabs button[data-admin-task],#main-page .admin-list button[data-admin-todo],#main-page .admin-list button[data-admin-sub] { background-color:transparent; }
@@ -1040,12 +1041,12 @@ body:has(#privacy-page) {
 .wallet-form label { display:flex; flex-direction:column; gap:var(--gap); min-width:0; }
 .wallet-form input:not([type=checkbox]),.wallet-form textarea,.wallet-form select,.wallet-form button.wallet-picker-button { border:1px solid var(--design-field-border); border-radius:var(--field-padding); padding:0; background:var(--paper); font:inherit; color:inherit; width:100%; min-width:0; }
 .wallet-picker { display:flex; flex-direction:column; gap:var(--gap); min-width:0; }
-.wallet-form button.wallet-picker-button { justify-content:space-between; text-align:left; gap:var(--gap); font-weight:var(--picker-weight,var(--design-regular-weight)); font-size:var(--picker-font,inherit); background:var(--picker-bg,var(--paper)); border:var(--picker-border,1px solid var(--design-field-border)); border-bottom:var(--picker-bottom,var(--picker-border,1px solid var(--design-field-border))); border-radius:var(--picker-radius,var(--field-padding)); padding:0; }
+.wallet-form button.wallet-picker-button { justify-content:space-between; text-align:left; gap:var(--gap); font-weight:var(--picker-weight,var(--design-regular-weight)); font-size:var(--picker-font,inherit); background:var(--picker-bg,var(--paper)); border:var(--picker-border,1px solid var(--design-field-border)); border-bottom:var(--picker-bottom,var(--picker-border,1px solid var(--design-field-border))); border-radius:var(--picker-radius,0); padding:0; }
 .wallet-form select { appearance:none; }
 
 .wallet-picker-options { position:fixed; inset:auto; margin:0; z-index:110; background:var(--white); color:var(--teal); font:inherit; border:var(--design-card-border,1px) solid var(--design-blue); border-radius:0; padding:var(--card); box-shadow:0 calc(20 / 3 * var(--unit)) calc(20 * var(--unit)) #194b5920; min-width:0; overflow:auto; scrollbar-width:none; max-height:min(70dvh,calc(1008 * var(--unit))); display:flex; flex-direction:column; gap:var(--gap); }
-.wallet-dialog button.wallet-choice { font-weight:var(--design-regular-weight,400); background:transparent; border-radius:0; display:flex; width:100%; justify-content:flex-start; padding:var(--design-button-pad-y) var(--design-control-pad-x); text-align:left; }
-.wallet-dialog button.wallet-choice:is(:hover,:active,[aria-selected="true"]) { background:transparent; }
+:is(.wallet-dialog,.wallet-picker-options) button.wallet-choice { font-weight:var(--design-regular-weight,400); background:transparent; border-radius:0; display:flex; width:100%; justify-content:flex-start; padding:var(--design-button-pad-y) var(--design-control-pad-x); text-align:left; }
+:is(.wallet-dialog,.wallet-picker-options) button.wallet-choice:is(:hover,:active,[aria-selected="true"]) { background:transparent; }
 
 .admin-design-form.wallet-form { gap:var(--gap); --marker:var(--design-tertiary); }
 .admin-design-form > .wallet-row > strong.marker,.admin-design-fields[data-kind=font-family] label > .marker { font-size:var(--design-tertiary-font); font-weight:var(--design-heading-weight); }
@@ -1063,7 +1064,7 @@ body:has(#privacy-page) {
 .admin-design-fields[data-kind="format"] { --design-field-tracks:minmax(0,4fr) minmax(0,6fr); }
 .admin-design-fields[data-kind="font-family"] { grid-template-columns:minmax(0,1fr); --design-field-tracks:minmax(0,1fr) minmax(0,2fr); }
 .admin-design-field { display:grid; grid-template-columns:var(--design-field-tracks,minmax(0,7fr) minmax(0,3fr)); align-items:center; gap:var(--compact-gap); min-width:0; max-width:100%; }
-.admin-design-field > label { min-width:0; overflow-wrap:anywhere; cursor:help; }
+.admin-design-field > label { min-width:0; width:fit-content; max-width:100%; justify-self:start; position:relative; isolation:isolate; overflow-wrap:anywhere; cursor:help; }
 .admin-design-field > label[data-saving-fill],.admin-comment-date[data-saving-fill] { justify-self:start; width:fit-content; max-width:100%; opacity:1; }
 .admin-design-field > label:is(:hover,:focus-visible,[data-keep-separate]) { text-decoration:underline; text-decoration-color:var(--design-icon); text-underline-offset:var(--design-underline-offset); text-decoration-thickness:var(--design-underline-thickness); }
 .admin-design-field .design-value { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:var(--compact-gap); width:100%; max-width:100%; min-width:0; }
@@ -1089,7 +1090,7 @@ body:has(#privacy-page) {
 
 .wallet-dialog.admin-design-mirror .wallet-form input.admin-mirror-opacity { appearance:none; width:72px; flex:0 1 72px; min-width:28px; height:4px; border:0; border-radius:9999px; padding:0; background:var(--design-blue); margin:0; cursor:pointer; touch-action:none; }
 
-[data-design-drop] > label { background:var(--design-hover); text-decoration:underline; text-decoration-color:var(--design-blue); text-underline-offset:var(--design-underline-offset); text-decoration-thickness:var(--design-underline-thickness); }
+[data-design-drop] > label { --word-focus-colour:var(--design-hover); background:transparent; text-decoration:underline; text-decoration-color:var(--design-blue); text-underline-offset:var(--design-underline-offset); text-decoration-thickness:var(--design-underline-thickness); }
 
 /* Planner accordion: existing card, markers, controls and spacing. */
 .admin-split [hidden]{display:none!important}
