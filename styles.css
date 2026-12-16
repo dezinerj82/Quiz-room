@@ -212,6 +212,7 @@ h1 {
 :is(#planner-content,.wallet-dialog) :is(.shared-focus-text[data-saving-fill],button[data-saving-fill] .shared-focus-text,.admin-comment-date[data-saving-fill],.admin-design-field > label[data-saving-fill])::after,
 #planner-tab[data-saving-fill] .shared-focus-text::after,
 .math-basics-sort > .math-basics-source-row button > .shared-focus-text::before,
+.math-basics-sort button:is(.math-basics-drag-over,.math-basics-dragging) > .shared-focus-text::before,
 .quiz-choice-answers button:is(:not(:disabled):hover,:not(:disabled):focus-visible,[aria-pressed="true"],.is-right,.is-wrong) > .shared-focus-text::before,
 .quiz-matching button:is(:not(:disabled):hover,:not(:disabled):focus-visible,[aria-pressed="true"]) > .shared-focus-text::before,
 .quiz-match-cell.drop-hover button > .shared-focus-text::before,
@@ -637,7 +638,7 @@ h1 {
   white-space:normal;
   cursor:pointer;
 }
-.quiz-choice-answers button:not(:disabled):is(:hover,:focus-visible) > .shared-focus-text,.math-basics-sort button:not(:disabled):is(:hover,:focus-visible) > .shared-focus-text,.quiz-matching button:is(:not(:disabled):hover,:not(:disabled):focus-visible,[aria-pressed="true"]) > .shared-focus-text,.quiz-match-cell.drop-hover button > .shared-focus-text { --word-focus-colour:var(--design-hover); }
+.quiz-choice-answers button:not(:disabled):is(:hover,:focus-visible) > .shared-focus-text,.math-basics-sort button:not(:disabled):is(:hover,:focus-visible,.math-basics-drag-over,.math-basics-dragging) > .shared-focus-text,.quiz-matching button:is(:not(:disabled):hover,:not(:disabled):focus-visible,[aria-pressed="true"]) > .shared-focus-text,.quiz-match-cell.drop-hover button > .shared-focus-text { --word-focus-colour:var(--design-hover); }
 .quiz-choice-answers button.is-right > .shared-focus-text { --word-focus-colour:var(--design-complete); color:var(--design-complete-text); }
 .quiz-choice-answers button.is-wrong > .shared-focus-text { --word-focus-colour:var(--design-pending); color:var(--design-pending-text); }
 
@@ -831,7 +832,6 @@ h1 {
 }
 .math-basics-sort button.math-basics-slot.is-right { border-color:var(--design-complete-text); }
 .math-basics-sort button.math-basics-slot.is-wrong { border-color:var(--design-pending-text); }
-.math-basics-sort button.math-basics-drag-over { background:var(--design-blue-marker); }
 .quiz-tip-sequence {
   display:flex;
   flex-wrap:wrap;
