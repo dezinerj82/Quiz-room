@@ -592,7 +592,7 @@ h1 {
   margin:0;
   font-size:var(--small-heading);
   font-weight:var(--design-heading-weight);
-  --marker:var(--design-group-5,var(--design-yellow-marker));
+  --marker:var(--design-hover);
 }
 .quiz-tip-values {
   display:grid;
@@ -633,8 +633,8 @@ h1 {
   cursor:pointer;
 }
 .quiz-choice-answers button:not(:disabled):is(:hover,:focus-visible) > .shared-focus-text,.math-basics-sort button:not(:disabled):is(:hover,:focus-visible) > .shared-focus-text,.quiz-matching button:is(:not(:disabled):hover,:not(:disabled):focus-visible,[aria-pressed="true"]) > .shared-focus-text,.quiz-match-cell.drop-hover button > .shared-focus-text { --word-focus-colour:var(--design-hover); }
-.quiz-choice-answers button.is-right > .shared-focus-text { --word-focus-colour:var(--marker); }
-.quiz-choice-answers button.is-wrong > .shared-focus-text { --word-focus-colour:var(--design-pink-marker); }
+.quiz-choice-answers button.is-right > .shared-focus-text { --word-focus-colour:var(--design-complete); }
+.quiz-choice-answers button.is-wrong > .shared-focus-text { --word-focus-colour:var(--design-pending); }
 
 
 
@@ -792,7 +792,7 @@ h1 {
   fill:var(--design-hover);
 }
 .math-basics-image-options button.is-wrong svg > :first-child {
-  fill:var(--design-pink-marker);
+  fill:var(--design-pending);
   stroke:var(--design-pink);
 }
 
