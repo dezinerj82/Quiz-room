@@ -427,8 +427,8 @@ h1 {
   stroke-linecap:round;
   stroke-linejoin:round;
 }
-.math-quiz-mark.is-right { color:var(--design-green); }
-.math-quiz-mark.is-wrong { color:var(--design-error); }
+.math-quiz-mark.is-right { color:var(--design-complete-text); }
+.math-quiz-mark.is-wrong { color:var(--design-pending-text); }
 
 /* Quiz toolbar: one invisible grid, shared heading, B1 actions and PP gaps. */
 #quiz-toolbar:not([hidden]) {
@@ -579,8 +579,8 @@ h1 {
   stroke-linecap:round;
 }
 .quiz-match-line.pending,.quiz-match-arrow.pending { color:var(--design-blue); }
-.quiz-match-line.correct,.quiz-match-arrow.correct { color:var(--design-green); }
-.quiz-match-line.incorrect,.quiz-match-arrow.incorrect { color:var(--design-error); }
+.quiz-match-line.correct,.quiz-match-arrow.correct { color:var(--design-complete-text); }
+.quiz-match-line.incorrect,.quiz-match-arrow.incorrect { color:var(--design-pending-text); }
 .quiz-match-line.incorrect { stroke-dasharray:5 4; }
 .quiz-match-arrow { fill:currentColor; }
 .quiz-tip-sheet {
