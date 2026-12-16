@@ -579,7 +579,7 @@ h1 {
 .quiz-match-line.incorrect { stroke-dasharray:5 4; }
 .quiz-match-arrow { fill:currentColor; }
 .quiz-tip-sheet {
-  font-size:var(--design-tertiary-font);
+  font-size:var(--small-text);
   display:flex;
   flex-direction:column;
   gap:var(--compact-gap);
