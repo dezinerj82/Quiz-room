@@ -359,6 +359,7 @@ h1 {
 }
 
 .math-quiz-score-value {
+  font-size:var(--subtitle);
   --marker:var(--design-green-marker);
   color:var(--teal);
 }
