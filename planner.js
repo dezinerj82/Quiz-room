@@ -723,7 +723,7 @@ async function loadAdmin(retry=false,initial=false){
  if(!signedInUserId)return;if(adminLoading)return adminLoading;if(adminData&&!retry&&adminOwner===signedInUserId)return;
  const owner=signedInUserId;adminError='';
  tab.setAttribute('data-saving-fill','');tab.setAttribute('aria-busy','true');
- adminLoading=(async()=>{try{const access=await freshScoreToken(),id=await findAdmin(access,owner,initial);if(!id){applyAdminDesign();return;}const data=await readAdmin(access,owner,id);if(owner!==signedInUserId)return;if(data.migrationPending===true)throw Error('Planner file connected. Existing settings need to be transferred before editing.');adminData=data;adminId=id;adminOwner=owner;applyAdminDesign();}catch(e){adminError=e.message;adminData=null;adminId=null;}finally{adminLoading=null;tab.removeAttribute('data-saving-fill');tab.removeAttribute('aria-busy');if(viewName==='Admin')renderAdmin();for(const win of adminMirrorWindows())refreshDetail(win);}})();
+ adminLoading=(async()=>{try{const access=await freshScoreToken(),id=await findAdmin(access,owner,initial);if(!id){applyAdminDesign();return;}const data=await readAdmin(access,owner,id);if(owner!==signedInUserId)return;if(data.migrationPending===true)throw Error('Planner file connected. Existing settings need to be transferred before editing.');adminData=data;adminId=id;adminOwner=owner;applyAdminDesign();rememberLoginAppearance();}catch(e){adminError=e.message;adminData=null;adminId=null;}finally{adminLoading=null;tab.removeAttribute('data-saving-fill');tab.removeAttribute('aria-busy');if(viewName==='Admin')renderAdmin();for(const win of adminMirrorWindows())refreshDetail(win);}})();
  return adminLoading;
 }
 window.quizPlannerLoad=()=>loadAdmin(false,true);
@@ -732,19 +732,19 @@ async function commitAdmin(change){
  saving=true;const owner=adminOwner,file=adminId;document.getElementById('logout').disabled=true;
  const work=async()=>{const access=await freshScoreToken(),fresh=await readAdmin(access,owner,file),next=JSON.parse(JSON.stringify(fresh));change(next);validateAdmin(next);if(JSON.stringify(await readAdmin(access,owner,file))!==JSON.stringify(fresh))throw Error('Planner changed elsewhere. Try again.');
  await request('https://www.googleapis.com/upload/drive/v3/files/'+encodeURIComponent(file)+'?uploadType=media&fields=id',access,owner,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify(next)});
- adminData=await readAdmin(access,owner,file);};
+ adminData=await readAdmin(access,owner,file);rememberLoginAppearance();};
  try{if(navigator.locks)await navigator.locks.request('quiz-room-admin:'+file,work);else await work();}finally{saving=false;document.getElementById('logout').disabled=false;}
 }
 function applyAdminDesign(values=effectiveAdminDesign(),merges=effectiveDesignMerges()){
  // Use the destination's shared design variables; do not import the Wallet page selectors.
- const root=mainPage.style;
+ const root=mainPage.style,globalStyle=document.documentElement.style;
  for(const f of Object.values(adminDesignFields)){
   if(!f[4]||f[2]==='locked'||['main-width','main-height','workspace-height'].includes(f[0]))continue;
-  root.removeProperty(f[4]);
+  root.removeProperty(f[4]);globalStyle.removeProperty(f[4]);
   const key=resolveDesignKey(f[0],merges),linked=key!==f[0]||Object.values(merges).includes(key);
   if(!linked&&!Object.hasOwn(values,key)&&adminDesignSections[f[0]]!=='Group color'&&!editableSharedKeys.has(f[0]))continue;
   const v=designValue(f[0],values,merges);
-  if(validDesignValue(f,v))root.setProperty(f[4],f[0]==='font'?adminDesignFontStacks[v]:f[2]==='number'?v+designUnit(f):String(v));
+  if(validDesignValue(f,v)){const cssValue=f[0]==='font'?adminDesignFontStacks[v]:f[2]==='number'?v+designUnit(f):String(v);root.setProperty(f[4],cssValue);globalStyle.setProperty(f[4],cssValue);}
  }
  root.setProperty('--design-t2-border',designValue('field-style',values,merges)==='boxed'?'var(--design-card-border,1px) solid var(--design-field-border)':'0');
  root.setProperty('--design-t2-bottom',designValue('field-style',values,merges)==='boxed'?'var(--design-card-border,1px) solid var(--design-field-border)':'var(--design-underline-thickness,2px) solid var(--design-blue)');
@@ -752,6 +752,18 @@ function applyAdminDesign(values=effectiveAdminDesign(),merges=effectiveDesignMe
  root.setProperty('--design-t2-bg',designValue('field-style',values,merges)==='boxed'?'var(--paper)':'transparent');
  // Existing absolute frame uses this shared gap for navigation alignment.
  frame.style.setProperty('--gap',getComputedStyle(mainPage).getPropertyValue('--gap'));alignStage3();renderScoreWindow();
+}
+function rememberLoginAppearance(data=adminData){
+ if(!data)return;
+ const values=savedAdminDesign(data),merges=savedDesignMerges(data),out={};
+ for(const f of Object.values(adminDesignFields)){
+  if(!loginStyleCache.allowed.has(f[4]))continue;
+  const key=resolveDesignKey(f[0],merges),linked=key!==f[0]||Object.values(merges).includes(key);
+  if(!linked&&!Object.hasOwn(values,key))continue;
+  const v=designValue(f[0],values,merges);
+  if(validDesignValue(f,v))out[f[4]]=f[0]==='font'?adminDesignFontStacks[v]:f[2]==='number'?v+designUnit(f):String(v);
+ }
+ loginStyleCache.save(out);
 }
 function refreshDetail(win){if(win.open){const opacity=win.querySelector('[data-mirror-opacity]')?.value||'100';win.innerHTML='<div class="wallet-form">'+renderAdminMirror(win.detailSpec.args[0])+'</div>';const range=win.querySelector('[data-mirror-opacity]');if(range)range.value=opacity;setScorePin(win,win.dataset.pinned==='true');prepareSharedText(win);}}
 function openAdminMirror(group){if(!group)return;for(const win of adminMirrorWindows())win.close();const win=document.createElement('dialog');win.className='wallet-dialog admin-design-mirror';win.dataset.quizPlanner='';win.detailSpec={kind:'adminDesign',args:[group]};win.innerHTML='<div class="wallet-form">'+renderAdminMirror(group)+'</div>';mainPage.append(win);detailWindows.set(group,win);win.addEventListener('close',()=>{detailWindows.delete(group);win.remove();});win.show();raiseWindow(win);setScorePin(win,false);installPopupDrag(win,(left,top)=>positionScoreWindow(win,left,top));prepareSharedText(win);}
