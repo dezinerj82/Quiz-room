@@ -982,7 +982,8 @@ body:has(#privacy-page) {
 #score-dialog .wallet-row > .wallet-actions { gap:var(--design-icon-gap); }
 #score-dialog [data-score-pin][aria-pressed="true"] { background:var(--button-outline); }
 .wallet-dialog[data-theme-popup] .wallet-form [data-theme-text] { border:0; border-bottom:var(--design-underline-thickness) solid var(--design-blue); border-radius:0; background:transparent; padding:0; }
-#planner-content .admin-split,#quiz-levels { padding:var(--card); margin:calc(-1 * var(--card)); }
+#quiz-levels { padding:var(--card); margin:calc(-1 * var(--card)); }
+#planner-content .admin-split { padding-inline:var(--card); margin-inline:calc(-1 * var(--card)); padding-block:max(var(--design-button-pad-y),max(var(--design-marker-bleed),var(--design-highlight-vertical))); margin-block:calc(-1 * max(var(--design-button-pad-y),max(var(--design-marker-bleed),var(--design-highlight-vertical)))); }
 :is(#planner-content,#quiz-list) .shared-focus-text:is([data-word-focus],[data-word-hover],[data-word-keyboard]),.wallet-dialog .shared-focus-text:is([data-word-focus],[data-word-hover],[data-word-keyboard]),:is(#planner-content,#quiz-list,.wallet-dialog) button:is([aria-pressed="true"],[aria-selected="true"]) > .shared-focus-text, .wallet-picker-options button.wallet-choice:is(:hover,:focus-visible,[aria-selected="true"]) > .shared-focus-text { --word-focus-colour:var(--list-focus-colour,var(--design-hover)); }
 :is(#planner-content,.wallet-dialog[data-quiz-planner]) button[data-shared-text]:is([data-saving-fill],:not(:disabled):is(:hover,:active,:focus-visible,[aria-selected="true"],[aria-pressed="true"],[aria-expanded="true"],.selected,:has(.shared-focus-text[data-word-focus]))) { opacity:1; background-color:var(--shared-control-background,transparent); box-shadow:none; }
 .admin-task-tabs,#quiz-list .record-date-group { display:flex; flex-direction:column; align-items:stretch; gap:0; min-width:0; min-height:0; padding:0; flex:none; }
