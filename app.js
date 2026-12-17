@@ -373,9 +373,37 @@ function stopQuizTimer() {
   }
 }
 
+const quizLockedControls = new Map();
+const quizLockedPanels = new Map();
+let quizNavigationObserver = null;
 function setStageNavigationDisabled(disabled) {
-  document.querySelectorAll("#menu-stage button, #subject-navigation button, #planner-tab, #quiz-levels button[aria-pressed]")
-    .forEach(button => { button.disabled = disabled; });
+  const page = document.getElementById("main-page");
+  if (!disabled) {
+    quizNavigationObserver?.disconnect();
+    quizNavigationObserver = null;
+    page.removeAttribute("data-quiz-running");
+    for (const [control, previous] of quizLockedControls) control.disabled = previous;
+    for (const [panel, previous] of quizLockedPanels) panel.inert = previous;
+    quizLockedControls.clear();
+    quizLockedPanels.clear();
+    return;
+  }
+  page.setAttribute("data-quiz-running", "");
+  const lock = () => {
+    for (const panel of page.querySelectorAll("#menu-stage, #navigation-stage, #subject-summary, #quiz-list, #planner-content, .wallet-dialog")) {
+      if (!quizLockedPanels.has(panel)) quizLockedPanels.set(panel, panel.inert);
+      if (!panel.inert) panel.inert = true;
+      for (const control of panel.querySelectorAll("button, input, select, textarea")) {
+        if (!quizLockedControls.has(control)) quizLockedControls.set(control, control.disabled);
+        if (!control.disabled) control.disabled = true;
+      }
+    }
+  };
+  lock();
+  if (!quizNavigationObserver) {
+    quizNavigationObserver = new MutationObserver(lock);
+    quizNavigationObserver.observe(page, {childList:true, subtree:true, attributes:true, attributeFilter:["disabled","inert"]});
+  }
 }
 
 function resetQuizContent() {
@@ -764,6 +792,7 @@ async function finishMathQuiz() {
     }
     renderSubjectSummary();
     session.completed = true;
+    setStageNavigationDisabled(false);
     quizFinishButton.hidden = true;
     quizFinishButton.disabled = true;
     quizExitButton.disabled = false;
