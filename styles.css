@@ -1007,7 +1007,7 @@ body:has(#privacy-page) {
 #main-page .admin-task-tabs button[data-admin-task],#main-page .admin-list button[data-admin-sub],#main-page .admin-list .entry-row { display:block; background:transparent; padding:0; max-width:100%; min-width:0; text-align:left; border-radius:0; box-shadow:none; }
 .admin-task-tabs button[data-admin-task] > span,.admin-list button > span:not(.admin-status),#quiz-list [data-category-toggle] > strong,#quiz-list [data-category-rows] > .entry-row > span { display:inline-block; position:relative; isolation:isolate; z-index:1; width:fit-content; min-width:0; max-width:100%; overflow:visible; text-overflow:ellipsis; white-space:nowrap; vertical-align:middle; text-decoration:none; padding:0; }
 .admin-task-tabs button[data-admin-task] > span,#quiz-list [data-category-toggle] > strong { --marker:var(--design-secondary); }
-.admin-list .admin-subject > span { text-decoration:underline; text-decoration-color:var(--design-tertiary); text-decoration-thickness:var(--design-underline-thickness); text-underline-offset:var(--design-underline-offset); }
+.admin-list .admin-subject > span > .shared-label-text { text-decoration:underline; text-decoration-color:var(--design-tertiary); text-decoration-thickness:var(--design-underline-thickness); text-underline-offset:var(--design-underline-offset); }
 #main-page .admin-task-tabs button[data-admin-task],#main-page .admin-list button[data-admin-todo],#main-page .admin-list button[data-admin-sub] { background-color:transparent; }
 
 
