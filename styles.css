@@ -472,7 +472,7 @@ h1 {
 #quiz-toolbar:not([hidden]) {
   flex:0 0 auto;
   display:grid;
-  grid-template-columns:max-content minmax(0,1fr) max-content;
+  grid-template-columns:minmax(max-content,1fr) minmax(0,max-content) minmax(max-content,1fr);
   align-items:center;
   gap:var(--gap);
   margin-bottom:var(--design-wide-gap);
@@ -484,6 +484,7 @@ h1 {
 #quiz-toolbar-middle {
   display:flex;
   align-items:center;
+  justify-content:center;
   gap:var(--gap);
   min-width:0;
 }
@@ -493,7 +494,8 @@ h1 {
   white-space:nowrap;
 }
 #quiz-progress-track {
-  flex:1 1 auto;
+  flex:0 1 200px;
+  width:200px;
   min-width:0;
   height:var(--design-calendar-bar-width);
   overflow:hidden;
@@ -507,7 +509,7 @@ h1 {
   border-radius:inherit;
   background:var(--accent,var(--design-green));
 }
-#quiz-toolbar-actions { flex:none; white-space:nowrap; }
+#quiz-toolbar-actions { flex:none; white-space:nowrap; justify-self:end; }
 
 /* Reserve the Next / Finish position without showing an unused button. */
 #quiz-advance-slot {
