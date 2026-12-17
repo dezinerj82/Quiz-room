@@ -215,7 +215,7 @@ const quizListTitle = document.getElementById("quiz-list-title");
 // Only show subjects and school levels that have quizzes available.
 const quizCatalog = [
   { level: "Basic", subject: "Math", name: "Times Tables", open: loadMathQuiz },
-  { level: "Primary 3", subject: "Math", name: "Basic Knowledge", open: loadPM3MathBasics }
+  { level: "Primary 3", subject: "Math", name: "Numbers", open: () => loadPM3MathBasics("Numbers") }
 ];
 const homeSubjects = ["Math", "English", "Malay", "Korean", "Science", "History", "Geography"];
 // Subject identity is independent of the number of saved results.
@@ -229,6 +229,7 @@ function subjectGroup(subject) {
 }
 function scoreLevel(record) {
   if(typeof record.level==="string" && record.level.trim()) return record.level.trim();
+  if (record.subject==="Math" && record.quiz==="Basic Knowledge") return "Primary 3";
   const matches=[...new Set(quizCatalog.filter(q=>q.subject===record.subject && q.name===record.quiz).map(q=>q.level))];
   return matches.length===1 ? matches[0] : "Other";
 }
@@ -1170,39 +1171,12 @@ function shufflePM3(items) {
   return result;
 }
 
-function planPM3Rounds(bank) {
-  const groups = new Map();
-  for (const question of bank) {
-    if (!groups.has(question.topic)) groups.set(question.topic, []);
-    groups.get(question.topic).push(question);
+function selectPM3TopicQuestions(bank, topic) {
+  const questions = bank.filter(question => question.topic === topic);
+  if (questions.length !== 10 || new Set(questions.map(question => question.id)).size !== 10) {
+    throw new Error("Each quiz needs ten unique questions.");
   }
-  if (groups.size !== 9 || [...groups.values()].some(group => group.length !== 10)) {
-    throw new Error("PM3 question bank needs nine groups of ten.");
-  }
-  const topics = shufflePM3([...groups.keys()]);
-  for (let attempt = 0; attempt < 1000; attempt++) {
-    const rounds = Array.from({ length: 9 }, () => []);
-    topics.forEach((topic, topicIndex) => {
-      const items = shufflePM3(groups.get(topic));
-      const positions = shufflePM3([0, 1, 2, 3, 4, 5, 6, 7, 8]);
-      positions.forEach((roundIndex, i) => rounds[roundIndex].push(items[i]));
-      rounds[topicIndex].push(items[9]);
-    });
-    if (rounds.every(round =>
-      round.length === 10 &&
-      round.some(question => question.type === "typing") &&
-      round.some(question => question.type === "sort") &&
-      round.some(question => ["choice", "image-question", "image-choice"]
-        .includes(question.type)))) {
-      return rounds.map(round => shufflePM3(round.map(question => question.id)));
-    }
-  }
-  throw new Error("Could not arrange a balanced PM3 quiz set.");
-}
-
-function selectFreshPM3Questions(bank) {
-  const byId = new Map(bank.map(question => [question.id, question]));
-  return planPM3Rounds(bank)[0].map(id => byId.get(id));
+  return shufflePM3(questions);
 }
 
 function pm3Shape(shape) {
@@ -2038,7 +2012,7 @@ function renderPM3Question() {
   updateQuizProgress();
 }
 
-async function loadPM3MathBasics() {
+async function loadPM3MathBasics(topic) {
   resetQuizContent();
   const run = quizRenderRun;
   try {
@@ -2050,12 +2024,8 @@ async function loadPM3MathBasics() {
       throw new Error("Questions or explanations are missing.");
     }
     if (run !== quizRenderRun) return;
-    const questions = selectFreshPM3Questions(bank);
-    if (!questions) {
-      quizContent.textContent = "You have finished all Basic Knowledge questions.";
-      return;
-    }
-    quizToolbarName.textContent = "Basic Knowledge";
+    const questions = selectPM3TopicQuestions(bank, topic);
+    quizToolbarName.textContent = topic;
     const answers = questions.map(() => {
       const state = document.createElement("input");
       state.dataset.checked = "false";
@@ -2064,12 +2034,12 @@ async function loadPM3MathBasics() {
     });
     startQuiz(questions, answers);
     activeQuiz.kind = "pm3-basics";
-    activeQuiz.quizName = "Basic Knowledge";
+    activeQuiz.quizName = topic;
     activeQuiz.currentIndex = 0;
     renderPM3Question();
   } catch (error) {
     if (run !== quizRenderRun) return;
-    quizContent.textContent = "Basic Knowledge could not load. Please try again.";
+    quizContent.textContent = topic + " could not load. Please try again.";
   }
 }
 
