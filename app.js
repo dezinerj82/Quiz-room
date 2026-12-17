@@ -350,8 +350,6 @@ function renderQuizList() {
 const quizContent = document.getElementById("quiz-content");
 const quizToolbar = document.getElementById("quiz-toolbar");
 const quizCount = document.getElementById("quiz-count");
-const quizProgressTrack = document.getElementById("quiz-progress-track");
-const quizProgressFill = document.getElementById("quiz-progress-fill");
 const quizClock = document.getElementById("quiz-clock");
 const quizExitButton = document.getElementById("quiz-exit");
 const quizNextButton = document.getElementById("quiz-next");
@@ -441,10 +439,8 @@ function updateQuizProgress() {
   if (!activeQuiz) return;
   const checked = activeQuiz.answers.filter(answer => answer.dataset.checked === "true").length;
   const total = activeQuiz.answers.length;
-  quizCount.textContent = checked + " / " + total;
-  quizProgressFill.style.width = (checked / total * 100) + "%";
-  quizProgressTrack.setAttribute("aria-valuemax", String(total));
-  quizProgressTrack.setAttribute("aria-valuenow", String(checked));
+  quizCount.querySelector("strong").textContent = checked;
+  quizCount.querySelector("[data-count-total]").textContent = " / " + total;
   if (activeQuiz.kind === "pm3-basics") {
     const current = activeQuiz.currentIndex;
     const answered = activeQuiz.answers[current].dataset.checked === "true";
@@ -475,9 +471,10 @@ function updateQuizProgress() {
 function updateQuizClock() {
   if (!activeQuiz || activeQuiz.completed || activeQuiz.expired) return;
   const remaining = Math.max(0, Math.ceil((quizDeadline - Date.now()) / 1000));
-  quizClock.textContent =
-    Math.floor(remaining / 60) + " min " +
-    String(remaining % 60).padStart(2, "0") + " sec";
+  const minutes = Math.floor(remaining / 60), seconds = remaining % 60;
+  quizClock.querySelector("strong").textContent = minutes;
+  quizClock.querySelector("[data-time-rest]").textContent =
+    (minutes === 1 ? " minute " : " minutes ") + seconds + (seconds === 1 ? " second" : " seconds");
 
   if (remaining === 0) {
     stopQuizTimer();
