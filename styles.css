@@ -304,8 +304,10 @@ h1 {
 #score-dialog .record-date-group:last-child { margin-bottom:0; }
 #score-dialog .score-record { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,2fr); gap:var(--compact-gap); align-items:center; min-width:0; }
 #score-dialog .score-record > span { min-width:0; white-space:nowrap; overflow:clip; overflow-clip-margin:max(var(--design-marker-bleed),var(--design-highlight-vertical)); text-overflow:ellipsis; }
-#score-dialog .score-record > :first-child { display:flex; align-items:center; gap:var(--compact-gap); }
-#score-dialog .score-record > :first-child::before,.math-quiz-card::before,:is(.quiz-choice-answers,.math-basics-image-options) .math-basics-option-line::before,.quiz-question-form .math-basics-input-row::before,.quiz-written-answer::before { content:""; background:var(--subject-colour,var(--marker)); border-radius:9999px; height:var(--design-calendar-bar-height,1.15em); width:var(--design-calendar-bar-width); flex:none; }
+#score-dialog .score-record > :first-child,#quiz-list [data-category-rows] > .entry-row { display:flex; align-items:center; gap:var(--compact-gap); }
+#score-dialog .score-record > :first-child::before,.math-quiz-card::before,:is(.quiz-choice-answers,.math-basics-image-options) .math-basics-option-line::before,.quiz-question-form .math-basics-input-row::before,.quiz-written-answer::before,#quiz-list [data-category-rows] > .entry-row::before { content:""; background:var(--subject-colour,var(--marker)); }
+#score-dialog .score-record > :first-child::before,.math-quiz-card::before,:is(.quiz-choice-answers,.math-basics-image-options) .math-basics-option-line::before,.quiz-question-form .math-basics-input-row::before,.quiz-written-answer::before,#quiz-list [data-category-rows] > .entry-row::before,.admin-status { border-radius:9999px; height:var(--design-calendar-bar-height,1.15em); width:var(--design-calendar-bar-width); flex:none; }
+#quiz-list [data-category-rows] > .entry-row::before { background:var(--design-tertiary); }
 #score-dialog .score-record .cell-text { min-width:0; overflow:clip; overflow-clip-margin:max(var(--design-marker-bleed),var(--design-highlight-vertical)); text-overflow:ellipsis; white-space:nowrap; }
 #score-dialog .score-record > :last-child { text-align:right; }
 #quiz-list [hidden] { display:none!important; }
@@ -987,7 +989,7 @@ body:has(#privacy-page) {
 :is(#planner-content,.wallet-dialog[data-quiz-planner]) button[data-shared-text]:is([data-saving-fill],:not(:disabled):is(:hover,:active,:focus-visible,[aria-selected="true"],[aria-pressed="true"],[aria-expanded="true"],.selected,:has(.shared-focus-text[data-word-focus]))) { opacity:1; background-color:var(--shared-control-background,transparent); box-shadow:none; }
 .admin-task-tabs,#quiz-list .record-date-group { display:flex; flex-direction:column; align-items:stretch; gap:0; min-width:0; min-height:0; padding:0; flex:none; }
 #main-page .admin-task-tabs button[data-admin-task],#quiz-list .record-date-group > .entry-row[data-category-toggle] > strong { line-height:1; font-size:var(--design-task-font); font-weight:var(--design-planner-bold-weight,700); flex:none; }
-.admin-status { display:inline-block; flex:none; width:var(--design-calendar-bar-width); height:var(--design-calendar-bar-height,1.15em); font-size:inherit; line-height:1; border-radius:9999px; padding:0; background:var(--marker,var(--design-blue-marker)); vertical-align:middle; }
+.admin-status { display:inline-block; font-size:inherit; line-height:1; padding:0; background:var(--marker,var(--design-blue-marker)); vertical-align:middle; }
 .admin-status[data-status="Pending"] { background:var(--design-pending); color:var(--design-pending-text); }
 .admin-status[data-status="Complete"] { background:var(--design-complete); color:var(--design-complete-text); }
 .admin-status[data-status="Cancel"],.admin-status[data-status="Cancelled"] { background:var(--design-cancelled); color:var(--design-cancelled-text); }
@@ -1005,7 +1007,7 @@ body:has(#privacy-page) {
 #main-page .admin-list button[data-admin-sub] { font-weight:var(--design-planner-bold-weight,700); font-size:var(--design-tertiary-font); }
 #main-page .admin-task-tabs button[data-admin-task],#main-page .admin-list button[data-admin-sub],#main-page .admin-list .entry-row { display:block; background:transparent; padding:0; max-width:100%; min-width:0; text-align:left; border-radius:0; box-shadow:none; }
 .admin-task-tabs button[data-admin-task] > span,.admin-list button > span,#quiz-list [data-category-toggle] > strong,#quiz-list [data-category-rows] > .entry-row > span { display:inline-block; position:relative; isolation:isolate; z-index:1; width:fit-content; min-width:0; max-width:100%; overflow:visible; text-overflow:ellipsis; white-space:nowrap; vertical-align:middle; text-decoration:none; padding:0; }
-.admin-task-tabs button[data-admin-task] > span { --marker:var(--design-secondary); }
+.admin-task-tabs button[data-admin-task] > span,#quiz-list [data-category-toggle] > strong { --marker:var(--design-secondary); }
 .admin-list .admin-subject > span { text-decoration:underline; text-decoration-color:var(--design-tertiary); text-decoration-thickness:var(--design-underline-thickness); text-underline-offset:var(--design-underline-offset); }
 #main-page .admin-task-tabs button[data-admin-task],#main-page .admin-list button[data-admin-todo],#main-page .admin-list button[data-admin-sub] { background-color:transparent; }
 
