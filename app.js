@@ -448,8 +448,8 @@ function updateQuizClock() {
   if (!activeQuiz || activeQuiz.completed || activeQuiz.expired) return;
   const remaining = Math.max(0, Math.ceil((quizDeadline - Date.now()) / 1000));
   quizClock.textContent =
-    String(Math.floor(remaining / 60)).padStart(2, "0") + ":" +
-    String(remaining % 60).padStart(2, "0");
+    Math.floor(remaining / 60) + " min " +
+    String(remaining % 60).padStart(2, "0") + " sec";
 
   if (remaining === 0) {
     stopQuizTimer();
