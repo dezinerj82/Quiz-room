@@ -343,8 +343,9 @@ function canEditDesign(){return !!signedInUserId&&adminOwner===signedInUserId&&!
 function renderAdminMirror(group){
  const sub=group?adminData?.tasks.find(t=>t.id==='design')?.subtasks.find(sub=>sub.id===group||sub.todos.some(n=>n.id===group)):(adminSub(adminData,'design','backup-subtask-design-defaults')||adminSub(adminData,'process','backup-subtask-design-defaults')),entry=group?(sub?.id===group?sub:sub?.todos.find(n=>n.id===group)):sub;
  if(!entry)return dialogHead('CSS Settings')+'<p class="muted">Setting no longer exists.</p>';
- const name=entry.title||entry.subject,form=group?adminDesignForm(entry.formSection?entry:{id:group},'mirror-design-'):'';
- const actions=popupAction('pin','Pin window','data-admin-mirror-pin aria-pressed="false"')+popupAction('restore','Restore previous design','data-admin-design-restore')+popupAction('save','Save design settings','data-admin-design-save')+popupAction('close','Close','data-close');
+ const name=entry.title||entry.subject,form=sub&&sub.id===group?adminSubtaskMirrorForm(sub):'';
+ const scope=' data-admin-design-group="'+esc(group)+'"';
+ const actions=popupAction('pin','Pin window','data-admin-mirror-pin aria-pressed="false"')+popupAction('restore','Restore previous '+name,'data-admin-design-restore'+scope)+popupAction('save','Save '+name,'data-admin-design-save'+scope)+popupAction('close','Close','data-close');
  return '<div class="wallet-row"><strong class="marker">'+esc(name)+'</strong><input type="range" class="admin-mirror-opacity" data-mirror-opacity aria-label="Floating window opacity" title="Window opacity" min="40" max="100" step="5" value="100"><div class="wallet-actions">'+actions+'</div></div><div class="admin-note-scroll">'+(form||adminDesignReferences(entry))+'</div>'+arrows;
 }
 function syncAdminDesignInputs(source){
@@ -430,8 +431,7 @@ function adminInlineDetail(task,sub,todo,todoHeading){
  const type2=Boolean(todo.formGroup||todo.id===sharedSettingsId||designForm),group=todo.formGroup||todo.id;
  const title=todoHeading;
  if(type2){
-  const actions=!cancelled?popupAction('restore','Restore previous design','data-admin-design-restore')+popupAction('popout','Open floating CSS form','data-admin-design-popout data-admin-design-group="'+esc(todo.id)+'"')+popupAction('check','Save design settings','data-admin-design-save'):'';
-  return '<div class="admin-right">'+title+'<div class="wallet-row"><div class="wallet-actions">'+actions+'</div></div><div class="admin-preview" style="grid-column:2"'+hidden+'><div class="admin-note-scroll">'+designForm+'</div></div></div>';
+  return '<div class="admin-right">'+title+'<div class="wallet-row"></div><div class="admin-preview" style="grid-column:2"'+hidden+'><div class="admin-note-scroll">'+designForm+'</div></div></div>';
  }
  const config=adminConfig(todo.configuration);
  return '<div class="admin-right">'+title+'<div class="wallet-row"'+hidden+'><strong class="marker">Comments</strong>'+popupAction('add','Add comment','data-admin-comment-add="'+esc(todo.id)+'" aria-expanded="'+adminCommentForms.has(todo.id)+'"')+'</div><div class="admin-preview"'+hidden+'><div class="admin-note-scroll'+(cancelled?' admin-inactive':'')+'">'+(config?'<div class="admin-preview-note">'+esc(config)+'</div>':'')+adminDesignReferences(todo)+'</div></div>'+adminComments({sub,todo},task.id,hidden)+'</div>';
@@ -458,7 +458,7 @@ function renderAdmin(){
     const todoHeading='<div data-admin-todo-row>'+(type2?'<span class="admin-status" aria-hidden="true"></span>':'<span class="wallet-picker" data-admin-status-picker data-admin-task-id="'+esc(task.id)+'" data-admin-sub-id="'+esc(sub.id)+'" data-admin-todo-id="'+esc(todo.id)+'"><button type="button" data-admin-status-toggle aria-expanded="false" aria-label="To-do status: '+esc(status)+'"'+(inactive?' disabled':'')+'>'+adminBadge(status)+'</button><span class="wallet-picker-options" hidden>'+adminStates.map(s=>'<button type="button" class="wallet-choice" data-admin-status-choice="'+esc(s)+'" aria-selected="'+(s===status)+'">'+adminBadge(s)+esc(s)+'</button>').join('')+'</span></span>')+'<button type="button" class="entry-row'+(cancelled?' admin-inactive':'')+'" data-admin-todo="'+esc(todo.id)+'" data-admin-parent="'+esc(sub.id)+'" data-admin-owner="'+esc(task.id)+'" aria-pressed="'+selected+'" aria-expanded="'+todoOpen+'" title="'+esc(todo.subject)+'"><span>'+(cancelled?'<s>'+esc(todo.subject)+'</s>':esc(todo.subject))+'</span></button></div>';
     return adminInlineDetail(task,sub,todo,todoHeading);
    }).join('');
-   return '<section class="admin-list"><div class="wallet-row"><button type="button" class="admin-subject'+(inactive?' admin-inactive':'')+'" data-admin-sub="'+esc(sub.id)+'" data-admin-owner="'+esc(task.id)+'" aria-pressed="'+active+'" aria-expanded="'+subOpen+'" title="'+esc(sub.title)+'"><span>'+(inactive?'<s>'+esc(sub.title)+'</s>':esc(sub.title))+'</span></button></div><div class="admin-column"'+(subOpen?'':' hidden')+'>'+todos+'</div></section>';
+   return '<section class="admin-list"><div class="wallet-row"><button type="button" class="admin-subject'+(inactive?' admin-inactive':'')+'" data-admin-sub="'+esc(sub.id)+'" data-admin-owner="'+esc(task.id)+'" aria-pressed="'+active+'" aria-expanded="'+subOpen+'" title="'+esc(sub.title)+'"><span>'+(inactive?'<s>'+esc(sub.title)+'</s>':esc(sub.title))+'</span></button>'+((task.id==='design'&&!inactive)?designSubtaskActions(sub):'')+'</div><div class="admin-column"'+(subOpen?'':' hidden')+'>'+todos+'</div></section>';
   }).join('');
   return '<section class="admin-task-tabs"><div class="wallet-row"><button type="button" data-admin-task="'+esc(task.id)+'" aria-expanded="'+open+'" title="'+esc(task.title)+'"><span class="marker">'+esc(task.title)+'</span></button></div><div class="admin-column"'+(open?'':' hidden')+'>'+subs+'</div></section>';
  }).join('');
@@ -758,20 +758,77 @@ document.addEventListener('drop',e=>{
  e.preventDefault();mergeAdminDesign(from,row.dataset.designMergeRow);
 });
 document.addEventListener('dragend',()=>{adminDesignDragging=null;clearDesignDrop();});
+function adminDesignScope(group,...mergeMaps){
+ const keys=new Set(group===sharedSettingsId?[...editableSharedKeys]:(adminDesignGroups[group]||[]).map(f=>f[0]).filter(k=>!editableSharedKeys.has(k)));
+ if(!keys.size)throw Error('Choose a Design subtask.');
+ let changed=true;while(changed){changed=false;for(const map of mergeMaps)for(const [child,parent] of Object.entries(map||{}))if(keys.has(child)||keys.has(parent)){if(!keys.has(child)||!keys.has(parent)){keys.add(child);keys.add(parent);changed=true;}}}
+ return keys;
+}
+function replaceDesignScope(target,source,keys){
+ const next={...target};for(const k of keys){if(Object.hasOwn(source,k))next[k]=source[k];else delete next[k];}return next;
+}
+function designScopeChanged(a,b,keys){
+ return [...keys].some(k=>!Object.is(a.values[k],b.values[k])||!Object.is(a.merges[k],b.merges[k]));
+}
+function designSubtaskActions(sub){
+ const group=' data-admin-design-group="'+esc(sub.id)+'"';
+ return '<div class="wallet-actions">'+popupAction('restore','Restore previous '+sub.title,'data-admin-design-restore'+group)+popupAction('popout','Open floating '+sub.title,'data-admin-design-popout'+group)+popupAction('check','Save '+sub.title,'data-admin-design-save'+group)+'</div>';
+}
+function adminSubtaskMirrorForm(sub){
+ const sections=adminSortedTodos(sub.todos).filter(todo=>todo.status!=='Cancel'&&adminTodoIsDesign(todo));
+ return '<div class="wallet-form admin-design-form">'+sections.map((todo,i)=>{
+  const key='mirror:'+todo.id,id='mirror-section-'+i,collapsed=collapsedDesignSections.has(key),name=todo.subject;
+  const form=adminDesignForm(todo,'mirror-design-'+i+'-');
+  if(!form)return '';
+  return '<div class="wallet-row"><strong class="marker">'+esc(name)+'</strong><button type="button" class="wallet-arrow" data-design-section-fold="'+esc(key)+'" data-section-name="'+esc(name)+'" aria-label="'+esc((collapsed?'Expand ':'Fold ')+name)+'" aria-controls="'+esc(id)+'" aria-expanded="'+(!collapsed)+'">'+popupIcon(collapsed?'right':'down','var(--design-icon-size)')+'</button></div>'+form.replace('data-admin-design-form>','data-admin-design-form id="'+esc(id)+'" data-design-section-body="'+esc(key)+'"'+(collapsed?' hidden':'')+'>');
+ }).join('')+'</div>';
+}
 async function saveAdminDesign(button,restore=false){
  if(saving||!canEditDesign())return;
- if(restore&&adminDesignDraft){if(await themeConfirm('Discard the unsaved design changes and merges?')){clearDesignDraft();redrawDesignMerge();}return;}
- if(restore){if(!adminData.designSettings?.previous||!await themeConfirm('Restore the previous saved design settings?'))return;}
- else if(!adminDesignDraft||[...document.querySelectorAll('[data-admin-design-form]')].filter(f=>!f.closest('[hidden]')).some(f=>!f.reportValidity()))return;
- const base=restore?JSON.stringify(designState()):adminDesignBase,values=restore?null:{...adminDesignDraft},merges=restore?null:{...effectiveDesignMerges()};
- const b=button.closest('.admin-right')?.querySelector('[data-admin-todo]');if(b)prepareSharedText(b);const title=b?.querySelector('.shared-focus-text')||button.closest('.admin-design-mirror')?.querySelector(':scope > .wallet-form > .wallet-row > strong.marker');if(title)title.classList.add('shared-focus-text');const animation=title||button;
+ const group=button.dataset.adminDesignGroup,sub=adminData?.tasks.find(t=>t.id==='design')?.subtasks.find(s=>s.id===group);
+ if(!sub||sub.status==='Cancel')return;
+ const current=designState(),draft={values:{...effectiveAdminDesign()},merges:{...effectiveDesignMerges()}},old=adminData.designSettings||{};
+ const previous={values:cleanAdminDesign(old.previous),merges:cleanDesignMerges(old.previousMerges)};
+ const draftKeys=adminDesignScope(group,current.merges,draft.merges);
+ const dirty=designScopeChanged(current,draft,draftKeys);
+ const rebase=(keys)=>{
+  const now=designState(),remainingValues=replaceDesignScope(draft.values,now.values,keys),remainingMerges=replaceDesignScope(draft.merges,now.merges,keys);
+  const undo=adminDesignMergeUndo.map(m=>replaceDesignScope(m,now.merges,keys));
+  clearDesignDraft();
+  if(designScopeChanged(now,{values:remainingValues,merges:remainingMerges},new Set([...Object.keys(now.values),...Object.keys(remainingValues),...Object.keys(now.merges),...Object.keys(remainingMerges)]))){
+   beginDesignDraft();adminDesignDraft=remainingValues;adminDesignMergeDraft=remainingMerges;adminDesignMergeUndo=undo.filter(m=>Object.keys({...m,...remainingMerges}).some(k=>m[k]!==remainingMerges[k]));
+  }
+ };
+ if(restore&&dirty){
+  if(await themeConfirm('Discard unsaved changes and merges in '+sub.title+'?')){rebase(draftKeys);redrawDesignMerge();}return;
+ }
+ if(restore&&!old.previous)return;
+ if(!restore&&!dirty)return;
+ if(!restore){
+  const owner=button.closest('.admin-design-mirror,.admin-list');
+  const forms=[...owner.querySelectorAll('[data-admin-design-form]')];
+  if(forms.some(f=>!f.checkValidity())){showError(Error('Check the values in '+sub.title+' before saving.'));return;}
+ }
+ const keys=restore?adminDesignScope(group,current.merges,previous.merges,draft.merges):draftKeys;
+ if(restore&&designScopeChanged(current,draft,keys)){showError(Error('Save or discard the unsaved linked settings before restoring '+sub.title+'.'));return;}
+ if(restore&&!await themeConfirm('Restore the previous saved '+sub.title+' settings?'))return;
+ const base=JSON.stringify(current);
+ if(adminDesignDraft&&adminDesignBase!==base){showError(Error('Design settings changed elsewhere. Reopen Project Planner before saving.'));return;}
+ const b=button.closest('.admin-list')?.querySelector('button[data-admin-sub]');if(b)prepareSharedText(b);
+ const title=b?.querySelector('.shared-focus-text')||button.closest('.admin-design-mirror')?.querySelector(':scope > .wallet-form > .wallet-row > strong.marker');if(title)title.classList.add('shared-focus-text');const animation=title||button;
  button.disabled=true;animation.setAttribute('data-saving-fill','');button.setAttribute('aria-busy','true');
- try{await commitAdmin(data=>{const current=designState(data);if(JSON.stringify(current)!==base)throw Error('Design settings changed elsewhere. Reopen Project Planner before saving.');
- const old=data.designSettings||{},nextValues=restore?cleanAdminDesign(old.previous):values,nextMerges=restore?cleanDesignMerges(old.previousMerges):cleanDesignMerges(merges);
- for(const [child,parent] of Object.entries(nextMerges))if(!designFits(adminDesignFields[child],designValue(parent,nextValues,nextMerges)))throw Error('A merged value no longer fits all linked settings.');
- const preserve=Object.fromEntries(Object.entries(old.values||{}).filter(([key])=>!adminDesignFields[key]));
- data.designSettings={...old,values:{...preserve,...nextValues},merges:nextMerges,previous:old.values||{},previousMerges:old.merges||{},updatedAt:new Date().toISOString()};});
- clearDesignDraft();redrawDesignMerge();}catch(err){showError(err);}finally{button.disabled=false;animation.removeAttribute('data-saving-fill');button.removeAttribute('aria-busy');}
+ try{
+  await commitAdmin(data=>{
+   const latest=designState(data);if(JSON.stringify(latest)!==base)throw Error('Design settings changed elsewhere. Reopen Project Planner before saving.');
+   const saved=data.designSettings||{},source=restore?{values:cleanAdminDesign(saved.previous),merges:cleanDesignMerges(saved.previousMerges)}:draft;
+   const nextValues=replaceDesignScope(latest.values,source.values,keys),nextMerges=cleanDesignMerges(replaceDesignScope(latest.merges,source.merges,keys));
+   for(const key of adminDesignLockedSizing){if(editableSharedKeys.has(key))continue;if(keys.has(key)){delete nextMerges[key];if(Object.hasOwn(latest.values,key))nextValues[key]=latest.values[key];else delete nextValues[key];}}
+   for(const [child,parent] of Object.entries(nextMerges))if(!designFits(adminDesignFields[child],designValue(parent,nextValues,nextMerges)))throw Error('A merged value no longer fits all linked settings.');
+   const unknown=Object.fromEntries(Object.entries(saved.values||{}).filter(([k])=>!adminDesignFields[k]));
+   data.designSettings={...saved,values:{...unknown,...nextValues},merges:nextMerges,previous:replaceDesignScope(saved.previous||latest.values,latest.values,keys),previousMerges:replaceDesignScope(saved.previousMerges||latest.merges,latest.merges,keys),updatedAt:new Date().toISOString()};
+  },true);
+  rebase(keys);redrawDesignMerge();
+ }catch(err){showError(err);}finally{button.disabled=false;animation.removeAttribute('data-saving-fill');button.removeAttribute('aria-busy');}
 }
 document.addEventListener('input',e=>{if(e.target.matches('[data-mirror-opacity]')){e.target.closest('.admin-design-mirror')?.style.setProperty('--mirror-opacity',String(Number(e.target.value)/100));return;}if(e.target.matches('[data-design-key]'))editAdminDesign(e.target);});
 document.addEventListener('change',e=>{if(e.target.matches('[data-design-key]'))editAdminDesign(e.target);});
