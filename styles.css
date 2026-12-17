@@ -243,6 +243,12 @@ h1 {
 #main-page #adminSettings[aria-pressed="false"] { color:var(--design-inactive-button-text); }
 #main-page #adminSettings[aria-pressed="false"] > .shared-focus-text { --marker:var(--design-past); }
 :is(.wallet-header,.wallet-nav) button:disabled { cursor:default; }
+#main-page[data-quiz-running] :is(#menu-stage,#navigation-stage,#quiz-list,.wallet-dialog) button:disabled { color:var(--design-inactive-button-text); cursor:default; }
+#main-page[data-quiz-running] :is(#menu-stage,#navigation-stage,#quiz-list,.wallet-dialog) button:disabled :is(.shared-focus-text,.marker) { --word-focus-colour:var(--design-past); --marker:var(--design-past); color:inherit; }
+#main-page[data-quiz-running] :is(#quiz-list,.wallet-dialog) button:disabled svg { stroke:var(--design-inactive-button-text); }
+#main-page[data-quiz-running] #quiz-list [data-category-rows] > button:disabled::before { background:var(--design-past); }
+#main-page[data-quiz-running] #subject-summary .wallet-stat { --accent:var(--design-past); --marker:var(--design-past); --subject-colour:var(--design-inactive-button-text); color:var(--design-inactive-button-text); }
+#main-page[data-quiz-running] #subject-summary .wallet-stat strong { color:var(--design-inactive-button-text); }
 
 /* Shared PP summary cards. */
 .wallet-card { --accent:var(--design-blue); --marker:var(--design-blue-marker); background:var(--white); border:var(--design-card-border,1px) solid var(--accent); border-radius:var(--radius); padding:var(--card); min-width:0; min-height:0; }
