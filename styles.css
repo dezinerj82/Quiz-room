@@ -7,7 +7,7 @@
   --paper: #f4f6f5;
   --unit: .75px;
   --title: 28px;
-  --small-heading: 18px;
+  --small-heading: 16px;
   --normal: 13px;
   --system-text: 13px;
   --page: 0px;
@@ -35,7 +35,7 @@
   --radius:calc(32 * var(--unit));
   --white:#ffffff;
   --design-tertiary-font:16px;
-  --design-green-marker:#c4d8e4;
+  --design-green-marker:#cce6dd;
   --design-blue:#8aaab7;
   --design-animation:#feffb3;
   --design-inactive-button-text: #828282;
@@ -141,7 +141,7 @@ h1 {
   --design-group-5:#c7e13e;
   --design-score-marker-width:12px;
   --design-score-marker-height:28px;
-  --small-heading:18px;
+  --small-heading:16px;
   --design-animation:#feffb3;
   --design-error:#f5003d;
   --design-group-6:#f6f37e;
@@ -151,14 +151,14 @@ h1 {
   --design-marker-height: calc(1em + 2 * var(--design-highlight-vertical));
   --design-tertiary-2-font: 16px;
   --design-navigation-font:13px;
-  --design-navigation-weight:400;
+  --design-navigation-weight:500;
   --design-past: #dfe6e5;
   --design-hover: #feffb3;
   --design-card-border:1px;
   --design-blue-marker:#bad9e5;
   --design-group-6-border:#f6f37e;
   --design-group-6-highlight:#fbfac6;
-  --design-green:#7caac3;
+  --design-green:#7fc0ab;
   --design-gold:#eca44b;
   --design-gold-marker:#f7d7b1;
   --design-pink:#cf85a7;
@@ -189,8 +189,8 @@ h1 {
   --design-cancelled:#dfe6e5;
   --design-cancelled-text:#828282;
   --design-icon:#8aaab7;
-  --design-timed:#7caac3;
-  --design-task-font:18px;
+  --design-timed:#7fc0ab;
+  --design-task-font:16px;
   --design-todo-font:16px;
   --design-icon-gap:0px;
   --design-icon-padding:10px;
