@@ -59,11 +59,8 @@ const loginStyleCache=(()=>{
           <div id="quiz-toolbar" hidden>
             <h3><span id="quiz-toolbar-name" class="marker">Times Tables</span></h3>
             <div id="quiz-toolbar-middle">
-              <span id="quiz-count">0 / 10</span>
-              <span id="quiz-progress-track" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
-                <span id="quiz-progress-fill"></span>
-              </span>
-              <span id="quiz-clock" role="timer">30 min 00 sec</span>
+              <span id="quiz-count"><span><strong>0</strong><span data-count-total> / 10</span></span></span>
+              <span id="quiz-clock" role="timer"><span><strong>30</strong><span data-time-rest> minutes 0 seconds</span></span></span>
             </div>
             <nav id="quiz-toolbar-actions" class="wallet-nav" aria-label="Quiz actions">
               <span id="quiz-advance-slot">
