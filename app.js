@@ -214,7 +214,7 @@ const quizLevels = document.getElementById("quiz-levels");
 const quizListTitle = document.getElementById("quiz-list-title");
 // Only show subjects and school levels that have quizzes available.
 const quizCatalog = [
-  { level: "Basic", subject: "Math", name: "Times Tables", open: loadMathQuiz },
+  { level: "Equation", subject: "Math", name: "Times Tables", open: loadMathQuiz },
   { level: "Primary 3", subject: "Math", name: "Numbers", open: () => loadPM3MathBasics("Numbers") }
 ];
 const homeSubjects = ["Math", "English", "Malay", "Korean", "Science", "History", "Geography"];
@@ -228,13 +228,14 @@ function subjectGroup(subject) {
   return Math.max(0,names.indexOf(subject))%6+1;
 }
 function scoreLevel(record) {
+  if (record.subject==="Math" && record.quiz==="Times Tables" && (typeof record.level!=="string" || !record.level.trim() || record.level.trim()==="Basic")) return "Equation";
   if(typeof record.level==="string" && record.level.trim()) return record.level.trim();
   if (record.subject==="Math" && record.quiz==="Basic Knowledge") return "Primary 3";
   const matches=[...new Set(quizCatalog.filter(q=>q.subject===record.subject && q.name===record.quiz).map(q=>q.level))];
   return matches.length===1 ? matches[0] : "Other";
 }
 function compareQuizLevels(a,b) {
-  return a===b?0:a==="Basic"?-1:b==="Basic"?1:a==="Other"?1:b==="Other"?-1:a.localeCompare(b,"en-GB",{numeric:true});
+  return a===b?0:a==="Equation"?-1:b==="Equation"?1:a==="Other"?1:b==="Other"?-1:a.localeCompare(b,"en-GB",{numeric:true});
 }
 function subjectScoreRecords() {
   return signedInUserId && homeScoresCacheUserId===signedInUserId && Array.isArray(homeScoresCache) ? homeScoresCache : [];
