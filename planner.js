@@ -345,7 +345,7 @@ function renderAdminMirror(group){
  if(!entry)return dialogHead('CSS Settings')+'<p class="muted">Setting no longer exists.</p>';
  const name=entry.title||entry.subject,form=sub&&sub.id===group?adminSubtaskMirrorForm(sub):'';
  const scope=' data-admin-design-group="'+esc(group)+'"';
- const actions=popupAction('pin','Pin window','data-admin-mirror-pin aria-pressed="false"')+popupAction('restore','Restore previous '+name,'data-admin-design-restore'+scope)+popupAction('save','Save '+name,'data-admin-design-save'+scope)+popupAction('close','Close','data-close');
+ const actions=popupAction('pin','Pin window','data-admin-mirror-pin aria-pressed="false"')+popupAction('restore','Restore previous '+name,'data-admin-design-restore'+scope)+popupAction('save','Save '+name,'data-admin-design-save'+scope);
  return '<div class="wallet-row"><strong class="marker">'+esc(name)+'</strong><input type="range" class="admin-mirror-opacity" data-mirror-opacity aria-label="Floating window opacity" title="Window opacity" min="40" max="100" step="5" value="100"><div class="wallet-actions">'+actions+'</div></div><div class="admin-note-scroll">'+(form||adminDesignReferences(entry))+'</div>'+arrows;
 }
 function syncAdminDesignInputs(source){
@@ -780,7 +780,7 @@ function adminSubtaskMirrorForm(sub){
   const key='mirror:'+todo.id,id='mirror-section-'+i,collapsed=collapsedDesignSections.has(key),name=todo.subject;
   const form=adminDesignForm(todo,'mirror-design-'+i+'-');
   if(!form)return '';
-  return '<div class="wallet-row"><strong class="marker">'+esc(name)+'</strong><button type="button" class="wallet-arrow" data-design-section-fold="'+esc(key)+'" data-section-name="'+esc(name)+'" aria-label="'+esc((collapsed?'Expand ':'Fold ')+name)+'" aria-controls="'+esc(id)+'" aria-expanded="'+(!collapsed)+'">'+popupIcon(collapsed?'right':'down','var(--design-icon-size)')+'</button></div>'+form.replace('data-admin-design-form>','data-admin-design-form id="'+esc(id)+'" data-design-section-body="'+esc(key)+'"'+(collapsed?' hidden':'')+'>');
+  return '<div class="wallet-row"><strong>'+esc(name)+'</strong><button type="button" class="wallet-arrow" data-design-section-fold="'+esc(key)+'" data-section-name="'+esc(name)+'" aria-label="'+esc((collapsed?'Expand ':'Fold ')+name)+'" aria-controls="'+esc(id)+'" aria-expanded="'+(!collapsed)+'">'+popupIcon(collapsed?'right':'down','var(--design-icon-size)')+'</button></div>'+form.replace('data-admin-design-form>','data-admin-design-form id="'+esc(id)+'" data-design-section-body="'+esc(key)+'"'+(collapsed?' hidden':'')+'>');
  }).join('')+'</div>';
 }
 async function saveAdminDesign(button,restore=false){
@@ -852,7 +852,7 @@ function setScorePin(win,pinned){
  pin.setAttribute('aria-label',pinned?'Unpin window':'Pin window');
  pin.title=pinned?'Unpin window':'Pin window';
  pin.classList.toggle('selected',pinned);
- win.querySelector('[data-close]').hidden=!pinned;
+ const close=win.querySelector('[data-close]');if(close)close.hidden=!pinned;
 }
 function renderScoreWindow(){
  const win=scoreWindow;
