@@ -311,9 +311,10 @@ h1 {
 #score-dialog .score-record { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,3fr) minmax(0,2fr); gap:var(--compact-gap); align-items:center; min-width:0; }
 #score-dialog .score-record > span { min-width:0; white-space:nowrap; overflow:clip; overflow-clip-margin:max(var(--design-marker-bleed),var(--design-highlight-vertical)); text-overflow:ellipsis; }
 #score-dialog .score-record > :first-child,#quiz-list [data-category-rows] > .entry-row { display:flex; align-items:center; gap:var(--compact-gap); }
-#score-dialog .score-record > :first-child::before,.math-quiz-card::before,:is(.quiz-choice-answers,.math-basics-image-options) .math-basics-option-line::before,.quiz-question-form .math-basics-input-row::before,.quiz-written-answer::before,#quiz-list [data-category-rows] > .entry-row::before { content:""; background:var(--subject-colour,var(--marker)); }
-#score-dialog .score-record > :first-child::before,.math-quiz-card::before,:is(.quiz-choice-answers,.math-basics-image-options) .math-basics-option-line::before,.quiz-question-form .math-basics-input-row::before,.quiz-written-answer::before,#quiz-list [data-category-rows] > .entry-row::before,.admin-status { border-radius:9999px; height:var(--design-calendar-bar-height,1.15em); width:var(--design-calendar-bar-width); flex:none; }
-#quiz-list [data-category-rows] > .entry-row::before { background:var(--design-tertiary); }
+#score-dialog .score-record > :first-child::before,.math-quiz-card::before,:is(.quiz-choice-answers,.math-basics-image-options) .math-basics-option-line::before,.quiz-question-form .math-basics-input-row::before,.quiz-written-answer::before,#quiz-list [data-category-rows] > .entry-row::before,#quiz-count::before,#quiz-clock::before { content:""; background:var(--subject-colour,var(--marker)); }
+#score-dialog .score-record > :first-child::before,.math-quiz-card::before,:is(.quiz-choice-answers,.math-basics-image-options) .math-basics-option-line::before,.quiz-question-form .math-basics-input-row::before,.quiz-written-answer::before,#quiz-list [data-category-rows] > .entry-row::before,#quiz-count::before,#quiz-clock::before,.admin-status { border-radius:9999px; height:var(--design-calendar-bar-height,1.15em); width:var(--design-calendar-bar-width); flex:none; }
+#quiz-list [data-category-rows] > .entry-row::before,#quiz-clock::before { background:var(--design-tertiary); }
+#quiz-count::before { background:var(--accent,var(--design-green)); }
 #score-dialog .score-record .cell-text { min-width:0; overflow:clip; overflow-clip-margin:max(var(--design-marker-bleed),var(--design-highlight-vertical)); text-overflow:ellipsis; white-space:nowrap; }
 #score-dialog .score-record > :last-child { text-align:right; }
 #quiz-list [hidden] { display:none!important; }
@@ -478,7 +479,7 @@ h1 {
 #quiz-toolbar:not([hidden]) {
   flex:0 0 auto;
   display:grid;
-  grid-template-columns:minmax(max-content,1fr) minmax(0,max-content) minmax(max-content,1fr);
+  grid-template-columns:minmax(0,1fr) max-content max-content;
   align-items:center;
   gap:var(--gap);
   margin-bottom:var(--design-wide-gap);
@@ -490,31 +491,20 @@ h1 {
 #quiz-toolbar-middle {
   display:flex;
   align-items:center;
-  justify-content:center;
+  justify-content:flex-end;
   gap:var(--gap);
   min-width:0;
 }
 #quiz-count,#quiz-clock {
+  display:flex;
+  align-items:center;
+  gap:var(--compact-gap);
   flex:none;
+  font-weight:var(--design-regular-weight);
   font-variant-numeric:tabular-nums;
   white-space:nowrap;
 }
-#quiz-progress-track {
-  flex:0 1 200px;
-  width:200px;
-  min-width:0;
-  height:var(--design-calendar-bar-width);
-  overflow:hidden;
-  border-radius:9999px;
-  background:var(--design-grid,var(--design-past));
-}
-#quiz-progress-fill {
-  display:block;
-  width:0;
-  height:100%;
-  border-radius:inherit;
-  background:var(--accent,var(--design-green));
-}
+#quiz-count strong,#quiz-clock strong { font-weight:var(--design-heading-weight); }
 #quiz-toolbar-actions { flex:none; white-space:nowrap; justify-self:end; }
 
 /* Reserve the Next / Finish position without showing an unused button. */
