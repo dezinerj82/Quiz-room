@@ -969,7 +969,7 @@ body:has(#privacy-page) {
 #quiz-toolbar h3,#quiz-list h3,#planner-content h3,.wallet-dialog h2,.wallet-dialog h3,.wallet-dialog p { margin:0; }
 #quiz-toolbar > h3,#quiz-list > .wallet-row > h3,#planner-content > .wallet-row > h3,.wallet-dialog h2 { font-size:var(--subtitle); font-weight:var(--design-heading-weight); line-height:var(--design-title-leading); }
 :is(#planner-content,.wallet-dialog,.wallet-picker-options,#quiz-list .scroll-buttons) button { font:inherit; line-height:1; font-weight:var(--design-regular-weight); color:var(--button-color,inherit); border:0; border-radius:var(--button-radius,9999px); padding:var(--action-padding,var(--design-button-pad-y) var(--design-control-pad-x)); background:var(--button-bg,var(--orange)); cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:var(--gap); }
-:is(#planner-content,.wallet-dialog) [data-popup-icon],:is(#planner-content,.wallet-dialog) .wallet-arrow,:is(#planner-content,#quiz-list,.wallet-dialog) .scroll-buttons button { background:transparent; padding:var(--design-icon-padding); border-radius:var(--small-radius); flex:none; }
+:is(#planner-content,.wallet-dialog) [data-popup-icon],:is(#planner-content,.wallet-dialog) button.wallet-arrow,:is(#planner-content,#quiz-list,.wallet-dialog) .scroll-buttons button { background:transparent; padding:var(--design-icon-padding); border-radius:var(--small-radius); flex:none; }
 :is(#planner-content,.wallet-dialog) button:disabled { cursor:default; opacity:.65; }
 #planner-content .admin-list .entry-row > span { text-decoration:none; }
 #planner-content .admin-split::-webkit-scrollbar { display:none; }
