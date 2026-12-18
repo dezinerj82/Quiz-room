@@ -11,7 +11,6 @@
 const loginStyleCache=(()=>{
  const storageKey='quiz-room:login-appearance:v1';
  const allowed=new Set(['--teal','--orange','--button-outline','--paper','--design-error','--title','--small-heading','--normal','--system-text','--page','--card','--design-font','--design-heading-weight','--design-regular-weight','--design-title-leading','--design-body-leading','--design-login-width','--design-login-height','--design-login-button-height','--design-login-message-height','--design-login-gap','--design-login-actions-gap','--design-login-pad-y','--design-login-pad-x','--design-login-icon-gap','--design-google-mark-size','--design-google-mark-weight','--design-login-message-opacity']);
- for(const key of ["--mobile-title","--mobile-subtitle","--mobile-small-heading","--mobile-tertiary-font","--mobile-normal","--mobile-small-text","--mobile-google-mark-size"])allowed.add(key);
  const fonts=new Set(["'Google Sans',Arial,sans-serif","Arial,sans-serif","Verdana,sans-serif","Tahoma,sans-serif","'Trebuchet MS',sans-serif","Georgia,serif","'Times New Roman',serif","'Courier New',monospace"]);
  const valid=(k,v)=>allowed.has(k)&&typeof v==='string'&&(k==='--design-font'?fonts.has(v):['--teal','--orange','--button-outline','--paper','--design-error'].includes(k)?/^#[0-9a-f]{6}$/i.test(v):/^(?:\d+(?:\.\d+)?|\.\d+)(?:px)?$/.test(v)&&parseFloat(v)<=2560);
  const clean=x=>Object.fromEntries(Object.entries(x&&typeof x==='object'?x:{}).filter(([k,v])=>valid(k,v)));

@@ -954,14 +954,6 @@ body:has(#privacy-page) {
   margin-top:var(--gap);
 }
 
-@media (max-width: 600px) {
-  #privacy-page {
-    width:calc(100% - 2 * var(--compact-gap));
-    margin:var(--compact-gap) auto;
-    padding: var(--card);
-  }
-}
-
 /* PP Project Planner, shared layout and controls. */
 
 #planner-content[hidden],#question-stage[hidden],#planner-tab[hidden],#quiz-toolbar [hidden],.wallet-dialog [hidden],.wallet-picker-options[hidden] { display:none!important; }
