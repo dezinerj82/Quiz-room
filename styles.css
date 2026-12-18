@@ -1007,6 +1007,7 @@ body:has(#privacy-page) {
 .admin-note-scroll { flex:1; min-height:0; min-width:0; overflow:auto; scrollbar-width:none; }
 .wallet-dialog :is(.admin-note-scroll,.wallet-scroll) { padding-inline:var(--card); margin-inline:calc(-1 * var(--card)); padding-block:max(var(--design-marker-bleed),var(--design-highlight-vertical)); margin-block:calc(-1 * max(var(--design-marker-bleed),var(--design-highlight-vertical))); }
 .admin-right { display:grid; grid-column:1/-1; grid-template-columns:subgrid; gap:var(--gap); min-width:0; min-height:0; align-items:start; }
+[data-admin-pane="design"] .admin-right { grid-template-columns:var(--design-calendar-bar-width) minmax(0,1fr); column-gap:var(--compact-gap); }
 .admin-comments { overflow:clip; overflow-clip-margin:max(var(--design-marker-bleed),var(--design-highlight-vertical)); }
 .admin-comments .wallet-form { flex:none; gap:var(--compact-gap); }
 .admin-comment-list { display:flex; flex-direction:column; gap:var(--compact-gap); flex:none; min-height:0; overflow:visible; }
@@ -1114,6 +1115,7 @@ body:has(#privacy-page) {
 #main-page .admin-list button[data-admin-todo],#main-page #quiz-list [data-category-rows] > .entry-row{font-size:var(--normal);font-weight:var(--design-regular-weight,400);line-height:1;width:fit-content;max-width:100%;min-width:0;justify-self:start;text-align:left;padding:0;touch-action:manipulation}
 #quiz-list .record-date-group > [data-category-rows]:not([hidden]){padding-top:var(--gap)}
 .admin-split [data-admin-todo-row]{display:grid;grid-column:1/-1;grid-template-columns:auto minmax(0,1fr);gap:var(--compact-gap);align-items:center;align-self:center;padding-block:0;min-width:0}
+.admin-split [data-admin-pane="design"] [data-admin-todo-row]{grid-template-columns:subgrid}
 .admin-split [data-admin-todo-row] > [data-admin-status-picker]{position:relative;display:inline-flex;align-items:center;justify-self:start;max-width:100%;min-width:0}
 .admin-split [data-admin-status-picker]:has(> button[data-admin-status-toggle]:focus-visible){outline:1px solid var(--design-focus);outline-offset:var(--design-button-pad-y);border-radius:0}
 .admin-split .admin-right > .admin-comments + .admin-preview > .wallet-row{align-self:stretch;min-width:0;gap:var(--compact-gap)}
@@ -1122,6 +1124,7 @@ body:has(#privacy-page) {
 #planner-content .admin-split [data-admin-status-picker] > button[data-admin-status-toggle]{background:transparent;padding:0;min-width:0;gap:0;border:0;outline:0;box-shadow:none;border-radius:0;line-height:1}
 .admin-split .admin-preview,.admin-split .admin-note-scroll,.admin-split .admin-comments{overflow:visible}
 .admin-split .admin-right > .admin-preview{min-width:0;grid-column:1/-1}
+.admin-split [data-admin-pane="design"] .admin-right > .admin-preview{grid-column:2}
 .admin-split .admin-right > .admin-comments{grid-column:1}
 .admin-split .admin-right > .admin-comments + .admin-preview{grid-column:2}
 .admin-split .admin-comment-list table{display:grid;grid-template-columns:max-content max-content minmax(0,1fr) max-content;gap:var(--compact-gap);margin:0;width:100%;background:transparent;border:0;border-radius:0;padding:0;box-shadow:none}
