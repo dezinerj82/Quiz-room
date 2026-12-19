@@ -6988,5 +6988,1658 @@
       9000,
       700
     ]
+  },
+  {
+    "id": "PM3-NUM-ON-001",
+    "topic": "Numbers",
+    "area": "ordering-numbers",
+    "skill": "ascending-order",
+    "type": "sort",
+    "prompt": "Arrange the numbers from smallest to biggest.",
+    "answer": [
+      "4,025",
+      "4,205",
+      "4,250"
+    ],
+    "values": [
+      "4,025",
+      "4,205",
+      "4,250"
+    ],
+    "explanation": "Compare digits from left to right. 4,025 comes before 4,205 because 0 is smaller than 2 in the hundreds place.",
+    "tip": {
+      "title": "Number Order",
+      "concept": "Ascending order means arranging numbers from smallest to biggest.",
+      "example": "4,025 < 4,205 < 4,250",
+      "visual": [
+        "place",
+        [
+          "4,025",
+          "4,205",
+          "4,250"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-ON-002",
+    "topic": "Numbers",
+    "area": "ordering-numbers",
+    "skill": "ascending-order",
+    "type": "sort",
+    "prompt": "Arrange the numbers from smallest to biggest.",
+    "answer": [
+      "2,657",
+      "2,675",
+      "2,756",
+      "2,765"
+    ],
+    "values": [
+      "2,657",
+      "2,675",
+      "2,756",
+      "2,765"
+    ],
+    "explanation": "Compare digits from left to right. 2,657 comes before 2,675 because 5 is smaller than 7 in the tens place.",
+    "tip": {
+      "title": "Number Order",
+      "concept": "Ascending order means arranging numbers from smallest to biggest.",
+      "example": "2,657 < 2,675 < 2,756 < 2,765",
+      "visual": [
+        "place",
+        [
+          "2,657",
+          "2,675",
+          "2,756",
+          "2,765"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-ON-003",
+    "topic": "Numbers",
+    "area": "ordering-numbers",
+    "skill": "ascending-order",
+    "type": "sort",
+    "prompt": "Arrange the numbers from smallest to biggest.",
+    "answer": [
+      "8,004",
+      "8,044",
+      "8,404",
+      "8,440"
+    ],
+    "values": [
+      "8,004",
+      "8,044",
+      "8,404",
+      "8,440"
+    ],
+    "explanation": "Compare digits from left to right. 8,004 comes before 8,044 because 0 is smaller than 4 in the tens place.",
+    "tip": {
+      "title": "Number Order",
+      "concept": "Ascending order means arranging numbers from smallest to biggest.",
+      "example": "8,004 < 8,044 < 8,404 < 8,440",
+      "visual": [
+        "place",
+        [
+          "8,004",
+          "8,044",
+          "8,404",
+          "8,440"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-ON-004",
+    "topic": "Numbers",
+    "area": "ordering-numbers",
+    "skill": "ascending-order",
+    "type": "sort",
+    "prompt": "Arrange the numbers from smallest to biggest.",
+    "answer": [
+      "999",
+      "1,000",
+      "9,999",
+      "10,000"
+    ],
+    "values": [
+      "999",
+      "1,000",
+      "9,999",
+      "10,000"
+    ],
+    "explanation": "999 has fewer digits than 1,000, so 999 goes first. Compare the remaining numbers in the same way.",
+    "tip": {
+      "title": "Number Order",
+      "concept": "Ascending order means arranging numbers from smallest to biggest.",
+      "example": "999 < 1,000 < 9,999 < 10,000",
+      "visual": [
+        "place",
+        [
+          "999",
+          "1,000",
+          "9,999",
+          "10,000"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-ON-005",
+    "topic": "Numbers",
+    "area": "ordering-numbers",
+    "skill": "ascending-order",
+    "type": "sort",
+    "prompt": "Arrange the numbers from smallest to biggest.",
+    "answer": [
+      "4,013",
+      "4,103",
+      "4,130",
+      "4,301"
+    ],
+    "values": [
+      "4,013",
+      "4,103",
+      "4,130",
+      "4,301"
+    ],
+    "explanation": "Compare digits from left to right. 4,013 comes before 4,103 because 0 is smaller than 1 in the hundreds place.",
+    "tip": {
+      "title": "Number Order",
+      "concept": "Ascending order means arranging numbers from smallest to biggest.",
+      "example": "4,013 < 4,103 < 4,130 < 4,301",
+      "visual": [
+        "place",
+        [
+          "4,013",
+          "4,103",
+          "4,130",
+          "4,301"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-ON-006",
+    "topic": "Numbers",
+    "area": "ordering-numbers",
+    "skill": "ascending-order",
+    "type": "sort",
+    "prompt": "Arrange the numbers from smallest to biggest.",
+    "answer": [
+      "305",
+      "350",
+      "357",
+      "375"
+    ],
+    "values": [
+      "305",
+      "350",
+      "357",
+      "375"
+    ],
+    "explanation": "Compare digits from left to right. 305 comes before 350 because 0 is smaller than 5 in the tens place.",
+    "tip": {
+      "title": "Number Order",
+      "concept": "Ascending order means arranging numbers from smallest to biggest.",
+      "example": "305 < 350 < 357 < 375",
+      "visual": [
+        "place",
+        [
+          "305",
+          "350",
+          "357",
+          "375"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-ON-007",
+    "topic": "Numbers",
+    "area": "ordering-numbers",
+    "skill": "ascending-order",
+    "type": "sort",
+    "prompt": "Arrange the numbers from smallest to biggest.",
+    "answer": [
+      "6,009",
+      "6,090",
+      "6,099",
+      "6,900"
+    ],
+    "values": [
+      "6,009",
+      "6,090",
+      "6,099",
+      "6,900"
+    ],
+    "explanation": "Compare digits from left to right. 6,009 comes before 6,090 because 0 is smaller than 9 in the tens place.",
+    "tip": {
+      "title": "Number Order",
+      "concept": "Ascending order means arranging numbers from smallest to biggest.",
+      "example": "6,009 < 6,090 < 6,099 < 6,900",
+      "visual": [
+        "place",
+        [
+          "6,009",
+          "6,090",
+          "6,099",
+          "6,900"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-ON-008",
+    "topic": "Numbers",
+    "area": "ordering-numbers",
+    "skill": "ascending-order",
+    "type": "sort",
+    "prompt": "Arrange the numbers from smallest to biggest.",
+    "answer": [
+      "7,125",
+      "7,152",
+      "7,215",
+      "7,251"
+    ],
+    "values": [
+      "7,125",
+      "7,152",
+      "7,215",
+      "7,251"
+    ],
+    "explanation": "Compare digits from left to right. 7,125 comes before 7,152 because 2 is smaller than 5 in the tens place.",
+    "tip": {
+      "title": "Number Order",
+      "concept": "Ascending order means arranging numbers from smallest to biggest.",
+      "example": "7,125 < 7,152 < 7,215 < 7,251",
+      "visual": [
+        "place",
+        [
+          "7,125",
+          "7,152",
+          "7,215",
+          "7,251"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-ON-009",
+    "topic": "Numbers",
+    "area": "ordering-numbers",
+    "skill": "ascending-order",
+    "type": "sort",
+    "prompt": "Arrange the numbers from smallest to biggest.",
+    "answer": [
+      "2,000",
+      "2,002",
+      "2,020",
+      "2,200"
+    ],
+    "values": [
+      "2,000",
+      "2,002",
+      "2,020",
+      "2,200"
+    ],
+    "explanation": "Compare digits from left to right. 2,000 comes before 2,002 because 0 is smaller than 2 in the ones place.",
+    "tip": {
+      "title": "Number Order",
+      "concept": "Ascending order means arranging numbers from smallest to biggest.",
+      "example": "2,000 < 2,002 < 2,020 < 2,200",
+      "visual": [
+        "place",
+        [
+          "2,000",
+          "2,002",
+          "2,020",
+          "2,200"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-ON-010",
+    "topic": "Numbers",
+    "area": "ordering-numbers",
+    "skill": "ascending-order",
+    "type": "sort",
+    "prompt": "Arrange the numbers from smallest to biggest.",
+    "answer": [
+      "9,089",
+      "9,890",
+      "9,908",
+      "9,980"
+    ],
+    "values": [
+      "9,089",
+      "9,890",
+      "9,908",
+      "9,980"
+    ],
+    "explanation": "Compare digits from left to right. 9,089 comes before 9,890 because 0 is smaller than 8 in the hundreds place.",
+    "tip": {
+      "title": "Number Order",
+      "concept": "Ascending order means arranging numbers from smallest to biggest.",
+      "example": "9,089 < 9,890 < 9,908 < 9,980",
+      "visual": [
+        "place",
+        [
+          "9,089",
+          "9,890",
+          "9,908",
+          "9,980"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-ON-011",
+    "topic": "Numbers",
+    "area": "ordering-numbers",
+    "skill": "ascending-order",
+    "type": "sort",
+    "prompt": "Arrange the numbers from smallest to biggest.",
+    "answer": [
+      "409",
+      "490",
+      "904",
+      "940"
+    ],
+    "values": [
+      "409",
+      "490",
+      "904",
+      "940"
+    ],
+    "explanation": "Compare digits from left to right. 409 comes before 490 because 0 is smaller than 9 in the tens place.",
+    "tip": {
+      "title": "Number Order",
+      "concept": "Ascending order means arranging numbers from smallest to biggest.",
+      "example": "409 < 490 < 904 < 940",
+      "visual": [
+        "place",
+        [
+          "409",
+          "490",
+          "904",
+          "940"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-ON-012",
+    "topic": "Numbers",
+    "area": "ordering-numbers",
+    "skill": "ascending-order",
+    "type": "sort",
+    "prompt": "Arrange the numbers from smallest to biggest.",
+    "answer": [
+      "3,136",
+      "3,163",
+      "3,316",
+      "3,361"
+    ],
+    "values": [
+      "3,136",
+      "3,163",
+      "3,316",
+      "3,361"
+    ],
+    "explanation": "Compare digits from left to right. 3,136 comes before 3,163 because 3 is smaller than 6 in the tens place.",
+    "tip": {
+      "title": "Number Order",
+      "concept": "Ascending order means arranging numbers from smallest to biggest.",
+      "example": "3,136 < 3,163 < 3,316 < 3,361",
+      "visual": [
+        "place",
+        [
+          "3,136",
+          "3,163",
+          "3,316",
+          "3,361"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-ON-013",
+    "topic": "Numbers",
+    "area": "ordering-numbers",
+    "skill": "ascending-order",
+    "type": "sort",
+    "prompt": "Arrange the numbers from smallest to biggest.",
+    "answer": [
+      "1,057",
+      "1,570",
+      "1,705",
+      "1,750"
+    ],
+    "values": [
+      "1,057",
+      "1,570",
+      "1,705",
+      "1,750"
+    ],
+    "explanation": "Compare digits from left to right. 1,057 comes before 1,570 because 0 is smaller than 5 in the hundreds place.",
+    "tip": {
+      "title": "Number Order",
+      "concept": "Ascending order means arranging numbers from smallest to biggest.",
+      "example": "1,057 < 1,570 < 1,705 < 1,750",
+      "visual": [
+        "place",
+        [
+          "1,057",
+          "1,570",
+          "1,705",
+          "1,750"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-ON-014",
+    "topic": "Numbers",
+    "area": "ordering-numbers",
+    "skill": "ascending-order",
+    "type": "sort",
+    "prompt": "Arrange the numbers from smallest to biggest.",
+    "answer": [
+      "5,905",
+      "5,909",
+      "5,950",
+      "5,990"
+    ],
+    "values": [
+      "5,905",
+      "5,909",
+      "5,950",
+      "5,990"
+    ],
+    "explanation": "Compare digits from left to right. 5,905 comes before 5,909 because 5 is smaller than 9 in the ones place.",
+    "tip": {
+      "title": "Number Order",
+      "concept": "Ascending order means arranging numbers from smallest to biggest.",
+      "example": "5,905 < 5,909 < 5,950 < 5,990",
+      "visual": [
+        "place",
+        [
+          "5,905",
+          "5,909",
+          "5,950",
+          "5,990"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-ON-015",
+    "topic": "Numbers",
+    "area": "ordering-numbers",
+    "skill": "ascending-order",
+    "type": "sort",
+    "prompt": "Arrange the numbers from smallest to biggest.",
+    "answer": [
+      "90",
+      "91",
+      "109",
+      "901"
+    ],
+    "values": [
+      "90",
+      "91",
+      "109",
+      "901"
+    ],
+    "explanation": "Compare digits from left to right. 90 comes before 91 because 0 is smaller than 1 in the ones place.",
+    "tip": {
+      "title": "Number Order",
+      "concept": "Ascending order means arranging numbers from smallest to biggest.",
+      "example": "90 < 91 < 109 < 901",
+      "visual": [
+        "place",
+        [
+          "90",
+          "91",
+          "109",
+          "901"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-ON-016",
+    "topic": "Numbers",
+    "area": "ordering-numbers",
+    "skill": "ascending-order",
+    "type": "sort",
+    "prompt": "Arrange the numbers from smallest to biggest.",
+    "answer": [
+      "5,012",
+      "5,021",
+      "5,201",
+      "5,210"
+    ],
+    "values": [
+      "5,012",
+      "5,021",
+      "5,201",
+      "5,210"
+    ],
+    "explanation": "Compare digits from left to right. 5,012 comes before 5,021 because 1 is smaller than 2 in the tens place.",
+    "tip": {
+      "title": "Number Order",
+      "concept": "Ascending order means arranging numbers from smallest to biggest.",
+      "example": "5,012 < 5,021 < 5,201 < 5,210",
+      "visual": [
+        "place",
+        [
+          "5,012",
+          "5,021",
+          "5,201",
+          "5,210"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-ON-017",
+    "topic": "Numbers",
+    "area": "ordering-numbers",
+    "skill": "descending-order",
+    "type": "sort",
+    "prompt": "Order the numbers from biggest to smallest.",
+    "answer": [
+      "1,009",
+      "999",
+      "990"
+    ],
+    "values": [
+      "1,009",
+      "999",
+      "990"
+    ],
+    "explanation": "1,009 has more digits than 999, so 1,009 goes first. Compare the remaining numbers in the same way.",
+    "tip": {
+      "title": "Number Order",
+      "concept": "Descending order means arranging numbers from biggest to smallest.",
+      "example": "1,009 > 999 > 990",
+      "visual": [
+        "place",
+        [
+          "1,009",
+          "999",
+          "990"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-ON-018",
+    "topic": "Numbers",
+    "area": "ordering-numbers",
+    "skill": "descending-order",
+    "type": "sort",
+    "prompt": "Order the numbers from biggest to smallest.",
+    "answer": [
+      "3,820",
+      "3,802",
+      "3,208",
+      "3,082"
+    ],
+    "values": [
+      "3,820",
+      "3,802",
+      "3,208",
+      "3,082"
+    ],
+    "explanation": "Compare digits from left to right. 3,820 comes before 3,802 because 2 is bigger than 0 in the tens place.",
+    "tip": {
+      "title": "Number Order",
+      "concept": "Descending order means arranging numbers from biggest to smallest.",
+      "example": "3,820 > 3,802 > 3,208 > 3,082",
+      "visual": [
+        "place",
+        [
+          "3,820",
+          "3,802",
+          "3,208",
+          "3,082"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-ON-019",
+    "topic": "Numbers",
+    "area": "ordering-numbers",
+    "skill": "descending-order",
+    "type": "sort",
+    "prompt": "Order the numbers from biggest to smallest.",
+    "answer": [
+      "9,850",
+      "9,580",
+      "9,508",
+      "9,058"
+    ],
+    "values": [
+      "9,850",
+      "9,580",
+      "9,508",
+      "9,058"
+    ],
+    "explanation": "Compare digits from left to right. 9,850 comes before 9,580 because 8 is bigger than 5 in the hundreds place.",
+    "tip": {
+      "title": "Number Order",
+      "concept": "Descending order means arranging numbers from biggest to smallest.",
+      "example": "9,850 > 9,580 > 9,508 > 9,058",
+      "visual": [
+        "place",
+        [
+          "9,850",
+          "9,580",
+          "9,508",
+          "9,058"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-ON-020",
+    "topic": "Numbers",
+    "area": "ordering-numbers",
+    "skill": "descending-order",
+    "type": "sort",
+    "prompt": "Order the numbers from biggest to smallest.",
+    "answer": [
+      "7,610",
+      "7,601",
+      "7,106",
+      "7,061"
+    ],
+    "values": [
+      "7,610",
+      "7,601",
+      "7,106",
+      "7,061"
+    ],
+    "explanation": "Compare digits from left to right. 7,610 comes before 7,601 because 1 is bigger than 0 in the tens place.",
+    "tip": {
+      "title": "Number Order",
+      "concept": "Descending order means arranging numbers from biggest to smallest.",
+      "example": "7,610 > 7,601 > 7,106 > 7,061",
+      "visual": [
+        "place",
+        [
+          "7,610",
+          "7,601",
+          "7,106",
+          "7,061"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-ON-021",
+    "topic": "Numbers",
+    "area": "ordering-numbers",
+    "skill": "descending-order",
+    "type": "sort",
+    "prompt": "Order the numbers from biggest to smallest.",
+    "answer": [
+      "421",
+      "420",
+      "412",
+      "402"
+    ],
+    "values": [
+      "421",
+      "420",
+      "412",
+      "402"
+    ],
+    "explanation": "Compare digits from left to right. 421 comes before 420 because 1 is bigger than 0 in the ones place.",
+    "tip": {
+      "title": "Number Order",
+      "concept": "Descending order means arranging numbers from biggest to smallest.",
+      "example": "421 > 420 > 412 > 402",
+      "visual": [
+        "place",
+        [
+          "421",
+          "420",
+          "412",
+          "402"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-ON-022",
+    "topic": "Numbers",
+    "area": "ordering-numbers",
+    "skill": "descending-order",
+    "type": "sort",
+    "prompt": "Order the numbers from biggest to smallest.",
+    "answer": [
+      "6,340",
+      "6,304",
+      "6,043",
+      "6,034"
+    ],
+    "values": [
+      "6,340",
+      "6,304",
+      "6,043",
+      "6,034"
+    ],
+    "explanation": "Compare digits from left to right. 6,340 comes before 6,304 because 4 is bigger than 0 in the tens place.",
+    "tip": {
+      "title": "Number Order",
+      "concept": "Descending order means arranging numbers from biggest to smallest.",
+      "example": "6,340 > 6,304 > 6,043 > 6,034",
+      "visual": [
+        "place",
+        [
+          "6,340",
+          "6,304",
+          "6,043",
+          "6,034"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-ON-023",
+    "topic": "Numbers",
+    "area": "ordering-numbers",
+    "skill": "descending-order",
+    "type": "sort",
+    "prompt": "Order the numbers from biggest to smallest.",
+    "answer": [
+      "8,564",
+      "8,546",
+      "8,465",
+      "8,456"
+    ],
+    "values": [
+      "8,564",
+      "8,546",
+      "8,465",
+      "8,456"
+    ],
+    "explanation": "Compare digits from left to right. 8,564 comes before 8,546 because 6 is bigger than 4 in the tens place.",
+    "tip": {
+      "title": "Number Order",
+      "concept": "Descending order means arranging numbers from biggest to smallest.",
+      "example": "8,564 > 8,546 > 8,465 > 8,456",
+      "visual": [
+        "place",
+        [
+          "8,564",
+          "8,546",
+          "8,465",
+          "8,456"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-ON-024",
+    "topic": "Numbers",
+    "area": "ordering-numbers",
+    "skill": "descending-order",
+    "type": "sort",
+    "prompt": "Order the numbers from biggest to smallest.",
+    "answer": [
+      "1,710",
+      "1,700",
+      "1,070",
+      "1,007"
+    ],
+    "values": [
+      "1,710",
+      "1,700",
+      "1,070",
+      "1,007"
+    ],
+    "explanation": "Compare digits from left to right. 1,710 comes before 1,700 because 1 is bigger than 0 in the tens place.",
+    "tip": {
+      "title": "Number Order",
+      "concept": "Descending order means arranging numbers from biggest to smallest.",
+      "example": "1,710 > 1,700 > 1,070 > 1,007",
+      "visual": [
+        "place",
+        [
+          "1,710",
+          "1,700",
+          "1,070",
+          "1,007"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-ON-025",
+    "topic": "Numbers",
+    "area": "ordering-numbers",
+    "skill": "descending-order",
+    "type": "sort",
+    "prompt": "Order the numbers from biggest to smallest.",
+    "answer": [
+      "10,000",
+      "9,998",
+      "9,989",
+      "8,999"
+    ],
+    "values": [
+      "10,000",
+      "9,998",
+      "9,989",
+      "8,999"
+    ],
+    "explanation": "10,000 has more digits than 9,998, so 10,000 goes first. Compare the remaining numbers in the same way.",
+    "tip": {
+      "title": "Number Order",
+      "concept": "Descending order means arranging numbers from biggest to smallest.",
+      "example": "10,000 > 9,998 > 9,989 > 8,999",
+      "visual": [
+        "place",
+        [
+          "10,000",
+          "9,998",
+          "9,989",
+          "8,999"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-ON-026",
+    "topic": "Numbers",
+    "area": "ordering-numbers",
+    "skill": "descending-order",
+    "type": "sort",
+    "prompt": "Order the numbers from biggest to smallest.",
+    "answer": [
+      "6,565",
+      "5,665",
+      "5,656",
+      "5,566"
+    ],
+    "values": [
+      "6,565",
+      "5,665",
+      "5,656",
+      "5,566"
+    ],
+    "explanation": "Compare digits from left to right. 6,565 comes before 5,665 because 6 is bigger than 5 in the thousands place.",
+    "tip": {
+      "title": "Number Order",
+      "concept": "Descending order means arranging numbers from biggest to smallest.",
+      "example": "6,565 > 5,665 > 5,656 > 5,566",
+      "visual": [
+        "place",
+        [
+          "6,565",
+          "5,665",
+          "5,656",
+          "5,566"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-ON-027",
+    "topic": "Numbers",
+    "area": "ordering-numbers",
+    "skill": "descending-order",
+    "type": "sort",
+    "prompt": "Order the numbers from biggest to smallest.",
+    "answer": [
+      "2,403",
+      "2,340",
+      "2,304",
+      "2,034"
+    ],
+    "values": [
+      "2,403",
+      "2,340",
+      "2,304",
+      "2,034"
+    ],
+    "explanation": "Compare digits from left to right. 2,403 comes before 2,340 because 4 is bigger than 3 in the hundreds place.",
+    "tip": {
+      "title": "Number Order",
+      "concept": "Descending order means arranging numbers from biggest to smallest.",
+      "example": "2,403 > 2,340 > 2,304 > 2,034",
+      "visual": [
+        "place",
+        [
+          "2,403",
+          "2,340",
+          "2,304",
+          "2,034"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-ON-028",
+    "topic": "Numbers",
+    "area": "ordering-numbers",
+    "skill": "descending-order",
+    "type": "sort",
+    "prompt": "Order the numbers from biggest to smallest.",
+    "answer": [
+      "9,100",
+      "9,010",
+      "9,001",
+      "9,000"
+    ],
+    "values": [
+      "9,100",
+      "9,010",
+      "9,001",
+      "9,000"
+    ],
+    "explanation": "Compare digits from left to right. 9,100 comes before 9,010 because 1 is bigger than 0 in the hundreds place.",
+    "tip": {
+      "title": "Number Order",
+      "concept": "Descending order means arranging numbers from biggest to smallest.",
+      "example": "9,100 > 9,010 > 9,001 > 9,000",
+      "visual": [
+        "place",
+        [
+          "9,100",
+          "9,010",
+          "9,001",
+          "9,000"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-ON-029",
+    "topic": "Numbers",
+    "area": "ordering-numbers",
+    "skill": "descending-order",
+    "type": "sort",
+    "prompt": "Order the numbers from biggest to smallest.",
+    "answer": [
+      "2,980",
+      "2,908",
+      "2,890",
+      "2,809"
+    ],
+    "values": [
+      "2,980",
+      "2,908",
+      "2,890",
+      "2,809"
+    ],
+    "explanation": "Compare digits from left to right. 2,980 comes before 2,908 because 8 is bigger than 0 in the tens place.",
+    "tip": {
+      "title": "Number Order",
+      "concept": "Descending order means arranging numbers from biggest to smallest.",
+      "example": "2,980 > 2,908 > 2,890 > 2,809",
+      "visual": [
+        "place",
+        [
+          "2,980",
+          "2,908",
+          "2,890",
+          "2,809"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-ON-030",
+    "topic": "Numbers",
+    "area": "ordering-numbers",
+    "skill": "descending-order",
+    "type": "sort",
+    "prompt": "Order the numbers from biggest to smallest.",
+    "answer": [
+      "170",
+      "107",
+      "71",
+      "17"
+    ],
+    "values": [
+      "170",
+      "107",
+      "71",
+      "17"
+    ],
+    "explanation": "Compare digits from left to right. 170 comes before 107 because 7 is bigger than 0 in the tens place.",
+    "tip": {
+      "title": "Number Order",
+      "concept": "Descending order means arranging numbers from biggest to smallest.",
+      "example": "170 > 107 > 71 > 17",
+      "visual": [
+        "place",
+        [
+          "170",
+          "107",
+          "71",
+          "17"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-ON-031",
+    "topic": "Numbers",
+    "area": "ordering-numbers",
+    "skill": "descending-order",
+    "type": "sort",
+    "prompt": "Order the numbers from biggest to smallest.",
+    "answer": [
+      "4,562",
+      "4,526",
+      "4,265",
+      "4,256"
+    ],
+    "values": [
+      "4,562",
+      "4,526",
+      "4,265",
+      "4,256"
+    ],
+    "explanation": "Compare digits from left to right. 4,562 comes before 4,526 because 6 is bigger than 2 in the tens place.",
+    "tip": {
+      "title": "Number Order",
+      "concept": "Descending order means arranging numbers from biggest to smallest.",
+      "example": "4,562 > 4,526 > 4,265 > 4,256",
+      "visual": [
+        "place",
+        [
+          "4,562",
+          "4,526",
+          "4,265",
+          "4,256"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-ON-032",
+    "topic": "Numbers",
+    "area": "ordering-numbers",
+    "skill": "descending-order",
+    "type": "sort",
+    "prompt": "Order the numbers from biggest to smallest.",
+    "answer": [
+      "6,791",
+      "6,719",
+      "6,197",
+      "6,179"
+    ],
+    "values": [
+      "6,791",
+      "6,719",
+      "6,197",
+      "6,179"
+    ],
+    "explanation": "Compare digits from left to right. 6,791 comes before 6,719 because 9 is bigger than 1 in the tens place.",
+    "tip": {
+      "title": "Number Order",
+      "concept": "Descending order means arranging numbers from biggest to smallest.",
+      "example": "6,791 > 6,719 > 6,197 > 6,179",
+      "visual": [
+        "place",
+        [
+          "6,791",
+          "6,719",
+          "6,197",
+          "6,179"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-ON-033",
+    "topic": "Numbers",
+    "area": "ordering-numbers",
+    "skill": "descending-order",
+    "type": "sort",
+    "prompt": "Order the numbers from biggest to smallest.",
+    "answer": [
+      "980",
+      "908",
+      "890",
+      "809"
+    ],
+    "values": [
+      "980",
+      "908",
+      "890",
+      "809"
+    ],
+    "explanation": "Compare digits from left to right. 980 comes before 908 because 8 is bigger than 0 in the tens place.",
+    "tip": {
+      "title": "Number Order",
+      "concept": "Descending order means arranging numbers from biggest to smallest.",
+      "example": "980 > 908 > 890 > 809",
+      "visual": [
+        "place",
+        [
+          "980",
+          "908",
+          "890",
+          "809"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-ON-034",
+    "topic": "Numbers",
+    "area": "ordering-numbers",
+    "skill": "insert-ascending",
+    "type": "choice",
+    "prompt": "Where does 3,240 fit in the order: 3,204 → 3,402 → 3,420?",
+    "answer": "Between 3,204 and 3,402",
+    "options": [
+      "Before 3,204",
+      "Between 3,204 and 3,402",
+      "Between 3,402 and 3,420",
+      "After 3,420"
+    ],
+    "explanation": "3,240 is bigger than 3,204 and smaller than 3,402.",
+    "tip": {
+      "title": "Number Order",
+      "concept": "Keep the numbers in smallest to biggest order when inserting a new number.",
+      "example": "3,204 < 3,240 < 3,402 < 3,420",
+      "visual": [
+        "place",
+        [
+          "3,204",
+          "3,240",
+          "3,402",
+          "3,420"
+        ]
+      ]
+    },
+    "orderedValues": [
+      3204,
+      3402,
+      3420
+    ],
+    "insertValue": 3240
+  },
+  {
+    "id": "PM3-NUM-ON-035",
+    "topic": "Numbers",
+    "area": "ordering-numbers",
+    "skill": "insert-ascending",
+    "type": "choice",
+    "prompt": "Where does 1,506 fit in the order: 1,560 → 1,650 → 1,750?",
+    "answer": "Before 1,560",
+    "options": [
+      "Before 1,560",
+      "Between 1,560 and 1,650",
+      "Between 1,650 and 1,750",
+      "After 1,750"
+    ],
+    "explanation": "1,506 is smaller than 1,560, so it goes first.",
+    "tip": {
+      "title": "Number Order",
+      "concept": "Keep the numbers in smallest to biggest order when inserting a new number.",
+      "example": "1,506 < 1,560 < 1,650 < 1,750",
+      "visual": [
+        "place",
+        [
+          "1,506",
+          "1,560",
+          "1,650",
+          "1,750"
+        ]
+      ]
+    },
+    "orderedValues": [
+      1560,
+      1650,
+      1750
+    ],
+    "insertValue": 1506
+  },
+  {
+    "id": "PM3-NUM-ON-036",
+    "topic": "Numbers",
+    "area": "ordering-numbers",
+    "skill": "insert-ascending",
+    "type": "choice",
+    "prompt": "Where does 6,502 fit in the order: 6,020 → 6,200 → 6,250?",
+    "answer": "After 6,250",
+    "options": [
+      "Before 6,020",
+      "Between 6,020 and 6,200",
+      "Between 6,200 and 6,250",
+      "After 6,250"
+    ],
+    "explanation": "6,502 is bigger than 6,250, so it goes last.",
+    "tip": {
+      "title": "Number Order",
+      "concept": "Keep the numbers in smallest to biggest order when inserting a new number.",
+      "example": "6,020 < 6,200 < 6,250 < 6,502",
+      "visual": [
+        "place",
+        [
+          "6,020",
+          "6,200",
+          "6,250",
+          "6,502"
+        ]
+      ]
+    },
+    "orderedValues": [
+      6020,
+      6200,
+      6250
+    ],
+    "insertValue": 6502
+  },
+  {
+    "id": "PM3-NUM-ON-037",
+    "topic": "Numbers",
+    "area": "ordering-numbers",
+    "skill": "insert-ascending",
+    "type": "choice",
+    "prompt": "Where does 8,275 fit in the order: 8,210 → 8,250 → 8,290?",
+    "answer": "Between 8,250 and 8,290",
+    "options": [
+      "Before 8,210",
+      "Between 8,210 and 8,250",
+      "Between 8,250 and 8,290",
+      "After 8,290"
+    ],
+    "explanation": "8,275 is bigger than 8,250 and smaller than 8,290.",
+    "tip": {
+      "title": "Number Order",
+      "concept": "Keep the numbers in smallest to biggest order when inserting a new number.",
+      "example": "8,210 < 8,250 < 8,275 < 8,290",
+      "visual": [
+        "place",
+        [
+          "8,210",
+          "8,250",
+          "8,275",
+          "8,290"
+        ]
+      ]
+    },
+    "orderedValues": [
+      8210,
+      8250,
+      8290
+    ],
+    "insertValue": 8275
+  },
+  {
+    "id": "PM3-NUM-ON-038",
+    "topic": "Numbers",
+    "area": "ordering-numbers",
+    "skill": "insert-ascending",
+    "type": "choice",
+    "prompt": "Where does 1,000 fit in the order: 980 → 999 → 1,010?",
+    "answer": "Between 999 and 1,010",
+    "options": [
+      "Before 980",
+      "Between 980 and 999",
+      "Between 999 and 1,010",
+      "After 1,010"
+    ],
+    "explanation": "1,000 is bigger than 999 and smaller than 1,010.",
+    "tip": {
+      "title": "Number Order",
+      "concept": "Keep the numbers in smallest to biggest order when inserting a new number.",
+      "example": "980 < 999 < 1,000 < 1,010",
+      "visual": [
+        "place",
+        [
+          "980",
+          "999",
+          "1,000",
+          "1,010"
+        ]
+      ]
+    },
+    "orderedValues": [
+      980,
+      999,
+      1010
+    ],
+    "insertValue": 1000
+  },
+  {
+    "id": "PM3-NUM-ON-039",
+    "topic": "Numbers",
+    "area": "ordering-numbers",
+    "skill": "insert-ascending",
+    "type": "choice",
+    "prompt": "Where does 10,000 fit in the order: 9,990 → 9,995 → 9,999?",
+    "answer": "After 9,999",
+    "options": [
+      "Before 9,990",
+      "Between 9,990 and 9,995",
+      "Between 9,995 and 9,999",
+      "After 9,999"
+    ],
+    "explanation": "10,000 is bigger than 9,999, so it goes last.",
+    "tip": {
+      "title": "Number Order",
+      "concept": "Keep the numbers in smallest to biggest order when inserting a new number.",
+      "example": "9,990 < 9,995 < 9,999 < 10,000",
+      "visual": [
+        "place",
+        [
+          "9,990",
+          "9,995",
+          "9,999",
+          "10,000"
+        ]
+      ]
+    },
+    "orderedValues": [
+      9990,
+      9995,
+      9999
+    ],
+    "insertValue": 10000
+  },
+  {
+    "id": "PM3-NUM-ON-040",
+    "topic": "Numbers",
+    "area": "ordering-numbers",
+    "skill": "insert-ascending",
+    "type": "choice",
+    "prompt": "Where does 4,602 fit in the order: 4,162 → 4,612 → 4,621?",
+    "answer": "Between 4,162 and 4,612",
+    "options": [
+      "Before 4,162",
+      "Between 4,162 and 4,612",
+      "Between 4,612 and 4,621",
+      "After 4,621"
+    ],
+    "explanation": "4,602 is bigger than 4,162 and smaller than 4,612.",
+    "tip": {
+      "title": "Number Order",
+      "concept": "Keep the numbers in smallest to biggest order when inserting a new number.",
+      "example": "4,162 < 4,602 < 4,612 < 4,621",
+      "visual": [
+        "place",
+        [
+          "4,162",
+          "4,602",
+          "4,612",
+          "4,621"
+        ]
+      ]
+    },
+    "orderedValues": [
+      4162,
+      4612,
+      4621
+    ],
+    "insertValue": 4602
+  },
+  {
+    "id": "PM3-NUM-ON-041",
+    "topic": "Numbers",
+    "area": "ordering-numbers",
+    "skill": "insert-descending",
+    "type": "choice",
+    "prompt": "Where does 8,503 fit in the order: 8,530 → 8,350 → 8,305?",
+    "answer": "Between 8,530 and 8,350",
+    "options": [
+      "Before 8,530",
+      "Between 8,530 and 8,350",
+      "Between 8,350 and 8,305",
+      "After 8,305"
+    ],
+    "explanation": "8,503 is smaller than 8,530 and bigger than 8,350.",
+    "tip": {
+      "title": "Number Order",
+      "concept": "Keep the numbers in biggest to smallest order when inserting a new number.",
+      "example": "8,530 > 8,503 > 8,350 > 8,305",
+      "visual": [
+        "place",
+        [
+          "8,530",
+          "8,503",
+          "8,350",
+          "8,305"
+        ]
+      ]
+    },
+    "orderedValues": [
+      8530,
+      8350,
+      8305
+    ],
+    "insertValue": 8503
+  },
+  {
+    "id": "PM3-NUM-ON-042",
+    "topic": "Numbers",
+    "area": "ordering-numbers",
+    "skill": "insert-descending",
+    "type": "choice",
+    "prompt": "Where does 7,400 fit in the order: 7,040 → 7,004 → 6,940?",
+    "answer": "Before 7,040",
+    "options": [
+      "Before 7,040",
+      "Between 7,040 and 7,004",
+      "Between 7,004 and 6,940",
+      "After 6,940"
+    ],
+    "explanation": "7,400 is bigger than 7,040, so it goes first.",
+    "tip": {
+      "title": "Number Order",
+      "concept": "Keep the numbers in biggest to smallest order when inserting a new number.",
+      "example": "7,400 > 7,040 > 7,004 > 6,940",
+      "visual": [
+        "place",
+        [
+          "7,400",
+          "7,040",
+          "7,004",
+          "6,940"
+        ]
+      ]
+    },
+    "orderedValues": [
+      7040,
+      7004,
+      6940
+    ],
+    "insertValue": 7400
+  },
+  {
+    "id": "PM3-NUM-ON-043",
+    "topic": "Numbers",
+    "area": "ordering-numbers",
+    "skill": "insert-descending",
+    "type": "choice",
+    "prompt": "Where does 4,506 fit in the order: 4,650 → 4,605 → 4,560?",
+    "answer": "After 4,560",
+    "options": [
+      "Before 4,650",
+      "Between 4,650 and 4,605",
+      "Between 4,605 and 4,560",
+      "After 4,560"
+    ],
+    "explanation": "4,506 is smaller than 4,560, so it goes last.",
+    "tip": {
+      "title": "Number Order",
+      "concept": "Keep the numbers in biggest to smallest order when inserting a new number.",
+      "example": "4,650 > 4,605 > 4,560 > 4,506",
+      "visual": [
+        "place",
+        [
+          "4,650",
+          "4,605",
+          "4,560",
+          "4,506"
+        ]
+      ]
+    },
+    "orderedValues": [
+      4650,
+      4605,
+      4560
+    ],
+    "insertValue": 4506
+  },
+  {
+    "id": "PM3-NUM-ON-044",
+    "topic": "Numbers",
+    "area": "ordering-numbers",
+    "skill": "insert-descending",
+    "type": "choice",
+    "prompt": "Where does 2,080 fit in the order: 2,900 → 2,090 → 2,009?",
+    "answer": "Between 2,090 and 2,009",
+    "options": [
+      "Before 2,900",
+      "Between 2,900 and 2,090",
+      "Between 2,090 and 2,009",
+      "After 2,009"
+    ],
+    "explanation": "2,080 is smaller than 2,090 and bigger than 2,009.",
+    "tip": {
+      "title": "Number Order",
+      "concept": "Keep the numbers in biggest to smallest order when inserting a new number.",
+      "example": "2,900 > 2,090 > 2,080 > 2,009",
+      "visual": [
+        "place",
+        [
+          "2,900",
+          "2,090",
+          "2,080",
+          "2,009"
+        ]
+      ]
+    },
+    "orderedValues": [
+      2900,
+      2090,
+      2009
+    ],
+    "insertValue": 2080
+  },
+  {
+    "id": "PM3-NUM-ON-045",
+    "topic": "Numbers",
+    "area": "ordering-numbers",
+    "skill": "insert-descending",
+    "type": "choice",
+    "prompt": "Where does 1,000 fit in the order: 1,200 → 1,100 → 990?",
+    "answer": "Between 1,100 and 990",
+    "options": [
+      "Before 1,200",
+      "Between 1,200 and 1,100",
+      "Between 1,100 and 990",
+      "After 990"
+    ],
+    "explanation": "1,000 is smaller than 1,100 and bigger than 990.",
+    "tip": {
+      "title": "Number Order",
+      "concept": "Keep the numbers in biggest to smallest order when inserting a new number.",
+      "example": "1,200 > 1,100 > 1,000 > 990",
+      "visual": [
+        "place",
+        [
+          "1,200",
+          "1,100",
+          "1,000",
+          "990"
+        ]
+      ]
+    },
+    "orderedValues": [
+      1200,
+      1100,
+      990
+    ],
+    "insertValue": 1000
+  },
+  {
+    "id": "PM3-NUM-ON-046",
+    "topic": "Numbers",
+    "area": "ordering-numbers",
+    "skill": "insert-descending",
+    "type": "choice",
+    "prompt": "Where does 9,999 fit in the order: 10,000 → 9,990 → 9,900?",
+    "answer": "Between 10,000 and 9,990",
+    "options": [
+      "Before 10,000",
+      "Between 10,000 and 9,990",
+      "Between 9,990 and 9,900",
+      "After 9,900"
+    ],
+    "explanation": "9,999 is smaller than 10,000 and bigger than 9,990.",
+    "tip": {
+      "title": "Number Order",
+      "concept": "Keep the numbers in biggest to smallest order when inserting a new number.",
+      "example": "10,000 > 9,999 > 9,990 > 9,900",
+      "visual": [
+        "place",
+        [
+          "10,000",
+          "9,999",
+          "9,990",
+          "9,900"
+        ]
+      ]
+    },
+    "orderedValues": [
+      10000,
+      9990,
+      9900
+    ],
+    "insertValue": 9999
+  },
+  {
+    "id": "PM3-NUM-ON-047",
+    "topic": "Numbers",
+    "area": "ordering-numbers",
+    "skill": "insert-descending",
+    "type": "choice",
+    "prompt": "Where does 103 fit in the order: 310 → 301 → 130?",
+    "answer": "After 130",
+    "options": [
+      "Before 310",
+      "Between 310 and 301",
+      "Between 301 and 130",
+      "After 130"
+    ],
+    "explanation": "103 is smaller than 130, so it goes last.",
+    "tip": {
+      "title": "Number Order",
+      "concept": "Keep the numbers in biggest to smallest order when inserting a new number.",
+      "example": "310 > 301 > 130 > 103",
+      "visual": [
+        "place",
+        [
+          "310",
+          "301",
+          "130",
+          "103"
+        ]
+      ]
+    },
+    "orderedValues": [
+      310,
+      301,
+      130
+    ],
+    "insertValue": 103
   }
 ]
