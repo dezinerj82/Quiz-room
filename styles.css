@@ -11,7 +11,7 @@
   --normal: 13px;
   --system-text: 13px;
   --page: 0px;
-  --card: 20px;
+  --card: 25px;
   --gap: 16px;
   --design-wide-gap:24px;
   --design-font: 'Google Sans',Arial,sans-serif;
@@ -31,8 +31,8 @@
   --design-login-button-height: 56px;
   --design-login-message-height: 16px;
   --subtitle:20px;
-  --compact-gap:14px;
-  --radius:calc(32 * var(--unit));
+  --compact-gap: 16px;
+  --radius: 24px;
   --white:#ffffff;
   --design-tertiary-font:16px;
   --design-green-marker:#c5e3dc;
@@ -150,7 +150,7 @@ h1 {
   --design-highlight-vertical: 0px;
   --design-marker-height: calc(1em + 2 * var(--design-highlight-vertical));
   --design-tertiary-2-font: 16px;
-  --design-navigation-font:13px;
+  --design-navigation-font: 14px;
   --design-navigation-weight:500;
   --design-past: #ededed;
   --design-hover: #ffffa9;
@@ -171,9 +171,9 @@ h1 {
   --design-icon-size:16px;
   --design-icon-stroke:1.8;
   --design-underline-thickness:2px;
-  --design-underline-offset:.3em;
+  --design-underline-offset: 0.3em;
   --small-text:13px;
-  --row-padding:14px;
+  --row-padding: 16px;
   --small-radius:5px;
   --field-padding:16px;
   --design-secondary:#e9f3f1;
@@ -201,6 +201,14 @@ h1 {
   --design-preview-max-height:500px;
   --design-planner-bold-weight:600;
   --design-status-font:13px;
+  --design-unpaid: #f5003d;
+  --design-balance-warning: #26b15e;
+  --design-note-min-lines: 2;
+  --design-note-max-lines: 5;
+  --design-t2-border: 0;
+  --design-t2-bottom: var(--design-underline-thickness,2px) solid var(--design-blue);
+  --design-t2-radius: 0;
+  --design-t2-bg: transparent;
 }
 #main-page #menu-stage {
   position: absolute;
