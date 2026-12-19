@@ -80,8 +80,6 @@ button {
   background:var(--paper);
 }
 
-
-
 body:has(#loginCard:not([hidden])) { margin:0; min-height:100dvh; padding:var(--page); display:grid; grid-template-columns:minmax(0,1fr); place-items:center; background:var(--paper); color:var(--teal); font-family:var(--design-font); font-size:var(--normal); font-weight:var(--design-regular-weight,400); line-height:var(--design-body-leading,1.3); }
 #loginCard { background:transparent; padding:var(--card); width:min(100%,var(--design-login-width,calc(530 * 4 / 3 * var(--unit)))); min-height:var(--design-login-height,calc(390 * 4 / 3 * var(--unit))); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:var(--design-login-gap,calc(32 * 4 / 3 * var(--unit))); text-align:center; }
 #loginCard h1 { margin:0; letter-spacing:normal; font-size:var(--title); font-weight:var(--design-heading-weight,600); line-height:var(--design-title-leading,1.2); }
@@ -128,7 +126,6 @@ h1 {
   letter-spacing:normal;
   font-weight:var(--design-heading-weight);
 }
-
 
 /* Main page — fixed-size stages, independently locked in place. */
 
@@ -178,29 +175,20 @@ h1 {
   --field-padding:16px;
   --design-secondary:#e9f3f1;
   --design-tertiary:#ffe4a9;
-  --design-paid:#828282;
   --design-focus:#8aaab7;
   --design-field-border:#ededed;
-  --design-grid:#ededed;
   --design-pending:#ffdbe4;
   --design-pending-text:#194b59;
   --design-complete:#d0f5df;
   --design-complete-text:#194b59;
-  --design-cancelled:#ededed;
-  --design-cancelled-text:#828282;
   --design-icon:#8aaab7;
   --design-timed:#70b9aa;
-  --design-task-font:16px;
-  --design-todo-font:16px;
   --design-icon-gap:0px;
   --design-icon-padding:10px;
   --design-note-leading:2;
   --design-calendar-bar-width:5px;
-  --design-comment-height:40px;
   --design-preview-min-width:400px;
   --design-preview-max-height:500px;
-  --design-planner-bold-weight:600;
-  --design-status-font:13px;
   --design-unpaid: #f5003d;
   --design-balance-warning: #26b15e;
   --design-note-min-lines: 2;
@@ -226,20 +214,13 @@ h1 {
 :is(.wallet-header,.wallet-nav) button { font:inherit; color:var(--teal); border:0; font-size:var(--design-navigation-font); font-weight:var(--design-navigation-weight); line-height:1; gap:var(--gap); padding:var(--design-button-pad-y) var(--design-control-pad-x); border-radius:9999px; display:inline-flex; align-items:center; justify-content:center; background:transparent; }
 .marker,
 .math-quiz-title,
-.admin-comment-date[data-saving-fill],
-.admin-design-field > label[data-saving-fill],
 .shared-focus-text { display:inline-block; position:relative; isolation:isolate; padding:0; min-width:0; max-width:100%; white-space:inherit; text-overflow:ellipsis; overflow:visible; }
 .shared-label-text { display:block; max-width:100%; overflow:clip visible; white-space:inherit; text-overflow:inherit; }
-#score-dialog .score-record :is(.cell-text,span):has(> .shared-focus-text) { overflow:visible; }
 .marker::before,
-[data-design-drop] > label::before,
 .math-quiz-title:not([hidden])::before,
-:is(#planner-content,#quiz-list) .shared-focus-text:is([data-word-focus],[data-word-hover],[data-word-keyboard])::before,
+#quiz-list .shared-focus-text:is([data-word-focus],[data-word-hover],[data-word-keyboard])::before,
 .wallet-dialog .shared-focus-text:is([data-word-focus],[data-word-hover],[data-word-keyboard])::before,
-:is(#planner-content,#quiz-list,.wallet-dialog) button:is([aria-pressed="true"],[aria-selected="true"]) > .shared-focus-text::before,
-.wallet-picker-options button.wallet-choice:is(:hover,:focus-visible,[aria-selected="true"]) > .shared-focus-text::before,
-:is(#planner-content,.wallet-dialog) :is(.shared-focus-text[data-saving-fill],button[data-saving-fill] .shared-focus-text,.admin-comment-date[data-saving-fill],.admin-design-field > label[data-saving-fill])::after,
-#planner-tab[data-saving-fill] .shared-focus-text::after,
+:is(#quiz-list,.wallet-dialog) button:is([aria-pressed="true"],[aria-selected="true"]) > .shared-focus-text::before,
 .math-basics-sort > .math-basics-source-row button > .shared-focus-text::before,
 .math-basics-sort button:is(.math-basics-drag-over,.math-basics-dragging,.is-right,.is-wrong) > .shared-focus-text::before,
 .quiz-choice-answers button:is(:not(:disabled):hover,:not(:disabled):focus-visible,[aria-pressed="true"],.is-right,.is-wrong) > .shared-focus-text::before,
@@ -248,12 +229,10 @@ h1 {
 :is(.wallet-header,.wallet-nav) button[data-rest-text-pill] > .shared-focus-text::before { content:""; position:absolute; inset-inline:calc(-1 * var(--design-marker-bleed)); top:50%; height:var(--design-marker-height); transform:translateY(-50%); z-index:-1; background:var(--word-focus-colour,var(--marker,var(--orange))); border-radius:9999px; }
 :is(.wallet-header,.wallet-nav) button:not(:disabled):is(:hover,:active,:focus-visible,[aria-pressed="true"]) > .shared-focus-text { --word-focus-colour:var(--design-hover); }
 :is(.wallet-header,.wallet-nav) button:focus-visible { outline:1px solid transparent; outline-offset:1px; }
-#main-page #adminSettings[aria-pressed="false"] { color:var(--design-inactive-button-text); }
-#main-page #adminSettings[aria-pressed="false"] > .shared-focus-text { --marker:var(--design-past); }
 :is(.wallet-header,.wallet-nav) button:disabled { cursor:default; }
-#main-page[data-quiz-running] :is(#menu-stage,#navigation-stage,#quiz-list,.wallet-dialog) button:disabled,body:has(#main-page[data-quiz-running]) > .admin-design-mirror button:disabled { color:var(--design-inactive-button-text); cursor:default; }
-#main-page[data-quiz-running] :is(#menu-stage,#navigation-stage,#quiz-list,.wallet-dialog) button:disabled :is(.shared-focus-text,.marker),body:has(#main-page[data-quiz-running]) > .admin-design-mirror button:disabled :is(.shared-focus-text,.marker) { --word-focus-colour:var(--design-past); --marker:var(--design-past); color:inherit; }
-#main-page[data-quiz-running] :is(#quiz-list,.wallet-dialog) button:disabled svg,body:has(#main-page[data-quiz-running]) > .admin-design-mirror button:disabled svg { stroke:var(--design-inactive-button-text); }
+#main-page[data-quiz-running] :is(#menu-stage,#navigation-stage,#quiz-list,.wallet-dialog) button:disabled { color:var(--design-inactive-button-text); cursor:default; }
+#main-page[data-quiz-running] :is(#menu-stage,#navigation-stage,#quiz-list,.wallet-dialog) button:disabled :is(.shared-focus-text,.marker) { --word-focus-colour:var(--design-past); --marker:var(--design-past); color:inherit; }
+#main-page[data-quiz-running] :is(#quiz-list,.wallet-dialog) button:disabled svg { stroke:var(--design-inactive-button-text); }
 #main-page[data-quiz-running] #quiz-list [data-category-rows] > button:disabled::before { background:var(--design-past); }
 #main-page[data-quiz-running] #subject-summary .wallet-stat { --accent:var(--design-past); --marker:var(--design-past); --subject-colour:var(--design-inactive-button-text); color:var(--design-inactive-button-text); }
 #main-page[data-quiz-running] #subject-summary .wallet-stat strong { color:var(--design-inactive-button-text); }
@@ -285,7 +264,7 @@ h1 {
   line-height:var(--design-body-leading);
 }
 
-#question-stage,#planner-content {
+#question-stage {
   position:absolute;
   top:calc(var(--stage-2-bottom,248px) + var(--gap));
   left:0;
@@ -320,7 +299,7 @@ h1 {
 #score-dialog .score-record > span { min-width:0; white-space:nowrap; overflow:clip; overflow-clip-margin:max(var(--design-marker-bleed),var(--design-highlight-vertical)); text-overflow:ellipsis; }
 #score-dialog .score-record > :first-child,#quiz-list [data-category-rows] > .entry-row { display:flex; align-items:center; gap:var(--compact-gap); }
 #score-dialog .score-record > :first-child::before,.math-quiz-card::before,:is(.quiz-choice-answers,.math-basics-image-options) .math-basics-option-line::before,.quiz-question-form .math-basics-input-row::before,.quiz-written-answer::before,#quiz-list [data-category-rows] > .entry-row::before,#quiz-count::before,#quiz-clock::before { content:""; background:var(--subject-colour,var(--marker)); }
-#score-dialog .score-record > :first-child::before,.math-quiz-card::before,:is(.quiz-choice-answers,.math-basics-image-options) .math-basics-option-line::before,.quiz-question-form .math-basics-input-row::before,.quiz-written-answer::before,#quiz-list [data-category-rows] > .entry-row::before,#quiz-count::before,#quiz-clock::before,.admin-status { border-radius:9999px; height:var(--design-calendar-bar-height,1.15em); width:var(--design-calendar-bar-width); flex:none; border:0; outline:0; box-shadow:none; }
+#score-dialog .score-record > :first-child::before,.math-quiz-card::before,:is(.quiz-choice-answers,.math-basics-image-options) .math-basics-option-line::before,.quiz-question-form .math-basics-input-row::before,.quiz-written-answer::before,#quiz-list [data-category-rows] > .entry-row::before,#quiz-count::before,#quiz-clock::before { border-radius:9999px; height:var(--design-calendar-bar-height,1.15em); width:var(--design-calendar-bar-width); flex:none; border:0; outline:0; box-shadow:none; }
 #quiz-clock::before { background:var(--design-tertiary); }
 #quiz-count::before { background:var(--accent,var(--design-green)); }
 #score-dialog .score-record .cell-text { min-width:0; overflow:clip; overflow-clip-margin:max(var(--design-marker-bleed),var(--design-highlight-vertical)); text-overflow:ellipsis; white-space:nowrap; }
@@ -328,10 +307,6 @@ h1 {
 #quiz-list [hidden] { display:none!important; }
 
 .wallet-nav { display:flex; align-items:center; gap:var(--gap); }
-
-
-
-
 
 /* Math quiz: instruction and equations share a scrolling bottom panel. */
 .math-quiz {
@@ -345,7 +320,6 @@ h1 {
   font-weight:var(--design-regular-weight);
   line-height:var(--design-body-leading);
 }
-
 
 .math-quiz-title {
   display:inline-block;
@@ -553,7 +527,6 @@ h1 {
   gap:var(--gap);
 }
 
-
 /* Shared question, answer and revision layout. */
 .quiz-question-form {
   display:flex;
@@ -690,9 +663,6 @@ h1 {
 .quiz-choice-answers button:not(:disabled):is(:hover,:focus-visible) > .shared-focus-text,.math-basics-sort button:not(:disabled):is(:hover,:focus-visible,.math-basics-drag-over,.math-basics-dragging) > .shared-focus-text,.quiz-matching button:is(:not(:disabled):hover,:not(:disabled):focus-visible,[aria-pressed="true"]) > .shared-focus-text,.quiz-match-cell.drop-hover button > .shared-focus-text { --word-focus-colour:var(--design-hover); }
 .quiz-choice-answers button.is-right > .shared-focus-text,.math-basics-sort button.math-basics-slot.is-right > .shared-focus-text { --word-focus-colour:var(--design-complete); color:var(--design-complete-text); }
 .quiz-choice-answers button.is-wrong > .shared-focus-text,.math-basics-sort button.math-basics-slot.is-wrong > .shared-focus-text { --word-focus-colour:var(--design-pending); color:var(--design-pending-text); }
-
-
-
 
 #main-page .math-basics-card button:disabled {
   cursor: default;
@@ -962,210 +932,40 @@ body:has(#privacy-page) {
   margin-top:var(--gap);
 }
 
-/* PP Project Planner, shared layout and controls. */
-
-#planner-content[hidden],#question-stage[hidden],#planner-tab[hidden],#quiz-toolbar [hidden],.wallet-dialog [hidden],.wallet-picker-options[hidden] { display:none!important; }
-#planner-content,.wallet-dialog,.wallet-picker-options { font-family:var(--design-font); font-size:var(--normal); font-weight:var(--design-regular-weight); line-height:var(--design-body-leading); color:var(--teal); }
-#quiz-toolbar h3,#quiz-list h3,#planner-content h3,.wallet-dialog h2,.wallet-dialog h3,.wallet-dialog p { margin:0; }
-#quiz-toolbar > h3,#quiz-list > .wallet-row > h3,#planner-content > .wallet-row > h3,.wallet-dialog h2 { font-size:var(--subtitle); font-weight:var(--design-heading-weight); line-height:var(--design-title-leading); }
-:is(#planner-content,.wallet-dialog,.wallet-picker-options,#quiz-list .scroll-buttons) button { font:inherit; line-height:1; font-weight:var(--design-regular-weight); color:var(--button-color,inherit); border:0; border-radius:var(--button-radius,9999px); padding:var(--action-padding,var(--design-button-pad-y) var(--design-control-pad-x)); background:var(--button-bg,var(--orange)); cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:var(--gap); }
-:is(#planner-content,.wallet-dialog) button[data-popup-icon],:is(#planner-content,.wallet-dialog) button.wallet-arrow,:is(#planner-content,#quiz-list,.wallet-dialog) .scroll-buttons button { background:transparent; padding:var(--design-icon-padding); border-radius:var(--small-radius); flex:none; }
-:is(#planner-content,.wallet-dialog) button:disabled { cursor:default; opacity:.65; }
-#planner-content .admin-list .entry-row > span { text-decoration:none; }
-#planner-content .admin-task-tabs > .admin-column::-webkit-scrollbar { display:none; }
+#question-stage[hidden],#quiz-toolbar [hidden],.wallet-dialog [hidden] { display:none!important; }
+.wallet-dialog { font-family:var(--design-font); font-size:var(--normal); font-weight:var(--design-regular-weight); line-height:var(--design-body-leading); color:var(--teal); }
+#quiz-toolbar h3,#quiz-list h3,.wallet-dialog h2,.wallet-dialog h3,.wallet-dialog p { margin:0; }
+#quiz-toolbar > h3,#quiz-list > .wallet-row > h3,.wallet-dialog h2 { font-size:var(--subtitle); font-weight:var(--design-heading-weight); line-height:var(--design-title-leading); }
+:is(.wallet-dialog,#quiz-list .scroll-buttons) button { font:inherit; line-height:1; font-weight:var(--design-regular-weight); color:var(--button-color,inherit); border:0; border-radius:var(--button-radius,9999px); padding:var(--action-padding,var(--design-button-pad-y) var(--design-control-pad-x)); background:var(--button-bg,var(--orange)); cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:var(--gap); }
+#score-dialog button[data-popup-icon],#score-dialog button.wallet-arrow,:is(#quiz-list,.wallet-dialog) .scroll-buttons button { background:transparent; padding:var(--design-icon-padding); border-radius:var(--small-radius); flex:none; }
+#score-dialog button:disabled { cursor:default; opacity:.65; }
 .wallet-dialog:not([open]) { display:none; }
 .wallet-dialog > .wallet-form { overflow:auto; padding-inline:var(--card); margin-inline:calc(-1 * var(--card)); }
-:is(#score-dialog,.admin-design-mirror) > .wallet-form { overflow:visible; }
+#score-dialog > .wallet-form { overflow:visible; }
 #score-dialog .score-tabs { flex:none; justify-content:flex-start; flex-wrap:wrap; border-bottom:var(--design-card-border) solid var(--design-field-border); }
 #score-dialog .score-tabs [data-form-tab] { --button-bg:transparent; --button-color:var(--teal); --button-radius:0; --action-padding:var(--compact-gap) var(--design-form-tab-pad-x,var(--compact-gap)); --selected-bg:transparent; --selected-color:var(--teal); --selected-shadow:inset 0 calc(-1 * var(--design-underline-thickness)) var(--design-blue); font-size:var(--small-heading); font-weight:var(--design-heading-weight); white-space:nowrap; flex:none; }
 #score-dialog .score-tabs [data-form-tab][aria-pressed="true"] > .shared-focus-text:not([data-word-hover],[data-word-focus],[data-word-keyboard]) { --word-focus-colour:var(--marker); }
 #score-dialog .wallet-row > .wallet-actions { gap:var(--design-icon-gap); }
 #score-dialog [data-score-pin][aria-pressed="true"] { background:var(--button-outline); }
-.wallet-dialog[data-theme-popup] .wallet-form [data-theme-text] { border:0; border-bottom:var(--design-underline-thickness) solid var(--design-blue); border-radius:0; background:transparent; padding:0; }
 #quiz-levels { padding:var(--card); margin:calc(-1 * var(--card)); }
-
-:is(#planner-content,#quiz-list) .shared-focus-text:is([data-word-focus],[data-word-hover],[data-word-keyboard]),.wallet-dialog .shared-focus-text:is([data-word-focus],[data-word-hover],[data-word-keyboard]),:is(#planner-content,#quiz-list,.wallet-dialog) button:is([aria-pressed="true"],[aria-selected="true"]) > .shared-focus-text, .wallet-picker-options button.wallet-choice:is(:hover,:focus-visible,[aria-selected="true"]) > .shared-focus-text { --word-focus-colour:var(--list-focus-colour,var(--design-hover)); }
-:is(#planner-content,.wallet-dialog[data-quiz-planner]) button[data-shared-text]:is([data-saving-fill],:not(:disabled):is(:hover,:active,:focus-visible,[aria-selected="true"],[aria-pressed="true"],[aria-expanded="true"],.selected,:has(.shared-focus-text[data-word-focus]))) { opacity:1; background-color:var(--shared-control-background,transparent); box-shadow:none; }
-.admin-task-tabs { display:grid; grid-column:auto; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:max-content minmax(0,1fr); align-items:stretch; gap:var(--gap); min-width:0; min-height:0; padding:0; }
+#quiz-list .shared-focus-text:is([data-word-focus],[data-word-hover],[data-word-keyboard]),.wallet-dialog .shared-focus-text:is([data-word-focus],[data-word-hover],[data-word-keyboard]),:is(#quiz-list,.wallet-dialog) button:is([aria-pressed="true"],[aria-selected="true"]) > .shared-focus-text { --word-focus-colour:var(--list-focus-colour,var(--design-hover)); }
+#score-dialog button[data-shared-text]:is(:not(:disabled):is(:hover,:active,:focus-visible,[aria-selected="true"],[aria-pressed="true"],[aria-expanded="true"],.selected,:has(.shared-focus-text[data-word-focus]))) { opacity:1; background-color:var(--shared-control-background,transparent); box-shadow:none; }
 #quiz-list .record-date-group { display:flex; flex-direction:column; align-items:stretch; gap:0; min-width:0; min-height:0; padding:0; flex:none; }
-#main-page .admin-task-tabs button[data-admin-task],#quiz-list .record-date-group > .entry-row[data-category-toggle] > strong { line-height:1; font-size:var(--design-task-font); font-weight:var(--design-planner-bold-weight,700); flex:none; }
-.admin-status { display:inline-block; font-size:inherit; line-height:1; padding:0; background:var(--marker,var(--design-blue-marker)); vertical-align:middle; }
-.admin-status[data-status="Pending"] { background:var(--design-pending); color:var(--design-pending-text); }
-.admin-status[data-status="Complete"] { background:var(--design-complete); color:var(--design-complete-text); }
-.admin-status[data-status="Cancel"],.admin-status[data-status="Cancelled"] { background:var(--design-cancelled); color:var(--design-cancelled-text); }
-.admin-body { --admin-heading-height:calc(var(--design-tertiary-font) * 1.3 + 2 * var(--compact-gap)); width:100%; margin-inline:auto; display:flex; flex-direction:column; gap:var(--gap); flex:1; min-height:0; min-width:0; }
-.admin-split { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-auto-rows:minmax(0,1fr); align-content:stretch; gap:var(--gap); flex:1; min-height:0; min-width:0; overflow:visible; }
+#quiz-list .record-date-group > .entry-row[data-category-toggle] > strong { line-height:1; font-size:var(--small-heading); font-weight:var(--design-heading-weight,600); flex:none; }
 #quiz-levels { display:flex; flex-direction:column; gap:var(--gap); flex:1; min-height:0; min-width:0; overflow:auto; scrollbar-width:none; }
-.admin-column { display:grid; grid-column:1/-1; grid-template-columns:subgrid; gap:var(--gap); min-width:0; min-height:0; }
-.admin-task-tabs > .admin-column { grid-auto-rows:max-content; align-content:start; overflow:auto; scrollbar-width:none; }
 #quiz-list [data-category-rows]:not([hidden]) { display:flex; flex-direction:column; gap:var(--gap); min-width:0; min-height:0; flex:none; }
-.admin-list { min-width:0; min-height:0; overflow:visible; display:grid; grid-column:1/-1; grid-template-columns:subgrid; gap:var(--gap); }
-.admin-list .entry-row { font-size:var(--normal); }
-#main-page .admin-list button[data-admin-sub] { font-weight:var(--design-planner-bold-weight,700); font-size:var(--design-tertiary-font); }
-#main-page .admin-task-tabs button[data-admin-task],#main-page .admin-list button[data-admin-sub],#main-page .admin-list .entry-row { display:block; background:transparent; padding:0; max-width:100%; min-width:0; text-align:left; border-radius:0; box-shadow:none; }
-.admin-task-tabs button[data-admin-task] > span,.admin-list button > span:not(.admin-status),#quiz-list [data-category-toggle] > strong,#quiz-list [data-category-rows] > .entry-row > span { display:inline-block; position:relative; isolation:isolate; z-index:1; width:fit-content; min-width:0; max-width:100%; overflow:visible; text-overflow:ellipsis; white-space:nowrap; vertical-align:middle; text-decoration:none; padding:0; }
-.admin-task-tabs button[data-admin-task] > span,#quiz-list [data-category-toggle] > strong { --marker:var(--design-secondary); }
-.admin-list .admin-subject > span > .shared-label-text,.admin-design-mirror .admin-design-form > .wallet-row > strong:not(.marker) { text-decoration:underline; text-decoration-color:var(--design-tertiary); text-decoration-thickness:var(--design-underline-thickness); text-underline-offset:var(--design-underline-offset); }
-#main-page .admin-task-tabs button[data-admin-task],#main-page .admin-list button[data-admin-todo],#main-page .admin-list button[data-admin-sub] { background-color:transparent; }
-
-
-#main-page .admin-list .admin-inactive,.admin-preview .admin-inactive,.admin-design-form .admin-inactive,.admin-design-form .admin-inactive .admin-locked-value { color:var(--design-paid); }
-.admin-split :is(.admin-inactive,.admin-comment button,.admin-comment-body) s,.admin-split :is(.admin-inactive,.admin-comment button,.admin-comment-body) s .shared-label-text,.admin-split :is(.admin-inactive,.admin-comment button,.admin-comment-body) .shared-label-text:has(s){text-decoration:line-through;color:var(--design-paid)}
-.admin-preview { display:flex; flex-direction:column; gap:var(--gap); min-width:0; min-height:0; overflow:clip; overflow-clip-margin:max(var(--design-marker-bleed),var(--design-highlight-vertical)); background:transparent; border:0; border-radius:0; padding:0; }
-.admin-note-scroll { flex:1; min-height:0; min-width:0; overflow:auto; scrollbar-width:none; }
-.wallet-dialog :is(.admin-note-scroll,.wallet-scroll) { padding-inline:var(--card); margin-inline:calc(-1 * var(--card)); padding-block:max(var(--design-marker-bleed),var(--design-highlight-vertical)); margin-block:calc(-1 * max(var(--design-marker-bleed),var(--design-highlight-vertical))); }
-.admin-right { display:grid; grid-column:1/-1; grid-template-columns:subgrid; gap:var(--gap); min-width:0; min-height:0; align-items:start; }
-[data-admin-pane="design"] .admin-right { grid-template-columns:var(--design-calendar-bar-width) minmax(0,1fr); column-gap:var(--compact-gap); }
-.admin-comments { overflow:clip; overflow-clip-margin:max(var(--design-marker-bleed),var(--design-highlight-vertical)); }
-.admin-comments .wallet-form { flex:none; gap:var(--compact-gap); }
-.admin-comment-list { display:flex; flex-direction:column; gap:var(--compact-gap); flex:none; min-height:0; overflow:visible; }
-.admin-comment { vertical-align:middle; font-size:var(--small-text); --design-status-font:var(--small-text); }
-.admin-comment-date { display:block; font-size:inherit; opacity:var(--design-note-opacity,.65); white-space:nowrap; margin:0; }
-.admin-comment .admin-preview-note { min-width:0; }
-.admin-preview > .wallet-row,.admin-comments .wallet-form > .wallet-row { align-items:center; flex-shrink:0; min-height:var(--admin-heading-height); min-width:0; }
-.admin-preview .wallet-row > strong,.admin-design-mirror > .wallet-form > .wallet-row > strong { font-size:var(--design-tertiary-font); }
-.admin-preview .wallet-row > strong,.admin-design-mirror > .wallet-form > .wallet-row > strong { min-width:0; font-weight:var(--design-planner-bold-weight,700); --marker:var(--design-tertiary); max-width:100%; overflow-wrap:anywhere; white-space:normal; }
-.admin-preview .wallet-actions { flex:none; flex-wrap:nowrap; }
-.admin-preview-note { white-space:pre-wrap; overflow-wrap:anywhere; line-height:var(--design-note-leading,1.7); }
-.admin-comments .wallet-form :is(input[name="title"],textarea),.admin-design-form.wallet-form :is(input:not([type=color]),select) { border:0; border-bottom:var(--design-underline-thickness) solid var(--design-blue); border-radius:0; padding:0; outline:0; box-shadow:none; background:transparent; resize:none; min-height:0; height:var(--design-comment-height,calc(52 * var(--unit))); }
-.admin-comments .wallet-form :is(input[name="title"],textarea):focus,.admin-design-form.wallet-form :is(input,select):focus { outline:0; box-shadow:none; background:transparent; }
-
-:is(#main-page,.admin-design-mirror) .admin-action { background:transparent; font-weight:var(--design-regular-weight,400); width:max-content; max-width:100%; white-space:nowrap; text-decoration:underline; text-decoration-color:var(--design-blue); text-decoration-thickness:var(--design-underline-thickness); text-underline-offset:var(--design-underline-offset); padding:0; }
-:is(#main-page,.admin-design-mirror) .admin-action:is(:hover,:active,:focus-visible) { background:transparent; }
-
-
+#quiz-list [data-category-toggle] > strong,#quiz-list [data-category-rows] > .entry-row > span { display:inline-block; position:relative; isolation:isolate; z-index:1; width:fit-content; min-width:0; max-width:100%; overflow:visible; text-overflow:ellipsis; white-space:nowrap; vertical-align:middle; text-decoration:none; padding:0; }
+#quiz-list [data-category-toggle] > strong { --marker:var(--design-secondary); }
+.wallet-dialog .wallet-scroll { padding-inline:var(--card); margin-inline:calc(-1 * var(--card)); padding-block:max(var(--design-marker-bleed),var(--design-highlight-vertical)); margin-block:calc(-1 * max(var(--design-marker-bleed),var(--design-highlight-vertical))); }
 .wallet-panel { display:flex; flex-direction:column; gap:var(--gap); overflow:clip; overflow-clip-margin:max(var(--design-marker-bleed),var(--design-highlight-vertical)); }
 .scroll-buttons { display:flex; justify-content:center; gap:var(--design-icon-gap); flex:none; margin-top:auto; }
-
 .wallet-dialog {  position:fixed; inset:0; z-index:100; border:var(--design-card-border,1px) solid var(--design-purple); border-radius:var(--radius); color:var(--teal); background:var(--white); width:min(var(--design-preview-min-width,400px),var(--popup-viewport-width,90vw)); min-width:0; max-width:var(--popup-viewport-width,90vw); height:min(var(--design-preview-max-height,500px),85dvh); max-height:min(var(--design-preview-max-height,500px),85dvh); padding:var(--card); font:inherit; box-shadow:0 var(--design-popup-shadow-y,calc(8 * var(--unit))) var(--design-popup-shadow-blur,calc(32 * var(--unit))) #194b5920; overflow:clip; overflow-clip-margin:max(var(--design-marker-bleed),var(--design-highlight-vertical)); }
-
-
-.wallet-dialog[data-theme-popup] { height:fit-content; }
 .wallet-dialog button.selected { background:var(--selected-bg,var(--button-outline)); box-shadow:var(--selected-shadow,none); color:var(--selected-color,inherit); }
 .wallet-dialog > .wallet-form > .wallet-row:first-child { flex-wrap:wrap; cursor:move; touch-action:none; position:sticky; top:0; z-index:2; background:var(--white); flex-shrink:0; user-select:none; }
 .wallet-dialog > .wallet-form > .wallet-row:first-child .wallet-actions { margin-left:auto; justify-content:flex-end; }
 .wallet-dialog > .wallet-form > .wallet-row:first-child h2 { user-select:none; }
 .wallet-dialog::backdrop { background:transparent; }
-[data-sort-id],[data-task-sort] { cursor:grab; }
-.drag-source { opacity:.4; }
-.drag-before { box-shadow:inset 0 3px var(--design-timed)!important; }
-.drag-after { box-shadow:inset 0 -3px var(--design-timed)!important; }
-.drag-preview { position:fixed!important; left:0; top:0; z-index:10000; margin:0!important; background:var(--white)!important; border:1px solid var(--design-timed)!important; border-radius:var(--small-radius)!important; padding:var(--row-padding)!important; color:var(--teal); box-shadow:0 5px 12px #194b5925!important; pointer-events:none; opacity:1!important; }
 .wallet-form { display:flex; flex-direction:column; gap:var(--gap); }
-.wallet-form label { display:flex; flex-direction:column; gap:var(--gap); min-width:0; }
-.wallet-form input:not([type=checkbox]),.wallet-form textarea,.wallet-form select,.wallet-form button.wallet-picker-button { border:1px solid var(--design-field-border); border-radius:var(--field-padding); padding:0; background:var(--paper); font:inherit; color:inherit; width:100%; min-width:0; }
-.wallet-picker { display:flex; flex-direction:column; gap:var(--gap); min-width:0; }
-.wallet-form button.wallet-picker-button { justify-content:space-between; text-align:left; gap:var(--gap); font-weight:var(--picker-weight,var(--design-regular-weight)); font-size:var(--picker-font,inherit); background:var(--picker-bg,var(--paper)); border:var(--picker-border,1px solid var(--design-field-border)); border-bottom:var(--picker-bottom,var(--picker-border,1px solid var(--design-field-border))); border-radius:var(--picker-radius,0); padding:0; }
-.wallet-form select { appearance:none; }
-
-.wallet-picker-options { position:fixed; inset:auto; margin:0; z-index:110; background:var(--white); color:var(--teal); font:inherit; border:var(--design-card-border,1px) solid var(--design-blue); border-radius:0; padding:var(--card); box-shadow:0 calc(20 / 3 * var(--unit)) calc(20 * var(--unit)) #194b5920; min-width:0; overflow:auto; scrollbar-width:none; max-height:min(70dvh,calc(1008 * var(--unit))); display:flex; flex-direction:column; gap:var(--gap); }
-:is(.wallet-dialog,.wallet-picker-options) button.wallet-choice { font-weight:var(--design-regular-weight,400); background:transparent; border-radius:0; display:flex; width:100%; justify-content:flex-start; padding:var(--design-button-pad-y) var(--design-control-pad-x); text-align:left; }
-:is(.wallet-dialog,.wallet-picker-options) button.wallet-choice:is(:hover,:active,[aria-selected="true"]) { background:transparent; }
-
-.admin-design-form.wallet-form { gap:var(--gap); --marker:var(--design-tertiary); }
-.admin-design-form > .wallet-row > strong.marker { font-size:var(--design-tertiary-font); font-weight:var(--design-heading-weight); }
-.admin-design-mirror .admin-design-form > .wallet-row > strong:not(.marker) { font-size:var(--design-navigation-font); font-weight:var(--design-navigation-weight); }
-.wallet-dialog.admin-design-mirror { opacity:var(--mirror-opacity,1); transform:scale(var(--scale,1)); transform-origin:top left; }
 .wallet-dialog > .wallet-form { min-width:0; min-height:0; height:100%; }
-.wallet-dialog.admin-design-mirror > .wallet-form > .wallet-row { min-width:0; }
-#main-page [data-design-merge-undo] > span,.wallet-dialog [data-design-merge-undo] > span{display:none}
-#main-page [data-design-merge-undo] > svg,.wallet-dialog [data-design-merge-undo] > svg{display:block}
-.wallet-dialog.admin-design-mirror > .wallet-form > .wallet-row > .wallet-actions { flex:none; flex-wrap:nowrap; }
-.wallet-dialog.admin-design-mirror .admin-design-reference-row .admin-action { background:transparent; font-weight:var(--design-regular-weight,400); white-space:normal; text-align:left; justify-content:flex-start; padding:0; text-decoration:underline; text-decoration-color:var(--design-blue); text-underline-offset:var(--design-underline-offset); text-decoration-thickness:var(--design-underline-thickness); }
-
-.admin-design-fields { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--gap); min-width:0; --design-field-tracks:minmax(0,7fr) minmax(0,3fr); }
-.admin-design-fields[data-kind="colour"] { --design-field-tracks:13px minmax(0,1fr); }
-.admin-design-fields[data-kind="font"] { --design-field-tracks:minmax(0,1fr) minmax(0,1fr); }
-.admin-design-fields[data-kind="format"] { --design-field-tracks:minmax(0,4fr) minmax(0,6fr); }
-.admin-design-fields[data-kind="font-family"] { grid-template-columns:minmax(0,1fr); --design-field-tracks:minmax(0,1fr) minmax(0,2fr); }
-.admin-design-field { display:grid; grid-template-columns:var(--design-field-tracks,minmax(0,7fr) minmax(0,3fr)); align-items:center; gap:var(--compact-gap); min-width:0; max-width:100%; }
-[data-design-merge-key] { cursor:grab; }
-[data-design-merge-key]:active { cursor:grabbing; }
-.admin-design-field > label { min-width:0; width:fit-content; max-width:100%; justify-self:start; position:relative; isolation:isolate; overflow-wrap:anywhere; cursor:help; }
-.admin-design-field > label[data-saving-fill],.admin-comment-date[data-saving-fill] { justify-self:start; width:fit-content; max-width:100%; opacity:1; }
-.admin-design-field > label:is(:hover,:focus-visible) { text-decoration:underline; text-decoration-color:var(--design-icon); text-underline-offset:var(--design-underline-offset); text-decoration-thickness:var(--design-underline-thickness); }
-.admin-design-field .design-value { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:var(--compact-gap); width:100%; max-width:100%; min-width:0; }
-.admin-design-form.wallet-form :is(input[type=color],button[data-design-colour]) { width:min(13px,100%); height:auto; aspect-ratio:1; padding:0; background:var(--colour-value,transparent); border:0; border-radius:50%; cursor:pointer; }
-.admin-design-form input[type=color]::-webkit-color-swatch-wrapper { padding:var(--design-colour-swatch-pad,2px); }
-.admin-design-form.wallet-form button[data-design-colour]:is(:hover,:active,:focus-visible) { background:var(--colour-value); }
-.admin-design-form input[type=color]::-webkit-color-swatch { border:0; border-radius:50%; }
-.admin-design-form input[type=color]::-moz-color-swatch { border:0; border-radius:50%; }
-.admin-design-form.wallet-form :is(input[type=number],input[type=text],select) { height:auto; min-height:0; min-width:0; width:100%; max-width:100%; line-height:var(--design-body-leading); padding:0; }
-.wallet-form input[type=number] { appearance:textfield; -moz-appearance:textfield; }
-.wallet-form input[type=number]::-webkit-inner-spin-button,.wallet-form input[type=number]::-webkit-outer-spin-button { -webkit-appearance:none; margin:0; }
-.admin-design-form.wallet-form input[type=number] { text-align:right; }
-.admin-design-form.wallet-form select { background-image:none; appearance:auto; max-width:100%; }
-.admin-design-field:has(select) { grid-column:auto; grid-template-columns:var(--design-field-tracks); }
-
-.admin-design-form.wallet-form .admin-design-picker { min-width:0; max-width:100%; }
-.admin-design-form.wallet-form .admin-design-picker .wallet-picker-button > span { min-width:0; overflow:visible; white-space:nowrap; text-overflow:ellipsis; }
-:is(#planner-content,.wallet-dialog[data-quiz-planner]) .admin-design-picker button.wallet-picker-button { --button-bg:transparent; --button-radius:0; --shared-control-background:transparent; border:0; border-bottom:var(--design-underline-thickness) solid var(--design-blue); border-radius:0; background:transparent; padding:0; gap:var(--compact-gap); font:inherit; line-height:var(--design-body-leading); min-width:0; width:100%; max-width:100%; justify-content:space-between; text-align:left; }
-:is(#main-page,.admin-design-mirror) :is(.admin-design-picker,[data-admin-status-picker]) .wallet-choice { font:inherit; background:transparent; display:flex; width:100%; justify-content:flex-start; padding:var(--design-button-pad-y) var(--design-control-pad-x); gap:var(--compact-gap); text-align:left; }
-#main-page [data-admin-status-picker] .wallet-choice { border-radius:9999px; }
-#main-page [data-admin-status-picker] .wallet-picker-options { border-radius:var(--radius); }
-.admin-design-field:has(.admin-design-picker),.admin-design-fields[data-kind="locked"] .admin-design-field,.admin-design-fields[data-kind="format"] .admin-design-field,.admin-design-field:has(.admin-locked-value) { grid-column:auto; grid-template-columns:var(--design-field-tracks); }
-.admin-locked-value { color:var(--teal); opacity:.8; text-align:right; overflow-wrap:normal; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0; width:100%; border-bottom:var(--design-underline-thickness) solid var(--design-blue); line-height:var(--design-body-leading); padding:0; }
-.wallet-dialog.admin-design-mirror > .wallet-form > .wallet-row:first-child { flex-wrap:nowrap; align-items:center; gap:var(--compact-gap); }
-.wallet-dialog.admin-design-mirror .admin-design-fields:not([data-kind="font-family"]) { grid-template-columns:repeat(2,minmax(0,1fr)); }
-.wallet-dialog.admin-design-mirror > .wallet-form > .wallet-row:first-child:has(> .admin-mirror-opacity) .wallet-actions { margin-left:0; gap:var(--design-icon-gap); }
-
-.wallet-dialog.admin-design-mirror .wallet-form input.admin-mirror-opacity { appearance:none; width:72px; flex:0 1 72px; min-width:28px; height:4px; border:0; border-radius:9999px; padding:0; background:var(--design-icon); margin:0 0 0 auto; cursor:pointer; touch-action:none; }
-.admin-mirror-opacity::-webkit-slider-thumb { appearance:none; width:12px; height:12px; border:0; border-radius:50%; background:var(--design-icon); }
-.admin-mirror-opacity::-moz-range-thumb { width:12px; height:12px; border:0; border-radius:50%; background:var(--design-icon); }
-
-[data-design-drop] > label { --word-focus-colour:var(--design-hover); background:transparent; text-decoration:underline; text-decoration-color:var(--design-blue); text-underline-offset:var(--design-underline-offset); text-decoration-thickness:var(--design-underline-thickness); }
-
-/* Planner accordion: existing card, markers, controls and spacing. */
-.admin-split [hidden]{display:none!important}
-.admin-split .admin-task-tabs > .wallet-row,.admin-split .admin-list > .wallet-row{grid-column:1/-1;gap:0}
-#main-page .admin-task-tabs button[data-admin-task],#main-page .admin-list button[data-admin-sub]{flex:1;min-width:0;width:100%;text-align:left;padding-block:0;touch-action:manipulation}
-#main-page .admin-list button[data-admin-todo],#main-page #quiz-list [data-category-rows] > .entry-row{font-size:var(--normal);font-weight:var(--design-regular-weight,400);line-height:1;width:fit-content;max-width:100%;min-width:0;justify-self:start;text-align:left;padding:0;touch-action:manipulation}
+#main-page #quiz-list [data-category-rows] > .entry-row{font-size:var(--normal);font-weight:var(--design-regular-weight,400);line-height:1;width:fit-content;max-width:100%;min-width:0;justify-self:start;text-align:left;padding:0;touch-action:manipulation}
 #quiz-list .record-date-group > [data-category-rows]:not([hidden]){padding-top:var(--gap)}
-.admin-split [data-admin-todo-row]{display:grid;grid-column:1/-1;grid-template-columns:auto minmax(0,1fr);gap:var(--compact-gap);align-items:center;align-self:center;padding-block:0;min-width:0}
-.admin-split [data-admin-pane="design"] [data-admin-todo-row]{grid-template-columns:subgrid}
-.admin-split [data-admin-todo-row] > [data-admin-status-picker]{position:relative;display:inline-flex;align-items:center;justify-self:start;max-width:100%;min-width:0}
-.admin-split [data-admin-status-picker]:has(> button[data-admin-status-toggle]:focus-visible){outline:1px solid var(--design-focus);outline-offset:var(--design-button-pad-y);border-radius:0}
-.admin-split [data-admin-todo-row]:has(> button[data-admin-comment-add]){grid-template-columns:auto minmax(0,1fr) max-content}
-#planner-content .admin-split [data-admin-todo-row] > button[data-admin-comment-add]{justify-self:end;flex:none;min-width:0;padding-block:0}
-#planner-content .admin-split [data-admin-status-picker] > button[data-admin-status-toggle]{background:transparent;padding:0;min-width:0;gap:0;border:0;outline:0;box-shadow:none;border-radius:0;line-height:1}
-.admin-split .admin-preview,.admin-split .admin-note-scroll,.admin-split .admin-comments{overflow:visible}
-.admin-split .admin-right > .admin-preview{min-width:0;grid-column:1/-1}
-.admin-split [data-admin-pane="design"] .admin-right > .admin-preview{grid-column:2}
-.admin-split .admin-right > .admin-comments{grid-column:1}
-.admin-split .admin-right > .admin-comments + .admin-preview{grid-column:2}
-.admin-split .admin-comment-list table{display:grid;grid-template-columns:max-content max-content minmax(0,1fr) max-content;gap:var(--compact-gap);margin:0;width:100%;background:transparent;border:0;border-radius:0;padding:0;box-shadow:none}
-.admin-split .admin-comment-list tbody{display:grid;grid-column:1/-1;grid-template-columns:subgrid;gap:var(--compact-gap)}
-.admin-split .admin-comment-list td{height:auto;min-height:0;padding:0;vertical-align:middle;background:transparent;border:0;border-radius:0;box-shadow:none}
-.admin-split .admin-comment-list tr{display:grid;grid-column:1/-1;grid-template-columns:subgrid;align-items:center;gap:var(--compact-gap);background:transparent;border:0;border-radius:0;box-shadow:none}
-.admin-split .admin-comment-list .admin-comment > td:first-child{text-align:center;white-space:nowrap}
-.admin-split .admin-comment-list .admin-comment > td:nth-child(2){white-space:nowrap}
-.admin-split .admin-comment-list .admin-comment > td:nth-child(3){text-align:left;white-space:normal;min-width:0}
-.admin-split .admin-comment-list .admin-comment > td:last-child{text-align:right;white-space:nowrap;width:calc(var(--design-icon-size) + 2 * var(--design-icon-padding));min-width:calc(var(--design-icon-size) + 2 * var(--design-icon-padding))}
-.admin-split .admin-comment-list .admin-comment-body td{grid-column:1/-1;text-align:left;white-space:normal}
-#main-page .admin-comment button[data-admin-comment-toggle]{background-color:transparent;border-radius:0;box-shadow:none;font-size:inherit;line-height:var(--design-body-leading);font-weight:var(--design-regular-weight,400);text-align:left;padding:0;min-width:0;max-width:100%;width:100%;display:block;white-space:nowrap;overflow:visible;text-overflow:ellipsis}
-.admin-split .admin-comment .admin-status{flex:none}
-.admin-split .admin-comment .admin-comment-marker{max-width:none;vertical-align:middle}
-.admin-split .admin-comments{gap:var(--gap)}
-.admin-split .admin-comments > .admin-note-scroll:empty{display:none}
-.admin-split .admin-comments > .wallet-row,.admin-split .admin-comments .wallet-form > .wallet-row{min-height:0}
-.admin-split .admin-comment-list:empty{display:none}
-.admin-split .admin-comments .wallet-form{margin-inline-start:0}
-.admin-split .admin-comments .wallet-form > .wallet-row{display:grid;grid-template-columns:minmax(0,1fr) calc(var(--design-icon-size) + 2 * var(--design-icon-padding));align-items:center;gap:var(--compact-gap)}
-.admin-split .admin-comments .wallet-form > .wallet-row > textarea{grid-column:1}
-.admin-split .admin-comments .wallet-form textarea{field-sizing:content;line-height:var(--design-body-leading);height:auto;min-height:calc(var(--design-note-min-lines,2) * 1lh + var(--design-underline-thickness));max-height:calc(var(--design-note-max-lines,5) * 1lh + var(--design-underline-thickness));overflow-y:auto;scrollbar-width:none}
-
-.admin-split .admin-comments .wallet-form input[name="title"]{height:auto;min-height:1lh}
-.wallet-panel[aria-label="Project Planner"] > .wallet-row:has(> h3){align-items:center}
-.admin-split [data-admin-rename-wrap]{display:inline-flex;align-items:center;gap:var(--compact-gap);min-width:0;max-width:100%;justify-self:start}
-.admin-split [data-admin-rename]{border:0;border-bottom:var(--design-underline-thickness) solid var(--design-blue);border-radius:0;background:transparent;color:inherit;font:inherit;min-width:0;width:auto;max-width:100%;field-sizing:content;outline:0;padding:0;flex:0 1 auto}
-.admin-split button[data-admin-rename-save]{flex:none}
-.admin-split .admin-preview:has(.admin-design-form){container-type:inline-size}
-@container (width < 600px){.admin-split .admin-design-fields,.admin-split .admin-design-fields:not([data-kind="colour"]){grid-template-columns:minmax(0,1fr)}}
-
-:is(#planner-content,.wallet-dialog) button[data-admin-design-save][data-saving-fill],button[data-saving-fill]:not(:has(.shared-focus-text)),:is(.shared-focus-text[data-saving-fill],button[data-saving-fill]:not(#login) .shared-focus-text,.admin-comment-date[data-saving-fill],.admin-design-field > label[data-saving-fill])::after { opacity:1; background-image:linear-gradient(var(--design-animation),var(--design-animation)); background-repeat:no-repeat; background-position:left center; }
-:is(.shared-focus-text[data-saving-fill],button[data-saving-fill]:not(#login) .shared-focus-text,.admin-comment-date[data-saving-fill],.admin-design-field > label[data-saving-fill])::after { background-color:var(--design-animation); background-image:none; clip-path:inset(0 100% 0 0 round 9999px); }
-button[data-saving-fill]:not(#login,:has(.shared-focus-text)) { animation:walletSaving 3s linear forwards; }
-:is(.shared-focus-text[data-saving-fill],button[data-saving-fill]:not(#login) .shared-focus-text,.admin-comment-date[data-saving-fill],.admin-design-field > label[data-saving-fill])::after { animation:walletHighlightSaving 3s linear forwards; }
-@keyframes walletSaving { from { background-size:0% 100%; } to { background-size:100% 100%; } }
-@keyframes walletHighlightSaving { from { clip-path:inset(0 100% 0 0 round 9999px); } to { clip-path:inset(0 0 0 0 round 9999px); } }
-@media(prefers-reduced-motion:reduce){button[data-saving-fill]:not(#login,:has(.shared-focus-text)){animation:none;background-size:100% 100%;}:is(.shared-focus-text[data-saving-fill],button[data-saving-fill]:not(#login) .shared-focus-text,.admin-comment-date[data-saving-fill],.admin-design-field > label[data-saving-fill])::after{animation:none;clip-path:inset(0 0 0 0 round 9999px);}#login[data-saving-fill]{transition:none;}}

@@ -63,23 +63,6 @@ function setProgress(value){
  if(loginProgressTimer===null)loginProgressTimer=setInterval(()=>{loginProgress=Math.min(loginProgressLimit,loginProgress+Math.max(.12,(loginProgressLimit-loginProgress)*.09));paintLoginProgress();},100);
 }
 
-let loginAppearance=null;
-function freezeLoginAppearance(){
- if(loginAppearance)return;
- const root=getComputedStyle(document.documentElement),style=getComputedStyle(loginStage),bodyStyle=getComputedStyle(document.body);
- loginAppearance=[];
- const capture=(node,name,value)=>{loginAppearance.push([node,name,node.style.getPropertyValue(name),node.style.getPropertyPriority(name)]);node.style.setProperty(name,value.trim()||'initial');};
- const properties=new Set(loginStyleCache.allowed);
- for(const name of root)if(name.startsWith('--'))properties.add(name);
- for(const name of ['font-family','font-size','font-weight','line-height','color'])properties.add(name);
- for(const name of properties)capture(loginStage,name,(name.startsWith('--')?root:style).getPropertyValue(name));
- for(const name of ['padding-top','padding-right','padding-bottom','padding-left','background-color','font-family','font-size','font-weight','line-height','color'])capture(document.body,name,bodyStyle.getPropertyValue(name));
-}
-function releaseLoginAppearance(){
- if(!loginAppearance)return;
- for(const [node,name,value,priority] of loginAppearance){if(value)node.style.setProperty(name,value,priority);else node.style.removeProperty(name);}
- loginAppearance=null;
-}
 function resetProgress() {
   clearInterval(loginProgressTimer);
   loginProgressTimer = null;
@@ -88,7 +71,6 @@ function resetProgress() {
   loginButton.style.removeProperty("--login-progress");
   loginButton.removeAttribute("data-saving-fill");
   loginButton.removeAttribute("aria-busy");
-  releaseLoginAppearance();
 }
 
 function showError(message) {
@@ -154,9 +136,6 @@ async function finishLogin(response) {
   try {
     await prepareHomeAfterLogin(response.access_token);
     saveLogin(response);
-    if (document.fonts) await document.fonts.ready;
-    freezeLoginAppearance();
-    await window.quizPlannerLoad();
     if (document.fonts) await document.fonts.ready;
     setProgress(100);
     await new Promise(resolve => setTimeout(resolve, 220));
@@ -376,14 +355,8 @@ function stopQuizTimer() {
 const quizLockedControls = new Map();
 const quizLockedPanels = new Map();
 let quizNavigationObserver = null;
-let quizNavigationLockRequested = false;
 function setStageNavigationDisabled(disabled) {
-  quizNavigationLockRequested = disabled;
-  syncStageNavigationLock();
-}
-function syncStageNavigationLock() {
   const page = document.getElementById("main-page");
-  const disabled = quizNavigationLockRequested && !document.body.hasAttribute("data-design-admin");
   if (!disabled) {
     quizNavigationObserver?.disconnect();
     quizNavigationObserver = null;
@@ -396,7 +369,7 @@ function syncStageNavigationLock() {
   }
   page.setAttribute("data-quiz-running", "");
   const lock = () => {
-    for (const panel of document.querySelectorAll("#menu-stage, #navigation-stage, #subject-summary, #quiz-list, #planner-content, .wallet-dialog")) {
+    for (const panel of document.querySelectorAll("#menu-stage, #navigation-stage, #subject-summary, #quiz-list, .wallet-dialog")) {
       if (!quizLockedPanels.has(panel)) quizLockedPanels.set(panel, panel.inert);
       if (!panel.inert) panel.inert = true;
       for (const control of panel.querySelectorAll("button, input, select, textarea")) {
@@ -2092,3 +2065,158 @@ quizNextButton.addEventListener("click", () => {
   session.currentIndex += 1;
   renderPM3Question();
 });
+;(() => {
+"use strict";
+const mainPage=document.getElementById('main-page');
+let windowLayer=100;
+const raiseWindow=win=>{win.style.zIndex=String(++windowLayer);};
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const popupIcon=(name,size='var(--design-icon-size)',className='')=>'<svg viewBox="0 0 24 24" class="'+className+'" style="width:'+size+';height:'+size+';flex:none" fill="none" stroke="var(--design-icon)" stroke-width="var(--design-icon-stroke)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+({pin:'<path d="M9 3h6l-1 3v5l4 4H6l4-4V6L9 3ZM12 15v7"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>',right:'<path d="m9 6 6 6-6 6"/>',up:'<path d="m6 15 6-6 6 6"/>',down:'<path d="m6 9 6 6 6-6"/>'}[name]||'')+'</svg>';
+const popupAction=(name,label,attrs='',type='button')=>'<button type="'+type+'" '+attrs+' data-popup-icon="'+name+'" aria-label="'+esc(label)+'" title="'+esc(label)+'" style="--button-bg:transparent;--action-padding:var(--compact-gap);--button-radius:var(--small-radius)">'+popupIcon(name)+'</button>';
+const triangle=dir=>popupIcon(dir);
+const arrows='<div class="scroll-buttons">'+[-1,1].map(n=>'<button type="button" data-scroll="'+n+'" aria-label="'+(n<0?'Scroll up':'Scroll down')+'">'+triangle(n<0?'up':'down')+'</button>').join('')+'</div>';
+function canStartPreviewDrag(win,e){
+ if(e.button!==0)return false;
+ const target=e.target,header=win.querySelector(':scope > .wallet-form > .wallet-row:first-child');
+ if(target.closest('button,input,select,textarea,a,label,summary,canvas,[contenteditable]'))return false;
+ if(header&&header.contains(target))return true;
+ if(target.closest('.entry-row'))return false;
+ if(target===win){
+  const r=win.getBoundingClientRect();
+  return e.clientX>=r.left+win.clientLeft&&e.clientX<r.left+win.clientLeft+win.clientWidth&&e.clientY>=r.top+win.clientTop&&e.clientY<r.top+win.clientTop+win.clientHeight;
+ }
+ return target.matches('.wallet-form,.wallet-actions');
+}
+function installPopupDrag(win,move){
+ let drag=null;
+ const stop=()=>{drag=null;};
+ win.addEventListener('pointerdown',e=>{
+  raiseWindow(win);if(!canStartPreviewDrag(win,e))return;
+  const r=win.getBoundingClientRect();
+  drag={id:e.pointerId,x:e.clientX-r.left,y:e.clientY-r.top};
+  try{win.setPointerCapture(e.pointerId);}catch{}e.preventDefault();
+ });
+ win.addEventListener('pointermove',e=>{
+  if(!drag||drag.id!==e.pointerId)return;
+  move(e.clientX-drag.x,e.clientY-drag.y);
+ });
+ for(const event of ['pointerup','pointercancel','lostpointercapture','close'])win.addEventListener(event,stop);
+ return stop;
+}
+const sharedTextSelector='#quiz-toolbar-actions button,#quiz-list .entry-row:not([data-category-toggle]),#score-dialog button:not([data-popup-icon],.wallet-arrow)';
+let wordFocus=null,wordHover=null,wordKeyboard=null;
+function setWordTarget(previous,next,attr){if(previous!==next){previous?.removeAttribute(attr);next?.setAttribute(attr,'');}return next;}
+function prepareSharedText(root){
+ const nodes=new Set(root.querySelectorAll?root.querySelectorAll(sharedTextSelector):[]);
+ if(root.nodeType===1){const owner=root.closest(sharedTextSelector);if(owner)nodes.add(owner);}
+ for(const button of nodes){
+  const walker=document.createTreeWalker(button,NodeFilter.SHOW_TEXT),texts=[];
+  for(let node=walker.nextNode();node;node=walker.nextNode()){
+   const parent=node.parentElement;
+   if(!node.textContent.trim()||!parent||parent.closest('svg,script,style,[aria-hidden="true"],input,textarea,select'))continue;
+   if(parent.closest('.shared-focus-text'))continue;
+   texts.push(node);
+  }
+  for(const node of texts){
+   const parent=node.parentElement;if(!parent)continue;
+   if(parent.matches('.marker,.cell-text')&&parent.childNodes.length===1){parent.classList.add('shared-focus-text');continue;}
+   const label=document.createElement('span');label.className='shared-focus-text';label.textContent=node.textContent;node.replaceWith(label);
+  }
+  for(const label of button.querySelectorAll('.shared-focus-text:not(.nav-icon)')){
+   if(button.matches('[data-form-tab]'))label.classList.toggle('marker',!button.hasAttribute('data-score-subject')||button.getAttribute('aria-pressed')==='true');
+   if(label.querySelector(':scope > .shared-label-text'))continue;
+   if(label.childNodes.length!==1||!(label.firstChild.nodeType===Node.TEXT_NODE||label.firstElementChild?.matches('s')))continue;
+   const text=document.createElement('span');text.className='shared-label-text';text.append(label.firstChild);label.append(text);
+  }
+  if(button.querySelector('.shared-focus-text'))button.setAttribute('data-shared-text','');
+  const directLabels=[...button.querySelectorAll(':scope > .shared-focus-text:not(.nav-icon)')];
+  const restPill=directLabels.length===1&&!button.matches('.entry-row,[data-form-tab]');
+  button.toggleAttribute('data-rest-text-pill',restPill);
+ }
+}
+
+const sharedTextObserver=new MutationObserver(records=>{const roots=new Set();for(const record of records){if(record.target.nodeType===1)roots.add(record.target);for(const node of record.addedNodes)if(node.nodeType===1)roots.add(node);}for(const root of roots)prepareSharedText(root);});
+sharedTextObserver.observe(mainPage,{childList:true,subtree:true});
+const quizListPanel=document.getElementById("quiz-list");
+quizListPanel.insertAdjacentHTML("beforeend",arrows);
+quizListPanel.addEventListener("click",e=>{const button=e.target.closest(".scroll-buttons button[data-scroll]");if(button)document.getElementById("quiz-levels").scrollBy({top:Number(button.dataset.scroll)*180,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});});
+function wordTarget(target){let label=target.closest?.('.shared-focus-text');const button=target.closest?.(sharedTextSelector);if(!label&&button){const labels=[...button.querySelectorAll('.shared-focus-text')].filter(el=>el.getClientRects().length);if(labels.length===1)label=labels[0];}return label&&label.closest(sharedTextSelector)&&!label.closest('button:disabled,[data-saving-fill]')?label:null;}
+document.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.pointerType==='pen')wordHover=setWordTarget(wordHover,e.target.closest('.shared-focus-text')?wordTarget(e.target):null,'data-word-hover');});
+document.addEventListener('pointerout',e=>{if(wordHover&&(!e.relatedTarget||!wordHover.contains(e.relatedTarget)))wordHover=setWordTarget(wordHover,null,'data-word-hover');});
+document.addEventListener('click',e=>{wordFocus=setWordTarget(wordFocus,wordTarget(e.target),'data-word-focus');wordKeyboard=setWordTarget(wordKeyboard,null,'data-word-keyboard');},true);
+document.addEventListener('focusin',e=>{const b=e.target.closest?.(sharedTextSelector);if(b?.matches(':focus-visible'))wordKeyboard=setWordTarget(wordKeyboard,[...b.querySelectorAll('.shared-focus-text')].find(el=>el.getClientRects().length)||null,'data-word-keyboard');});
+document.addEventListener('focusout',()=>{wordKeyboard=setWordTarget(wordKeyboard,null,'data-word-keyboard');});
+
+function scoreDate(date){return date.replace(/^(\d{4})-0?(\d{1,2})-0?(\d{1,2})$/, '$1-$2-$3');}
+const scoreButton=document.getElementById('score-button');
+let scoreWindow=null,scoreSubject=null,scoreOwner=null;
+const scoreFolds=new Map();
+function setScorePin(win,pinned){
+ win.dataset.pinned=String(pinned);
+ const pin=win.querySelector('[data-score-pin]');
+ pin.setAttribute('aria-pressed',String(pinned));
+ pin.setAttribute('aria-label',pinned?'Unpin window':'Pin window');
+ pin.title=pinned?'Unpin window':'Pin window';
+ pin.classList.toggle('selected',pinned);
+ const close=win.querySelector('[data-close]');if(close)close.hidden=!pinned;
+}
+function renderScoreWindow(){
+ const win=scoreWindow;
+ if(!win?.open)return;
+ if(!signedInUserId||signedInUserId!==scoreOwner||homeScoresCacheUserId!==scoreOwner){win.close();return;}
+ const records=subjectScoreRecords(),names=scoreSubjects(records);
+ if(!names.includes(scoreSubject))scoreSubject=names.includes(navigationSubject)?navigationSubject:names[0]||null;
+ const tabs=win.querySelector('[data-score-tabs]'),body=win.querySelector('[data-popup-scroll-body]');
+ const top=body.scrollTop;
+ tabs.innerHTML=names.map(subject=>{
+  const active=subject===scoreSubject;
+  return '<button type="button" data-form-tab="'+esc(subject)+'" data-score-subject="'+esc(subject)+'" data-subject-group="'+subjectGroup(subject)+'" class="'+(active?'selected':'')+'" aria-pressed="'+active+'"><span class="shared-focus-text'+(active?' marker':'')+'"><span class="shared-label-text">'+esc(subject)+'</span></span></button>';
+ }).join('');
+ const groups=groupedScoreRecords(scoreSubject,records);
+ body.dataset.subjectGroup=String(subjectGroup(scoreSubject));
+ body.innerHTML=groups.length?groups.map(([level,rows])=>{
+  const key=JSON.stringify([scoreSubject,level]),open=scoreFolds.get(key)??true;
+  return '<section class="record-date-group"><button class="entry-row" type="button" data-category-toggle="'+esc(level)+'" data-score-level="'+esc(level)+'" aria-expanded="'+open+'"><strong>'+esc(level)+'</strong><span aria-hidden="true">'+popupIcon('right')+'</span></button><div role="table" aria-label="'+esc(level+' scores')+'" data-category-rows'+(open?'':' hidden')+'>'+rows.map(record=>{
+   const date=scoreDate(String(record.date||'').slice(0,10))||'-',percent=Math.round(100*record.score/record.total)+'%';
+   return '<div class="score-record" role="row"><span role="cell"><span class="cell-text" title="'+esc(record.quiz)+'">'+esc(record.quiz)+'</span></span><span role="cell" title="'+esc(date)+'">'+esc(date)+'</span><span role="cell">'+esc(percent)+'</span></div>';
+  }).join('')+'</div></section>';
+ }).join(''):'<p>-</p>';
+ body.scrollTop=top;
+ prepareSharedText(win);
+}
+function positionScoreWindow(win,left,top){
+ const bounds=frame.getBoundingClientRect();
+ const scale=bounds.width/frame.offsetWidth||1;
+ Object.assign(win.style,{margin:'0',right:'auto',bottom:'auto',left:Math.max(0,Math.min((left-bounds.left)/scale,frame.clientWidth-win.offsetWidth))+'px',top:Math.max(0,Math.min((top-bounds.top)/scale,frame.clientHeight-win.offsetHeight))+'px'});
+}
+function openScoreWindow(){
+ if(!signedInUserId||homeScoresCacheUserId!==signedInUserId)return;
+ if(scoreWindow?.open){raiseWindow(scoreWindow);return;}
+ scoreOwner=signedInUserId;scoreSubject=navigationSubject;scoreFolds.clear();
+ const win=document.createElement('dialog');win.id='score-dialog';win.className='wallet-dialog';win.setAttribute('aria-label','Score');
+ win.innerHTML='<div class="wallet-form"><div class="wallet-row"><h2>Score</h2><div class="wallet-actions">'+popupAction('pin','Pin window','data-score-pin aria-pressed="false"')+popupAction('close','Close','data-close hidden')+'</div></div><div class="wallet-actions score-tabs" data-score-tabs aria-label="Subjects"></div><div class="wallet-scroll" data-popup-scroll-body></div>'+arrows+'</div>';
+ mainPage.append(win);scoreWindow=win;
+ win.addEventListener('close',()=>{if(scoreWindow===win){scoreWindow=null;scoreOwner=null;scoreButton.setAttribute('aria-expanded','false');}win.remove();},{once:true});
+ win.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.hasAttribute('data-close')){win.close();return;}
+  if(b.dataset.scroll!==undefined){win.querySelector('[data-popup-scroll-body]').scrollBy({top:Number(b.dataset.scroll)*180,behavior:'smooth'});return;}
+  if(b.hasAttribute('data-score-pin')){setScorePin(win,win.dataset.pinned!=='true');return;}
+  if(b.hasAttribute('data-score-subject')){scoreSubject=b.dataset.scoreSubject;win.querySelector('[data-popup-scroll-body]').scrollTop=0;renderScoreWindow();return;}
+  if(b.hasAttribute('data-score-level')){
+   const open=b.getAttribute('aria-expanded')!=='true';
+   scoreFolds.set(JSON.stringify([scoreSubject,b.dataset.scoreLevel]),open);b.setAttribute('aria-expanded',String(open));b.nextElementSibling.hidden=!open;
+  }
+ });
+ win.show();raiseWindow(win);setScorePin(win,false);installPopupDrag(win,(left,top)=>positionScoreWindow(win,left,top));
+ scoreButton.setAttribute('aria-expanded','true');
+ renderScoreWindow();
+}
+scoreButton.addEventListener('click',openScoreWindow);
+document.addEventListener('click',e=>{
+ if(scoreWindow?.open&&scoreWindow.dataset.pinned!=='true'&&!scoreWindow.contains(e.target)&&!scoreButton.contains(e.target))scoreWindow.close();
+},true);
+document.addEventListener('quiz-scores-updated',renderScoreWindow);
+document.getElementById('logout').addEventListener('click',()=>scoreWindow?.close());
+
+})();

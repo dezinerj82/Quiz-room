@@ -7,22 +7,8 @@
   <title>Quiz Room</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="styles.css">
-  <script>
-const loginStyleCache=(()=>{
- const storageKey='quiz-room:login-appearance:v1';
- const allowed=new Set(['--teal','--orange','--button-outline','--paper','--design-error','--title','--small-heading','--normal','--system-text','--page','--card','--design-font','--design-heading-weight','--design-regular-weight','--design-title-leading','--design-body-leading','--design-login-width','--design-login-height','--design-login-button-height','--design-login-message-height','--design-login-gap','--design-login-actions-gap','--design-login-pad-y','--design-login-pad-x','--design-login-icon-gap','--design-google-mark-size','--design-google-mark-weight','--design-login-message-opacity']);
- const fonts=new Set(["'Google Sans',Arial,sans-serif","Arial,sans-serif","Verdana,sans-serif","Tahoma,sans-serif","'Trebuchet MS',sans-serif","Georgia,serif","'Times New Roman',serif","'Courier New',monospace"]);
- const valid=(k,v)=>allowed.has(k)&&typeof v==='string'&&(k==='--design-font'?fonts.has(v):['--teal','--orange','--button-outline','--paper','--design-error'].includes(k)?/^#[0-9a-f]{6}$/i.test(v):/^(?:\d+(?:\.\d+)?|\.\d+)(?:px)?$/.test(v)&&parseFloat(v)<=2560);
- const clean=x=>Object.fromEntries(Object.entries(x&&typeof x==='object'?x:{}).filter(([k,v])=>valid(k,v)));
- let snapshot={};try{snapshot=clean(JSON.parse(localStorage.getItem(storageKey)||'{}'));}catch{}
- const apply=()=>{for(const [k,v] of Object.entries(snapshot))document.documentElement.style.setProperty(k,v);};
- const save=values=>{snapshot=clean(values);try{localStorage.setItem(storageKey,JSON.stringify(snapshot));}catch{}};
- apply();return {allowed,apply,save};
-})();
-  </script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <script src="app.js" defer></script>
-  <script src="planner.js" defer></script>
 </head>
 <body>
   <main id="loginCard">
@@ -37,13 +23,12 @@ const loginStyleCache=(()=>{
       <header id="menu-stage" class="wallet-header wallet-row">
         <h1>Quiz Room</h1>
         <div class="wallet-actions">
-          <button type="button" id="adminSettings" aria-label="Show Project Planner" title="Show Project Planner" aria-pressed="false" data-shared-text data-rest-text-pill><span class="shared-focus-text"><span class="shared-label-text">Planner</span></span></button>
           <button id="logout" type="button" data-shared-text data-rest-text-pill><span class="shared-focus-text"><span class="shared-label-text">Sign out</span></span></button>
         </div>
       </header>
       <section id="subject-summary" class="wallet-stats" aria-label="Subject average scores"></section>
       <section id="navigation-stage" class="wallet-row wallet-nav" aria-label="Navigation">
-        <div class="wallet-nav"><nav id="subject-navigation" class="wallet-nav" aria-label="Subjects"></nav><button id="planner-tab" data-view="Admin" type="button" aria-controls="planner-content" aria-pressed="false" data-shared-text data-rest-text-pill hidden><span class="shared-focus-text"><span class="shared-label-text">Project Planner</span></span></button></div>
+        <div class="wallet-nav"><nav id="subject-navigation" class="wallet-nav" aria-label="Subjects"></nav></div>
         <div class="wallet-actions">
           <button id="note-button" type="button" disabled data-shared-text data-rest-text-pill><span class="shared-focus-text"><span class="shared-label-text">Note</span></span></button>
           <button id="score-button" type="button" aria-haspopup="dialog" aria-expanded="false" data-shared-text data-rest-text-pill><span class="shared-focus-text"><span class="shared-label-text">Score</span></span></button>
@@ -73,7 +58,6 @@ const loginStyleCache=(()=>{
           <div id="quiz-content"></div>
         </div>
       </section>
-      <section id="planner-content" class="wallet-card wallet-panel wallet-view" aria-label="Project Planner" hidden></section>
     </div>
   </main>
 </body>
