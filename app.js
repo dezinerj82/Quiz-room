@@ -1806,7 +1806,7 @@ function createQuizQuestionForm(question, prompt, answers) {
   const revision = question.tip;
   function workedExample(text) {
     const numbers = question.topic === "Numbers";
-    const example = document.createElement(numbers ? "strong" : "div");
+    const example = document.createElement("strong");
     if (numbers) example.className = "quiz-tip-sequence";
     addEnglishWordHints(example, text);
     tip.append(example);
@@ -1848,7 +1848,7 @@ function createQuizQuestionForm(question, prompt, answers) {
   } else if (additionExample) {
     const concept = document.createElement("div");
     addEnglishWordHints(concept, "Adding 300 means increasing the number by three hundreds.");
-    const calculation = document.createElement("div");
+    const calculation = document.createElement("strong");
     calculation.className = "quiz-tip-calculation";
     for (const value of ["2,400", "+", "300", "=", "2,700"]) {
       const part = document.createElement(value === "2,700" ? "strong" : "span");
@@ -1864,7 +1864,7 @@ function createQuizQuestionForm(question, prompt, answers) {
   } else if (numberOrderExample) {
     const concept = document.createElement("div");
     addEnglishWordHints(concept, "Compare the digits from left to right, starting with the thousands.");
-    const sequence = document.createElement("div");
+    const sequence = document.createElement("strong");
     sequence.className = "quiz-tip-sequence";
     question.answer.forEach((value, index) => {
       if (index) sequence.append(textPart("<"));
