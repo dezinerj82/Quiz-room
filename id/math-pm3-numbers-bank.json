@@ -4011,5 +4011,1372 @@
         ]
       ]
     }
+  },
+  {
+    "id": "PM3-NUM-EF-001",
+    "topic": "Numbers",
+    "area": "expanded-form",
+    "skill": "expand-number",
+    "type": "fill-blanks",
+    "prompt": "Write 5,406 in expanded form.",
+    "answer": [
+      [
+        "5000",
+        "5,000"
+      ],
+      "400",
+      "6"
+    ],
+    "sentence": "5,406 = [[blank]] + [[blank]] + [[blank]]",
+    "explanation": "Read each digit's value in its place and write the non-zero parts from largest to smallest.",
+    "tip": {
+      "title": "Expanded Form",
+      "concept": "Expanded form shows the value of every digit. A place with zero contributes no value, so its term can be left out.",
+      "visual": [
+        "place",
+        [
+          "5,406"
+        ]
+      ],
+      "example": "5,406 = 5,000 + 400 + 6"
+    }
+  },
+  {
+    "id": "PM3-NUM-EF-002",
+    "topic": "Numbers",
+    "area": "expanded-form",
+    "skill": "expand-number",
+    "type": "fill-blanks",
+    "prompt": "Write 7,283 in expanded form.",
+    "answer": [
+      [
+        "7000",
+        "7,000"
+      ],
+      "200",
+      "80",
+      "3"
+    ],
+    "sentence": "7,283 = [[blank]] + [[blank]] + [[blank]] + [[blank]]",
+    "explanation": "Read each digit's value in its place and write the non-zero parts from largest to smallest.",
+    "tip": {
+      "title": "Expanded Form",
+      "concept": "Expanded form shows the value of every digit. A place with zero contributes no value, so its term can be left out.",
+      "visual": [
+        "place",
+        [
+          "7,283"
+        ]
+      ],
+      "example": "7,283 = 7,000 + 200 + 80 + 3"
+    }
+  },
+  {
+    "id": "PM3-NUM-EF-003",
+    "topic": "Numbers",
+    "area": "expanded-form",
+    "skill": "expand-number",
+    "type": "fill-blanks",
+    "prompt": "Write 3,056 in expanded form.",
+    "answer": [
+      [
+        "3000",
+        "3,000"
+      ],
+      "50",
+      "6"
+    ],
+    "sentence": "3,056 = [[blank]] + [[blank]] + [[blank]]",
+    "explanation": "Read each digit's value in its place and write the non-zero parts from largest to smallest.",
+    "tip": {
+      "title": "Expanded Form",
+      "concept": "Expanded form shows the value of every digit. A place with zero contributes no value, so its term can be left out.",
+      "visual": [
+        "place",
+        [
+          "3,056"
+        ]
+      ],
+      "example": "3,056 = 3,000 + 50 + 6"
+    }
+  },
+  {
+    "id": "PM3-NUM-EF-004",
+    "topic": "Numbers",
+    "area": "expanded-form",
+    "skill": "expand-number",
+    "type": "fill-blanks",
+    "prompt": "Write 9,024 in expanded form.",
+    "answer": [
+      [
+        "9000",
+        "9,000"
+      ],
+      "20",
+      "4"
+    ],
+    "sentence": "9,024 = [[blank]] + [[blank]] + [[blank]]",
+    "explanation": "Read each digit's value in its place and write the non-zero parts from largest to smallest.",
+    "tip": {
+      "title": "Expanded Form",
+      "concept": "Expanded form shows the value of every digit. A place with zero contributes no value, so its term can be left out.",
+      "visual": [
+        "place",
+        [
+          "9,024"
+        ]
+      ],
+      "example": "9,024 = 9,000 + 20 + 4"
+    }
+  },
+  {
+    "id": "PM3-NUM-EF-005",
+    "topic": "Numbers",
+    "area": "expanded-form",
+    "skill": "expand-number",
+    "type": "fill-blanks",
+    "prompt": "Write 6,810 in expanded form.",
+    "answer": [
+      [
+        "6000",
+        "6,000"
+      ],
+      "800",
+      "10"
+    ],
+    "sentence": "6,810 = [[blank]] + [[blank]] + [[blank]]",
+    "explanation": "Read each digit's value in its place and write the non-zero parts from largest to smallest.",
+    "tip": {
+      "title": "Expanded Form",
+      "concept": "Expanded form shows the value of every digit. A place with zero contributes no value, so its term can be left out.",
+      "visual": [
+        "place",
+        [
+          "6,810"
+        ]
+      ],
+      "example": "6,810 = 6,000 + 800 + 10"
+    }
+  },
+  {
+    "id": "PM3-NUM-EF-006",
+    "topic": "Numbers",
+    "area": "expanded-form",
+    "skill": "expand-number",
+    "type": "fill-blanks",
+    "prompt": "Write 4,932 in expanded form.",
+    "answer": [
+      [
+        "4000",
+        "4,000"
+      ],
+      "900",
+      "30",
+      "2"
+    ],
+    "sentence": "4,932 = [[blank]] + [[blank]] + [[blank]] + [[blank]]",
+    "explanation": "Read each digit's value in its place and write the non-zero parts from largest to smallest.",
+    "tip": {
+      "title": "Expanded Form",
+      "concept": "Expanded form shows the value of every digit. A place with zero contributes no value, so its term can be left out.",
+      "visual": [
+        "place",
+        [
+          "4,932"
+        ]
+      ],
+      "example": "4,932 = 4,000 + 900 + 30 + 2"
+    }
+  },
+  {
+    "id": "PM3-NUM-EF-007",
+    "topic": "Numbers",
+    "area": "expanded-form",
+    "skill": "expand-number",
+    "type": "fill-blanks",
+    "prompt": "Write 8,705 in expanded form.",
+    "answer": [
+      [
+        "8000",
+        "8,000"
+      ],
+      "700",
+      "5"
+    ],
+    "sentence": "8,705 = [[blank]] + [[blank]] + [[blank]]",
+    "explanation": "Read each digit's value in its place and write the non-zero parts from largest to smallest.",
+    "tip": {
+      "title": "Expanded Form",
+      "concept": "Expanded form shows the value of every digit. A place with zero contributes no value, so its term can be left out.",
+      "visual": [
+        "place",
+        [
+          "8,705"
+        ]
+      ],
+      "example": "8,705 = 8,000 + 700 + 5"
+    }
+  },
+  {
+    "id": "PM3-NUM-EF-008",
+    "topic": "Numbers",
+    "area": "expanded-form",
+    "skill": "expand-number",
+    "type": "fill-blanks",
+    "prompt": "Write 2,068 in expanded form.",
+    "answer": [
+      [
+        "2000",
+        "2,000"
+      ],
+      "60",
+      "8"
+    ],
+    "sentence": "2,068 = [[blank]] + [[blank]] + [[blank]]",
+    "explanation": "Read each digit's value in its place and write the non-zero parts from largest to smallest.",
+    "tip": {
+      "title": "Expanded Form",
+      "concept": "Expanded form shows the value of every digit. A place with zero contributes no value, so its term can be left out.",
+      "visual": [
+        "place",
+        [
+          "2,068"
+        ]
+      ],
+      "example": "2,068 = 2,000 + 60 + 8"
+    }
+  },
+  {
+    "id": "PM3-NUM-EF-009",
+    "topic": "Numbers",
+    "area": "expanded-form",
+    "skill": "expand-number",
+    "type": "fill-blanks",
+    "prompt": "Write 7,340 in expanded form.",
+    "answer": [
+      [
+        "7000",
+        "7,000"
+      ],
+      "300",
+      "40"
+    ],
+    "sentence": "7,340 = [[blank]] + [[blank]] + [[blank]]",
+    "explanation": "Read each digit's value in its place and write the non-zero parts from largest to smallest.",
+    "tip": {
+      "title": "Expanded Form",
+      "concept": "Expanded form shows the value of every digit. A place with zero contributes no value, so its term can be left out.",
+      "visual": [
+        "place",
+        [
+          "7,340"
+        ]
+      ],
+      "example": "7,340 = 7,000 + 300 + 40"
+    }
+  },
+  {
+    "id": "PM3-NUM-EF-010",
+    "topic": "Numbers",
+    "area": "expanded-form",
+    "skill": "expand-number",
+    "type": "fill-blanks",
+    "prompt": "Write 8,012 in expanded form.",
+    "answer": [
+      [
+        "8000",
+        "8,000"
+      ],
+      "10",
+      "2"
+    ],
+    "sentence": "8,012 = [[blank]] + [[blank]] + [[blank]]",
+    "explanation": "Read each digit's value in its place and write the non-zero parts from largest to smallest.",
+    "tip": {
+      "title": "Expanded Form",
+      "concept": "Expanded form shows the value of every digit. A place with zero contributes no value, so its term can be left out.",
+      "visual": [
+        "place",
+        [
+          "8,012"
+        ]
+      ],
+      "example": "8,012 = 8,000 + 10 + 2"
+    }
+  },
+  {
+    "id": "PM3-NUM-EF-011",
+    "topic": "Numbers",
+    "area": "expanded-form",
+    "skill": "expand-number",
+    "type": "fill-blanks",
+    "prompt": "Write 6,504 in expanded form.",
+    "answer": [
+      [
+        "6000",
+        "6,000"
+      ],
+      "500",
+      "4"
+    ],
+    "sentence": "6,504 = [[blank]] + [[blank]] + [[blank]]",
+    "explanation": "Read each digit's value in its place and write the non-zero parts from largest to smallest.",
+    "tip": {
+      "title": "Expanded Form",
+      "concept": "Expanded form shows the value of every digit. A place with zero contributes no value, so its term can be left out.",
+      "visual": [
+        "place",
+        [
+          "6,504"
+        ]
+      ],
+      "example": "6,504 = 6,000 + 500 + 4"
+    }
+  },
+  {
+    "id": "PM3-NUM-EF-012",
+    "topic": "Numbers",
+    "area": "expanded-form",
+    "skill": "expand-number",
+    "type": "fill-blanks",
+    "prompt": "Write 1,873 in expanded form.",
+    "answer": [
+      [
+        "1000",
+        "1,000"
+      ],
+      "800",
+      "70",
+      "3"
+    ],
+    "sentence": "1,873 = [[blank]] + [[blank]] + [[blank]] + [[blank]]",
+    "explanation": "Read each digit's value in its place and write the non-zero parts from largest to smallest.",
+    "tip": {
+      "title": "Expanded Form",
+      "concept": "Expanded form shows the value of every digit. A place with zero contributes no value, so its term can be left out.",
+      "visual": [
+        "place",
+        [
+          "1,873"
+        ]
+      ],
+      "example": "1,873 = 1,000 + 800 + 70 + 3"
+    }
+  },
+  {
+    "id": "PM3-NUM-EF-013",
+    "topic": "Numbers",
+    "area": "expanded-form",
+    "skill": "expand-number",
+    "type": "fill-blanks",
+    "prompt": "Write 9,941 in expanded form.",
+    "answer": [
+      [
+        "9000",
+        "9,000"
+      ],
+      "900",
+      "40",
+      "1"
+    ],
+    "sentence": "9,941 = [[blank]] + [[blank]] + [[blank]] + [[blank]]",
+    "explanation": "Read each digit's value in its place and write the non-zero parts from largest to smallest.",
+    "tip": {
+      "title": "Expanded Form",
+      "concept": "Expanded form shows the value of every digit. A place with zero contributes no value, so its term can be left out.",
+      "visual": [
+        "place",
+        [
+          "9,941"
+        ]
+      ],
+      "example": "9,941 = 9,000 + 900 + 40 + 1"
+    }
+  },
+  {
+    "id": "PM3-NUM-EF-014",
+    "topic": "Numbers",
+    "area": "expanded-form",
+    "skill": "compose-number",
+    "type": "typing",
+    "prompt": "Write 8,000 + 200 + 30 + 1 in figures.",
+    "answer": "8231",
+    "answerMode": "number",
+    "expandedTerms": [
+      8000,
+      200,
+      30,
+      1
+    ],
+    "explanation": "Each part gives the value of a digit. Put the digits in their correct places, using zero for any empty place.",
+    "tip": {
+      "title": "Expanded Form",
+      "concept": "Expanded form shows the value of every digit. A place with zero contributes no value, so its term can be left out.",
+      "visual": [
+        "place",
+        [
+          "8,231"
+        ]
+      ],
+      "example": "8,231 = 8,000 + 200 + 30 + 1"
+    }
+  },
+  {
+    "id": "PM3-NUM-EF-015",
+    "topic": "Numbers",
+    "area": "expanded-form",
+    "skill": "compose-number",
+    "type": "typing",
+    "prompt": "Write 4,000 + 50 + 7 in figures.",
+    "answer": "4057",
+    "answerMode": "number",
+    "expandedTerms": [
+      4000,
+      50,
+      7
+    ],
+    "explanation": "Each part gives the value of a digit. Put the digits in their correct places, using zero for any empty place.",
+    "tip": {
+      "title": "Expanded Form",
+      "concept": "Expanded form shows the value of every digit. A place with zero contributes no value, so its term can be left out.",
+      "visual": [
+        "place",
+        [
+          "4,057"
+        ]
+      ],
+      "example": "4,057 = 4,000 + 50 + 7"
+    }
+  },
+  {
+    "id": "PM3-NUM-EF-016",
+    "topic": "Numbers",
+    "area": "expanded-form",
+    "skill": "compose-number",
+    "type": "typing",
+    "prompt": "Write 6,000 + 900 + 3 in figures.",
+    "answer": "6903",
+    "answerMode": "number",
+    "expandedTerms": [
+      6000,
+      900,
+      3
+    ],
+    "explanation": "Each part gives the value of a digit. Put the digits in their correct places, using zero for any empty place.",
+    "tip": {
+      "title": "Expanded Form",
+      "concept": "Expanded form shows the value of every digit. A place with zero contributes no value, so its term can be left out.",
+      "visual": [
+        "place",
+        [
+          "6,903"
+        ]
+      ],
+      "example": "6,903 = 6,000 + 900 + 3"
+    }
+  },
+  {
+    "id": "PM3-NUM-EF-017",
+    "topic": "Numbers",
+    "area": "expanded-form",
+    "skill": "compose-number",
+    "type": "typing",
+    "prompt": "Write 7,000 + 300 + 10 in figures.",
+    "answer": "7310",
+    "answerMode": "number",
+    "expandedTerms": [
+      7000,
+      300,
+      10
+    ],
+    "explanation": "Each part gives the value of a digit. Put the digits in their correct places, using zero for any empty place.",
+    "tip": {
+      "title": "Expanded Form",
+      "concept": "Expanded form shows the value of every digit. A place with zero contributes no value, so its term can be left out.",
+      "visual": [
+        "place",
+        [
+          "7,310"
+        ]
+      ],
+      "example": "7,310 = 7,000 + 300 + 10"
+    }
+  },
+  {
+    "id": "PM3-NUM-EF-018",
+    "topic": "Numbers",
+    "area": "expanded-form",
+    "skill": "compose-number",
+    "type": "typing",
+    "prompt": "Write 9,000 + 100 + 80 + 2 in figures.",
+    "answer": "9182",
+    "answerMode": "number",
+    "expandedTerms": [
+      9000,
+      100,
+      80,
+      2
+    ],
+    "explanation": "Each part gives the value of a digit. Put the digits in their correct places, using zero for any empty place.",
+    "tip": {
+      "title": "Expanded Form",
+      "concept": "Expanded form shows the value of every digit. A place with zero contributes no value, so its term can be left out.",
+      "visual": [
+        "place",
+        [
+          "9,182"
+        ]
+      ],
+      "example": "9,182 = 9,000 + 100 + 80 + 2"
+    }
+  },
+  {
+    "id": "PM3-NUM-EF-019",
+    "topic": "Numbers",
+    "area": "expanded-form",
+    "skill": "compose-number",
+    "type": "typing",
+    "prompt": "Write 2,000 + 500 + 6 in figures.",
+    "answer": "2506",
+    "answerMode": "number",
+    "expandedTerms": [
+      2000,
+      500,
+      6
+    ],
+    "explanation": "Each part gives the value of a digit. Put the digits in their correct places, using zero for any empty place.",
+    "tip": {
+      "title": "Expanded Form",
+      "concept": "Expanded form shows the value of every digit. A place with zero contributes no value, so its term can be left out.",
+      "visual": [
+        "place",
+        [
+          "2,506"
+        ]
+      ],
+      "example": "2,506 = 2,000 + 500 + 6"
+    }
+  },
+  {
+    "id": "PM3-NUM-EF-020",
+    "topic": "Numbers",
+    "area": "expanded-form",
+    "skill": "compose-number",
+    "type": "typing",
+    "prompt": "Write 800 + 7 + 5,000 + 20 in figures.",
+    "answer": "5827",
+    "answerMode": "number",
+    "expandedTerms": [
+      800,
+      7,
+      5000,
+      20
+    ],
+    "explanation": "Each part gives the value of a digit. Put the digits in their correct places, using zero for any empty place.",
+    "tip": {
+      "title": "Expanded Form",
+      "concept": "Expanded form shows the value of every digit. A place with zero contributes no value, so its term can be left out.",
+      "visual": [
+        "place",
+        [
+          "5,827"
+        ]
+      ],
+      "example": "5,827 = 5,000 + 800 + 20 + 7"
+    }
+  },
+  {
+    "id": "PM3-NUM-EF-021",
+    "topic": "Numbers",
+    "area": "expanded-form",
+    "skill": "compose-number",
+    "type": "typing",
+    "prompt": "Write 6,000 + 9 + 400 in figures.",
+    "answer": "6409",
+    "answerMode": "number",
+    "expandedTerms": [
+      6000,
+      9,
+      400
+    ],
+    "explanation": "Each part gives the value of a digit. Put the digits in their correct places, using zero for any empty place.",
+    "tip": {
+      "title": "Expanded Form",
+      "concept": "Expanded form shows the value of every digit. A place with zero contributes no value, so its term can be left out.",
+      "visual": [
+        "place",
+        [
+          "6,409"
+        ]
+      ],
+      "example": "6,409 = 6,000 + 400 + 9"
+    }
+  },
+  {
+    "id": "PM3-NUM-EF-022",
+    "topic": "Numbers",
+    "area": "expanded-form",
+    "skill": "compose-number",
+    "type": "typing",
+    "prompt": "Write 700 + 3,000 + 5 + 80 in figures.",
+    "answer": "3785",
+    "answerMode": "number",
+    "expandedTerms": [
+      700,
+      3000,
+      5,
+      80
+    ],
+    "explanation": "Each part gives the value of a digit. Put the digits in their correct places, using zero for any empty place.",
+    "tip": {
+      "title": "Expanded Form",
+      "concept": "Expanded form shows the value of every digit. A place with zero contributes no value, so its term can be left out.",
+      "visual": [
+        "place",
+        [
+          "3,785"
+        ]
+      ],
+      "example": "3,785 = 3,000 + 700 + 80 + 5"
+    }
+  },
+  {
+    "id": "PM3-NUM-EF-023",
+    "topic": "Numbers",
+    "area": "expanded-form",
+    "skill": "compose-number",
+    "type": "typing",
+    "prompt": "Write 40 + 8 + 1,000 in figures.",
+    "answer": "1048",
+    "answerMode": "number",
+    "expandedTerms": [
+      40,
+      8,
+      1000
+    ],
+    "explanation": "Each part gives the value of a digit. Put the digits in their correct places, using zero for any empty place.",
+    "tip": {
+      "title": "Expanded Form",
+      "concept": "Expanded form shows the value of every digit. A place with zero contributes no value, so its term can be left out.",
+      "visual": [
+        "place",
+        [
+          "1,048"
+        ]
+      ],
+      "example": "1,048 = 1,000 + 40 + 8"
+    }
+  },
+  {
+    "id": "PM3-NUM-EF-024",
+    "topic": "Numbers",
+    "area": "expanded-form",
+    "skill": "compose-number",
+    "type": "typing",
+    "prompt": "Write 6 + 9,000 + 10 in figures.",
+    "answer": "9016",
+    "answerMode": "number",
+    "expandedTerms": [
+      6,
+      9000,
+      10
+    ],
+    "explanation": "Each part gives the value of a digit. Put the digits in their correct places, using zero for any empty place.",
+    "tip": {
+      "title": "Expanded Form",
+      "concept": "Expanded form shows the value of every digit. A place with zero contributes no value, so its term can be left out.",
+      "visual": [
+        "place",
+        [
+          "9,016"
+        ]
+      ],
+      "example": "9,016 = 9,000 + 10 + 6"
+    }
+  },
+  {
+    "id": "PM3-NUM-EF-025",
+    "topic": "Numbers",
+    "area": "expanded-form",
+    "skill": "compose-number",
+    "type": "typing",
+    "prompt": "Write 80 + 4 + 7,000 in figures.",
+    "answer": "7084",
+    "answerMode": "number",
+    "expandedTerms": [
+      80,
+      4,
+      7000
+    ],
+    "explanation": "Each part gives the value of a digit. Put the digits in their correct places, using zero for any empty place.",
+    "tip": {
+      "title": "Expanded Form",
+      "concept": "Expanded form shows the value of every digit. A place with zero contributes no value, so its term can be left out.",
+      "visual": [
+        "place",
+        [
+          "7,084"
+        ]
+      ],
+      "example": "7,084 = 7,000 + 80 + 4"
+    }
+  },
+  {
+    "id": "PM3-NUM-EF-026",
+    "topic": "Numbers",
+    "area": "expanded-form",
+    "skill": "compose-number",
+    "type": "typing",
+    "prompt": "Write 4,000 + 600 + 20 + 5 in figures.",
+    "answer": "4625",
+    "answerMode": "number",
+    "expandedTerms": [
+      4000,
+      600,
+      20,
+      5
+    ],
+    "explanation": "Each part gives the value of a digit. Put the digits in their correct places, using zero for any empty place.",
+    "tip": {
+      "title": "Expanded Form",
+      "concept": "Expanded form shows the value of every digit. A place with zero contributes no value, so its term can be left out.",
+      "visual": [
+        "place",
+        [
+          "4,625"
+        ]
+      ],
+      "example": "4,625 = 4,000 + 600 + 20 + 5"
+    }
+  },
+  {
+    "id": "PM3-NUM-EF-027",
+    "topic": "Numbers",
+    "area": "expanded-form",
+    "skill": "missing-value",
+    "type": "fill-blanks",
+    "prompt": "Fill in the missing value.",
+    "answer": [
+      "50"
+    ],
+    "sentence": "6,052 = 6,000 + [[blank]] + 2",
+    "missingPlace": "tens",
+    "explanation": "The tens digit is 5, so the missing value is 50.",
+    "tip": {
+      "title": "Expanded Form",
+      "concept": "Expanded form shows the value of every digit. A place with zero contributes no value, so its term can be left out.",
+      "visual": [
+        "place",
+        [
+          "6,052"
+        ]
+      ],
+      "example": "6,052 = 6,000 + 50 + 2"
+    }
+  },
+  {
+    "id": "PM3-NUM-EF-028",
+    "topic": "Numbers",
+    "area": "expanded-form",
+    "skill": "missing-value",
+    "type": "fill-blanks",
+    "prompt": "Fill in the missing value.",
+    "answer": [
+      "300"
+    ],
+    "sentence": "4,369 = 4,000 + [[blank]] + 60 + 9",
+    "missingPlace": "hundreds",
+    "explanation": "The hundreds digit is 3, so the missing value is 300.",
+    "tip": {
+      "title": "Expanded Form",
+      "concept": "Expanded form shows the value of every digit. A place with zero contributes no value, so its term can be left out.",
+      "visual": [
+        "place",
+        [
+          "4,369"
+        ]
+      ],
+      "example": "4,369 = 4,000 + 300 + 60 + 9"
+    }
+  },
+  {
+    "id": "PM3-NUM-EF-029",
+    "topic": "Numbers",
+    "area": "expanded-form",
+    "skill": "missing-value",
+    "type": "fill-blanks",
+    "prompt": "Fill in the missing value.",
+    "answer": [
+      [
+        "9000",
+        "9,000"
+      ]
+    ],
+    "sentence": "9,047 = [[blank]] + 40 + 7",
+    "missingPlace": "thousands",
+    "explanation": "The thousands digit is 9, so the missing value is 9,000.",
+    "tip": {
+      "title": "Expanded Form",
+      "concept": "Expanded form shows the value of every digit. A place with zero contributes no value, so its term can be left out.",
+      "visual": [
+        "place",
+        [
+          "9,047"
+        ]
+      ],
+      "example": "9,047 = 9,000 + 40 + 7"
+    }
+  },
+  {
+    "id": "PM3-NUM-EF-030",
+    "topic": "Numbers",
+    "area": "expanded-form",
+    "skill": "missing-value",
+    "type": "fill-blanks",
+    "prompt": "Fill in the missing value.",
+    "answer": [
+      "5"
+    ],
+    "sentence": "3,815 = 3,000 + 800 + 10 + [[blank]]",
+    "missingPlace": "ones",
+    "explanation": "The ones digit is 5, so the missing value is 5.",
+    "tip": {
+      "title": "Expanded Form",
+      "concept": "Expanded form shows the value of every digit. A place with zero contributes no value, so its term can be left out.",
+      "visual": [
+        "place",
+        [
+          "3,815"
+        ]
+      ],
+      "example": "3,815 = 3,000 + 800 + 10 + 5"
+    }
+  },
+  {
+    "id": "PM3-NUM-EF-031",
+    "topic": "Numbers",
+    "area": "expanded-form",
+    "skill": "missing-value",
+    "type": "fill-blanks",
+    "prompt": "Fill in the missing value.",
+    "answer": [
+      "20"
+    ],
+    "sentence": "7,028 = 7,000 + [[blank]] + 8",
+    "missingPlace": "tens",
+    "explanation": "The tens digit is 2, so the missing value is 20.",
+    "tip": {
+      "title": "Expanded Form",
+      "concept": "Expanded form shows the value of every digit. A place with zero contributes no value, so its term can be left out.",
+      "visual": [
+        "place",
+        [
+          "7,028"
+        ]
+      ],
+      "example": "7,028 = 7,000 + 20 + 8"
+    }
+  },
+  {
+    "id": "PM3-NUM-EF-032",
+    "topic": "Numbers",
+    "area": "expanded-form",
+    "skill": "missing-value",
+    "type": "fill-blanks",
+    "prompt": "Fill in the missing value.",
+    "answer": [
+      "0"
+    ],
+    "sentence": "5,680 = 5,000 + 600 + 80 + [[blank]]",
+    "missingPlace": "ones",
+    "explanation": "The ones digit is 0, so the missing value is 0.",
+    "tip": {
+      "title": "Expanded Form",
+      "concept": "Expanded form shows the value of every digit. A place with zero contributes no value, so its term can be left out.",
+      "visual": [
+        "place",
+        [
+          "5,680"
+        ]
+      ],
+      "example": "5,680 = 5,000 + 600 + 80"
+    }
+  },
+  {
+    "id": "PM3-NUM-EF-033",
+    "topic": "Numbers",
+    "area": "expanded-form",
+    "skill": "missing-value",
+    "type": "fill-blanks",
+    "prompt": "Fill in the missing value.",
+    "answer": [
+      "900"
+    ],
+    "sentence": "4,902 = 4,000 + [[blank]] + 2",
+    "missingPlace": "hundreds",
+    "explanation": "The hundreds digit is 9, so the missing value is 900.",
+    "tip": {
+      "title": "Expanded Form",
+      "concept": "Expanded form shows the value of every digit. A place with zero contributes no value, so its term can be left out.",
+      "visual": [
+        "place",
+        [
+          "4,902"
+        ]
+      ],
+      "example": "4,902 = 4,000 + 900 + 2"
+    }
+  },
+  {
+    "id": "PM3-NUM-EF-034",
+    "topic": "Numbers",
+    "area": "expanded-form",
+    "skill": "missing-value",
+    "type": "fill-blanks",
+    "prompt": "Fill in the missing value.",
+    "answer": [
+      "0"
+    ],
+    "sentence": "8,204 = 8,000 + 200 + [[blank]] + 4",
+    "missingPlace": "tens",
+    "explanation": "The tens digit is 0, so the missing value is 0.",
+    "tip": {
+      "title": "Expanded Form",
+      "concept": "Expanded form shows the value of every digit. A place with zero contributes no value, so its term can be left out.",
+      "visual": [
+        "place",
+        [
+          "8,204"
+        ]
+      ],
+      "example": "8,204 = 8,000 + 200 + 4"
+    }
+  },
+  {
+    "id": "PM3-NUM-EF-035",
+    "topic": "Numbers",
+    "area": "expanded-form",
+    "skill": "missing-value",
+    "type": "fill-blanks",
+    "prompt": "Fill in the missing value.",
+    "answer": [
+      [
+        "3000",
+        "3,000"
+      ]
+    ],
+    "sentence": "3,176 = [[blank]] + 100 + 70 + 6",
+    "missingPlace": "thousands",
+    "explanation": "The thousands digit is 3, so the missing value is 3,000.",
+    "tip": {
+      "title": "Expanded Form",
+      "concept": "Expanded form shows the value of every digit. A place with zero contributes no value, so its term can be left out.",
+      "visual": [
+        "place",
+        [
+          "3,176"
+        ]
+      ],
+      "example": "3,176 = 3,000 + 100 + 70 + 6"
+    }
+  },
+  {
+    "id": "PM3-NUM-EF-036",
+    "topic": "Numbers",
+    "area": "expanded-form",
+    "skill": "missing-value",
+    "type": "fill-blanks",
+    "prompt": "Fill in the missing value.",
+    "answer": [
+      "500"
+    ],
+    "sentence": "7,524 = 7,000 + [[blank]] + 20 + 4",
+    "missingPlace": "hundreds",
+    "explanation": "The hundreds digit is 5, so the missing value is 500.",
+    "tip": {
+      "title": "Expanded Form",
+      "concept": "Expanded form shows the value of every digit. A place with zero contributes no value, so its term can be left out.",
+      "visual": [
+        "place",
+        [
+          "7,524"
+        ]
+      ],
+      "example": "7,524 = 7,000 + 500 + 20 + 4"
+    }
+  },
+  {
+    "id": "PM3-NUM-EF-037",
+    "topic": "Numbers",
+    "area": "expanded-form",
+    "skill": "missing-value",
+    "type": "fill-blanks",
+    "prompt": "Fill in the missing value.",
+    "answer": [
+      "3"
+    ],
+    "sentence": "1,603 = 1,000 + 600 + [[blank]]",
+    "missingPlace": "ones",
+    "explanation": "The ones digit is 3, so the missing value is 3.",
+    "tip": {
+      "title": "Expanded Form",
+      "concept": "Expanded form shows the value of every digit. A place with zero contributes no value, so its term can be left out.",
+      "visual": [
+        "place",
+        [
+          "1,603"
+        ]
+      ],
+      "example": "1,603 = 1,000 + 600 + 3"
+    }
+  },
+  {
+    "id": "PM3-NUM-EF-038",
+    "topic": "Numbers",
+    "area": "expanded-form",
+    "skill": "missing-value",
+    "type": "fill-blanks",
+    "prompt": "Fill in the missing value.",
+    "answer": [
+      "0"
+    ],
+    "sentence": "2,840 = 2,000 + 800 + 40 + [[blank]]",
+    "missingPlace": "ones",
+    "explanation": "The ones digit is 0, so the missing value is 0.",
+    "tip": {
+      "title": "Expanded Form",
+      "concept": "Expanded form shows the value of every digit. A place with zero contributes no value, so its term can be left out.",
+      "visual": [
+        "place",
+        [
+          "2,840"
+        ]
+      ],
+      "example": "2,840 = 2,000 + 800 + 40"
+    }
+  },
+  {
+    "id": "PM3-NUM-EF-039",
+    "topic": "Numbers",
+    "area": "expanded-form",
+    "skill": "place-value-words",
+    "type": "choice",
+    "prompt": "Express 3,708 using its place values.",
+    "answer": "3 thousands, 7 hundreds, 0 tens, 8 ones",
+    "options": [
+      "7 thousands, 3 hundreds, 0 tens, 8 ones",
+      "3 thousands, 7 hundreds, 8 tens, 0 ones",
+      "3 thousands, 0 hundreds, 7 tens, 8 ones",
+      "3 thousands, 7 hundreds, 0 tens, 8 ones"
+    ],
+    "explanation": "Read the digit in each column and name its place. Include zero when a place is empty.",
+    "tip": {
+      "title": "Expanded Form",
+      "concept": "A number can be broken into thousands, hundreds, tens and ones. State how many groups are in each place.",
+      "visual": [
+        "place",
+        [
+          "3,708"
+        ]
+      ],
+      "example": "3 thousands, 7 hundreds, 0 tens, 8 ones"
+    }
+  },
+  {
+    "id": "PM3-NUM-EF-040",
+    "topic": "Numbers",
+    "area": "expanded-form",
+    "skill": "place-value-words",
+    "type": "choice",
+    "prompt": "Express 8,625 using its place values.",
+    "answer": "8 thousands, 6 hundreds, 2 tens, 5 ones",
+    "options": [
+      "8 thousands, 5 hundreds, 2 tens, 6 ones",
+      "2 thousands, 6 hundreds, 8 tens, 5 ones",
+      "8 thousands, 6 hundreds, 2 tens, 5 ones",
+      "8 thousands, 2 hundreds, 6 tens, 5 ones"
+    ],
+    "explanation": "Read the digit in each column and name its place. Include zero when a place is empty.",
+    "tip": {
+      "title": "Expanded Form",
+      "concept": "A number can be broken into thousands, hundreds, tens and ones. State how many groups are in each place.",
+      "visual": [
+        "place",
+        [
+          "8,625"
+        ]
+      ],
+      "example": "8 thousands, 6 hundreds, 2 tens, 5 ones"
+    }
+  },
+  {
+    "id": "PM3-NUM-EF-041",
+    "topic": "Numbers",
+    "area": "expanded-form",
+    "skill": "place-value-words",
+    "type": "choice",
+    "prompt": "Express 1,047 using its place values.",
+    "answer": "1 thousand, 0 hundreds, 4 tens, 7 ones",
+    "options": [
+      "1 thousand, 7 hundreds, 4 tens, 0 ones",
+      "1 thousand, 4 hundreds, 0 tens, 7 ones",
+      "1 thousand, 0 hundreds, 4 tens, 7 ones",
+      "7 thousands, 0 hundreds, 4 tens, 1 one"
+    ],
+    "explanation": "Read the digit in each column and name its place. Include zero when a place is empty.",
+    "tip": {
+      "title": "Expanded Form",
+      "concept": "A number can be broken into thousands, hundreds, tens and ones. State how many groups are in each place.",
+      "visual": [
+        "place",
+        [
+          "1,047"
+        ]
+      ],
+      "example": "1 thousand, 0 hundreds, 4 tens, 7 ones"
+    }
+  },
+  {
+    "id": "PM3-NUM-EF-042",
+    "topic": "Numbers",
+    "area": "expanded-form",
+    "skill": "place-value-words",
+    "type": "choice",
+    "prompt": "Express 6,092 using its place values.",
+    "answer": "6 thousands, 0 hundreds, 9 tens, 2 ones",
+    "options": [
+      "6 thousands, 0 hundreds, 9 tens, 2 ones",
+      "6 thousands, 2 hundreds, 9 tens, 0 ones",
+      "9 thousands, 0 hundreds, 6 tens, 2 ones",
+      "6 thousands, 0 hundreds, 2 tens, 9 ones"
+    ],
+    "explanation": "Read the digit in each column and name its place. Include zero when a place is empty.",
+    "tip": {
+      "title": "Expanded Form",
+      "concept": "A number can be broken into thousands, hundreds, tens and ones. State how many groups are in each place.",
+      "visual": [
+        "place",
+        [
+          "6,092"
+        ]
+      ],
+      "example": "6 thousands, 0 hundreds, 9 tens, 2 ones"
+    }
+  },
+  {
+    "id": "PM3-NUM-EF-043",
+    "topic": "Numbers",
+    "area": "expanded-form",
+    "skill": "place-value-words",
+    "type": "choice",
+    "prompt": "Express 7,316 using its place values.",
+    "answer": "7 thousands, 3 hundreds, 1 ten, 6 ones",
+    "options": [
+      "6 thousands, 3 hundreds, 1 ten, 7 ones",
+      "7 thousands, 3 hundreds, 1 ten, 6 ones",
+      "7 thousands, 3 hundreds, 6 tens, 1 one",
+      "7 thousands, 1 hundred, 3 tens, 6 ones"
+    ],
+    "explanation": "Read the digit in each column and name its place. Include zero when a place is empty.",
+    "tip": {
+      "title": "Expanded Form",
+      "concept": "A number can be broken into thousands, hundreds, tens and ones. State how many groups are in each place.",
+      "visual": [
+        "place",
+        [
+          "7,316"
+        ]
+      ],
+      "example": "7 thousands, 3 hundreds, 1 ten, 6 ones"
+    }
+  },
+  {
+    "id": "PM3-NUM-EF-044",
+    "topic": "Numbers",
+    "area": "expanded-form",
+    "skill": "place-value-words",
+    "type": "choice",
+    "prompt": "Express 2,843 using its place values.",
+    "answer": "2 thousands, 8 hundreds, 4 tens, 3 ones",
+    "options": [
+      "2 thousands, 3 hundreds, 4 tens, 8 ones",
+      "2 thousands, 4 hundreds, 8 tens, 3 ones",
+      "4 thousands, 8 hundreds, 2 tens, 3 ones",
+      "2 thousands, 8 hundreds, 4 tens, 3 ones"
+    ],
+    "explanation": "Read the digit in each column and name its place. Include zero when a place is empty.",
+    "tip": {
+      "title": "Expanded Form",
+      "concept": "A number can be broken into thousands, hundreds, tens and ones. State how many groups are in each place.",
+      "visual": [
+        "place",
+        [
+          "2,843"
+        ]
+      ],
+      "example": "2 thousands, 8 hundreds, 4 tens, 3 ones"
+    }
+  },
+  {
+    "id": "PM3-NUM-EF-045",
+    "topic": "Numbers",
+    "area": "expanded-form",
+    "skill": "place-value-words",
+    "type": "choice",
+    "prompt": "Express 5,019 using its place values.",
+    "answer": "5 thousands, 0 hundreds, 1 ten, 9 ones",
+    "options": [
+      "5 thousands, 9 hundreds, 1 ten, 0 ones",
+      "5 thousands, 0 hundreds, 9 tens, 1 one",
+      "9 thousands, 0 hundreds, 1 ten, 5 ones",
+      "5 thousands, 0 hundreds, 1 ten, 9 ones"
+    ],
+    "explanation": "Read the digit in each column and name its place. Include zero when a place is empty.",
+    "tip": {
+      "title": "Expanded Form",
+      "concept": "A number can be broken into thousands, hundreds, tens and ones. State how many groups are in each place.",
+      "visual": [
+        "place",
+        [
+          "5,019"
+        ]
+      ],
+      "example": "5 thousands, 0 hundreds, 1 ten, 9 ones"
+    }
+  },
+  {
+    "id": "PM3-NUM-EF-046",
+    "topic": "Numbers",
+    "area": "expanded-form",
+    "skill": "place-value-words",
+    "type": "choice",
+    "prompt": "Express 9,406 using its place values.",
+    "answer": "9 thousands, 4 hundreds, 0 tens, 6 ones",
+    "options": [
+      "4 thousands, 9 hundreds, 0 tens, 6 ones",
+      "9 thousands, 4 hundreds, 6 tens, 0 ones",
+      "9 thousands, 4 hundreds, 0 tens, 6 ones",
+      "6 thousands, 4 hundreds, 0 tens, 9 ones"
+    ],
+    "explanation": "Read the digit in each column and name its place. Include zero when a place is empty.",
+    "tip": {
+      "title": "Expanded Form",
+      "concept": "A number can be broken into thousands, hundreds, tens and ones. State how many groups are in each place.",
+      "visual": [
+        "place",
+        [
+          "9,406"
+        ]
+      ],
+      "example": "9 thousands, 4 hundreds, 0 tens, 6 ones"
+    }
+  },
+  {
+    "id": "PM3-NUM-EF-047",
+    "topic": "Numbers",
+    "area": "expanded-form",
+    "skill": "place-value-words",
+    "type": "choice",
+    "prompt": "Express 6,752 using its place values.",
+    "answer": "6 thousands, 7 hundreds, 5 tens, 2 ones",
+    "options": [
+      "6 thousands, 2 hundreds, 5 tens, 7 ones",
+      "6 thousands, 7 hundreds, 5 tens, 2 ones",
+      "6 thousands, 5 hundreds, 7 tens, 2 ones",
+      "7 thousands, 6 hundreds, 5 tens, 2 ones"
+    ],
+    "explanation": "Read the digit in each column and name its place. Include zero when a place is empty.",
+    "tip": {
+      "title": "Expanded Form",
+      "concept": "A number can be broken into thousands, hundreds, tens and ones. State how many groups are in each place.",
+      "visual": [
+        "place",
+        [
+          "6,752"
+        ]
+      ],
+      "example": "6 thousands, 7 hundreds, 5 tens, 2 ones"
+    }
+  },
+  {
+    "id": "PM3-NUM-EF-048",
+    "topic": "Numbers",
+    "area": "expanded-form",
+    "skill": "place-value-words",
+    "type": "choice",
+    "prompt": "Express 4,230 using its place values.",
+    "answer": "4 thousands, 2 hundreds, 3 tens, 0 ones",
+    "options": [
+      "2 thousands, 4 hundreds, 3 tens, 0 ones",
+      "4 thousands, 0 hundreds, 3 tens, 2 ones",
+      "4 thousands, 3 hundreds, 2 tens, 0 ones",
+      "4 thousands, 2 hundreds, 3 tens, 0 ones"
+    ],
+    "explanation": "Read the digit in each column and name its place. Include zero when a place is empty.",
+    "tip": {
+      "title": "Expanded Form",
+      "concept": "A number can be broken into thousands, hundreds, tens and ones. State how many groups are in each place.",
+      "visual": [
+        "place",
+        [
+          "4,230"
+        ]
+      ],
+      "example": "4 thousands, 2 hundreds, 3 tens, 0 ones"
+    }
+  },
+  {
+    "id": "PM3-NUM-EF-049",
+    "topic": "Numbers",
+    "area": "expanded-form",
+    "skill": "place-value-words",
+    "type": "choice",
+    "prompt": "Express 1,905 using its place values.",
+    "answer": "1 thousand, 9 hundreds, 0 tens, 5 ones",
+    "options": [
+      "9 thousands, 1 hundred, 0 tens, 5 ones",
+      "1 thousand, 0 hundreds, 9 tens, 5 ones",
+      "1 thousand, 9 hundreds, 0 tens, 5 ones",
+      "1 thousand, 5 hundreds, 0 tens, 9 ones"
+    ],
+    "explanation": "Read the digit in each column and name its place. Include zero when a place is empty.",
+    "tip": {
+      "title": "Expanded Form",
+      "concept": "A number can be broken into thousands, hundreds, tens and ones. State how many groups are in each place.",
+      "visual": [
+        "place",
+        [
+          "1,905"
+        ]
+      ],
+      "example": "1 thousand, 9 hundreds, 0 tens, 5 ones"
+    }
+  },
+  {
+    "id": "PM3-NUM-EF-050",
+    "topic": "Numbers",
+    "area": "expanded-form",
+    "skill": "place-value-words",
+    "type": "choice",
+    "prompt": "Express 8,374 using its place values.",
+    "answer": "8 thousands, 3 hundreds, 7 tens, 4 ones",
+    "options": [
+      "8 thousands, 7 hundreds, 3 tens, 4 ones",
+      "4 thousands, 3 hundreds, 7 tens, 8 ones",
+      "8 thousands, 3 hundreds, 7 tens, 4 ones",
+      "7 thousands, 3 hundreds, 8 tens, 4 ones"
+    ],
+    "explanation": "Read the digit in each column and name its place. Include zero when a place is empty.",
+    "tip": {
+      "title": "Expanded Form",
+      "concept": "A number can be broken into thousands, hundreds, tens and ones. State how many groups are in each place.",
+      "visual": [
+        "place",
+        [
+          "8,374"
+        ]
+      ],
+      "example": "8 thousands, 3 hundreds, 7 tens, 4 ones"
+    }
   }
 ]
