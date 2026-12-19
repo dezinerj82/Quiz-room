@@ -194,7 +194,8 @@ const quizListTitle = document.getElementById("quiz-list-title");
 // Only show subjects and school levels that have quizzes available.
 const quizCatalog = [
   { level: "Equation", subject: "Math", name: "Times Tables", open: loadMathQuiz },
-  { level: "Primary 3", subject: "Math", name: "Numbers", open: () => loadPM3MathBasics("Numbers") }
+  { level: "Primary 3", subject: "Math", name: "Numbers", open: () => loadPM3MathBasics("Numbers") },
+  { level: "Primary 3", subject: "Math", name: "Operations", open: () => loadPM3MathBasics("Operations") }
 ];
 const homeSubjects = ["Math", "English", "Malay", "Korean", "Science", "History", "Geography"];
 // Subject identity is independent of the number of saved results.
