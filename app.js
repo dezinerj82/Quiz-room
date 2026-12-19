@@ -1831,6 +1831,13 @@ function createQuizQuestionForm(question, prompt, answers) {
     circle: {title:"Circles", sides:0, corners:0, concept:"A circle has one continuous curved edge. There are no straight sides or corners."}
   }[revisionShape] : null;
   const revision = question.tip;
+  function workedExample(text) {
+    const numbers = question.topic === "Numbers";
+    const example = document.createElement(numbers ? "strong" : "div");
+    if (numbers) example.className = "quiz-tip-sequence";
+    addEnglishWordHints(example, text);
+    tip.append(example);
+  }
   title.textContent = revision?.title || (placeValue ? "Place Value" : additionExample ? "Addition" : numberOrderExample ? "Number Order" : shapeFacts ? shapeFacts.title : question.topic);
   heading.append(title);
   const explanation = document.createElement("div");
@@ -1860,12 +1867,12 @@ function createQuizQuestionForm(question, prompt, answers) {
     tip.append(table);
     const equation = digits.map((digit, i) => (Number(digit) * 10 ** (3 - i)).toLocaleString("en-GB")).join(" + ") + " = " + question.answer;
     if (revision?.concept) {
-      const example = document.createElement("div");
-      example.textContent = equation;
-      tip.append(example);
+      workedExample(equation);
     } else explanation.textContent = equation;
   }
-  if (additionExample) {
+  if (additionExample && question.topic === "Numbers") {
+    workedExample("2,400 + 300 = 2,700");
+  } else if (additionExample) {
     const concept = document.createElement("div");
     addEnglishWordHints(concept, "Adding 300 means increasing the number by three hundreds.");
     const calculation = document.createElement("div");
@@ -1879,7 +1886,9 @@ function createQuizQuestionForm(question, prompt, answers) {
     tip.append(calculation);
     if (!revision?.concept) addEnglishWordHints(explanation, "The thousands, tens and ones remain unchanged.");
   }
-  if (numberOrderExample) {
+  if (numberOrderExample && question.topic === "Numbers") {
+    workedExample(question.answer.join(" < "));
+  } else if (numberOrderExample) {
     const concept = document.createElement("div");
     addEnglishWordHints(concept, "Compare the digits from left to right, starting with the thousands.");
     const sequence = document.createElement("div");
@@ -1943,11 +1952,7 @@ function createQuizQuestionForm(question, prompt, answers) {
   }
   const visual = quizTipVisual(revision?.visual);
   if (visual) tip.append(visual);
-  if (revision?.example) {
-    const example = document.createElement("div");
-    addEnglishWordHints(example, revision.example);
-    tip.append(example);
-  }
+  if (revision?.example) workedExample(revision.example);
   tip.append(explanation);
   if (question.type === "written-answer" && question.exampleAnswer) {
     const example = document.createElement("div");
