@@ -1543,5 +1543,1055 @@
         ]
       ]
     }
+  },
+  {
+    "id": "PM3-NUM-WN-001",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "answerMode": "number",
+    "prompt": "Write six thousand three hundred and eight in figures.",
+    "answer": "6308",
+    "explanation": "There are no tens, so write zero in the tens place.",
+    "tip": {
+      "title": "Writing Numbers",
+      "concept": "Write each digit in its correct place. Use zero when a place is empty.",
+      "example": "6,308",
+      "visual": [
+        "place",
+        [
+          "6,308"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-WN-002",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "answerMode": "number",
+    "prompt": "Write five thousand and seventy in figures.",
+    "answer": "5070",
+    "explanation": "There are no hundreds and ones, so write zero in each of those places.",
+    "tip": {
+      "title": "Writing Numbers",
+      "concept": "Write each digit in its correct place. Use zero when a place is empty.",
+      "example": "5,070",
+      "visual": [
+        "place",
+        [
+          "5,070"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-WN-003",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "answerMode": "number",
+    "prompt": "Write nine thousand two hundred in figures.",
+    "answer": "9200",
+    "explanation": "There are no tens and ones, so write zero in each of those places.",
+    "tip": {
+      "title": "Writing Numbers",
+      "concept": "Write each digit in its correct place. Use zero when a place is empty.",
+      "example": "9,200",
+      "visual": [
+        "place",
+        [
+          "9,200"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-WN-004",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "answerMode": "number",
+    "prompt": "Write one thousand and seven in figures.",
+    "answer": "1007",
+    "explanation": "There are no hundreds and tens, so write zero in each of those places.",
+    "tip": {
+      "title": "Writing Numbers",
+      "concept": "Write each digit in its correct place. Use zero when a place is empty.",
+      "example": "1,007",
+      "visual": [
+        "place",
+        [
+          "1,007"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-WN-005",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "answerMode": "number",
+    "prompt": "Write seven thousand five hundred and eighty in figures.",
+    "answer": "7580",
+    "explanation": "There are no ones, so write zero in the ones place.",
+    "tip": {
+      "title": "Writing Numbers",
+      "concept": "Write each digit in its correct place. Use zero when a place is empty.",
+      "example": "7,580",
+      "visual": [
+        "place",
+        [
+          "7,580"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-WN-006",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "answerMode": "number",
+    "prompt": "Write two thousand eight hundred and eighty-one in figures.",
+    "answer": "2881",
+    "explanation": "Use 2 thousands, 8 hundreds, 8 tens and 1 one in that order.",
+    "tip": {
+      "title": "Writing Numbers",
+      "concept": "Write each digit in its correct place. Use zero when a place is empty.",
+      "example": "2,881",
+      "visual": [
+        "place",
+        [
+          "2,881"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-WN-007",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "answerMode": "number",
+    "prompt": "Write seven thousand two hundred and twenty in figures.",
+    "answer": "7220",
+    "explanation": "There are no ones, so write zero in the ones place.",
+    "tip": {
+      "title": "Writing Numbers",
+      "concept": "Write each digit in its correct place. Use zero when a place is empty.",
+      "example": "7,220",
+      "visual": [
+        "place",
+        [
+          "7,220"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-WN-008",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "answerMode": "number",
+    "prompt": "Write four thousand two hundred and seventy in figures.",
+    "answer": "4270",
+    "explanation": "There are no ones, so write zero in the ones place.",
+    "tip": {
+      "title": "Writing Numbers",
+      "concept": "Write each digit in its correct place. Use zero when a place is empty.",
+      "example": "4,270",
+      "visual": [
+        "place",
+        [
+          "4,270"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-WN-009",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "answerMode": "number",
+    "prompt": "Write nine thousand six hundred and ten in figures.",
+    "answer": "9610",
+    "explanation": "There are no ones, so write zero in the ones place.",
+    "tip": {
+      "title": "Writing Numbers",
+      "concept": "Write each digit in its correct place. Use zero when a place is empty.",
+      "example": "9,610",
+      "visual": [
+        "place",
+        [
+          "9,610"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-WN-010",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "answerMode": "number",
+    "prompt": "Write one thousand six hundred and five in figures.",
+    "answer": "1605",
+    "explanation": "There are no tens, so write zero in the tens place.",
+    "tip": {
+      "title": "Writing Numbers",
+      "concept": "Write each digit in its correct place. Use zero when a place is empty.",
+      "example": "1,605",
+      "visual": [
+        "place",
+        [
+          "1,605"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-WN-011",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "answerMode": "number",
+    "prompt": "Write one thousand seven hundred and ninety-four in figures.",
+    "answer": "1794",
+    "explanation": "Use 1 thousand, 7 hundreds, 9 tens and 4 ones in that order.",
+    "tip": {
+      "title": "Writing Numbers",
+      "concept": "Write each digit in its correct place. Use zero when a place is empty.",
+      "example": "1,794",
+      "visual": [
+        "place",
+        [
+          "1,794"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-WN-012",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "answerMode": "number",
+    "prompt": "Write nine thousand and forty in figures.",
+    "answer": "9040",
+    "explanation": "There are no hundreds and ones, so write zero in each of those places.",
+    "tip": {
+      "title": "Writing Numbers",
+      "concept": "Write each digit in its correct place. Use zero when a place is empty.",
+      "example": "9,040",
+      "visual": [
+        "place",
+        [
+          "9,040"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-WN-013",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "answerMode": "number",
+    "prompt": "Write two thousand and forty in figures.",
+    "answer": "2040",
+    "explanation": "There are no hundreds and ones, so write zero in each of those places.",
+    "tip": {
+      "title": "Writing Numbers",
+      "concept": "Write each digit in its correct place. Use zero when a place is empty.",
+      "example": "2,040",
+      "visual": [
+        "place",
+        [
+          "2,040"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-WN-014",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "answerMode": "number",
+    "prompt": "Write eight thousand eight hundred and seventy-four in figures.",
+    "answer": "8874",
+    "explanation": "Use 8 thousands, 8 hundreds, 7 tens and 4 ones in that order.",
+    "tip": {
+      "title": "Writing Numbers",
+      "concept": "Write each digit in its correct place. Use zero when a place is empty.",
+      "example": "8,874",
+      "visual": [
+        "place",
+        [
+          "8,874"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-WN-015",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "answerMode": "number",
+    "prompt": "Write seven thousand seven hundred and forty-nine in figures.",
+    "answer": "7749",
+    "explanation": "Use 7 thousands, 7 hundreds, 4 tens and 9 ones in that order.",
+    "tip": {
+      "title": "Writing Numbers",
+      "concept": "Write each digit in its correct place. Use zero when a place is empty.",
+      "example": "7,749",
+      "visual": [
+        "place",
+        [
+          "7,749"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-WN-016",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "answerMode": "number",
+    "prompt": "Write nine thousand seven hundred and fifty-six in figures.",
+    "answer": "9756",
+    "explanation": "Use 9 thousands, 7 hundreds, 5 tens and 6 ones in that order.",
+    "tip": {
+      "title": "Writing Numbers",
+      "concept": "Write each digit in its correct place. Use zero when a place is empty.",
+      "example": "9,756",
+      "visual": [
+        "place",
+        [
+          "9,756"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-WN-017",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "answerMode": "number",
+    "prompt": "Write two thousand in figures.",
+    "answer": "2000",
+    "explanation": "There are no hundreds, tens and ones, so write zero in each of those places.",
+    "tip": {
+      "title": "Writing Numbers",
+      "concept": "Write each digit in its correct place. Use zero when a place is empty.",
+      "example": "2,000",
+      "visual": [
+        "place",
+        [
+          "2,000"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-WN-018",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "answerMode": "number",
+    "prompt": "Write eight thousand eight hundred and ten in figures.",
+    "answer": "8810",
+    "explanation": "There are no ones, so write zero in the ones place.",
+    "tip": {
+      "title": "Writing Numbers",
+      "concept": "Write each digit in its correct place. Use zero when a place is empty.",
+      "example": "8,810",
+      "visual": [
+        "place",
+        [
+          "8,810"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-WN-019",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "answerMode": "number",
+    "prompt": "Write eight thousand and five in figures.",
+    "answer": "8005",
+    "explanation": "There are no hundreds and tens, so write zero in each of those places.",
+    "tip": {
+      "title": "Writing Numbers",
+      "concept": "Write each digit in its correct place. Use zero when a place is empty.",
+      "example": "8,005",
+      "visual": [
+        "place",
+        [
+          "8,005"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-WN-020",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "answerMode": "number",
+    "prompt": "Write six thousand three hundred and twenty-seven in figures.",
+    "answer": "6327",
+    "explanation": "Use 6 thousands, 3 hundreds, 2 tens and 7 ones in that order.",
+    "tip": {
+      "title": "Writing Numbers",
+      "concept": "Write each digit in its correct place. Use zero when a place is empty.",
+      "example": "6,327",
+      "visual": [
+        "place",
+        [
+          "6,327"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-WN-021",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "answerMode": "number",
+    "prompt": "Write four hundred and seventy-seven in figures.",
+    "answer": "477",
+    "explanation": "Use 4 hundreds, 7 tens and 7 ones in that order.",
+    "tip": {
+      "title": "Writing Numbers",
+      "concept": "Write each digit in its correct place. Use zero when a place is empty.",
+      "example": "477",
+      "visual": [
+        "place",
+        [
+          "477"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-WN-022",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "answerMode": "number",
+    "prompt": "Write five thousand three hundred and four in figures.",
+    "answer": "5304",
+    "explanation": "There are no tens, so write zero in the tens place.",
+    "tip": {
+      "title": "Writing Numbers",
+      "concept": "Write each digit in its correct place. Use zero when a place is empty.",
+      "example": "5,304",
+      "visual": [
+        "place",
+        [
+          "5,304"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-WN-023",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "answerMode": "number",
+    "prompt": "Write one thousand in figures.",
+    "answer": "1000",
+    "explanation": "There are no hundreds, tens and ones, so write zero in each of those places.",
+    "tip": {
+      "title": "Writing Numbers",
+      "concept": "Write each digit in its correct place. Use zero when a place is empty.",
+      "example": "1,000",
+      "visual": [
+        "place",
+        [
+          "1,000"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-WN-024",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "answerMode": "number",
+    "prompt": "Write two thousand three hundred and fifty-seven in figures.",
+    "answer": "2357",
+    "explanation": "Use 2 thousands, 3 hundreds, 5 tens and 7 ones in that order.",
+    "tip": {
+      "title": "Writing Numbers",
+      "concept": "Write each digit in its correct place. Use zero when a place is empty.",
+      "example": "2,357",
+      "visual": [
+        "place",
+        [
+          "2,357"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-WN-025",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "answerMode": "number",
+    "prompt": "Write nine hundred and twenty-two in figures.",
+    "answer": "922",
+    "explanation": "Use 9 hundreds, 2 tens and 2 ones in that order.",
+    "tip": {
+      "title": "Writing Numbers",
+      "concept": "Write each digit in its correct place. Use zero when a place is empty.",
+      "example": "922",
+      "visual": [
+        "place",
+        [
+          "922"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-WN-026",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "answerMode": "words",
+    "prompt": "Write 6,308 in words.",
+    "answer": "Six thousand three hundred and eight",
+    "explanation": "There are no tens, so we skip that place when reading the number in words.",
+    "tip": {
+      "title": "Writing Numbers in Words",
+      "concept": "Write the number name from left to right using its place values. Spell each word correctly.",
+      "example": "Six thousand three hundred and eight",
+      "visual": [
+        "place",
+        [
+          "6,308"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-WN-027",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "answerMode": "words",
+    "prompt": "Write 2,949 in words.",
+    "answer": "Two thousand nine hundred and forty-nine",
+    "explanation": "Use 2 thousands, 9 hundreds, 4 tens and 9 ones in that order.",
+    "tip": {
+      "title": "Writing Numbers in Words",
+      "concept": "Write the number name from left to right using its place values. Spell each word correctly.",
+      "example": "Two thousand nine hundred and forty-nine",
+      "visual": [
+        "place",
+        [
+          "2,949"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-WN-028",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "answerMode": "words",
+    "prompt": "Write 4,094 in words.",
+    "answer": "Four thousand and ninety-four",
+    "explanation": "There are no hundreds, so we skip that place when reading the number in words.",
+    "tip": {
+      "title": "Writing Numbers in Words",
+      "concept": "Write the number name from left to right using its place values. Spell each word correctly.",
+      "example": "Four thousand and ninety-four",
+      "visual": [
+        "place",
+        [
+          "4,094"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-WN-029",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "answerMode": "words",
+    "prompt": "Write 6,550 in words.",
+    "answer": "Six thousand five hundred and fifty",
+    "explanation": "There are no ones, so we skip that place when reading the number in words.",
+    "tip": {
+      "title": "Writing Numbers in Words",
+      "concept": "Write the number name from left to right using its place values. Spell each word correctly.",
+      "example": "Six thousand five hundred and fifty",
+      "visual": [
+        "place",
+        [
+          "6,550"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-WN-030",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "answerMode": "words",
+    "prompt": "Write 2,580 in words.",
+    "answer": "Two thousand five hundred and eighty",
+    "explanation": "There are no ones, so we skip that place when reading the number in words.",
+    "tip": {
+      "title": "Writing Numbers in Words",
+      "concept": "Write the number name from left to right using its place values. Spell each word correctly.",
+      "example": "Two thousand five hundred and eighty",
+      "visual": [
+        "place",
+        [
+          "2,580"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-WN-031",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "answerMode": "words",
+    "prompt": "Write 8,371 in words.",
+    "answer": "Eight thousand three hundred and seventy-one",
+    "explanation": "Use 8 thousands, 3 hundreds, 7 tens and 1 one in that order.",
+    "tip": {
+      "title": "Writing Numbers in Words",
+      "concept": "Write the number name from left to right using its place values. Spell each word correctly.",
+      "example": "Eight thousand three hundred and seventy-one",
+      "visual": [
+        "place",
+        [
+          "8,371"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-WN-032",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "answerMode": "words",
+    "prompt": "Write 6,020 in words.",
+    "answer": "Six thousand and twenty",
+    "explanation": "The zeros mark the empty hundreds and ones places. We omit those places when writing the number name.",
+    "tip": {
+      "title": "Writing Numbers in Words",
+      "concept": "Write the number name from left to right using its place values. Spell each word correctly.",
+      "example": "Six thousand and twenty",
+      "visual": [
+        "place",
+        [
+          "6,020"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-WN-033",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "answerMode": "words",
+    "prompt": "Write 1,471 in words.",
+    "answer": "One thousand four hundred and seventy-one",
+    "explanation": "Use 1 thousand, 4 hundreds, 7 tens and 1 one in that order.",
+    "tip": {
+      "title": "Writing Numbers in Words",
+      "concept": "Write the number name from left to right using its place values. Spell each word correctly.",
+      "example": "One thousand four hundred and seventy-one",
+      "visual": [
+        "place",
+        [
+          "1,471"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-WN-034",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "answerMode": "words",
+    "prompt": "Write 5,668 in words.",
+    "answer": "Five thousand six hundred and sixty-eight",
+    "explanation": "Use 5 thousands, 6 hundreds, 6 tens and 8 ones in that order.",
+    "tip": {
+      "title": "Writing Numbers in Words",
+      "concept": "Write the number name from left to right using its place values. Spell each word correctly.",
+      "example": "Five thousand six hundred and sixty-eight",
+      "visual": [
+        "place",
+        [
+          "5,668"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-WN-035",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "answerMode": "words",
+    "prompt": "Write 3,907 in words.",
+    "answer": "Three thousand nine hundred and seven",
+    "explanation": "There are no tens, so we skip that place when reading the number in words.",
+    "tip": {
+      "title": "Writing Numbers in Words",
+      "concept": "Write the number name from left to right using its place values. Spell each word correctly.",
+      "example": "Three thousand nine hundred and seven",
+      "visual": [
+        "place",
+        [
+          "3,907"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-WN-036",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "answerMode": "words",
+    "prompt": "Write 8,000 in words.",
+    "answer": "Eight thousand",
+    "explanation": "The zeros mark the empty hundreds, tens and ones places. We omit those places when writing the number name.",
+    "tip": {
+      "title": "Writing Numbers in Words",
+      "concept": "Write the number name from left to right using its place values. Spell each word correctly.",
+      "example": "Eight thousand",
+      "visual": [
+        "place",
+        [
+          "8,000"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-WN-037",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "answerMode": "words",
+    "prompt": "Write 3,536 in words.",
+    "answer": "Three thousand five hundred and thirty-six",
+    "explanation": "Use 3 thousands, 5 hundreds, 3 tens and 6 ones in that order.",
+    "tip": {
+      "title": "Writing Numbers in Words",
+      "concept": "Write the number name from left to right using its place values. Spell each word correctly.",
+      "example": "Three thousand five hundred and thirty-six",
+      "visual": [
+        "place",
+        [
+          "3,536"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-WN-038",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "answerMode": "words",
+    "prompt": "Write 3,786 in words.",
+    "answer": "Three thousand seven hundred and eighty-six",
+    "explanation": "Use 3 thousands, 7 hundreds, 8 tens and 6 ones in that order.",
+    "tip": {
+      "title": "Writing Numbers in Words",
+      "concept": "Write the number name from left to right using its place values. Spell each word correctly.",
+      "example": "Three thousand seven hundred and eighty-six",
+      "visual": [
+        "place",
+        [
+          "3,786"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-WN-039",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "answerMode": "words",
+    "prompt": "Write 2,932 in words.",
+    "answer": "Two thousand nine hundred and thirty-two",
+    "explanation": "Use 2 thousands, 9 hundreds, 3 tens and 2 ones in that order.",
+    "tip": {
+      "title": "Writing Numbers in Words",
+      "concept": "Write the number name from left to right using its place values. Spell each word correctly.",
+      "example": "Two thousand nine hundred and thirty-two",
+      "visual": [
+        "place",
+        [
+          "2,932"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-WN-040",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "answerMode": "words",
+    "prompt": "Write 9,005 in words.",
+    "answer": "Nine thousand and five",
+    "explanation": "The zeros mark the empty hundreds and tens places. We omit those places when writing the number name.",
+    "tip": {
+      "title": "Writing Numbers in Words",
+      "concept": "Write the number name from left to right using its place values. Spell each word correctly.",
+      "example": "Nine thousand and five",
+      "visual": [
+        "place",
+        [
+          "9,005"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-WN-041",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "answerMode": "words",
+    "prompt": "Write 7,007 in words.",
+    "answer": "Seven thousand and seven",
+    "explanation": "The zeros mark the empty hundreds and tens places. We omit those places when writing the number name.",
+    "tip": {
+      "title": "Writing Numbers in Words",
+      "concept": "Write the number name from left to right using its place values. Spell each word correctly.",
+      "example": "Seven thousand and seven",
+      "visual": [
+        "place",
+        [
+          "7,007"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-WN-042",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "answerMode": "words",
+    "prompt": "Write 1,407 in words.",
+    "answer": "One thousand four hundred and seven",
+    "explanation": "There are no tens, so we skip that place when reading the number in words.",
+    "tip": {
+      "title": "Writing Numbers in Words",
+      "concept": "Write the number name from left to right using its place values. Spell each word correctly.",
+      "example": "One thousand four hundred and seven",
+      "visual": [
+        "place",
+        [
+          "1,407"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-WN-043",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "answerMode": "words",
+    "prompt": "Write 8,755 in words.",
+    "answer": "Eight thousand seven hundred and fifty-five",
+    "explanation": "Use 8 thousands, 7 hundreds, 5 tens and 5 ones in that order.",
+    "tip": {
+      "title": "Writing Numbers in Words",
+      "concept": "Write the number name from left to right using its place values. Spell each word correctly.",
+      "example": "Eight thousand seven hundred and fifty-five",
+      "visual": [
+        "place",
+        [
+          "8,755"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-WN-044",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "answerMode": "words",
+    "prompt": "Write 5,010 in words.",
+    "answer": "Five thousand and ten",
+    "explanation": "The zeros mark the empty hundreds and ones places. We omit those places when writing the number name.",
+    "tip": {
+      "title": "Writing Numbers in Words",
+      "concept": "Write the number name from left to right using its place values. Spell each word correctly.",
+      "example": "Five thousand and ten",
+      "visual": [
+        "place",
+        [
+          "5,010"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-WN-045",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "answerMode": "words",
+    "prompt": "Write 696 in words.",
+    "answer": "Six hundred and ninety-six",
+    "explanation": "Use 6 hundreds, 9 tens and 6 ones in that order.",
+    "tip": {
+      "title": "Writing Numbers in Words",
+      "concept": "Write the number name from left to right using its place values. Spell each word correctly.",
+      "example": "Six hundred and ninety-six",
+      "visual": [
+        "place",
+        [
+          "696"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-WN-046",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "answerMode": "words",
+    "prompt": "Write 686 in words.",
+    "answer": "Six hundred and eighty-six",
+    "explanation": "Use 6 hundreds, 8 tens and 6 ones in that order.",
+    "tip": {
+      "title": "Writing Numbers in Words",
+      "concept": "Write the number name from left to right using its place values. Spell each word correctly.",
+      "example": "Six hundred and eighty-six",
+      "visual": [
+        "place",
+        [
+          "686"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-WN-047",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "answerMode": "words",
+    "prompt": "Write 5,589 in words.",
+    "answer": "Five thousand five hundred and eighty-nine",
+    "explanation": "Use 5 thousands, 5 hundreds, 8 tens and 9 ones in that order.",
+    "tip": {
+      "title": "Writing Numbers in Words",
+      "concept": "Write the number name from left to right using its place values. Spell each word correctly.",
+      "example": "Five thousand five hundred and eighty-nine",
+      "visual": [
+        "place",
+        [
+          "5,589"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-WN-048",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "answerMode": "words",
+    "prompt": "Write 2,590 in words.",
+    "answer": "Two thousand five hundred and ninety",
+    "explanation": "There are no ones, so we skip that place when reading the number in words.",
+    "tip": {
+      "title": "Writing Numbers in Words",
+      "concept": "Write the number name from left to right using its place values. Spell each word correctly.",
+      "example": "Two thousand five hundred and ninety",
+      "visual": [
+        "place",
+        [
+          "2,590"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-WN-049",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "answerMode": "words",
+    "prompt": "Write 6,000 in words.",
+    "answer": "Six thousand",
+    "explanation": "The zeros mark the empty hundreds, tens and ones places. We omit those places when writing the number name.",
+    "tip": {
+      "title": "Writing Numbers in Words",
+      "concept": "Write the number name from left to right using its place values. Spell each word correctly.",
+      "example": "Six thousand",
+      "visual": [
+        "place",
+        [
+          "6,000"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-WN-050",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "answerMode": "words",
+    "prompt": "Write 5,042 in words.",
+    "answer": "Five thousand and forty-two",
+    "explanation": "There are no hundreds, so we skip that place when reading the number in words.",
+    "tip": {
+      "title": "Writing Numbers in Words",
+      "concept": "Write the number name from left to right using its place values. Spell each word correctly.",
+      "example": "Five thousand and forty-two",
+      "visual": [
+        "place",
+        [
+          "5,042"
+        ]
+      ]
+    }
   }
 ]
