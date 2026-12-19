@@ -840,7 +840,7 @@ async function saveAdminDesign(button,restore=false){
  const base=JSON.stringify(current);
  if(adminDesignDraft&&adminDesignBase!==base){showError(Error('Design settings changed elsewhere. Reopen Project Planner before saving.'));return;}
  const b=button.closest('.admin-list')?.querySelector('button[data-admin-sub]');if(b)prepareSharedText(b);
- const title=b?.querySelector('.shared-focus-text')||button.closest('.admin-design-mirror')?.querySelector(':scope > .wallet-form > .wallet-row > strong.marker');if(title)title.classList.add('shared-focus-text');const animation=title||button;
+ const title=b?.querySelector('.shared-focus-text')||(restore?button.closest('.admin-design-mirror')?.querySelector(':scope > .wallet-form > .wallet-row > strong.marker'):null);if(title)title.classList.add('shared-focus-text');const animation=title||button;
  button.disabled=true;animation.setAttribute('data-saving-fill','');button.setAttribute('aria-busy','true');
  try{
   await commitAdmin(data=>{
