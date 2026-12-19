@@ -201,7 +201,8 @@ const quizCatalog = [
   { level: "Primary 3", subject: "Math", name: "Time", open: () => loadPM3MathBasics("Time") },
   { level: "Primary 3", subject: "Math", name: "Measurement", open: () => loadPM3MathBasics("Measurement") },
   { level: "Primary 3", subject: "Math", name: "Shapes", open: () => loadPM3MathBasics("Shapes") },
-  { level: "Primary 3", subject: "Math", name: "Coordinates", open: () => loadPM3MathBasics("Coordinates") }
+  { level: "Primary 3", subject: "Math", name: "Coordinates", open: () => loadPM3MathBasics("Coordinates") },
+  { level: "Primary 3", subject: "Math", name: "Data", open: () => loadPM3MathBasics("Data") }
 ];
 const homeSubjects = ["Math", "English", "Malay", "Korean", "Science", "History", "Geography"];
 // Subject identity is independent of the number of saved results.
