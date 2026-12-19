@@ -430,13 +430,14 @@ function adminInlineDetail(task,sub,todo,todoHeading){
  const cancelled=sub.status==='Cancel'||todo.status==='Cancel',open=adminTodoFolds.get(todo.id)??false,hidden=open?'':' hidden';
  const designForm=!cancelled?adminDesignForm(todo):'';
  const type2=Boolean(todo.formGroup||todo.id===sharedSettingsId||designForm),group=todo.formGroup||todo.id;
- const title=todoHeading;
+ const add=(!type2&&open)?popupAction('add','Add comment','data-admin-comment-add="'+esc(todo.id)+'" aria-expanded="'+adminCommentForms.has(todo.id)+'"'):'';
+ const title='<div data-admin-todo-row>'+todoHeading+add+'</div>';
  if(type2){
   return '<div class="admin-right">'+title+'<div class="admin-preview"'+hidden+'><div class="admin-note-scroll">'+designForm+'</div></div></div>';
  }
  const config=adminConfig(todo.configuration);
  const comments=adminComments({sub,todo},task.id,hidden);
- return '<div class="admin-right">'+title+'<div class="admin-preview admin-comments"'+hidden+'><div class="admin-note-scroll'+(cancelled?' admin-inactive':'')+'">'+(config?'<div class="admin-preview-note">'+esc(config)+'</div>':'')+adminDesignReferences(todo)+'</div>'+comments.form+'</div><div class="admin-preview"'+hidden+'><div class="wallet-row"><strong class="marker">Comments</strong>'+popupAction('add','Add comment','data-admin-comment-add="'+esc(todo.id)+'" aria-expanded="'+adminCommentForms.has(todo.id)+'"')+'</div>'+comments.list+'</div></div>';
+ return '<div class="admin-right">'+title+'<div class="admin-preview admin-comments"'+hidden+'><div class="admin-note-scroll'+(cancelled?' admin-inactive':'')+'">'+(config?'<div class="admin-preview-note">'+esc(config)+'</div>':'')+adminDesignReferences(todo)+'</div>'+comments.form+'</div><div class="admin-preview"'+hidden+'>'+comments.list+'</div></div>';
 }
 function adminScrollPane(taskId=adminScrollTask){
  const panes=[...walletContent.querySelectorAll('[data-admin-scroll]')];return panes.find(p=>p.dataset.adminScroll===taskId)||panes[0];
@@ -473,7 +474,7 @@ function renderAdmin(){
     const selected=task.id===adminTaskId&&sub.id===adminSelectedSub&&todo.id===adminSelectedTodo;
     const todoOpen=adminTodoFolds.get(todo.id)??false;adminTodoFolds.set(todo.id,todoOpen);
     const type2=adminTodoIsDesign(todo);
-    const todoHeading='<div data-admin-todo-row>'+(type2?'<span class="admin-status" aria-hidden="true"></span>':'<span class="wallet-picker" data-admin-status-picker data-admin-task-id="'+esc(task.id)+'" data-admin-sub-id="'+esc(sub.id)+'" data-admin-todo-id="'+esc(todo.id)+'"><button type="button" data-admin-status-toggle aria-expanded="false" aria-label="To-do status: '+esc(status)+'"'+(inactive?' disabled':'')+'>'+adminBadge(status)+'</button><span class="wallet-picker-options" hidden>'+adminStates.map(s=>'<button type="button" class="wallet-choice" data-admin-status-choice="'+esc(s)+'" aria-selected="'+(s===status)+'">'+adminBadge(s)+esc(s)+'</button>').join('')+'</span></span>')+'<button type="button" class="entry-row'+(cancelled?' admin-inactive':'')+'" data-admin-todo="'+esc(todo.id)+'" data-admin-parent="'+esc(sub.id)+'" data-admin-owner="'+esc(task.id)+'" aria-pressed="'+selected+'" aria-expanded="'+todoOpen+'" title="'+esc(todo.subject)+'"><span>'+(cancelled?'<s>'+esc(todo.subject)+'</s>':esc(todo.subject))+'</span></button></div>';
+    const todoHeading=(type2?'<span class="admin-status" aria-hidden="true"></span>':'<span class="wallet-picker" data-admin-status-picker data-admin-task-id="'+esc(task.id)+'" data-admin-sub-id="'+esc(sub.id)+'" data-admin-todo-id="'+esc(todo.id)+'"><button type="button" data-admin-status-toggle aria-expanded="false" aria-label="To-do status: '+esc(status)+'"'+(inactive?' disabled':'')+'>'+adminBadge(status)+'</button><span class="wallet-picker-options" hidden>'+adminStates.map(s=>'<button type="button" class="wallet-choice" data-admin-status-choice="'+esc(s)+'" aria-selected="'+(s===status)+'">'+adminBadge(s)+esc(s)+'</button>').join('')+'</span></span>')+'<button type="button" class="entry-row'+(cancelled?' admin-inactive':'')+'" data-admin-todo="'+esc(todo.id)+'" data-admin-parent="'+esc(sub.id)+'" data-admin-owner="'+esc(task.id)+'" aria-pressed="'+selected+'" aria-expanded="'+todoOpen+'" title="'+esc(todo.subject)+'"><span>'+(cancelled?'<s>'+esc(todo.subject)+'</s>':esc(todo.subject))+'</span></button>';
     return adminInlineDetail(task,sub,todo,todoHeading);
    }).join('');
    return '<section class="admin-list"><div class="wallet-row"><button type="button" class="admin-subject'+(inactive?' admin-inactive':'')+'" data-admin-sub="'+esc(sub.id)+'" data-admin-owner="'+esc(task.id)+'" aria-pressed="'+active+'" aria-expanded="'+subOpen+'" title="'+esc(sub.title)+'"><span>'+(inactive?'<s>'+esc(sub.title)+'</s>':esc(sub.title))+'</span></button>'+((task.id==='design'&&!inactive)?designSubtaskActions(sub):'')+'</div><div class="admin-column"'+(subOpen?'':' hidden')+'>'+todos+'</div></section>';

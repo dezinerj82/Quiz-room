@@ -1016,8 +1016,7 @@ body:has(#privacy-page) {
 .admin-comment .admin-preview-note { min-width:0; }
 .admin-preview > .wallet-row,.admin-comments .wallet-form > .wallet-row { align-items:center; flex-shrink:0; min-height:var(--admin-heading-height); min-width:0; }
 .admin-preview .wallet-row > strong,.admin-design-mirror > .wallet-form > .wallet-row > strong { font-size:var(--design-tertiary-font); }
-.admin-right > .admin-comments + .admin-preview > .wallet-row > strong { font-size:var(--design-tertiary-2-font); }
-.admin-preview .wallet-row > strong,.admin-right > .admin-comments + .admin-preview > .wallet-row > strong,.admin-design-mirror > .wallet-form > .wallet-row > strong { min-width:0; font-weight:var(--design-planner-bold-weight,700); --marker:var(--design-tertiary); max-width:100%; overflow-wrap:anywhere; white-space:normal; }
+.admin-preview .wallet-row > strong,.admin-design-mirror > .wallet-form > .wallet-row > strong { min-width:0; font-weight:var(--design-planner-bold-weight,700); --marker:var(--design-tertiary); max-width:100%; overflow-wrap:anywhere; white-space:normal; }
 .admin-preview .wallet-actions { flex:none; flex-wrap:nowrap; }
 .admin-preview-note { white-space:pre-wrap; overflow-wrap:anywhere; line-height:var(--design-note-leading,1.7); }
 .admin-comments .wallet-form :is(input[name="title"],textarea),.admin-design-form.wallet-form :is(input:not([type=color]),select) { border:0; border-bottom:var(--design-underline-thickness) solid var(--design-blue); border-radius:0; padding:0; outline:0; box-shadow:none; background:transparent; resize:none; min-height:0; height:var(--design-comment-height,calc(52 * var(--unit))); }
@@ -1118,9 +1117,8 @@ body:has(#privacy-page) {
 .admin-split [data-admin-pane="design"] [data-admin-todo-row]{grid-template-columns:subgrid}
 .admin-split [data-admin-todo-row] > [data-admin-status-picker]{position:relative;display:inline-flex;align-items:center;justify-self:start;max-width:100%;min-width:0}
 .admin-split [data-admin-status-picker]:has(> button[data-admin-status-toggle]:focus-visible){outline:1px solid var(--design-focus);outline-offset:var(--design-button-pad-y);border-radius:0}
-.admin-split .admin-right > .admin-comments + .admin-preview > .wallet-row{align-self:stretch;min-width:0;gap:var(--compact-gap)}
-
-.admin-split .admin-right button[data-admin-comment-add]{flex:none;min-width:0}
+.admin-split [data-admin-todo-row]:has(> button[data-admin-comment-add]){grid-template-columns:auto minmax(0,1fr) max-content}
+#planner-content .admin-split [data-admin-todo-row] > button[data-admin-comment-add]{justify-self:end;flex:none;min-width:0;padding-block:0}
 #planner-content .admin-split [data-admin-status-picker] > button[data-admin-status-toggle]{background:transparent;padding:0;min-width:0;gap:0;border:0;outline:0;box-shadow:none;border-radius:0;line-height:1}
 .admin-split .admin-preview,.admin-split .admin-note-scroll,.admin-split .admin-comments{overflow:visible}
 .admin-split .admin-right > .admin-preview{min-width:0;grid-column:1/-1}
@@ -1145,8 +1143,8 @@ body:has(#privacy-page) {
 .admin-split .admin-comment-list:empty{display:none}
 .admin-split .admin-comments .wallet-form{margin-inline-start:0}
 .admin-split .admin-comments .wallet-form > .wallet-row{display:grid;grid-template-columns:minmax(0,1fr) calc(var(--design-icon-size) + 2 * var(--design-icon-padding));align-items:center;gap:var(--compact-gap)}
-.admin-split .admin-comments .wallet-form > .wallet-row > textarea{grid-column:1/-1}
-.admin-split .admin-comments .wallet-form textarea{field-sizing:fixed;line-height:var(--design-body-leading);height:calc(var(--design-note-min-lines,2) * 1lh + var(--design-underline-thickness));min-height:0;max-height:none;overflow-y:auto;scrollbar-width:none}
+.admin-split .admin-comments .wallet-form > .wallet-row > textarea{grid-column:1}
+.admin-split .admin-comments .wallet-form textarea{field-sizing:content;line-height:var(--design-body-leading);height:auto;min-height:calc(var(--design-note-min-lines,2) * 1lh + var(--design-underline-thickness));max-height:calc(var(--design-note-max-lines,5) * 1lh + var(--design-underline-thickness));overflow-y:auto;scrollbar-width:none}
 
 .admin-split .admin-comments .wallet-form input[name="title"]{height:auto;min-height:1lh}
 .wallet-panel[aria-label="Project Planner"] > .wallet-row:has(> h3){align-items:center}
