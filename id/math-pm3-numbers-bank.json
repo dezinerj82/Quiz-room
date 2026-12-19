@@ -10035,5 +10035,1705 @@
     },
     "objectCount": 0,
     "targetParity": "even"
+  },
+  {
+    "id": "PM3-NUM-NP-001",
+    "topic": "Numbers",
+    "area": "number-patterns",
+    "skill": "identify-pattern-rule",
+    "type": "choice",
+    "prompt": "Identify the pattern: 1,350 → 1,450 → 1,550",
+    "answer": "Counting up by 100",
+    "explanation": "Each number is 100 more than the number before it.",
+    "tip": {
+      "title": "Number Patterns",
+      "concept": "Look at how the numbers change from one position to the next to find the rule.",
+      "visual": [
+        "steps",
+        [
+          "1,350",
+          "1,450",
+          "1,550"
+        ]
+      ]
+    },
+    "options": [
+      "Counting up by 100",
+      "Counting down by 100",
+      "Counting up by 10",
+      "Counting down by 10"
+    ],
+    "sequence": [
+      1350,
+      1450,
+      1550
+    ],
+    "step": 100
+  },
+  {
+    "id": "PM3-NUM-NP-002",
+    "topic": "Numbers",
+    "area": "number-patterns",
+    "skill": "identify-pattern-rule",
+    "type": "choice",
+    "prompt": "Identify the pattern: 295 → 300 → 305",
+    "answer": "Counting up by 5",
+    "explanation": "Each number is 5 more than the number before it.",
+    "tip": {
+      "title": "Number Patterns",
+      "concept": "Look at how the numbers change from one position to the next to find the rule.",
+      "visual": [
+        "steps",
+        [
+          "295",
+          "300",
+          "305"
+        ]
+      ]
+    },
+    "options": [
+      "Counting up by 5",
+      "Counting down by 5",
+      "Counting up by 1",
+      "Counting down by 1"
+    ],
+    "sequence": [
+      295,
+      300,
+      305
+    ],
+    "step": 5
+  },
+  {
+    "id": "PM3-NUM-NP-003",
+    "topic": "Numbers",
+    "area": "number-patterns",
+    "skill": "identify-pattern-rule",
+    "type": "choice",
+    "prompt": "Identify the pattern: 4,098 → 4,099 → 4,100",
+    "answer": "Counting up by 1",
+    "explanation": "Each number is 1 more than the number before it.",
+    "tip": {
+      "title": "Number Patterns",
+      "concept": "Look at how the numbers change from one position to the next to find the rule.",
+      "visual": [
+        "steps",
+        [
+          "4,098",
+          "4,099",
+          "4,100"
+        ]
+      ]
+    },
+    "options": [
+      "Counting up by 1",
+      "Counting down by 1",
+      "Counting up by 10",
+      "Counting down by 10"
+    ],
+    "sequence": [
+      4098,
+      4099,
+      4100
+    ],
+    "step": 1
+  },
+  {
+    "id": "PM3-NUM-NP-004",
+    "topic": "Numbers",
+    "area": "number-patterns",
+    "skill": "identify-pattern-rule",
+    "type": "choice",
+    "prompt": "Identify the pattern: 1,780 → 1,790 → 1,800",
+    "answer": "Counting up by 10",
+    "explanation": "Each number is 10 more than the number before it.",
+    "tip": {
+      "title": "Number Patterns",
+      "concept": "Look at how the numbers change from one position to the next to find the rule.",
+      "visual": [
+        "steps",
+        [
+          "1,780",
+          "1,790",
+          "1,800"
+        ]
+      ]
+    },
+    "options": [
+      "Counting up by 10",
+      "Counting down by 10",
+      "Counting up by 100",
+      "Counting down by 100"
+    ],
+    "sequence": [
+      1780,
+      1790,
+      1800
+    ],
+    "step": 10
+  },
+  {
+    "id": "PM3-NUM-NP-005",
+    "topic": "Numbers",
+    "area": "number-patterns",
+    "skill": "identify-pattern-rule",
+    "type": "choice",
+    "prompt": "Identify the pattern: 920 → 924 → 928",
+    "answer": "Counting up by 4",
+    "explanation": "Each number is 4 more than the number before it.",
+    "tip": {
+      "title": "Number Patterns",
+      "concept": "Look at how the numbers change from one position to the next to find the rule.",
+      "visual": [
+        "steps",
+        [
+          "920",
+          "924",
+          "928"
+        ]
+      ]
+    },
+    "options": [
+      "Counting up by 4",
+      "Counting down by 4",
+      "Counting up by 2",
+      "Counting down by 2"
+    ],
+    "sequence": [
+      920,
+      924,
+      928
+    ],
+    "step": 4
+  },
+  {
+    "id": "PM3-NUM-NP-006",
+    "topic": "Numbers",
+    "area": "number-patterns",
+    "skill": "identify-pattern-rule",
+    "type": "choice",
+    "prompt": "Identify the pattern: 6,000 → 7,000 → 8,000",
+    "answer": "Counting up by 1,000",
+    "explanation": "Each number is 1,000 more than the number before it.",
+    "tip": {
+      "title": "Number Patterns",
+      "concept": "Look at how the numbers change from one position to the next to find the rule.",
+      "visual": [
+        "steps",
+        [
+          "6,000",
+          "7,000",
+          "8,000"
+        ]
+      ]
+    },
+    "options": [
+      "Counting up by 1,000",
+      "Counting down by 1,000",
+      "Counting up by 100",
+      "Counting down by 100"
+    ],
+    "sequence": [
+      6000,
+      7000,
+      8000
+    ],
+    "step": 1000
+  },
+  {
+    "id": "PM3-NUM-NP-007",
+    "topic": "Numbers",
+    "area": "number-patterns",
+    "skill": "identify-pattern-rule",
+    "type": "choice",
+    "prompt": "Identify the pattern: 750 → 740 → 730",
+    "answer": "Counting down by 10",
+    "explanation": "Each number is 10 less than the number before it.",
+    "tip": {
+      "title": "Number Patterns",
+      "concept": "Look at how the numbers change from one position to the next to find the rule.",
+      "visual": [
+        "steps",
+        [
+          "750",
+          "740",
+          "730"
+        ]
+      ]
+    },
+    "options": [
+      "Counting down by 10",
+      "Counting up by 10",
+      "Counting down by 100",
+      "Counting up by 100"
+    ],
+    "sequence": [
+      750,
+      740,
+      730
+    ],
+    "step": -10
+  },
+  {
+    "id": "PM3-NUM-NP-008",
+    "topic": "Numbers",
+    "area": "number-patterns",
+    "skill": "identify-pattern-rule",
+    "type": "choice",
+    "prompt": "Identify the pattern: 4,602 → 4,599 → 4,596",
+    "answer": "Counting down by 3",
+    "explanation": "Each number is 3 less than the number before it.",
+    "tip": {
+      "title": "Number Patterns",
+      "concept": "Look at how the numbers change from one position to the next to find the rule.",
+      "visual": [
+        "steps",
+        [
+          "4,602",
+          "4,599",
+          "4,596"
+        ]
+      ]
+    },
+    "options": [
+      "Counting down by 3",
+      "Counting up by 3",
+      "Counting down by 1",
+      "Counting up by 1"
+    ],
+    "sequence": [
+      4602,
+      4599,
+      4596
+    ],
+    "step": -3
+  },
+  {
+    "id": "PM3-NUM-NP-009",
+    "topic": "Numbers",
+    "area": "number-patterns",
+    "skill": "identify-pattern-rule",
+    "type": "choice",
+    "prompt": "Identify the pattern: 4,850 → 4,800 → 4,750",
+    "answer": "Counting down by 50",
+    "explanation": "Each number is 50 less than the number before it.",
+    "tip": {
+      "title": "Number Patterns",
+      "concept": "Look at how the numbers change from one position to the next to find the rule.",
+      "visual": [
+        "steps",
+        [
+          "4,850",
+          "4,800",
+          "4,750"
+        ]
+      ]
+    },
+    "options": [
+      "Counting down by 50",
+      "Counting up by 50",
+      "Counting down by 10",
+      "Counting up by 10"
+    ],
+    "sequence": [
+      4850,
+      4800,
+      4750
+    ],
+    "step": -50
+  },
+  {
+    "id": "PM3-NUM-NP-010",
+    "topic": "Numbers",
+    "area": "number-patterns",
+    "skill": "identify-pattern-rule",
+    "type": "choice",
+    "prompt": "Identify the pattern: 9,400 → 9,300 → 9,200",
+    "answer": "Counting down by 100",
+    "explanation": "Each number is 100 less than the number before it.",
+    "tip": {
+      "title": "Number Patterns",
+      "concept": "Look at how the numbers change from one position to the next to find the rule.",
+      "visual": [
+        "steps",
+        [
+          "9,400",
+          "9,300",
+          "9,200"
+        ]
+      ]
+    },
+    "options": [
+      "Counting down by 100",
+      "Counting up by 100",
+      "Counting down by 1,000",
+      "Counting up by 1,000"
+    ],
+    "sequence": [
+      9400,
+      9300,
+      9200
+    ],
+    "step": -100
+  },
+  {
+    "id": "PM3-NUM-NP-011",
+    "topic": "Numbers",
+    "area": "number-patterns",
+    "skill": "identify-pattern-rule",
+    "type": "choice",
+    "prompt": "Identify the pattern: 10,000 → 9,000 → 8,000",
+    "answer": "Counting down by 1,000",
+    "explanation": "Each number is 1,000 less than the number before it.",
+    "tip": {
+      "title": "Number Patterns",
+      "concept": "Look at how the numbers change from one position to the next to find the rule.",
+      "visual": [
+        "steps",
+        [
+          "10,000",
+          "9,000",
+          "8,000"
+        ]
+      ]
+    },
+    "options": [
+      "Counting down by 1,000",
+      "Counting up by 1,000",
+      "Counting down by 100",
+      "Counting up by 100"
+    ],
+    "sequence": [
+      10000,
+      9000,
+      8000
+    ],
+    "step": -1000
+  },
+  {
+    "id": "PM3-NUM-NP-012",
+    "topic": "Numbers",
+    "area": "number-patterns",
+    "skill": "identify-pattern-rule",
+    "type": "choice",
+    "prompt": "Identify the pattern: 2,005 → 2,000 → 1,995",
+    "answer": "Counting down by 5",
+    "explanation": "Each number is 5 less than the number before it.",
+    "tip": {
+      "title": "Number Patterns",
+      "concept": "Look at how the numbers change from one position to the next to find the rule.",
+      "visual": [
+        "steps",
+        [
+          "2,005",
+          "2,000",
+          "1,995"
+        ]
+      ]
+    },
+    "options": [
+      "Counting down by 5",
+      "Counting up by 5",
+      "Counting down by 10",
+      "Counting up by 10"
+    ],
+    "sequence": [
+      2005,
+      2000,
+      1995
+    ],
+    "step": -5
+  },
+  {
+    "id": "PM3-NUM-NP-013",
+    "topic": "Numbers",
+    "area": "number-patterns",
+    "skill": "missing-last-number",
+    "type": "typing",
+    "prompt": "Complete the pattern: 596 → 597 → 598 → ___",
+    "answer": "599",
+    "explanation": "Continue the same step from 598 to reach 599.",
+    "tip": {
+      "title": "Number Patterns",
+      "concept": "The numbers count up by 1 each time.",
+      "visual": [
+        "steps",
+        [
+          "596",
+          "597",
+          "598",
+          "599"
+        ]
+      ]
+    },
+    "answerMode": "number",
+    "sequence": [
+      596,
+      597,
+      598,
+      599
+    ],
+    "missingIndex": 3,
+    "step": 1
+  },
+  {
+    "id": "PM3-NUM-NP-014",
+    "topic": "Numbers",
+    "area": "number-patterns",
+    "skill": "missing-last-number",
+    "type": "typing",
+    "prompt": "Complete the pattern: 3,990 → 4,000 → 4,010 → 4,020 → ___",
+    "answer": "4030",
+    "explanation": "Continue the same step from 4,020 to reach 4,030.",
+    "tip": {
+      "title": "Number Patterns",
+      "concept": "The numbers count up by 10 each time.",
+      "visual": [
+        "steps",
+        [
+          "3,990",
+          "4,000",
+          "4,010",
+          "4,020",
+          "4,030"
+        ]
+      ]
+    },
+    "answerMode": "number",
+    "sequence": [
+      3990,
+      4000,
+      4010,
+      4020,
+      4030
+    ],
+    "missingIndex": 4,
+    "step": 10
+  },
+  {
+    "id": "PM3-NUM-NP-015",
+    "topic": "Numbers",
+    "area": "number-patterns",
+    "skill": "missing-last-number",
+    "type": "typing",
+    "prompt": "Complete the pattern: 2,400 → 2,500 → 2,600 → ___",
+    "answer": "2700",
+    "explanation": "Continue the same step from 2,600 to reach 2,700.",
+    "tip": {
+      "title": "Number Patterns",
+      "concept": "The numbers count up by 100 each time.",
+      "visual": [
+        "steps",
+        [
+          "2,400",
+          "2,500",
+          "2,600",
+          "2,700"
+        ]
+      ]
+    },
+    "answerMode": "number",
+    "sequence": [
+      2400,
+      2500,
+      2600,
+      2700
+    ],
+    "missingIndex": 3,
+    "step": 100
+  },
+  {
+    "id": "PM3-NUM-NP-016",
+    "topic": "Numbers",
+    "area": "number-patterns",
+    "skill": "missing-first-number",
+    "type": "typing",
+    "prompt": "Complete the pattern: ___ → 1,000 → 2,000 → 3,000",
+    "answer": "0",
+    "explanation": "The first number must be 1,000 less than 1,000.",
+    "tip": {
+      "title": "Number Patterns",
+      "concept": "The numbers count up by 1,000 each time.",
+      "visual": [
+        "steps",
+        [
+          "0",
+          "1,000",
+          "2,000",
+          "3,000"
+        ]
+      ]
+    },
+    "answerMode": "number",
+    "sequence": [
+      0,
+      1000,
+      2000,
+      3000
+    ],
+    "missingIndex": 0,
+    "step": 1000
+  },
+  {
+    "id": "PM3-NUM-NP-017",
+    "topic": "Numbers",
+    "area": "number-patterns",
+    "skill": "missing-first-number",
+    "type": "typing",
+    "prompt": "Complete the pattern: ___ → 983 → 985 → 987",
+    "answer": "981",
+    "explanation": "The first number must be 2 less than 983.",
+    "tip": {
+      "title": "Number Patterns",
+      "concept": "The numbers count up by 2 each time.",
+      "visual": [
+        "steps",
+        [
+          "981",
+          "983",
+          "985",
+          "987"
+        ]
+      ]
+    },
+    "answerMode": "number",
+    "sequence": [
+      981,
+      983,
+      985,
+      987
+    ],
+    "missingIndex": 0,
+    "step": 2
+  },
+  {
+    "id": "PM3-NUM-NP-018",
+    "topic": "Numbers",
+    "area": "number-patterns",
+    "skill": "missing-last-number",
+    "type": "typing",
+    "prompt": "Complete the pattern: 9,980 → 9,985 → 9,990 → 9,995 → ___",
+    "answer": "10000",
+    "explanation": "Continue the same step from 9,995 to reach 10,000.",
+    "tip": {
+      "title": "Number Patterns",
+      "concept": "The numbers count up by 5 each time.",
+      "visual": [
+        "steps",
+        [
+          "9,980",
+          "9,985",
+          "9,990",
+          "9,995",
+          "10,000"
+        ]
+      ]
+    },
+    "answerMode": "number",
+    "sequence": [
+      9980,
+      9985,
+      9990,
+      9995,
+      10000
+    ],
+    "missingIndex": 4,
+    "step": 5
+  },
+  {
+    "id": "PM3-NUM-NP-019",
+    "topic": "Numbers",
+    "area": "number-patterns",
+    "skill": "missing-last-number",
+    "type": "typing",
+    "prompt": "Complete the pattern: 1,004 → 1,003 → 1,002 → 1,001 → ___",
+    "answer": "1000",
+    "explanation": "Continue the same step from 1,001 to reach 1,000.",
+    "tip": {
+      "title": "Number Patterns",
+      "concept": "The numbers count down by 1 each time.",
+      "visual": [
+        "steps",
+        [
+          "1,004",
+          "1,003",
+          "1,002",
+          "1,001",
+          "1,000"
+        ]
+      ]
+    },
+    "answerMode": "number",
+    "sequence": [
+      1004,
+      1003,
+      1002,
+      1001,
+      1000
+    ],
+    "missingIndex": 4,
+    "step": -1
+  },
+  {
+    "id": "PM3-NUM-NP-020",
+    "topic": "Numbers",
+    "area": "number-patterns",
+    "skill": "missing-first-number",
+    "type": "typing",
+    "prompt": "Complete the pattern: ___ → 100 → 90 → 80",
+    "answer": "110",
+    "explanation": "The first number must be 10 more than 100.",
+    "tip": {
+      "title": "Number Patterns",
+      "concept": "The numbers count down by 10 each time.",
+      "visual": [
+        "steps",
+        [
+          "110",
+          "100",
+          "90",
+          "80"
+        ]
+      ]
+    },
+    "answerMode": "number",
+    "sequence": [
+      110,
+      100,
+      90,
+      80
+    ],
+    "missingIndex": 0,
+    "step": -10
+  },
+  {
+    "id": "PM3-NUM-NP-021",
+    "topic": "Numbers",
+    "area": "number-patterns",
+    "skill": "missing-first-number",
+    "type": "typing",
+    "prompt": "Complete the pattern: ___ → 6,100 → 6,000 → 5,900",
+    "answer": "6200",
+    "explanation": "The first number must be 100 more than 6,100.",
+    "tip": {
+      "title": "Number Patterns",
+      "concept": "The numbers count down by 100 each time.",
+      "visual": [
+        "steps",
+        [
+          "6,200",
+          "6,100",
+          "6,000",
+          "5,900"
+        ]
+      ]
+    },
+    "answerMode": "number",
+    "sequence": [
+      6200,
+      6100,
+      6000,
+      5900
+    ],
+    "missingIndex": 0,
+    "step": -100
+  },
+  {
+    "id": "PM3-NUM-NP-022",
+    "topic": "Numbers",
+    "area": "number-patterns",
+    "skill": "missing-first-number",
+    "type": "typing",
+    "prompt": "Complete the pattern: ___ → 9,000 → 8,000 → 7,000",
+    "answer": "10000",
+    "explanation": "The first number must be 1,000 more than 9,000.",
+    "tip": {
+      "title": "Number Patterns",
+      "concept": "The numbers count down by 1,000 each time.",
+      "visual": [
+        "steps",
+        [
+          "10,000",
+          "9,000",
+          "8,000",
+          "7,000"
+        ]
+      ]
+    },
+    "answerMode": "number",
+    "sequence": [
+      10000,
+      9000,
+      8000,
+      7000
+    ],
+    "missingIndex": 0,
+    "step": -1000
+  },
+  {
+    "id": "PM3-NUM-NP-023",
+    "topic": "Numbers",
+    "area": "number-patterns",
+    "skill": "missing-last-number",
+    "type": "typing",
+    "prompt": "Complete the pattern: 2,025 → 2,020 → 2,015 → 2,010 → ___",
+    "answer": "2005",
+    "explanation": "Continue the same step from 2,010 to reach 2,005.",
+    "tip": {
+      "title": "Number Patterns",
+      "concept": "The numbers count down by 5 each time.",
+      "visual": [
+        "steps",
+        [
+          "2,025",
+          "2,020",
+          "2,015",
+          "2,010",
+          "2,005"
+        ]
+      ]
+    },
+    "answerMode": "number",
+    "sequence": [
+      2025,
+      2020,
+      2015,
+      2010,
+      2005
+    ],
+    "missingIndex": 4,
+    "step": -5
+  },
+  {
+    "id": "PM3-NUM-NP-024",
+    "topic": "Numbers",
+    "area": "number-patterns",
+    "skill": "missing-last-number",
+    "type": "typing",
+    "prompt": "Complete the pattern: 304 → 302 → 300 → ___",
+    "answer": "298",
+    "explanation": "Continue the same step from 300 to reach 298.",
+    "tip": {
+      "title": "Number Patterns",
+      "concept": "The numbers count down by 2 each time.",
+      "visual": [
+        "steps",
+        [
+          "304",
+          "302",
+          "300",
+          "298"
+        ]
+      ]
+    },
+    "answerMode": "number",
+    "sequence": [
+      304,
+      302,
+      300,
+      298
+    ],
+    "missingIndex": 3,
+    "step": -2
+  },
+  {
+    "id": "PM3-NUM-NP-025",
+    "topic": "Numbers",
+    "area": "number-patterns",
+    "skill": "missing-middle-number",
+    "type": "typing",
+    "prompt": "Complete the pattern: 6,300 → ___ → 6,100 → 6,000",
+    "answer": "6200",
+    "explanation": "6,200 fits between 6,300 and 6,100 because each step is 100.",
+    "tip": {
+      "title": "Number Patterns",
+      "concept": "The numbers count down by 100 each time.",
+      "visual": [
+        "steps",
+        [
+          "6,300",
+          "6,200",
+          "6,100",
+          "6,000"
+        ]
+      ]
+    },
+    "answerMode": "number",
+    "sequence": [
+      6300,
+      6200,
+      6100,
+      6000
+    ],
+    "missingIndex": 1,
+    "step": -100
+  },
+  {
+    "id": "PM3-NUM-NP-026",
+    "topic": "Numbers",
+    "area": "number-patterns",
+    "skill": "missing-middle-number",
+    "type": "typing",
+    "prompt": "Complete the pattern: 297 → ___ → 299 → 300",
+    "answer": "298",
+    "explanation": "298 fits between 297 and 299 because each step is 1.",
+    "tip": {
+      "title": "Number Patterns",
+      "concept": "The numbers count up by 1 each time.",
+      "visual": [
+        "steps",
+        [
+          "297",
+          "298",
+          "299",
+          "300"
+        ]
+      ]
+    },
+    "answerMode": "number",
+    "sequence": [
+      297,
+      298,
+      299,
+      300
+    ],
+    "missingIndex": 1,
+    "step": 1
+  },
+  {
+    "id": "PM3-NUM-NP-027",
+    "topic": "Numbers",
+    "area": "number-patterns",
+    "skill": "missing-middle-number",
+    "type": "typing",
+    "prompt": "Complete the pattern: 1,205 → 1,210 → ___ → 1,220",
+    "answer": "1215",
+    "explanation": "1,215 fits between 1,210 and 1,220 because each step is 5.",
+    "tip": {
+      "title": "Number Patterns",
+      "concept": "The numbers count up by 5 each time.",
+      "visual": [
+        "steps",
+        [
+          "1,205",
+          "1,210",
+          "1,215",
+          "1,220"
+        ]
+      ]
+    },
+    "answerMode": "number",
+    "sequence": [
+      1205,
+      1210,
+      1215,
+      1220
+    ],
+    "missingIndex": 2,
+    "step": 5
+  },
+  {
+    "id": "PM3-NUM-NP-028",
+    "topic": "Numbers",
+    "area": "number-patterns",
+    "skill": "missing-middle-number",
+    "type": "typing",
+    "prompt": "Complete the pattern: 9,700 → 9,800 → ___ → 10,000",
+    "answer": "9900",
+    "explanation": "9,900 fits between 9,800 and 10,000 because each step is 100.",
+    "tip": {
+      "title": "Number Patterns",
+      "concept": "The numbers count up by 100 each time.",
+      "visual": [
+        "steps",
+        [
+          "9,700",
+          "9,800",
+          "9,900",
+          "10,000"
+        ]
+      ]
+    },
+    "answerMode": "number",
+    "sequence": [
+      9700,
+      9800,
+      9900,
+      10000
+    ],
+    "missingIndex": 2,
+    "step": 100
+  },
+  {
+    "id": "PM3-NUM-NP-029",
+    "topic": "Numbers",
+    "area": "number-patterns",
+    "skill": "missing-middle-number",
+    "type": "typing",
+    "prompt": "Complete the pattern: 4,050 → ___ → 4,070 → 4,080",
+    "answer": "4060",
+    "explanation": "4,060 fits between 4,050 and 4,070 because each step is 10.",
+    "tip": {
+      "title": "Number Patterns",
+      "concept": "The numbers count up by 10 each time.",
+      "visual": [
+        "steps",
+        [
+          "4,050",
+          "4,060",
+          "4,070",
+          "4,080"
+        ]
+      ]
+    },
+    "answerMode": "number",
+    "sequence": [
+      4050,
+      4060,
+      4070,
+      4080
+    ],
+    "missingIndex": 1,
+    "step": 10
+  },
+  {
+    "id": "PM3-NUM-NP-030",
+    "topic": "Numbers",
+    "area": "number-patterns",
+    "skill": "missing-middle-number",
+    "type": "typing",
+    "prompt": "Complete the pattern: 2,000 → 3,000 → ___ → 5,000",
+    "answer": "4000",
+    "explanation": "4,000 fits between 3,000 and 5,000 because each step is 1,000.",
+    "tip": {
+      "title": "Number Patterns",
+      "concept": "The numbers count up by 1,000 each time.",
+      "visual": [
+        "steps",
+        [
+          "2,000",
+          "3,000",
+          "4,000",
+          "5,000"
+        ]
+      ]
+    },
+    "answerMode": "number",
+    "sequence": [
+      2000,
+      3000,
+      4000,
+      5000
+    ],
+    "missingIndex": 2,
+    "step": 1000
+  },
+  {
+    "id": "PM3-NUM-NP-031",
+    "topic": "Numbers",
+    "area": "number-patterns",
+    "skill": "missing-middle-number",
+    "type": "typing",
+    "prompt": "Complete the pattern: 3,070 → 3,060 → ___ → 3,040",
+    "answer": "3050",
+    "explanation": "3,050 fits between 3,060 and 3,040 because each step is 10.",
+    "tip": {
+      "title": "Number Patterns",
+      "concept": "The numbers count down by 10 each time.",
+      "visual": [
+        "steps",
+        [
+          "3,070",
+          "3,060",
+          "3,050",
+          "3,040"
+        ]
+      ]
+    },
+    "answerMode": "number",
+    "sequence": [
+      3070,
+      3060,
+      3050,
+      3040
+    ],
+    "missingIndex": 2,
+    "step": -10
+  },
+  {
+    "id": "PM3-NUM-NP-032",
+    "topic": "Numbers",
+    "area": "number-patterns",
+    "skill": "missing-middle-number",
+    "type": "typing",
+    "prompt": "Complete the pattern: 1,005 → 1,000 → ___ → 990",
+    "answer": "995",
+    "explanation": "995 fits between 1,000 and 990 because each step is 5.",
+    "tip": {
+      "title": "Number Patterns",
+      "concept": "The numbers count down by 5 each time.",
+      "visual": [
+        "steps",
+        [
+          "1,005",
+          "1,000",
+          "995",
+          "990"
+        ]
+      ]
+    },
+    "answerMode": "number",
+    "sequence": [
+      1005,
+      1000,
+      995,
+      990
+    ],
+    "missingIndex": 2,
+    "step": -5
+  },
+  {
+    "id": "PM3-NUM-NP-033",
+    "topic": "Numbers",
+    "area": "number-patterns",
+    "skill": "missing-middle-number",
+    "type": "typing",
+    "prompt": "Complete the pattern: 3,400 → ___ → 3,200 → 3,100",
+    "answer": "3300",
+    "explanation": "3,300 fits between 3,400 and 3,200 because each step is 100.",
+    "tip": {
+      "title": "Number Patterns",
+      "concept": "The numbers count down by 100 each time.",
+      "visual": [
+        "steps",
+        [
+          "3,400",
+          "3,300",
+          "3,200",
+          "3,100"
+        ]
+      ]
+    },
+    "answerMode": "number",
+    "sequence": [
+      3400,
+      3300,
+      3200,
+      3100
+    ],
+    "missingIndex": 1,
+    "step": -100
+  },
+  {
+    "id": "PM3-NUM-NP-034",
+    "topic": "Numbers",
+    "area": "number-patterns",
+    "skill": "missing-middle-number",
+    "type": "typing",
+    "prompt": "Complete the pattern: 8,500 → 7,500 → ___ → 5,500",
+    "answer": "6500",
+    "explanation": "6,500 fits between 7,500 and 5,500 because each step is 1,000.",
+    "tip": {
+      "title": "Number Patterns",
+      "concept": "The numbers count down by 1,000 each time.",
+      "visual": [
+        "steps",
+        [
+          "8,500",
+          "7,500",
+          "6,500",
+          "5,500"
+        ]
+      ]
+    },
+    "answerMode": "number",
+    "sequence": [
+      8500,
+      7500,
+      6500,
+      5500
+    ],
+    "missingIndex": 2,
+    "step": -1000
+  },
+  {
+    "id": "PM3-NUM-NP-035",
+    "topic": "Numbers",
+    "area": "number-patterns",
+    "skill": "missing-middle-number",
+    "type": "typing",
+    "prompt": "Complete the pattern: 5,011 → ___ → 5,007 → 5,005",
+    "answer": "5009",
+    "explanation": "5,009 fits between 5,011 and 5,007 because each step is 2.",
+    "tip": {
+      "title": "Number Patterns",
+      "concept": "The numbers count down by 2 each time.",
+      "visual": [
+        "steps",
+        [
+          "5,011",
+          "5,009",
+          "5,007",
+          "5,005"
+        ]
+      ]
+    },
+    "answerMode": "number",
+    "sequence": [
+      5011,
+      5009,
+      5007,
+      5005
+    ],
+    "missingIndex": 1,
+    "step": -2
+  },
+  {
+    "id": "PM3-NUM-NP-036",
+    "topic": "Numbers",
+    "area": "number-patterns",
+    "skill": "missing-middle-number",
+    "type": "typing",
+    "prompt": "Complete the pattern: 9,997 → 9,998 → ___ → 10,000",
+    "answer": "9999",
+    "explanation": "9,999 fits between 9,998 and 10,000 because each step is 1.",
+    "tip": {
+      "title": "Number Patterns",
+      "concept": "The numbers count up by 1 each time.",
+      "visual": [
+        "steps",
+        [
+          "9,997",
+          "9,998",
+          "9,999",
+          "10,000"
+        ]
+      ]
+    },
+    "answerMode": "number",
+    "sequence": [
+      9997,
+      9998,
+      9999,
+      10000
+    ],
+    "missingIndex": 2,
+    "step": 1
+  },
+  {
+    "id": "PM3-NUM-NP-037",
+    "topic": "Numbers",
+    "area": "number-patterns",
+    "skill": "spot-pattern-error",
+    "type": "choice",
+    "prompt": "Counting up by tens, which number is wrong? 2,010 → 2,020 → 2,035 → 2,040",
+    "answer": "2,035",
+    "explanation": "2,035 does not follow the rule. It should be 2,030.",
+    "tip": {
+      "title": "Number Patterns",
+      "concept": "The numbers count up by 10 each time.",
+      "visual": [
+        "steps",
+        [
+          "2,010",
+          "2,020",
+          "2,030",
+          "2,040"
+        ]
+      ]
+    },
+    "options": [
+      "2,010",
+      "2,020",
+      "2,035",
+      "2,040"
+    ],
+    "sequence": [
+      2010,
+      2020,
+      2030,
+      2040
+    ],
+    "shownSequence": [
+      2010,
+      2020,
+      2035,
+      2040
+    ],
+    "wrongIndex": 2,
+    "step": 10
+  },
+  {
+    "id": "PM3-NUM-NP-038",
+    "topic": "Numbers",
+    "area": "number-patterns",
+    "skill": "spot-pattern-error",
+    "type": "choice",
+    "prompt": "Counting up by 1, which number is wrong? 408 → 407 → 410 → 411",
+    "answer": "407",
+    "explanation": "407 does not follow the rule. It should be 409.",
+    "tip": {
+      "title": "Number Patterns",
+      "concept": "The numbers count up by 1 each time.",
+      "visual": [
+        "steps",
+        [
+          "408",
+          "409",
+          "410",
+          "411"
+        ]
+      ]
+    },
+    "options": [
+      "408",
+      "407",
+      "410",
+      "411"
+    ],
+    "sequence": [
+      408,
+      409,
+      410,
+      411
+    ],
+    "shownSequence": [
+      408,
+      407,
+      410,
+      411
+    ],
+    "wrongIndex": 1,
+    "step": 1
+  },
+  {
+    "id": "PM3-NUM-NP-039",
+    "topic": "Numbers",
+    "area": "number-patterns",
+    "skill": "spot-pattern-error",
+    "type": "choice",
+    "prompt": "Counting up by 2, which number is wrong? 1,204 → 1,206 → 1,207 → 1,210",
+    "answer": "1,207",
+    "explanation": "1,207 does not follow the rule. It should be 1,208.",
+    "tip": {
+      "title": "Number Patterns",
+      "concept": "The numbers count up by 2 each time.",
+      "visual": [
+        "steps",
+        [
+          "1,204",
+          "1,206",
+          "1,208",
+          "1,210"
+        ]
+      ]
+    },
+    "options": [
+      "1,204",
+      "1,206",
+      "1,207",
+      "1,210"
+    ],
+    "sequence": [
+      1204,
+      1206,
+      1208,
+      1210
+    ],
+    "shownSequence": [
+      1204,
+      1206,
+      1207,
+      1210
+    ],
+    "wrongIndex": 2,
+    "step": 2
+  },
+  {
+    "id": "PM3-NUM-NP-040",
+    "topic": "Numbers",
+    "area": "number-patterns",
+    "skill": "spot-pattern-error",
+    "type": "choice",
+    "prompt": "Counting up by 50, which number is wrong? 1,050 → 1,100 → 1,150 → 1,210",
+    "answer": "1,210",
+    "explanation": "1,210 does not follow the rule. It should be 1,200.",
+    "tip": {
+      "title": "Number Patterns",
+      "concept": "The numbers count up by 50 each time.",
+      "visual": [
+        "steps",
+        [
+          "1,050",
+          "1,100",
+          "1,150",
+          "1,200"
+        ]
+      ]
+    },
+    "options": [
+      "1,050",
+      "1,100",
+      "1,150",
+      "1,210"
+    ],
+    "sequence": [
+      1050,
+      1100,
+      1150,
+      1200
+    ],
+    "shownSequence": [
+      1050,
+      1100,
+      1150,
+      1210
+    ],
+    "wrongIndex": 3,
+    "step": 50
+  },
+  {
+    "id": "PM3-NUM-NP-041",
+    "topic": "Numbers",
+    "area": "number-patterns",
+    "skill": "spot-pattern-error",
+    "type": "choice",
+    "prompt": "Counting up by 100, which number is wrong? 3,500 → 3,650 → 3,700 → 3,800",
+    "answer": "3,650",
+    "explanation": "3,650 does not follow the rule. It should be 3,600.",
+    "tip": {
+      "title": "Number Patterns",
+      "concept": "The numbers count up by 100 each time.",
+      "visual": [
+        "steps",
+        [
+          "3,500",
+          "3,600",
+          "3,700",
+          "3,800"
+        ]
+      ]
+    },
+    "options": [
+      "3,500",
+      "3,650",
+      "3,700",
+      "3,800"
+    ],
+    "sequence": [
+      3500,
+      3600,
+      3700,
+      3800
+    ],
+    "shownSequence": [
+      3500,
+      3650,
+      3700,
+      3800
+    ],
+    "wrongIndex": 1,
+    "step": 100
+  },
+  {
+    "id": "PM3-NUM-NP-042",
+    "topic": "Numbers",
+    "area": "number-patterns",
+    "skill": "spot-pattern-error",
+    "type": "choice",
+    "prompt": "Counting up by 1,000, which number is wrong? 6,000 → 7,000 → 8,100 → 9,000",
+    "answer": "8,100",
+    "explanation": "8,100 does not follow the rule. It should be 8,000.",
+    "tip": {
+      "title": "Number Patterns",
+      "concept": "The numbers count up by 1,000 each time.",
+      "visual": [
+        "steps",
+        [
+          "6,000",
+          "7,000",
+          "8,000",
+          "9,000"
+        ]
+      ]
+    },
+    "options": [
+      "6,000",
+      "7,000",
+      "8,100",
+      "9,000"
+    ],
+    "sequence": [
+      6000,
+      7000,
+      8000,
+      9000
+    ],
+    "shownSequence": [
+      6000,
+      7000,
+      8100,
+      9000
+    ],
+    "wrongIndex": 2,
+    "step": 1000
+  },
+  {
+    "id": "PM3-NUM-NP-043",
+    "topic": "Numbers",
+    "area": "number-patterns",
+    "skill": "spot-pattern-error",
+    "type": "choice",
+    "prompt": "Counting down by tens, which number is wrong? 3,950 → 3,935 → 3,930 → 3,920",
+    "answer": "3,935",
+    "explanation": "3,935 does not follow the rule. It should be 3,940.",
+    "tip": {
+      "title": "Number Patterns",
+      "concept": "The numbers count down by 10 each time.",
+      "visual": [
+        "steps",
+        [
+          "3,950",
+          "3,940",
+          "3,930",
+          "3,920"
+        ]
+      ]
+    },
+    "options": [
+      "3,950",
+      "3,935",
+      "3,930",
+      "3,920"
+    ],
+    "sequence": [
+      3950,
+      3940,
+      3930,
+      3920
+    ],
+    "shownSequence": [
+      3950,
+      3935,
+      3930,
+      3920
+    ],
+    "wrongIndex": 1,
+    "step": -10
+  },
+  {
+    "id": "PM3-NUM-NP-044",
+    "topic": "Numbers",
+    "area": "number-patterns",
+    "skill": "spot-pattern-error",
+    "type": "choice",
+    "prompt": "Counting down by 2, which number is wrong? 708 → 706 → 705 → 702",
+    "answer": "705",
+    "explanation": "705 does not follow the rule. It should be 704.",
+    "tip": {
+      "title": "Number Patterns",
+      "concept": "The numbers count down by 2 each time.",
+      "visual": [
+        "steps",
+        [
+          "708",
+          "706",
+          "704",
+          "702"
+        ]
+      ]
+    },
+    "options": [
+      "708",
+      "706",
+      "705",
+      "702"
+    ],
+    "sequence": [
+      708,
+      706,
+      704,
+      702
+    ],
+    "shownSequence": [
+      708,
+      706,
+      705,
+      702
+    ],
+    "wrongIndex": 2,
+    "step": -2
+  },
+  {
+    "id": "PM3-NUM-NP-045",
+    "topic": "Numbers",
+    "area": "number-patterns",
+    "skill": "spot-pattern-error",
+    "type": "choice",
+    "prompt": "Counting down by 5, which number is wrong? 1,605 → 1,600 → 1,595 → 1,592",
+    "answer": "1,592",
+    "explanation": "1,592 does not follow the rule. It should be 1,590.",
+    "tip": {
+      "title": "Number Patterns",
+      "concept": "The numbers count down by 5 each time.",
+      "visual": [
+        "steps",
+        [
+          "1,605",
+          "1,600",
+          "1,595",
+          "1,590"
+        ]
+      ]
+    },
+    "options": [
+      "1,605",
+      "1,600",
+      "1,595",
+      "1,592"
+    ],
+    "sequence": [
+      1605,
+      1600,
+      1595,
+      1590
+    ],
+    "shownSequence": [
+      1605,
+      1600,
+      1595,
+      1592
+    ],
+    "wrongIndex": 3,
+    "step": -5
+  },
+  {
+    "id": "PM3-NUM-NP-046",
+    "topic": "Numbers",
+    "area": "number-patterns",
+    "skill": "spot-pattern-error",
+    "type": "choice",
+    "prompt": "Counting down by 1,000, which number is wrong? 8,100 → 7,000 → 6,000 → 5,000",
+    "answer": "8,100",
+    "explanation": "8,100 does not follow the rule. It should be 8,000.",
+    "tip": {
+      "title": "Number Patterns",
+      "concept": "The numbers count down by 1,000 each time.",
+      "visual": [
+        "steps",
+        [
+          "8,000",
+          "7,000",
+          "6,000",
+          "5,000"
+        ]
+      ]
+    },
+    "options": [
+      "8,100",
+      "7,000",
+      "6,000",
+      "5,000"
+    ],
+    "sequence": [
+      8000,
+      7000,
+      6000,
+      5000
+    ],
+    "shownSequence": [
+      8100,
+      7000,
+      6000,
+      5000
+    ],
+    "wrongIndex": 0,
+    "step": -1000
+  },
+  {
+    "id": "PM3-NUM-NP-047",
+    "topic": "Numbers",
+    "area": "number-patterns",
+    "skill": "spot-pattern-error",
+    "type": "choice",
+    "prompt": "Counting down by 100, which number is wrong? 10,000 → 9,900 → 9,850 → 9,700",
+    "answer": "9,850",
+    "explanation": "9,850 does not follow the rule. It should be 9,800.",
+    "tip": {
+      "title": "Number Patterns",
+      "concept": "The numbers count down by 100 each time.",
+      "visual": [
+        "steps",
+        [
+          "10,000",
+          "9,900",
+          "9,800",
+          "9,700"
+        ]
+      ]
+    },
+    "options": [
+      "10,000",
+      "9,900",
+      "9,850",
+      "9,700"
+    ],
+    "sequence": [
+      10000,
+      9900,
+      9800,
+      9700
+    ],
+    "shownSequence": [
+      10000,
+      9900,
+      9850,
+      9700
+    ],
+    "wrongIndex": 2,
+    "step": -100
+  },
+  {
+    "id": "PM3-NUM-NP-048",
+    "topic": "Numbers",
+    "area": "number-patterns",
+    "skill": "spot-pattern-error",
+    "type": "choice",
+    "prompt": "Counting down by 100, which number is wrong? 2,400 → 2,300 → 2,200 → 2,150",
+    "answer": "2,150",
+    "explanation": "2,150 does not follow the rule. It should be 2,100.",
+    "tip": {
+      "title": "Number Patterns",
+      "concept": "The numbers count down by 100 each time.",
+      "visual": [
+        "steps",
+        [
+          "2,400",
+          "2,300",
+          "2,200",
+          "2,100"
+        ]
+      ]
+    },
+    "options": [
+      "2,400",
+      "2,300",
+      "2,200",
+      "2,150"
+    ],
+    "sequence": [
+      2400,
+      2300,
+      2200,
+      2100
+    ],
+    "shownSequence": [
+      2400,
+      2300,
+      2200,
+      2150
+    ],
+    "wrongIndex": 3,
+    "step": -100
   }
 ]
