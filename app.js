@@ -1959,6 +1959,41 @@ function createQuizQuestionForm(question, prompt, answers) {
   return form;
 }
 
+// Fit each tip diagram to its painted height while preserving its Normal-linked scale.
+function fitQuizTipDiagrams(card) {
+  for (const svg of card.querySelectorAll(".quiz-tip-figure svg")) {
+    const {x, y, width, height} = svg.viewBox.baseVal;
+    const style = getComputedStyle(svg);
+    const pixelWidth = parseFloat(style.width);
+    const pixelHeight = parseFloat(style.height);
+    const fontSize = parseFloat(style.fontSize);
+    const scale = Math.min(pixelWidth / width, pixelHeight / height);
+    if (!(scale > 0 && fontSize > 0)) continue;
+    const viewWidth = pixelWidth / scale;
+    const viewX = x - (viewWidth - width) / 2;
+    const fit = () => {
+      if (!svg.isConnected) return;
+      let top = Infinity;
+      let bottom = -Infinity;
+      for (const part of svg.querySelectorAll("path,rect,circle,ellipse,line,polyline,polygon,text")) {
+        const box = part.getBBox();
+        const paint = getComputedStyle(part);
+        const stroke = paint.stroke === "none" ? 0 : (parseFloat(paint.strokeWidth) || 0) / 2;
+        top = Math.min(top, box.y - stroke);
+        bottom = Math.max(bottom, box.y + box.height + stroke);
+      }
+      const viewHeight = bottom - top;
+      if (!Number.isFinite(viewHeight) || viewHeight <= 0) return;
+      svg.setAttribute("viewBox", [viewX, top, viewWidth, viewHeight].join(" "));
+      svg.style.setProperty("--quiz-tip-figure-height", (viewHeight * scale / fontSize) + "em");
+    };
+    fit();
+    if (document.fonts && document.fonts.status === "loading") {
+      document.fonts.ready.then(fit);
+    }
+  }
+}
+
 function renderPM3Question() {
   const session = activeQuiz;
   if (!session || session.kind !== "pm3-basics") return;
@@ -1998,6 +2033,7 @@ function renderPM3Question() {
   } else {
     throw new Error("Unknown question style.");
   }
+  fitQuizTipDiagrams(card);
   quizContent.scrollTop = 0;
   updateQuizProgress();
 }
