@@ -515,6 +515,7 @@ h1 {
   padding-block:max(var(--design-marker-bleed),var(--design-highlight-vertical));
   margin-block:calc(-1 * max(var(--design-marker-bleed),var(--design-highlight-vertical)));
   overflow-y: auto;
+  scrollbar-width:none;
   overflow-x: hidden;
 }
 
