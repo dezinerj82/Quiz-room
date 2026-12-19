@@ -11735,5 +11735,1690 @@
     ],
     "wrongIndex": 3,
     "step": -100
+  },
+  {
+    "id": "PM3-NUM-RD-001",
+    "topic": "Numbers",
+    "area": "rounding",
+    "skill": "round-to-tens",
+    "type": "typing",
+    "prompt": "Round 2,465 to the nearest ten.",
+    "answer": "2470",
+    "explanation": "2,465 is halfway between 2,460 and 2,470. Halfway rounds up to 2,470.",
+    "tip": {
+      "title": "Rounding to Tens",
+      "concept": "To round to the nearest ten, choose the closer multiple of 10. If the number is halfway, round up.",
+      "visual": [
+        "line",
+        [
+          2460,
+          2465,
+          2470
+        ],
+        [
+          "2,460",
+          "2,465",
+          "2,470"
+        ]
+      ],
+      "example": "2,465 rounds to 2,470"
+    },
+    "roundingPlace": 10,
+    "sourceNumber": 2465,
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-NUM-RD-002",
+    "topic": "Numbers",
+    "area": "rounding",
+    "skill": "round-to-tens",
+    "type": "typing",
+    "prompt": "Round 3,424 to the nearest ten.",
+    "answer": "3420",
+    "explanation": "3,424 is closer to 3,420. The ones digit is 4, so round down.",
+    "tip": {
+      "title": "Rounding to Tens",
+      "concept": "To round to the nearest ten, choose the closer multiple of 10. If the number is halfway, round up.",
+      "visual": [
+        "line",
+        [
+          3420,
+          3424,
+          3430
+        ],
+        [
+          "3,420",
+          "3,424",
+          "3,430"
+        ]
+      ],
+      "example": "3,424 rounds to 3,420"
+    },
+    "roundingPlace": 10,
+    "sourceNumber": 3424,
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-NUM-RD-003",
+    "topic": "Numbers",
+    "area": "rounding",
+    "skill": "round-to-tens",
+    "type": "typing",
+    "prompt": "Round 5,806 to the nearest ten.",
+    "answer": "5810",
+    "explanation": "5,806 is closer to 5,810. The ones digit is 6, so round up.",
+    "tip": {
+      "title": "Rounding to Tens",
+      "concept": "To round to the nearest ten, choose the closer multiple of 10. If the number is halfway, round up.",
+      "visual": [
+        "line",
+        [
+          5800,
+          5806,
+          5810
+        ],
+        [
+          "5,800",
+          "5,806",
+          "5,810"
+        ]
+      ],
+      "example": "5,806 rounds to 5,810"
+    },
+    "roundingPlace": 10,
+    "sourceNumber": 5806,
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-NUM-RD-004",
+    "topic": "Numbers",
+    "area": "rounding",
+    "skill": "round-to-tens",
+    "type": "typing",
+    "prompt": "Round 1,099 to the nearest ten.",
+    "answer": "1100",
+    "explanation": "1,099 is closer to 1,100. The ones digit is 9, so round up.",
+    "tip": {
+      "title": "Rounding to Tens",
+      "concept": "To round to the nearest ten, choose the closer multiple of 10. If the number is halfway, round up.",
+      "visual": [
+        "line",
+        [
+          1090,
+          1099,
+          1100
+        ],
+        [
+          "1,090",
+          "1,099",
+          "1,100"
+        ]
+      ],
+      "example": "1,099 rounds to 1,100"
+    },
+    "roundingPlace": 10,
+    "sourceNumber": 1099,
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-NUM-RD-005",
+    "topic": "Numbers",
+    "area": "rounding",
+    "skill": "round-to-tens",
+    "type": "typing",
+    "prompt": "Round 7,995 to the nearest ten.",
+    "answer": "8000",
+    "explanation": "7,995 is halfway between 7,990 and 8,000. Halfway rounds up to 8,000.",
+    "tip": {
+      "title": "Rounding to Tens",
+      "concept": "To round to the nearest ten, choose the closer multiple of 10. If the number is halfway, round up.",
+      "visual": [
+        "line",
+        [
+          7990,
+          7995,
+          8000
+        ],
+        [
+          "7,990",
+          "7,995",
+          "8,000"
+        ]
+      ],
+      "example": "7,995 rounds to 8,000"
+    },
+    "roundingPlace": 10,
+    "sourceNumber": 7995,
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-NUM-RD-006",
+    "topic": "Numbers",
+    "area": "rounding",
+    "skill": "round-to-tens",
+    "type": "typing",
+    "prompt": "Round 6,200 to the nearest ten.",
+    "answer": "6200",
+    "explanation": "6,200 is already a multiple of 10, so it stays the same.",
+    "tip": {
+      "title": "Rounding to Tens",
+      "concept": "To round to the nearest ten, choose the closer multiple of 10. If the number is halfway, round up.",
+      "visual": [
+        "line",
+        [
+          6190,
+          6200,
+          6210
+        ],
+        [
+          "6,190",
+          "6,200",
+          "6,210"
+        ]
+      ],
+      "example": "6,200 rounds to 6,200"
+    },
+    "roundingPlace": 10,
+    "sourceNumber": 6200,
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-NUM-RD-007",
+    "topic": "Numbers",
+    "area": "rounding",
+    "skill": "round-to-tens",
+    "type": "typing",
+    "prompt": "Round 4 to the nearest ten.",
+    "answer": "0",
+    "explanation": "4 is closer to 0. The ones digit is 4, so round down.",
+    "tip": {
+      "title": "Rounding to Tens",
+      "concept": "To round to the nearest ten, choose the closer multiple of 10. If the number is halfway, round up.",
+      "visual": [
+        "line",
+        [
+          0,
+          4,
+          10
+        ],
+        [
+          "0",
+          "4",
+          "10"
+        ]
+      ],
+      "example": "4 rounds to 0"
+    },
+    "roundingPlace": 10,
+    "sourceNumber": 4,
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-NUM-RD-008",
+    "topic": "Numbers",
+    "area": "rounding",
+    "skill": "round-to-tens",
+    "type": "typing",
+    "prompt": "Round 15 to the nearest ten.",
+    "answer": "20",
+    "explanation": "15 is halfway between 10 and 20. Halfway rounds up to 20.",
+    "tip": {
+      "title": "Rounding to Tens",
+      "concept": "To round to the nearest ten, choose the closer multiple of 10. If the number is halfway, round up.",
+      "visual": [
+        "line",
+        [
+          10,
+          15,
+          20
+        ],
+        [
+          "10",
+          "15",
+          "20"
+        ]
+      ],
+      "example": "15 rounds to 20"
+    },
+    "roundingPlace": 10,
+    "sourceNumber": 15,
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-NUM-RD-009",
+    "topic": "Numbers",
+    "area": "rounding",
+    "skill": "round-to-tens",
+    "type": "typing",
+    "prompt": "Round 9,994 to the nearest ten.",
+    "answer": "9990",
+    "explanation": "9,994 is closer to 9,990. The ones digit is 4, so round down.",
+    "tip": {
+      "title": "Rounding to Tens",
+      "concept": "To round to the nearest ten, choose the closer multiple of 10. If the number is halfway, round up.",
+      "visual": [
+        "line",
+        [
+          9990,
+          9994,
+          10000
+        ],
+        [
+          "9,990",
+          "9,994",
+          "10,000"
+        ]
+      ],
+      "example": "9,994 rounds to 9,990"
+    },
+    "roundingPlace": 10,
+    "sourceNumber": 9994,
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-NUM-RD-010",
+    "topic": "Numbers",
+    "area": "rounding",
+    "skill": "round-to-tens",
+    "type": "typing",
+    "prompt": "Round 9,995 to the nearest ten.",
+    "answer": "10000",
+    "explanation": "9,995 is halfway between 9,990 and 10,000. Halfway rounds up to 10,000.",
+    "tip": {
+      "title": "Rounding to Tens",
+      "concept": "To round to the nearest ten, choose the closer multiple of 10. If the number is halfway, round up.",
+      "visual": [
+        "line",
+        [
+          9990,
+          9995,
+          10000
+        ],
+        [
+          "9,990",
+          "9,995",
+          "10,000"
+        ]
+      ],
+      "example": "9,995 rounds to 10,000"
+    },
+    "roundingPlace": 10,
+    "sourceNumber": 9995,
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-NUM-RD-011",
+    "topic": "Numbers",
+    "area": "rounding",
+    "skill": "round-to-tens",
+    "type": "typing",
+    "prompt": "Round 6,731 to the nearest ten.",
+    "answer": "6730",
+    "explanation": "6,731 is closer to 6,730. The ones digit is 1, so round down.",
+    "tip": {
+      "title": "Rounding to Tens",
+      "concept": "To round to the nearest ten, choose the closer multiple of 10. If the number is halfway, round up.",
+      "visual": [
+        "line",
+        [
+          6730,
+          6731,
+          6740
+        ],
+        [
+          "6,730",
+          "6,731",
+          "6,740"
+        ]
+      ],
+      "example": "6,731 rounds to 6,730"
+    },
+    "roundingPlace": 10,
+    "sourceNumber": 6731,
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-NUM-RD-012",
+    "topic": "Numbers",
+    "area": "rounding",
+    "skill": "round-to-hundreds",
+    "type": "typing",
+    "prompt": "Round 4,249 to the nearest hundred.",
+    "answer": "4200",
+    "explanation": "4,249 is closer to 4,200. The tens digit is 4, so round down.",
+    "tip": {
+      "title": "Rounding to Hundreds",
+      "concept": "To round to the nearest hundred, choose the closer multiple of 100. If the number is halfway, round up.",
+      "visual": [
+        "line",
+        [
+          4200,
+          4249,
+          4300
+        ],
+        [
+          "4,200",
+          "4,249",
+          "4,300"
+        ]
+      ],
+      "example": "4,249 rounds to 4,200"
+    },
+    "roundingPlace": 100,
+    "sourceNumber": 4249,
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-NUM-RD-013",
+    "topic": "Numbers",
+    "area": "rounding",
+    "skill": "round-to-hundreds",
+    "type": "typing",
+    "prompt": "Round 5,850 to the nearest hundred.",
+    "answer": "5900",
+    "explanation": "5,850 is halfway between 5,800 and 5,900. Halfway rounds up to 5,900.",
+    "tip": {
+      "title": "Rounding to Hundreds",
+      "concept": "To round to the nearest hundred, choose the closer multiple of 100. If the number is halfway, round up.",
+      "visual": [
+        "line",
+        [
+          5800,
+          5850,
+          5900
+        ],
+        [
+          "5,800",
+          "5,850",
+          "5,900"
+        ]
+      ],
+      "example": "5,850 rounds to 5,900"
+    },
+    "roundingPlace": 100,
+    "sourceNumber": 5850,
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-NUM-RD-014",
+    "topic": "Numbers",
+    "area": "rounding",
+    "skill": "round-to-hundreds",
+    "type": "typing",
+    "prompt": "Round 7,312 to the nearest hundred.",
+    "answer": "7300",
+    "explanation": "7,312 is closer to 7,300. The tens digit is 1, so round down.",
+    "tip": {
+      "title": "Rounding to Hundreds",
+      "concept": "To round to the nearest hundred, choose the closer multiple of 100. If the number is halfway, round up.",
+      "visual": [
+        "line",
+        [
+          7300,
+          7312,
+          7400
+        ],
+        [
+          "7,300",
+          "7,312",
+          "7,400"
+        ]
+      ],
+      "example": "7,312 rounds to 7,300"
+    },
+    "roundingPlace": 100,
+    "sourceNumber": 7312,
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-NUM-RD-015",
+    "topic": "Numbers",
+    "area": "rounding",
+    "skill": "round-to-hundreds",
+    "type": "typing",
+    "prompt": "Round 2,987 to the nearest hundred.",
+    "answer": "3000",
+    "explanation": "2,987 is closer to 3,000. The tens digit is 8, so round up.",
+    "tip": {
+      "title": "Rounding to Hundreds",
+      "concept": "To round to the nearest hundred, choose the closer multiple of 100. If the number is halfway, round up.",
+      "visual": [
+        "line",
+        [
+          2900,
+          2987,
+          3000
+        ],
+        [
+          "2,900",
+          "2,987",
+          "3,000"
+        ]
+      ],
+      "example": "2,987 rounds to 3,000"
+    },
+    "roundingPlace": 100,
+    "sourceNumber": 2987,
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-NUM-RD-016",
+    "topic": "Numbers",
+    "area": "rounding",
+    "skill": "round-to-hundreds",
+    "type": "typing",
+    "prompt": "Round 9,900 to the nearest hundred.",
+    "answer": "9900",
+    "explanation": "9,900 is already a multiple of 100, so it stays the same.",
+    "tip": {
+      "title": "Rounding to Hundreds",
+      "concept": "To round to the nearest hundred, choose the closer multiple of 100. If the number is halfway, round up.",
+      "visual": [
+        "line",
+        [
+          9800,
+          9900,
+          10000
+        ],
+        [
+          "9,800",
+          "9,900",
+          "10,000"
+        ]
+      ],
+      "example": "9,900 rounds to 9,900"
+    },
+    "roundingPlace": 100,
+    "sourceNumber": 9900,
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-NUM-RD-017",
+    "topic": "Numbers",
+    "area": "rounding",
+    "skill": "round-to-hundreds",
+    "type": "typing",
+    "prompt": "Round 9,950 to the nearest hundred.",
+    "answer": "10000",
+    "explanation": "9,950 is halfway between 9,900 and 10,000. Halfway rounds up to 10,000.",
+    "tip": {
+      "title": "Rounding to Hundreds",
+      "concept": "To round to the nearest hundred, choose the closer multiple of 100. If the number is halfway, round up.",
+      "visual": [
+        "line",
+        [
+          9900,
+          9950,
+          10000
+        ],
+        [
+          "9,900",
+          "9,950",
+          "10,000"
+        ]
+      ],
+      "example": "9,950 rounds to 10,000"
+    },
+    "roundingPlace": 100,
+    "sourceNumber": 9950,
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-NUM-RD-018",
+    "topic": "Numbers",
+    "area": "rounding",
+    "skill": "round-to-hundreds",
+    "type": "typing",
+    "prompt": "Round 49 to the nearest hundred.",
+    "answer": "0",
+    "explanation": "49 is closer to 0. The tens digit is 4, so round down.",
+    "tip": {
+      "title": "Rounding to Hundreds",
+      "concept": "To round to the nearest hundred, choose the closer multiple of 100. If the number is halfway, round up.",
+      "visual": [
+        "line",
+        [
+          0,
+          49,
+          100
+        ],
+        [
+          "0",
+          "49",
+          "100"
+        ]
+      ],
+      "example": "49 rounds to 0"
+    },
+    "roundingPlace": 100,
+    "sourceNumber": 49,
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-NUM-RD-019",
+    "topic": "Numbers",
+    "area": "rounding",
+    "skill": "round-to-hundreds",
+    "type": "typing",
+    "prompt": "Round 50 to the nearest hundred.",
+    "answer": "100",
+    "explanation": "50 is halfway between 0 and 100. Halfway rounds up to 100.",
+    "tip": {
+      "title": "Rounding to Hundreds",
+      "concept": "To round to the nearest hundred, choose the closer multiple of 100. If the number is halfway, round up.",
+      "visual": [
+        "line",
+        [
+          0,
+          50,
+          100
+        ],
+        [
+          "0",
+          "50",
+          "100"
+        ]
+      ],
+      "example": "50 rounds to 100"
+    },
+    "roundingPlace": 100,
+    "sourceNumber": 50,
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-NUM-RD-020",
+    "topic": "Numbers",
+    "area": "rounding",
+    "skill": "round-to-hundreds",
+    "type": "typing",
+    "prompt": "Round 8,065 to the nearest hundred.",
+    "answer": "8100",
+    "explanation": "8,065 is closer to 8,100. The tens digit is 6, so round up.",
+    "tip": {
+      "title": "Rounding to Hundreds",
+      "concept": "To round to the nearest hundred, choose the closer multiple of 100. If the number is halfway, round up.",
+      "visual": [
+        "line",
+        [
+          8000,
+          8065,
+          8100
+        ],
+        [
+          "8,000",
+          "8,065",
+          "8,100"
+        ]
+      ],
+      "example": "8,065 rounds to 8,100"
+    },
+    "roundingPlace": 100,
+    "sourceNumber": 8065,
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-NUM-RD-021",
+    "topic": "Numbers",
+    "area": "rounding",
+    "skill": "round-to-hundreds",
+    "type": "typing",
+    "prompt": "Round 101 to the nearest hundred.",
+    "answer": "100",
+    "explanation": "101 is closer to 100. The tens digit is 0, so round down.",
+    "tip": {
+      "title": "Rounding to Hundreds",
+      "concept": "To round to the nearest hundred, choose the closer multiple of 100. If the number is halfway, round up.",
+      "visual": [
+        "line",
+        [
+          100,
+          101,
+          200
+        ],
+        [
+          "100",
+          "101",
+          "200"
+        ]
+      ],
+      "example": "101 rounds to 100"
+    },
+    "roundingPlace": 100,
+    "sourceNumber": 101,
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-NUM-RD-022",
+    "topic": "Numbers",
+    "area": "rounding",
+    "skill": "round-to-hundreds",
+    "type": "typing",
+    "prompt": "Round 6,499 to the nearest hundred.",
+    "answer": "6500",
+    "explanation": "6,499 is closer to 6,500. The tens digit is 9, so round up.",
+    "tip": {
+      "title": "Rounding to Hundreds",
+      "concept": "To round to the nearest hundred, choose the closer multiple of 100. If the number is halfway, round up.",
+      "visual": [
+        "line",
+        [
+          6400,
+          6499,
+          6500
+        ],
+        [
+          "6,400",
+          "6,499",
+          "6,500"
+        ]
+      ],
+      "example": "6,499 rounds to 6,500"
+    },
+    "roundingPlace": 100,
+    "sourceNumber": 6499,
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-NUM-RD-023",
+    "topic": "Numbers",
+    "area": "rounding",
+    "skill": "round-to-hundreds",
+    "type": "typing",
+    "prompt": "Round 3,401 to the nearest hundred.",
+    "answer": "3400",
+    "explanation": "3,401 is closer to 3,400. The tens digit is 0, so round down.",
+    "tip": {
+      "title": "Rounding to Hundreds",
+      "concept": "To round to the nearest hundred, choose the closer multiple of 100. If the number is halfway, round up.",
+      "visual": [
+        "line",
+        [
+          3400,
+          3401,
+          3500
+        ],
+        [
+          "3,400",
+          "3,401",
+          "3,500"
+        ]
+      ],
+      "example": "3,401 rounds to 3,400"
+    },
+    "roundingPlace": 100,
+    "sourceNumber": 3401,
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-NUM-RD-024",
+    "topic": "Numbers",
+    "area": "rounding",
+    "skill": "round-to-thousands",
+    "type": "typing",
+    "prompt": "Round 9,500 to the nearest thousand.",
+    "answer": "10000",
+    "explanation": "9,500 is halfway between 9,000 and 10,000. Halfway rounds up to 10,000.",
+    "tip": {
+      "title": "Rounding to Thousands",
+      "concept": "To round to the nearest thousand, choose the closer multiple of 1,000. If the number is halfway, round up.",
+      "visual": [
+        "line",
+        [
+          9000,
+          9500,
+          10000
+        ],
+        [
+          "9,000",
+          "9,500",
+          "10,000"
+        ]
+      ],
+      "example": "9,500 rounds to 10,000"
+    },
+    "roundingPlace": 1000,
+    "sourceNumber": 9500,
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-NUM-RD-025",
+    "topic": "Numbers",
+    "area": "rounding",
+    "skill": "round-to-thousands",
+    "type": "typing",
+    "prompt": "Round 9,499 to the nearest thousand.",
+    "answer": "9000",
+    "explanation": "9,499 is closer to 9,000. The hundreds digit is 4, so round down.",
+    "tip": {
+      "title": "Rounding to Thousands",
+      "concept": "To round to the nearest thousand, choose the closer multiple of 1,000. If the number is halfway, round up.",
+      "visual": [
+        "line",
+        [
+          9000,
+          9499,
+          10000
+        ],
+        [
+          "9,000",
+          "9,499",
+          "10,000"
+        ]
+      ],
+      "example": "9,499 rounds to 9,000"
+    },
+    "roundingPlace": 1000,
+    "sourceNumber": 9499,
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-NUM-RD-026",
+    "topic": "Numbers",
+    "area": "rounding",
+    "skill": "round-to-thousands",
+    "type": "typing",
+    "prompt": "Round 5,460 to the nearest thousand.",
+    "answer": "5000",
+    "explanation": "5,460 is closer to 5,000. The hundreds digit is 4, so round down.",
+    "tip": {
+      "title": "Rounding to Thousands",
+      "concept": "To round to the nearest thousand, choose the closer multiple of 1,000. If the number is halfway, round up.",
+      "visual": [
+        "line",
+        [
+          5000,
+          5460,
+          6000
+        ],
+        [
+          "5,000",
+          "5,460",
+          "6,000"
+        ]
+      ],
+      "example": "5,460 rounds to 5,000"
+    },
+    "roundingPlace": 1000,
+    "sourceNumber": 5460,
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-NUM-RD-027",
+    "topic": "Numbers",
+    "area": "rounding",
+    "skill": "round-to-thousands",
+    "type": "typing",
+    "prompt": "Round 5,678 to the nearest thousand.",
+    "answer": "6000",
+    "explanation": "5,678 is closer to 6,000. The hundreds digit is 6, so round up.",
+    "tip": {
+      "title": "Rounding to Thousands",
+      "concept": "To round to the nearest thousand, choose the closer multiple of 1,000. If the number is halfway, round up.",
+      "visual": [
+        "line",
+        [
+          5000,
+          5678,
+          6000
+        ],
+        [
+          "5,000",
+          "5,678",
+          "6,000"
+        ]
+      ],
+      "example": "5,678 rounds to 6,000"
+    },
+    "roundingPlace": 1000,
+    "sourceNumber": 5678,
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-NUM-RD-028",
+    "topic": "Numbers",
+    "area": "rounding",
+    "skill": "round-to-thousands",
+    "type": "typing",
+    "prompt": "Round 2,500 to the nearest thousand.",
+    "answer": "3000",
+    "explanation": "2,500 is halfway between 2,000 and 3,000. Halfway rounds up to 3,000.",
+    "tip": {
+      "title": "Rounding to Thousands",
+      "concept": "To round to the nearest thousand, choose the closer multiple of 1,000. If the number is halfway, round up.",
+      "visual": [
+        "line",
+        [
+          2000,
+          2500,
+          3000
+        ],
+        [
+          "2,000",
+          "2,500",
+          "3,000"
+        ]
+      ],
+      "example": "2,500 rounds to 3,000"
+    },
+    "roundingPlace": 1000,
+    "sourceNumber": 2500,
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-NUM-RD-029",
+    "topic": "Numbers",
+    "area": "rounding",
+    "skill": "round-to-thousands",
+    "type": "typing",
+    "prompt": "Round 7,000 to the nearest thousand.",
+    "answer": "7000",
+    "explanation": "7,000 is already a multiple of 1,000, so it stays the same.",
+    "tip": {
+      "title": "Rounding to Thousands",
+      "concept": "To round to the nearest thousand, choose the closer multiple of 1,000. If the number is halfway, round up.",
+      "visual": [
+        "line",
+        [
+          6000,
+          7000,
+          8000
+        ],
+        [
+          "6,000",
+          "7,000",
+          "8,000"
+        ]
+      ],
+      "example": "7,000 rounds to 7,000"
+    },
+    "roundingPlace": 1000,
+    "sourceNumber": 7000,
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-NUM-RD-030",
+    "topic": "Numbers",
+    "area": "rounding",
+    "skill": "round-to-thousands",
+    "type": "typing",
+    "prompt": "Round 490 to the nearest thousand.",
+    "answer": "0",
+    "explanation": "490 is closer to 0. The hundreds digit is 4, so round down.",
+    "tip": {
+      "title": "Rounding to Thousands",
+      "concept": "To round to the nearest thousand, choose the closer multiple of 1,000. If the number is halfway, round up.",
+      "visual": [
+        "line",
+        [
+          0,
+          490,
+          1000
+        ],
+        [
+          "0",
+          "490",
+          "1,000"
+        ]
+      ],
+      "example": "490 rounds to 0"
+    },
+    "roundingPlace": 1000,
+    "sourceNumber": 490,
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-NUM-RD-031",
+    "topic": "Numbers",
+    "area": "rounding",
+    "skill": "round-to-thousands",
+    "type": "typing",
+    "prompt": "Round 500 to the nearest thousand.",
+    "answer": "1000",
+    "explanation": "500 is halfway between 0 and 1,000. Halfway rounds up to 1,000.",
+    "tip": {
+      "title": "Rounding to Thousands",
+      "concept": "To round to the nearest thousand, choose the closer multiple of 1,000. If the number is halfway, round up.",
+      "visual": [
+        "line",
+        [
+          0,
+          500,
+          1000
+        ],
+        [
+          "0",
+          "500",
+          "1,000"
+        ]
+      ],
+      "example": "500 rounds to 1,000"
+    },
+    "roundingPlace": 1000,
+    "sourceNumber": 500,
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-NUM-RD-032",
+    "topic": "Numbers",
+    "area": "rounding",
+    "skill": "round-to-thousands",
+    "type": "typing",
+    "prompt": "Round 1,499 to the nearest thousand.",
+    "answer": "1000",
+    "explanation": "1,499 is closer to 1,000. The hundreds digit is 4, so round down.",
+    "tip": {
+      "title": "Rounding to Thousands",
+      "concept": "To round to the nearest thousand, choose the closer multiple of 1,000. If the number is halfway, round up.",
+      "visual": [
+        "line",
+        [
+          1000,
+          1499,
+          2000
+        ],
+        [
+          "1,000",
+          "1,499",
+          "2,000"
+        ]
+      ],
+      "example": "1,499 rounds to 1,000"
+    },
+    "roundingPlace": 1000,
+    "sourceNumber": 1499,
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-NUM-RD-033",
+    "topic": "Numbers",
+    "area": "rounding",
+    "skill": "round-to-thousands",
+    "type": "typing",
+    "prompt": "Round 3,501 to the nearest thousand.",
+    "answer": "4000",
+    "explanation": "3,501 is closer to 4,000. The hundreds digit is 5, so round up.",
+    "tip": {
+      "title": "Rounding to Thousands",
+      "concept": "To round to the nearest thousand, choose the closer multiple of 1,000. If the number is halfway, round up.",
+      "visual": [
+        "line",
+        [
+          3000,
+          3501,
+          4000
+        ],
+        [
+          "3,000",
+          "3,501",
+          "4,000"
+        ]
+      ],
+      "example": "3,501 rounds to 4,000"
+    },
+    "roundingPlace": 1000,
+    "sourceNumber": 3501,
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-NUM-RD-034",
+    "topic": "Numbers",
+    "area": "rounding",
+    "skill": "round-to-thousands",
+    "type": "typing",
+    "prompt": "Round 8,999 to the nearest thousand.",
+    "answer": "9000",
+    "explanation": "8,999 is closer to 9,000. The hundreds digit is 9, so round up.",
+    "tip": {
+      "title": "Rounding to Thousands",
+      "concept": "To round to the nearest thousand, choose the closer multiple of 1,000. If the number is halfway, round up.",
+      "visual": [
+        "line",
+        [
+          8000,
+          8999,
+          9000
+        ],
+        [
+          "8,000",
+          "8,999",
+          "9,000"
+        ]
+      ],
+      "example": "8,999 rounds to 9,000"
+    },
+    "roundingPlace": 1000,
+    "sourceNumber": 8999,
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-NUM-RD-035",
+    "topic": "Numbers",
+    "area": "rounding",
+    "skill": "round-to-thousands",
+    "type": "typing",
+    "prompt": "Round 6,205 to the nearest thousand.",
+    "answer": "6000",
+    "explanation": "6,205 is closer to 6,000. The hundreds digit is 2, so round down.",
+    "tip": {
+      "title": "Rounding to Thousands",
+      "concept": "To round to the nearest thousand, choose the closer multiple of 1,000. If the number is halfway, round up.",
+      "visual": [
+        "line",
+        [
+          6000,
+          6205,
+          7000
+        ],
+        [
+          "6,000",
+          "6,205",
+          "7,000"
+        ]
+      ],
+      "example": "6,205 rounds to 6,000"
+    },
+    "roundingPlace": 1000,
+    "sourceNumber": 6205,
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-NUM-RD-036",
+    "topic": "Numbers",
+    "area": "rounding",
+    "skill": "identify-rounding-tens",
+    "type": "choice",
+    "prompt": "Which number rounds to 3,520 to the nearest ten?",
+    "answer": "3,515",
+    "explanation": "3,515 is halfway between 3,510 and 3,520. Halfway rounds up to 3,520.",
+    "tip": {
+      "title": "Rounding to Tens",
+      "concept": "To round to the nearest ten, choose the closer multiple of 10. If the number is halfway, round up.",
+      "visual": [
+        "line",
+        [
+          3510,
+          3515,
+          3520
+        ],
+        [
+          "3,510",
+          "3,515",
+          "3,520"
+        ]
+      ],
+      "example": "3,515 rounds to 3,520"
+    },
+    "roundingPlace": 10,
+    "sourceNumber": 3515,
+    "options": [
+      "3,514",
+      "3,515",
+      "3,525",
+      "3,530"
+    ],
+    "targetRounded": 3520,
+    "candidateValues": [
+      3514,
+      3515,
+      3525,
+      3530
+    ]
+  },
+  {
+    "id": "PM3-NUM-RD-037",
+    "topic": "Numbers",
+    "area": "rounding",
+    "skill": "identify-rounding-tens",
+    "type": "choice",
+    "prompt": "Which number rounds to 7,600 to the nearest ten?",
+    "answer": "7,599",
+    "explanation": "7,599 is closer to 7,600. The ones digit is 9, so round up.",
+    "tip": {
+      "title": "Rounding to Tens",
+      "concept": "To round to the nearest ten, choose the closer multiple of 10. If the number is halfway, round up.",
+      "visual": [
+        "line",
+        [
+          7590,
+          7599,
+          7600
+        ],
+        [
+          "7,590",
+          "7,599",
+          "7,600"
+        ]
+      ],
+      "example": "7,599 rounds to 7,600"
+    },
+    "roundingPlace": 10,
+    "sourceNumber": 7599,
+    "options": [
+      "7,594",
+      "7,599",
+      "7,606",
+      "7,610"
+    ],
+    "targetRounded": 7600,
+    "candidateValues": [
+      7594,
+      7599,
+      7606,
+      7610
+    ]
+  },
+  {
+    "id": "PM3-NUM-RD-038",
+    "topic": "Numbers",
+    "area": "rounding",
+    "skill": "identify-rounding-tens",
+    "type": "choice",
+    "prompt": "Which number rounds to 0 to the nearest ten?",
+    "answer": "2",
+    "explanation": "2 is closer to 0. The ones digit is 2, so round down.",
+    "tip": {
+      "title": "Rounding to Tens",
+      "concept": "To round to the nearest ten, choose the closer multiple of 10. If the number is halfway, round up.",
+      "visual": [
+        "line",
+        [
+          0,
+          2,
+          10
+        ],
+        [
+          "0",
+          "2",
+          "10"
+        ]
+      ],
+      "example": "2 rounds to 0"
+    },
+    "roundingPlace": 10,
+    "sourceNumber": 2,
+    "options": [
+      "2",
+      "5",
+      "7",
+      "12"
+    ],
+    "targetRounded": 0,
+    "candidateValues": [
+      2,
+      5,
+      7,
+      12
+    ]
+  },
+  {
+    "id": "PM3-NUM-RD-039",
+    "topic": "Numbers",
+    "area": "rounding",
+    "skill": "identify-rounding-tens",
+    "type": "choice",
+    "prompt": "Which number rounds to 10,000 to the nearest ten?",
+    "answer": "9,996",
+    "explanation": "9,996 is closer to 10,000. The ones digit is 6, so round up.",
+    "tip": {
+      "title": "Rounding to Tens",
+      "concept": "To round to the nearest ten, choose the closer multiple of 10. If the number is halfway, round up.",
+      "visual": [
+        "line",
+        [
+          9990,
+          9996,
+          10000
+        ],
+        [
+          "9,990",
+          "9,996",
+          "10,000"
+        ]
+      ],
+      "example": "9,996 rounds to 10,000"
+    },
+    "roundingPlace": 10,
+    "sourceNumber": 9996,
+    "options": [
+      "9,994",
+      "9,996",
+      "9,988",
+      "9,899"
+    ],
+    "targetRounded": 10000,
+    "candidateValues": [
+      9994,
+      9996,
+      9988,
+      9899
+    ]
+  },
+  {
+    "id": "PM3-NUM-RD-040",
+    "topic": "Numbers",
+    "area": "rounding",
+    "skill": "identify-rounding-tens",
+    "type": "choice",
+    "prompt": "Which number rounds to 480 to the nearest ten?",
+    "answer": "484",
+    "explanation": "484 is closer to 480. The ones digit is 4, so round down.",
+    "tip": {
+      "title": "Rounding to Tens",
+      "concept": "To round to the nearest ten, choose the closer multiple of 10. If the number is halfway, round up.",
+      "visual": [
+        "line",
+        [
+          480,
+          484,
+          490
+        ],
+        [
+          "480",
+          "484",
+          "490"
+        ]
+      ],
+      "example": "484 rounds to 480"
+    },
+    "roundingPlace": 10,
+    "sourceNumber": 484,
+    "options": [
+      "471",
+      "484",
+      "485",
+      "496"
+    ],
+    "targetRounded": 480,
+    "candidateValues": [
+      471,
+      484,
+      485,
+      496
+    ]
+  },
+  {
+    "id": "PM3-NUM-RD-041",
+    "topic": "Numbers",
+    "area": "rounding",
+    "skill": "identify-rounding-hundreds",
+    "type": "choice",
+    "prompt": "Which number rounds to 3,600 to the nearest hundred?",
+    "answer": "3,560",
+    "explanation": "3,560 is closer to 3,600. The tens digit is 6, so round up.",
+    "tip": {
+      "title": "Rounding to Hundreds",
+      "concept": "To round to the nearest hundred, choose the closer multiple of 100. If the number is halfway, round up.",
+      "visual": [
+        "line",
+        [
+          3500,
+          3560,
+          3600
+        ],
+        [
+          "3,500",
+          "3,560",
+          "3,600"
+        ]
+      ],
+      "example": "3,560 rounds to 3,600"
+    },
+    "roundingPlace": 100,
+    "sourceNumber": 3560,
+    "options": [
+      "3,549",
+      "3,560",
+      "3,652"
+    ],
+    "targetRounded": 3600,
+    "candidateValues": [
+      3549,
+      3560,
+      3652
+    ]
+  },
+  {
+    "id": "PM3-NUM-RD-042",
+    "topic": "Numbers",
+    "area": "rounding",
+    "skill": "identify-rounding-hundreds",
+    "type": "choice",
+    "prompt": "Which number rounds to 7,100 to the nearest hundred?",
+    "answer": "7,149",
+    "explanation": "7,149 is closer to 7,100. The tens digit is 4, so round down.",
+    "tip": {
+      "title": "Rounding to Hundreds",
+      "concept": "To round to the nearest hundred, choose the closer multiple of 100. If the number is halfway, round up.",
+      "visual": [
+        "line",
+        [
+          7100,
+          7149,
+          7200
+        ],
+        [
+          "7,100",
+          "7,149",
+          "7,200"
+        ]
+      ],
+      "example": "7,149 rounds to 7,100"
+    },
+    "roundingPlace": 100,
+    "sourceNumber": 7149,
+    "options": [
+      "7,049",
+      "7,149",
+      "7,150",
+      "7,005"
+    ],
+    "targetRounded": 7100,
+    "candidateValues": [
+      7049,
+      7149,
+      7150,
+      7005
+    ]
+  },
+  {
+    "id": "PM3-NUM-RD-043",
+    "topic": "Numbers",
+    "area": "rounding",
+    "skill": "identify-rounding-hundreds",
+    "type": "choice",
+    "prompt": "Which number rounds to 900 to the nearest hundred?",
+    "answer": "850",
+    "explanation": "850 is halfway between 800 and 900. Halfway rounds up to 900.",
+    "tip": {
+      "title": "Rounding to Hundreds",
+      "concept": "To round to the nearest hundred, choose the closer multiple of 100. If the number is halfway, round up.",
+      "visual": [
+        "line",
+        [
+          800,
+          850,
+          900
+        ],
+        [
+          "800",
+          "850",
+          "900"
+        ]
+      ],
+      "example": "850 rounds to 900"
+    },
+    "roundingPlace": 100,
+    "sourceNumber": 850,
+    "options": [
+      "849",
+      "850",
+      "950",
+      "999"
+    ],
+    "targetRounded": 900,
+    "candidateValues": [
+      849,
+      850,
+      950,
+      999
+    ]
+  },
+  {
+    "id": "PM3-NUM-RD-044",
+    "topic": "Numbers",
+    "area": "rounding",
+    "skill": "identify-rounding-hundreds",
+    "type": "choice",
+    "prompt": "Which number rounds to 10,000 to the nearest hundred?",
+    "answer": "9,962",
+    "explanation": "9,962 is closer to 10,000. The tens digit is 6, so round up.",
+    "tip": {
+      "title": "Rounding to Hundreds",
+      "concept": "To round to the nearest hundred, choose the closer multiple of 100. If the number is halfway, round up.",
+      "visual": [
+        "line",
+        [
+          9900,
+          9962,
+          10000
+        ],
+        [
+          "9,900",
+          "9,962",
+          "10,000"
+        ]
+      ],
+      "example": "9,962 rounds to 10,000"
+    },
+    "roundingPlace": 100,
+    "sourceNumber": 9962,
+    "options": [
+      "9,949",
+      "9,962",
+      "9,840",
+      "9,901"
+    ],
+    "targetRounded": 10000,
+    "candidateValues": [
+      9949,
+      9962,
+      9840,
+      9901
+    ]
+  },
+  {
+    "id": "PM3-NUM-RD-045",
+    "topic": "Numbers",
+    "area": "rounding",
+    "skill": "identify-rounding-hundreds",
+    "type": "choice",
+    "prompt": "Which number rounds to 0 to the nearest hundred?",
+    "answer": "28",
+    "explanation": "28 is closer to 0. The tens digit is 2, so round down.",
+    "tip": {
+      "title": "Rounding to Hundreds",
+      "concept": "To round to the nearest hundred, choose the closer multiple of 100. If the number is halfway, round up.",
+      "visual": [
+        "line",
+        [
+          0,
+          28,
+          100
+        ],
+        [
+          "0",
+          "28",
+          "100"
+        ]
+      ],
+      "example": "28 rounds to 0"
+    },
+    "roundingPlace": 100,
+    "sourceNumber": 28,
+    "options": [
+      "28",
+      "50",
+      "79",
+      "102"
+    ],
+    "targetRounded": 0,
+    "candidateValues": [
+      28,
+      50,
+      79,
+      102
+    ]
+  },
+  {
+    "id": "PM3-NUM-RD-046",
+    "topic": "Numbers",
+    "area": "rounding",
+    "skill": "identify-rounding-thousands",
+    "type": "choice",
+    "prompt": "Which number rounds to 3,000 to the nearest thousand?",
+    "answer": "2,501",
+    "explanation": "2,501 is closer to 3,000. The hundreds digit is 5, so round up.",
+    "tip": {
+      "title": "Rounding to Thousands",
+      "concept": "To round to the nearest thousand, choose the closer multiple of 1,000. If the number is halfway, round up.",
+      "visual": [
+        "line",
+        [
+          2000,
+          2501,
+          3000
+        ],
+        [
+          "2,000",
+          "2,501",
+          "3,000"
+        ]
+      ],
+      "example": "2,501 rounds to 3,000"
+    },
+    "roundingPlace": 1000,
+    "sourceNumber": 2501,
+    "options": [
+      "2,499",
+      "2,501",
+      "3,500",
+      "4,000"
+    ],
+    "targetRounded": 3000,
+    "candidateValues": [
+      2499,
+      2501,
+      3500,
+      4000
+    ]
+  },
+  {
+    "id": "PM3-NUM-RD-047",
+    "topic": "Numbers",
+    "area": "rounding",
+    "skill": "identify-rounding-thousands",
+    "type": "choice",
+    "prompt": "Which number rounds to 8,000 to the nearest thousand?",
+    "answer": "8,499",
+    "explanation": "8,499 is closer to 8,000. The hundreds digit is 4, so round down.",
+    "tip": {
+      "title": "Rounding to Thousands",
+      "concept": "To round to the nearest thousand, choose the closer multiple of 1,000. If the number is halfway, round up.",
+      "visual": [
+        "line",
+        [
+          8000,
+          8499,
+          9000
+        ],
+        [
+          "8,000",
+          "8,499",
+          "9,000"
+        ]
+      ],
+      "example": "8,499 rounds to 8,000"
+    },
+    "roundingPlace": 1000,
+    "sourceNumber": 8499,
+    "options": [
+      "7,499",
+      "8,499",
+      "8,500",
+      "7,000"
+    ],
+    "targetRounded": 8000,
+    "candidateValues": [
+      7499,
+      8499,
+      8500,
+      7000
+    ]
+  },
+  {
+    "id": "PM3-NUM-RD-048",
+    "topic": "Numbers",
+    "area": "rounding",
+    "skill": "identify-rounding-thousands",
+    "type": "choice",
+    "prompt": "Which number rounds to 10,000 to the nearest thousand?",
+    "answer": "9,600",
+    "explanation": "9,600 is closer to 10,000. The hundreds digit is 6, so round up.",
+    "tip": {
+      "title": "Rounding to Thousands",
+      "concept": "To round to the nearest thousand, choose the closer multiple of 1,000. If the number is halfway, round up.",
+      "visual": [
+        "line",
+        [
+          9000,
+          9600,
+          10000
+        ],
+        [
+          "9,000",
+          "9,600",
+          "10,000"
+        ]
+      ],
+      "example": "9,600 rounds to 10,000"
+    },
+    "roundingPlace": 1000,
+    "sourceNumber": 9600,
+    "options": [
+      "9,400",
+      "9,600",
+      "9,499",
+      "9,000"
+    ],
+    "targetRounded": 10000,
+    "candidateValues": [
+      9400,
+      9600,
+      9499,
+      9000
+    ]
+  },
+  {
+    "id": "PM3-NUM-RD-049",
+    "topic": "Numbers",
+    "area": "rounding",
+    "skill": "identify-rounding-thousands",
+    "type": "choice",
+    "prompt": "Which number rounds to 0 to the nearest thousand?",
+    "answer": "499",
+    "explanation": "499 is closer to 0. The hundreds digit is 4, so round down.",
+    "tip": {
+      "title": "Rounding to Thousands",
+      "concept": "To round to the nearest thousand, choose the closer multiple of 1,000. If the number is halfway, round up.",
+      "visual": [
+        "line",
+        [
+          0,
+          499,
+          1000
+        ],
+        [
+          "0",
+          "499",
+          "1,000"
+        ]
+      ],
+      "example": "499 rounds to 0"
+    },
+    "roundingPlace": 1000,
+    "sourceNumber": 499,
+    "options": [
+      "499",
+      "500",
+      "700",
+      "1,000"
+    ],
+    "targetRounded": 0,
+    "candidateValues": [
+      499,
+      500,
+      700,
+      1000
+    ]
   }
 ]
