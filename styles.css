@@ -780,8 +780,10 @@ h1 {
 }
 .quiz-tip-figure svg {
   display:block;
-  width:170px;
-  height:120px;
+  font-size:var(--normal);
+  /* The 170 × 120 viewBox uses 8-unit labels, so the rendered text follows Normal. */
+  width:21.25em;
+  height:15em;
   flex:none;
 }
 .quiz-tip-figure-notes {
@@ -790,7 +792,7 @@ h1 {
   gap:var(--gap);
 }
 .quiz-shape-corners { fill:var(--design-pink); }
-.quiz-shape-labels { fill:var(--teal); font-size:var(--small-text); text-anchor:middle; }
+.quiz-shape-labels { fill:var(--teal); font-size:calc(136px / 15); text-anchor:middle; }
 
 .math-basics-image-options {
   display:grid;
