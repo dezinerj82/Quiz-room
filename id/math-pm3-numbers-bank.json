@@ -8641,5 +8641,1399 @@
       130
     ],
     "insertValue": 103
+  },
+  {
+    "id": "PM3-NUM-OE-001",
+    "topic": "Numbers",
+    "area": "odd-even",
+    "skill": "identify-odd",
+    "type": "choice",
+    "prompt": "Which number is odd?",
+    "answer": "3,507",
+    "options": [
+      "2,416",
+      "3,507",
+      "4,820"
+    ],
+    "explanation": "Groups of ten can always be paired, so the ones digit tells us whether the number is odd or even.",
+    "tip": {
+      "title": "Odd Numbers",
+      "concept": "Odd numbers have one left over when paired. Odd numbers end in 1, 3, 5, 7 or 9.",
+      "example": "3,507 → 7 → odd"
+    },
+    "candidateValues": [
+      2416,
+      3507,
+      4820
+    ],
+    "targetParity": "odd"
+  },
+  {
+    "id": "PM3-NUM-OE-002",
+    "topic": "Numbers",
+    "area": "odd-even",
+    "skill": "identify-odd",
+    "type": "choice",
+    "prompt": "Which number is odd?",
+    "answer": "7,013",
+    "options": [
+      "7,000",
+      "7,013",
+      "7,036",
+      "7,058"
+    ],
+    "explanation": "Groups of ten can always be paired, so the ones digit tells us whether the number is odd or even.",
+    "tip": {
+      "title": "Odd Numbers",
+      "concept": "Odd numbers have one left over when paired. Odd numbers end in 1, 3, 5, 7 or 9.",
+      "example": "7,013 → 3 → odd"
+    },
+    "candidateValues": [
+      7000,
+      7013,
+      7036,
+      7058
+    ],
+    "targetParity": "odd"
+  },
+  {
+    "id": "PM3-NUM-OE-003",
+    "topic": "Numbers",
+    "area": "odd-even",
+    "skill": "identify-odd",
+    "type": "choice",
+    "prompt": "Which number is odd?",
+    "answer": "2,469",
+    "options": [
+      "2,460",
+      "2,462",
+      "2,464",
+      "2,469"
+    ],
+    "explanation": "Groups of ten can always be paired, so the ones digit tells us whether the number is odd or even.",
+    "tip": {
+      "title": "Odd Numbers",
+      "concept": "Odd numbers have one left over when paired. Odd numbers end in 1, 3, 5, 7 or 9.",
+      "example": "2,469 → 9 → odd"
+    },
+    "candidateValues": [
+      2460,
+      2462,
+      2464,
+      2469
+    ],
+    "targetParity": "odd"
+  },
+  {
+    "id": "PM3-NUM-OE-004",
+    "topic": "Numbers",
+    "area": "odd-even",
+    "skill": "identify-odd",
+    "type": "choice",
+    "prompt": "Which number is odd?",
+    "answer": "1,003",
+    "options": [
+      "1,030",
+      "1,300",
+      "1,003",
+      "3,000"
+    ],
+    "explanation": "Groups of ten can always be paired, so the ones digit tells us whether the number is odd or even.",
+    "tip": {
+      "title": "Odd Numbers",
+      "concept": "Odd numbers have one left over when paired. Odd numbers end in 1, 3, 5, 7 or 9.",
+      "example": "1,003 → 3 → odd"
+    },
+    "candidateValues": [
+      1030,
+      1300,
+      1003,
+      3000
+    ],
+    "targetParity": "odd"
+  },
+  {
+    "id": "PM3-NUM-OE-005",
+    "topic": "Numbers",
+    "area": "odd-even",
+    "skill": "identify-odd",
+    "type": "choice",
+    "prompt": "Which number is odd?",
+    "answer": "903",
+    "options": [
+      "920",
+      "902",
+      "903",
+      "930"
+    ],
+    "explanation": "Groups of ten can always be paired, so the ones digit tells us whether the number is odd or even.",
+    "tip": {
+      "title": "Odd Numbers",
+      "concept": "Odd numbers have one left over when paired. Odd numbers end in 1, 3, 5, 7 or 9.",
+      "example": "903 → 3 → odd"
+    },
+    "candidateValues": [
+      920,
+      902,
+      903,
+      930
+    ],
+    "targetParity": "odd"
+  },
+  {
+    "id": "PM3-NUM-OE-006",
+    "topic": "Numbers",
+    "area": "odd-even",
+    "skill": "identify-odd",
+    "type": "choice",
+    "prompt": "Which number is odd?",
+    "answer": "8,701",
+    "options": [
+      "8,701",
+      "8,702",
+      "8,704",
+      "8,706"
+    ],
+    "explanation": "Groups of ten can always be paired, so the ones digit tells us whether the number is odd or even.",
+    "tip": {
+      "title": "Odd Numbers",
+      "concept": "Odd numbers have one left over when paired. Odd numbers end in 1, 3, 5, 7 or 9.",
+      "example": "8,701 → 1 → odd"
+    },
+    "candidateValues": [
+      8701,
+      8702,
+      8704,
+      8706
+    ],
+    "targetParity": "odd"
+  },
+  {
+    "id": "PM3-NUM-OE-007",
+    "topic": "Numbers",
+    "area": "odd-even",
+    "skill": "identify-odd",
+    "type": "choice",
+    "prompt": "Which number is odd?",
+    "answer": "5,125",
+    "options": [
+      "5,108",
+      "5,116",
+      "5,125",
+      "5,134"
+    ],
+    "explanation": "Groups of ten can always be paired, so the ones digit tells us whether the number is odd or even.",
+    "tip": {
+      "title": "Odd Numbers",
+      "concept": "Odd numbers have one left over when paired. Odd numbers end in 1, 3, 5, 7 or 9.",
+      "example": "5,125 → 5 → odd"
+    },
+    "candidateValues": [
+      5108,
+      5116,
+      5125,
+      5134
+    ],
+    "targetParity": "odd"
+  },
+  {
+    "id": "PM3-NUM-OE-008",
+    "topic": "Numbers",
+    "area": "odd-even",
+    "skill": "identify-odd",
+    "type": "choice",
+    "prompt": "Which number is odd?",
+    "answer": "3,207",
+    "options": [
+      "3,002",
+      "3,020",
+      "3,200",
+      "3,207"
+    ],
+    "explanation": "Groups of ten can always be paired, so the ones digit tells us whether the number is odd or even.",
+    "tip": {
+      "title": "Odd Numbers",
+      "concept": "Odd numbers have one left over when paired. Odd numbers end in 1, 3, 5, 7 or 9.",
+      "example": "3,207 → 7 → odd"
+    },
+    "candidateValues": [
+      3002,
+      3020,
+      3200,
+      3207
+    ],
+    "targetParity": "odd"
+  },
+  {
+    "id": "PM3-NUM-OE-009",
+    "topic": "Numbers",
+    "area": "odd-even",
+    "skill": "identify-odd",
+    "type": "choice",
+    "prompt": "Which number is odd?",
+    "answer": "9,999",
+    "options": [
+      "9,980",
+      "9,996",
+      "9,999",
+      "10,000"
+    ],
+    "explanation": "Groups of ten can always be paired, so the ones digit tells us whether the number is odd or even.",
+    "tip": {
+      "title": "Odd Numbers",
+      "concept": "Odd numbers have one left over when paired. Odd numbers end in 1, 3, 5, 7 or 9.",
+      "example": "9,999 → 9 → odd"
+    },
+    "candidateValues": [
+      9980,
+      9996,
+      9999,
+      10000
+    ],
+    "targetParity": "odd"
+  },
+  {
+    "id": "PM3-NUM-OE-010",
+    "topic": "Numbers",
+    "area": "odd-even",
+    "skill": "identify-odd",
+    "type": "choice",
+    "prompt": "Which number is odd?",
+    "answer": "21",
+    "options": [
+      "12",
+      "18",
+      "21",
+      "24"
+    ],
+    "explanation": "Groups of ten can always be paired, so the ones digit tells us whether the number is odd or even.",
+    "tip": {
+      "title": "Odd Numbers",
+      "concept": "Odd numbers have one left over when paired. Odd numbers end in 1, 3, 5, 7 or 9.",
+      "example": "21 → 1 → odd"
+    },
+    "candidateValues": [
+      12,
+      18,
+      21,
+      24
+    ],
+    "targetParity": "odd"
+  },
+  {
+    "id": "PM3-NUM-OE-011",
+    "topic": "Numbers",
+    "area": "odd-even",
+    "skill": "identify-odd",
+    "type": "choice",
+    "prompt": "Which number is odd?",
+    "answer": "6,003",
+    "options": [
+      "6,010",
+      "6,008",
+      "6,006",
+      "6,003"
+    ],
+    "explanation": "Groups of ten can always be paired, so the ones digit tells us whether the number is odd or even.",
+    "tip": {
+      "title": "Odd Numbers",
+      "concept": "Odd numbers have one left over when paired. Odd numbers end in 1, 3, 5, 7 or 9.",
+      "example": "6,003 → 3 → odd"
+    },
+    "candidateValues": [
+      6010,
+      6008,
+      6006,
+      6003
+    ],
+    "targetParity": "odd"
+  },
+  {
+    "id": "PM3-NUM-OE-012",
+    "topic": "Numbers",
+    "area": "odd-even",
+    "skill": "identify-even",
+    "type": "choice",
+    "prompt": "Which number is even?",
+    "answer": "2,734",
+    "options": [
+      "2,731",
+      "2,734",
+      "2,735",
+      "2,739"
+    ],
+    "explanation": "Groups of ten can always be paired, so the ones digit tells us whether the number is odd or even.",
+    "tip": {
+      "title": "Even Numbers",
+      "concept": "Even numbers make pairs with none left over. Even numbers end in 0, 2, 4, 6 or 8.",
+      "example": "2,734 → 4 → even"
+    },
+    "candidateValues": [
+      2731,
+      2734,
+      2735,
+      2739
+    ],
+    "targetParity": "even"
+  },
+  {
+    "id": "PM3-NUM-OE-013",
+    "topic": "Numbers",
+    "area": "odd-even",
+    "skill": "identify-even",
+    "type": "choice",
+    "prompt": "Which number is even?",
+    "answer": "8,120",
+    "options": [
+      "8,101",
+      "8,113",
+      "8,120",
+      "8,137"
+    ],
+    "explanation": "Groups of ten can always be paired, so the ones digit tells us whether the number is odd or even.",
+    "tip": {
+      "title": "Even Numbers",
+      "concept": "Even numbers make pairs with none left over. Even numbers end in 0, 2, 4, 6 or 8.",
+      "example": "8,120 → 0 → even"
+    },
+    "candidateValues": [
+      8101,
+      8113,
+      8120,
+      8137
+    ],
+    "targetParity": "even"
+  },
+  {
+    "id": "PM3-NUM-OE-014",
+    "topic": "Numbers",
+    "area": "odd-even",
+    "skill": "identify-even",
+    "type": "choice",
+    "prompt": "Which number is even?",
+    "answer": "1,004",
+    "options": [
+      "999",
+      "1,001",
+      "1,004",
+      "1,007"
+    ],
+    "explanation": "Groups of ten can always be paired, so the ones digit tells us whether the number is odd or even.",
+    "tip": {
+      "title": "Even Numbers",
+      "concept": "Even numbers make pairs with none left over. Even numbers end in 0, 2, 4, 6 or 8.",
+      "example": "1,004 → 4 → even"
+    },
+    "candidateValues": [
+      999,
+      1001,
+      1004,
+      1007
+    ],
+    "targetParity": "even"
+  },
+  {
+    "id": "PM3-NUM-OE-015",
+    "topic": "Numbers",
+    "area": "odd-even",
+    "skill": "identify-even",
+    "type": "choice",
+    "prompt": "Which number is even?",
+    "answer": "5,490",
+    "options": [
+      "5,409",
+      "5,490",
+      "5,491",
+      "5,493"
+    ],
+    "explanation": "Groups of ten can always be paired, so the ones digit tells us whether the number is odd or even.",
+    "tip": {
+      "title": "Even Numbers",
+      "concept": "Even numbers make pairs with none left over. Even numbers end in 0, 2, 4, 6 or 8.",
+      "example": "5,490 → 0 → even"
+    },
+    "candidateValues": [
+      5409,
+      5490,
+      5491,
+      5493
+    ],
+    "targetParity": "even"
+  },
+  {
+    "id": "PM3-NUM-OE-016",
+    "topic": "Numbers",
+    "area": "odd-even",
+    "skill": "identify-even",
+    "type": "choice",
+    "prompt": "Which number is even?",
+    "answer": "7,658",
+    "options": [
+      "7,651",
+      "7,653",
+      "7,655",
+      "7,658"
+    ],
+    "explanation": "Groups of ten can always be paired, so the ones digit tells us whether the number is odd or even.",
+    "tip": {
+      "title": "Even Numbers",
+      "concept": "Even numbers make pairs with none left over. Even numbers end in 0, 2, 4, 6 or 8.",
+      "example": "7,658 → 8 → even"
+    },
+    "candidateValues": [
+      7651,
+      7653,
+      7655,
+      7658
+    ],
+    "targetParity": "even"
+  },
+  {
+    "id": "PM3-NUM-OE-017",
+    "topic": "Numbers",
+    "area": "odd-even",
+    "skill": "identify-even",
+    "type": "choice",
+    "prompt": "Which number is even?",
+    "answer": "8,032",
+    "options": [
+      "8,023",
+      "8,032",
+      "8,035",
+      "8,039"
+    ],
+    "explanation": "Groups of ten can always be paired, so the ones digit tells us whether the number is odd or even.",
+    "tip": {
+      "title": "Even Numbers",
+      "concept": "Even numbers make pairs with none left over. Even numbers end in 0, 2, 4, 6 or 8.",
+      "example": "8,032 → 2 → even"
+    },
+    "candidateValues": [
+      8023,
+      8032,
+      8035,
+      8039
+    ],
+    "targetParity": "even"
+  },
+  {
+    "id": "PM3-NUM-OE-018",
+    "topic": "Numbers",
+    "area": "odd-even",
+    "skill": "identify-even",
+    "type": "choice",
+    "prompt": "Which number is even?",
+    "answer": "9,210",
+    "options": [
+      "9,021",
+      "9,201",
+      "9,210",
+      "9,219"
+    ],
+    "explanation": "Groups of ten can always be paired, so the ones digit tells us whether the number is odd or even.",
+    "tip": {
+      "title": "Even Numbers",
+      "concept": "Even numbers make pairs with none left over. Even numbers end in 0, 2, 4, 6 or 8.",
+      "example": "9,210 → 0 → even"
+    },
+    "candidateValues": [
+      9021,
+      9201,
+      9210,
+      9219
+    ],
+    "targetParity": "even"
+  },
+  {
+    "id": "PM3-NUM-OE-019",
+    "topic": "Numbers",
+    "area": "odd-even",
+    "skill": "identify-even",
+    "type": "choice",
+    "prompt": "Which number is even?",
+    "answer": "10,000",
+    "options": [
+      "9,991",
+      "9,993",
+      "9,995",
+      "10,000"
+    ],
+    "explanation": "Groups of ten can always be paired, so the ones digit tells us whether the number is odd or even.",
+    "tip": {
+      "title": "Even Numbers",
+      "concept": "Even numbers make pairs with none left over. Even numbers end in 0, 2, 4, 6 or 8.",
+      "example": "10,000 → 0 → even"
+    },
+    "candidateValues": [
+      9991,
+      9993,
+      9995,
+      10000
+    ],
+    "targetParity": "even"
+  },
+  {
+    "id": "PM3-NUM-OE-020",
+    "topic": "Numbers",
+    "area": "odd-even",
+    "skill": "identify-even",
+    "type": "choice",
+    "prompt": "Which number is even?",
+    "answer": "20",
+    "options": [
+      "13",
+      "17",
+      "20",
+      "21"
+    ],
+    "explanation": "Groups of ten can always be paired, so the ones digit tells us whether the number is odd or even.",
+    "tip": {
+      "title": "Even Numbers",
+      "concept": "Even numbers make pairs with none left over. Even numbers end in 0, 2, 4, 6 or 8.",
+      "example": "20 → 0 → even"
+    },
+    "candidateValues": [
+      13,
+      17,
+      20,
+      21
+    ],
+    "targetParity": "even"
+  },
+  {
+    "id": "PM3-NUM-OE-021",
+    "topic": "Numbers",
+    "area": "odd-even",
+    "skill": "identify-even",
+    "type": "choice",
+    "prompt": "Which number is even?",
+    "answer": "3,710",
+    "options": [
+      "3,017",
+      "3,071",
+      "3,701",
+      "3,710"
+    ],
+    "explanation": "Groups of ten can always be paired, so the ones digit tells us whether the number is odd or even.",
+    "tip": {
+      "title": "Even Numbers",
+      "concept": "Even numbers make pairs with none left over. Even numbers end in 0, 2, 4, 6 or 8.",
+      "example": "3,710 → 0 → even"
+    },
+    "candidateValues": [
+      3017,
+      3071,
+      3701,
+      3710
+    ],
+    "targetParity": "even"
+  },
+  {
+    "id": "PM3-NUM-OE-022",
+    "topic": "Numbers",
+    "area": "odd-even",
+    "skill": "missing-ones-digit",
+    "type": "choice",
+    "prompt": "Which digit makes 4,32□ an even number?",
+    "answer": "6",
+    "options": [
+      "1",
+      "3",
+      "6",
+      "9"
+    ],
+    "explanation": "The last digit must be even. With 6 in the ones place, the number becomes 4,326.",
+    "tip": {
+      "title": "Even Numbers",
+      "concept": "Even numbers make pairs with none left over. Even numbers end in 0, 2, 4, 6 or 8.",
+      "example": "4,32□ → 4,326"
+    },
+    "prefix": "4,32",
+    "candidateDigits": [
+      1,
+      3,
+      6,
+      9
+    ],
+    "targetParity": "even"
+  },
+  {
+    "id": "PM3-NUM-OE-023",
+    "topic": "Numbers",
+    "area": "odd-even",
+    "skill": "missing-ones-digit",
+    "type": "choice",
+    "prompt": "Which digit makes 5,70□ an odd number?",
+    "answer": "7",
+    "options": [
+      "2",
+      "4",
+      "7",
+      "8"
+    ],
+    "explanation": "The last digit must be odd. With 7 in the ones place, the number becomes 5,707.",
+    "tip": {
+      "title": "Odd Numbers",
+      "concept": "Odd numbers have one left over when paired. Odd numbers end in 1, 3, 5, 7 or 9.",
+      "example": "5,70□ → 5,707"
+    },
+    "prefix": "5,70",
+    "candidateDigits": [
+      2,
+      4,
+      7,
+      8
+    ],
+    "targetParity": "odd"
+  },
+  {
+    "id": "PM3-NUM-OE-024",
+    "topic": "Numbers",
+    "area": "odd-even",
+    "skill": "missing-ones-digit",
+    "type": "choice",
+    "prompt": "Which digit makes 9,00□ an even number?",
+    "answer": "0",
+    "options": [
+      "1",
+      "3",
+      "5",
+      "0"
+    ],
+    "explanation": "The last digit must be even. With 0 in the ones place, the number becomes 9,000.",
+    "tip": {
+      "title": "Even Numbers",
+      "concept": "Even numbers make pairs with none left over. Even numbers end in 0, 2, 4, 6 or 8.",
+      "example": "9,00□ → 9,000"
+    },
+    "prefix": "9,00",
+    "candidateDigits": [
+      1,
+      3,
+      5,
+      0
+    ],
+    "targetParity": "even"
+  },
+  {
+    "id": "PM3-NUM-OE-025",
+    "topic": "Numbers",
+    "area": "odd-even",
+    "skill": "missing-ones-digit",
+    "type": "choice",
+    "prompt": "Which digit makes 2,41□ an odd number?",
+    "answer": "1",
+    "options": [
+      "0",
+      "1",
+      "4",
+      "8"
+    ],
+    "explanation": "The last digit must be odd. With 1 in the ones place, the number becomes 2,411.",
+    "tip": {
+      "title": "Odd Numbers",
+      "concept": "Odd numbers have one left over when paired. Odd numbers end in 1, 3, 5, 7 or 9.",
+      "example": "2,41□ → 2,411"
+    },
+    "prefix": "2,41",
+    "candidateDigits": [
+      0,
+      1,
+      4,
+      8
+    ],
+    "targetParity": "odd"
+  },
+  {
+    "id": "PM3-NUM-OE-026",
+    "topic": "Numbers",
+    "area": "odd-even",
+    "skill": "missing-ones-digit",
+    "type": "choice",
+    "prompt": "Which digit makes 6,89□ an even number?",
+    "answer": "2",
+    "options": [
+      "1",
+      "3",
+      "5",
+      "2"
+    ],
+    "explanation": "The last digit must be even. With 2 in the ones place, the number becomes 6,892.",
+    "tip": {
+      "title": "Even Numbers",
+      "concept": "Even numbers make pairs with none left over. Even numbers end in 0, 2, 4, 6 or 8.",
+      "example": "6,89□ → 6,892"
+    },
+    "prefix": "6,89",
+    "candidateDigits": [
+      1,
+      3,
+      5,
+      2
+    ],
+    "targetParity": "even"
+  },
+  {
+    "id": "PM3-NUM-OE-027",
+    "topic": "Numbers",
+    "area": "odd-even",
+    "skill": "missing-ones-digit",
+    "type": "choice",
+    "prompt": "Which digit makes 1,08□ an odd number?",
+    "answer": "9",
+    "options": [
+      "4",
+      "6",
+      "8",
+      "9"
+    ],
+    "explanation": "The last digit must be odd. With 9 in the ones place, the number becomes 1,089.",
+    "tip": {
+      "title": "Odd Numbers",
+      "concept": "Odd numbers have one left over when paired. Odd numbers end in 1, 3, 5, 7 or 9.",
+      "example": "1,08□ → 1,089"
+    },
+    "prefix": "1,08",
+    "candidateDigits": [
+      4,
+      6,
+      8,
+      9
+    ],
+    "targetParity": "odd"
+  },
+  {
+    "id": "PM3-NUM-OE-028",
+    "topic": "Numbers",
+    "area": "odd-even",
+    "skill": "missing-ones-digit",
+    "type": "choice",
+    "prompt": "Which digit makes 3,74□ an even number?",
+    "answer": "8",
+    "options": [
+      "8",
+      "3",
+      "5",
+      "7"
+    ],
+    "explanation": "The last digit must be even. With 8 in the ones place, the number becomes 3,748.",
+    "tip": {
+      "title": "Even Numbers",
+      "concept": "Even numbers make pairs with none left over. Even numbers end in 0, 2, 4, 6 or 8.",
+      "example": "3,74□ → 3,748"
+    },
+    "prefix": "3,74",
+    "candidateDigits": [
+      8,
+      3,
+      5,
+      7
+    ],
+    "targetParity": "even"
+  },
+  {
+    "id": "PM3-NUM-OE-029",
+    "topic": "Numbers",
+    "area": "odd-even",
+    "skill": "missing-ones-digit",
+    "type": "choice",
+    "prompt": "Which digit makes 7,01□ an odd number?",
+    "answer": "3",
+    "options": [
+      "0",
+      "2",
+      "3",
+      "4"
+    ],
+    "explanation": "The last digit must be odd. With 3 in the ones place, the number becomes 7,013.",
+    "tip": {
+      "title": "Odd Numbers",
+      "concept": "Odd numbers have one left over when paired. Odd numbers end in 1, 3, 5, 7 or 9.",
+      "example": "7,01□ → 7,013"
+    },
+    "prefix": "7,01",
+    "candidateDigits": [
+      0,
+      2,
+      3,
+      4
+    ],
+    "targetParity": "odd"
+  },
+  {
+    "id": "PM3-NUM-OE-030",
+    "topic": "Numbers",
+    "area": "odd-even",
+    "skill": "missing-ones-digit",
+    "type": "choice",
+    "prompt": "Which digit makes 8,16□ an even number?",
+    "answer": "4",
+    "options": [
+      "1",
+      "4",
+      "7",
+      "9"
+    ],
+    "explanation": "The last digit must be even. With 4 in the ones place, the number becomes 8,164.",
+    "tip": {
+      "title": "Even Numbers",
+      "concept": "Even numbers make pairs with none left over. Even numbers end in 0, 2, 4, 6 or 8.",
+      "example": "8,16□ → 8,164"
+    },
+    "prefix": "8,16",
+    "candidateDigits": [
+      1,
+      4,
+      7,
+      9
+    ],
+    "targetParity": "even"
+  },
+  {
+    "id": "PM3-NUM-OE-031",
+    "topic": "Numbers",
+    "area": "odd-even",
+    "skill": "missing-ones-digit",
+    "type": "choice",
+    "prompt": "Which digit makes 2,90□ an odd number?",
+    "answer": "5",
+    "options": [
+      "0",
+      "2",
+      "6",
+      "5"
+    ],
+    "explanation": "The last digit must be odd. With 5 in the ones place, the number becomes 2,905.",
+    "tip": {
+      "title": "Odd Numbers",
+      "concept": "Odd numbers have one left over when paired. Odd numbers end in 1, 3, 5, 7 or 9.",
+      "example": "2,90□ → 2,905"
+    },
+    "prefix": "2,90",
+    "candidateDigits": [
+      0,
+      2,
+      6,
+      5
+    ],
+    "targetParity": "odd"
+  },
+  {
+    "id": "PM3-NUM-OE-032",
+    "topic": "Numbers",
+    "area": "odd-even",
+    "skill": "pairs-and-leftover",
+    "type": "choice",
+    "prompt": "Can 17 counters be arranged into pairs with none left over?",
+    "answer": "No, one is left over",
+    "options": [
+      "Yes, none are left over",
+      "No, one is left over"
+    ],
+    "explanation": "There is one object left without a partner, so 17 is odd.",
+    "tip": {
+      "title": "Odd Numbers",
+      "concept": "An odd number of objects has one left over when all possible pairs are made.",
+      "example": "17 counters → 8 pairs, 1 left over"
+    },
+    "objectCount": 17,
+    "targetParity": "odd"
+  },
+  {
+    "id": "PM3-NUM-OE-033",
+    "topic": "Numbers",
+    "area": "odd-even",
+    "skill": "pairs-and-leftover",
+    "type": "choice",
+    "prompt": "Can 8 buttons be arranged into pairs with none left over?",
+    "answer": "Yes, none are left over",
+    "options": [
+      "Yes, none are left over",
+      "No, one is left over"
+    ],
+    "explanation": "There are no objects left without a partner, so 8 is even.",
+    "tip": {
+      "title": "Even Numbers",
+      "concept": "An even number of objects can be arranged into pairs with none left over.",
+      "example": "8 buttons → 4 pairs, none left over",
+      "visual": [
+        "groups",
+        4,
+        2
+      ]
+    },
+    "objectCount": 8,
+    "targetParity": "even"
+  },
+  {
+    "id": "PM3-NUM-OE-034",
+    "topic": "Numbers",
+    "area": "odd-even",
+    "skill": "pairs-and-leftover",
+    "type": "choice",
+    "prompt": "Can 5 marbles be arranged into pairs with none left over?",
+    "answer": "No, one is left over",
+    "options": [
+      "Yes, none are left over",
+      "No, one is left over"
+    ],
+    "explanation": "There is one object left without a partner, so 5 is odd.",
+    "tip": {
+      "title": "Odd Numbers",
+      "concept": "An odd number of objects has one left over when all possible pairs are made.",
+      "example": "5 marbles → 2 pairs, 1 left over"
+    },
+    "objectCount": 5,
+    "targetParity": "odd"
+  },
+  {
+    "id": "PM3-NUM-OE-035",
+    "topic": "Numbers",
+    "area": "odd-even",
+    "skill": "pairs-and-leftover",
+    "type": "choice",
+    "prompt": "Can 12 pencils be arranged into pairs with none left over?",
+    "answer": "Yes, none are left over",
+    "options": [
+      "Yes, none are left over",
+      "No, one is left over"
+    ],
+    "explanation": "There are no objects left without a partner, so 12 is even.",
+    "tip": {
+      "title": "Even Numbers",
+      "concept": "An even number of objects can be arranged into pairs with none left over.",
+      "example": "12 pencils → 6 pairs, none left over",
+      "visual": [
+        "groups",
+        6,
+        2
+      ]
+    },
+    "objectCount": 12,
+    "targetParity": "even"
+  },
+  {
+    "id": "PM3-NUM-OE-036",
+    "topic": "Numbers",
+    "area": "odd-even",
+    "skill": "pairs-and-leftover",
+    "type": "choice",
+    "prompt": "Can 9 shells be arranged into pairs with none left over?",
+    "answer": "No, one is left over",
+    "options": [
+      "Yes, none are left over",
+      "No, one is left over"
+    ],
+    "explanation": "There is one object left without a partner, so 9 is odd.",
+    "tip": {
+      "title": "Odd Numbers",
+      "concept": "An odd number of objects has one left over when all possible pairs are made.",
+      "example": "9 shells → 4 pairs, 1 left over"
+    },
+    "objectCount": 9,
+    "targetParity": "odd"
+  },
+  {
+    "id": "PM3-NUM-OE-037",
+    "topic": "Numbers",
+    "area": "odd-even",
+    "skill": "pairs-and-leftover",
+    "type": "choice",
+    "prompt": "Can 6 beads be arranged into pairs with none left over?",
+    "answer": "Yes, none are left over",
+    "options": [
+      "Yes, none are left over",
+      "No, one is left over"
+    ],
+    "explanation": "There are no objects left without a partner, so 6 is even.",
+    "tip": {
+      "title": "Even Numbers",
+      "concept": "An even number of objects can be arranged into pairs with none left over.",
+      "example": "6 beads → 3 pairs, none left over",
+      "visual": [
+        "groups",
+        3,
+        2
+      ]
+    },
+    "objectCount": 6,
+    "targetParity": "even"
+  },
+  {
+    "id": "PM3-NUM-OE-038",
+    "topic": "Numbers",
+    "area": "odd-even",
+    "skill": "pairs-and-leftover",
+    "type": "choice",
+    "prompt": "Can 15 stickers be arranged into pairs with none left over?",
+    "answer": "No, one is left over",
+    "options": [
+      "Yes, none are left over",
+      "No, one is left over"
+    ],
+    "explanation": "There is one object left without a partner, so 15 is odd.",
+    "tip": {
+      "title": "Odd Numbers",
+      "concept": "An odd number of objects has one left over when all possible pairs are made.",
+      "example": "15 stickers → 7 pairs, 1 left over"
+    },
+    "objectCount": 15,
+    "targetParity": "odd"
+  },
+  {
+    "id": "PM3-NUM-OE-039",
+    "topic": "Numbers",
+    "area": "odd-even",
+    "skill": "pairs-and-leftover",
+    "type": "choice",
+    "prompt": "Can 10 toy cars be arranged into pairs with none left over?",
+    "answer": "Yes, none are left over",
+    "options": [
+      "Yes, none are left over",
+      "No, one is left over"
+    ],
+    "explanation": "There are no objects left without a partner, so 10 is even.",
+    "tip": {
+      "title": "Even Numbers",
+      "concept": "An even number of objects can be arranged into pairs with none left over.",
+      "example": "10 toy cars → 5 pairs, none left over",
+      "visual": [
+        "groups",
+        5,
+        2
+      ]
+    },
+    "objectCount": 10,
+    "targetParity": "even"
+  },
+  {
+    "id": "PM3-NUM-OE-040",
+    "topic": "Numbers",
+    "area": "odd-even",
+    "skill": "pairs-and-leftover",
+    "type": "choice",
+    "prompt": "Can 3 blocks be arranged into pairs with none left over?",
+    "answer": "No, one is left over",
+    "options": [
+      "Yes, none are left over",
+      "No, one is left over"
+    ],
+    "explanation": "There is one object left without a partner, so 3 is odd.",
+    "tip": {
+      "title": "Odd Numbers",
+      "concept": "An odd number of objects has one left over when all possible pairs are made.",
+      "example": "3 blocks → 1 pair, 1 left over"
+    },
+    "objectCount": 3,
+    "targetParity": "odd"
+  },
+  {
+    "id": "PM3-NUM-OE-041",
+    "topic": "Numbers",
+    "area": "odd-even",
+    "skill": "pairs-and-leftover",
+    "type": "choice",
+    "prompt": "Can 4 crayons be arranged into pairs with none left over?",
+    "answer": "Yes, none are left over",
+    "options": [
+      "Yes, none are left over",
+      "No, one is left over"
+    ],
+    "explanation": "There are no objects left without a partner, so 4 is even.",
+    "tip": {
+      "title": "Even Numbers",
+      "concept": "An even number of objects can be arranged into pairs with none left over.",
+      "example": "4 crayons → 2 pairs, none left over",
+      "visual": [
+        "groups",
+        2,
+        2
+      ]
+    },
+    "objectCount": 4,
+    "targetParity": "even"
+  },
+  {
+    "id": "PM3-NUM-OE-042",
+    "topic": "Numbers",
+    "area": "odd-even",
+    "skill": "pairs-and-leftover",
+    "type": "choice",
+    "prompt": "Can 11 coins be arranged into pairs with none left over?",
+    "answer": "No, one is left over",
+    "options": [
+      "Yes, none are left over",
+      "No, one is left over"
+    ],
+    "explanation": "There is one object left without a partner, so 11 is odd.",
+    "tip": {
+      "title": "Odd Numbers",
+      "concept": "An odd number of objects has one left over when all possible pairs are made.",
+      "example": "11 coins → 5 pairs, 1 left over"
+    },
+    "objectCount": 11,
+    "targetParity": "odd"
+  },
+  {
+    "id": "PM3-NUM-OE-043",
+    "topic": "Numbers",
+    "area": "odd-even",
+    "skill": "pairs-and-leftover",
+    "type": "choice",
+    "prompt": "Can 14 cards be arranged into pairs with none left over?",
+    "answer": "Yes, none are left over",
+    "options": [
+      "Yes, none are left over",
+      "No, one is left over"
+    ],
+    "explanation": "There are no objects left without a partner, so 14 is even.",
+    "tip": {
+      "title": "Even Numbers",
+      "concept": "An even number of objects can be arranged into pairs with none left over.",
+      "example": "14 cards → 7 pairs, none left over"
+    },
+    "objectCount": 14,
+    "targetParity": "even"
+  },
+  {
+    "id": "PM3-NUM-OE-044",
+    "topic": "Numbers",
+    "area": "odd-even",
+    "skill": "classify-number-list",
+    "type": "choice",
+    "prompt": "Which list contains only even numbers?",
+    "answer": "3,502 / 1,908 / 10,000",
+    "options": [
+      "3,502 / 1,908 / 10,000",
+      "2,053 / 4,070 / 6,082",
+      "1,020 / 7,091 / 8,200",
+      "9,901 / 9,913 / 9,919"
+    ],
+    "explanation": "The ones digits are 2, 8 and 0. They are all even.",
+    "tip": {
+      "title": "Even Numbers",
+      "concept": "Even numbers make pairs with none left over. Even numbers end in 0, 2, 4, 6 or 8.",
+      "example": "3,502 / 1,908 / 10,000 → all even"
+    },
+    "candidateLists": [
+      [
+        3502,
+        1908,
+        10000
+      ],
+      [
+        2053,
+        4070,
+        6082
+      ],
+      [
+        1020,
+        7091,
+        8200
+      ],
+      [
+        9901,
+        9913,
+        9919
+      ]
+    ],
+    "targetParity": "even"
+  },
+  {
+    "id": "PM3-NUM-OE-045",
+    "topic": "Numbers",
+    "area": "odd-even",
+    "skill": "classify-number-list",
+    "type": "choice",
+    "prompt": "Which list contains only odd numbers?",
+    "answer": "5,071 / 5,073 / 5,075",
+    "options": [
+      "5,071 / 5,073 / 5,075",
+      "1,201 / 1,204 / 1,207",
+      "3,203 / 4,032 / 5,021",
+      "8,100 / 8,102 / 8,104"
+    ],
+    "explanation": "The ones digits are 1, 3 and 5. They are all odd.",
+    "tip": {
+      "title": "Odd Numbers",
+      "concept": "Odd numbers have one left over when paired. Odd numbers end in 1, 3, 5, 7 or 9.",
+      "example": "5,071 / 5,073 / 5,075 → all odd"
+    },
+    "candidateLists": [
+      [
+        5071,
+        5073,
+        5075
+      ],
+      [
+        1201,
+        1204,
+        1207
+      ],
+      [
+        3203,
+        4032,
+        5021
+      ],
+      [
+        8100,
+        8102,
+        8104
+      ]
+    ],
+    "targetParity": "odd"
+  },
+  {
+    "id": "PM3-NUM-OE-046",
+    "topic": "Numbers",
+    "area": "odd-even",
+    "skill": "classify-number-list",
+    "type": "choice",
+    "prompt": "Which list contains only even numbers?",
+    "answer": "6,080 / 6,082 / 6,084",
+    "options": [
+      "6,080 / 6,082 / 6,084",
+      "6,001 / 6,002 / 6,004",
+      "5,090 / 5,909 / 5,990",
+      "4,023 / 4,031 / 4,201"
+    ],
+    "explanation": "The ones digits are 0, 2 and 4. They are all even.",
+    "tip": {
+      "title": "Even Numbers",
+      "concept": "Even numbers make pairs with none left over. Even numbers end in 0, 2, 4, 6 or 8.",
+      "example": "6,080 / 6,082 / 6,084 → all even"
+    },
+    "candidateLists": [
+      [
+        6080,
+        6082,
+        6084
+      ],
+      [
+        6001,
+        6002,
+        6004
+      ],
+      [
+        5090,
+        5909,
+        5990
+      ],
+      [
+        4023,
+        4031,
+        4201
+      ]
+    ],
+    "targetParity": "even"
+  },
+  {
+    "id": "PM3-NUM-OE-047",
+    "topic": "Numbers",
+    "area": "odd-even",
+    "skill": "classify-number-list",
+    "type": "choice",
+    "prompt": "Which list contains only odd numbers?",
+    "answer": "999 / 1,001 / 1,003",
+    "options": [
+      "999 / 1,001 / 1,003",
+      "990 / 1,000 / 1,001",
+      "1,700 / 1,703 / 1,705",
+      "2,002 / 2,004 / 2,006"
+    ],
+    "explanation": "The ones digits are 9, 1 and 3. They are all odd.",
+    "tip": {
+      "title": "Odd Numbers",
+      "concept": "Odd numbers have one left over when paired. Odd numbers end in 1, 3, 5, 7 or 9.",
+      "example": "999 / 1,001 / 1,003 → all odd"
+    },
+    "candidateLists": [
+      [
+        999,
+        1001,
+        1003
+      ],
+      [
+        990,
+        1000,
+        1001
+      ],
+      [
+        1700,
+        1703,
+        1705
+      ],
+      [
+        2002,
+        2004,
+        2006
+      ]
+    ],
+    "targetParity": "odd"
+  },
+  {
+    "id": "PM3-NUM-OE-048",
+    "topic": "Numbers",
+    "area": "odd-even",
+    "skill": "classify-number-list",
+    "type": "choice",
+    "prompt": "Which list contains only even numbers?",
+    "answer": "0 / 4,040 / 8,006",
+    "options": [
+      "0 / 4,040 / 8,006",
+      "3 / 20 / 9,000",
+      "3,007 / 3,700 / 7,000",
+      "7,031 / 7,133 / 7,315"
+    ],
+    "explanation": "The ones digits are 0, 0 and 6. They are all even.",
+    "tip": {
+      "title": "Even Numbers",
+      "concept": "Even numbers make pairs with none left over. Even numbers end in 0, 2, 4, 6 or 8.",
+      "example": "0 / 4,040 / 8,006 → all even"
+    },
+    "candidateLists": [
+      [
+        0,
+        4040,
+        8006
+      ],
+      [
+        3,
+        20,
+        9000
+      ],
+      [
+        3007,
+        3700,
+        7000
+      ],
+      [
+        7031,
+        7133,
+        7315
+      ]
+    ],
+    "targetParity": "even"
+  },
+  {
+    "id": "PM3-NUM-OE-049",
+    "topic": "Numbers",
+    "area": "odd-even",
+    "skill": "zero-parity",
+    "type": "choice",
+    "prompt": "Is zero odd or even?",
+    "answer": "Even",
+    "options": [
+      "Odd",
+      "Even"
+    ],
+    "explanation": "There are no objects left over when zero objects are arranged into pairs. Zero is even.",
+    "tip": {
+      "title": "Even Numbers",
+      "concept": "An even number can be arranged into pairs with none left over.",
+      "example": "0 objects → 0 left over → even"
+    },
+    "objectCount": 0,
+    "targetParity": "even"
   }
 ]
