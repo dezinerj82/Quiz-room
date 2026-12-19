@@ -783,7 +783,7 @@ h1 {
   font-size:var(--normal);
   /* The 170 × 120 viewBox uses 8-unit labels, so the rendered text follows Normal. */
   width:21.25em;
-  height:15em;
+  height:var(--quiz-tip-figure-height,15em);
   flex:none;
 }
 .quiz-tip-figure-notes {
