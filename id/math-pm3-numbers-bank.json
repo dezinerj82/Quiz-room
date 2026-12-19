@@ -2593,5 +2593,1423 @@
         ]
       ]
     }
+  },
+  {
+    "id": "PM3-NUM-PV-001",
+    "topic": "Numbers",
+    "area": "place-value",
+    "skill": "identify-place",
+    "type": "choice",
+    "prompt": "In 5,372, what place is the digit 3 in?",
+    "answer": "Hundreds",
+    "options": [
+      "Thousands",
+      "Hundreds",
+      "Tens",
+      "Ones"
+    ],
+    "explanation": "3 is in the hundreds place.",
+    "tip": {
+      "title": "Place Value",
+      "concept": "The place of a digit tells us its value in the number. Read the places from left to right.",
+      "example": "Hundreds: 3",
+      "visual": [
+        "place",
+        [
+          "5,372"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-PV-002",
+    "topic": "Numbers",
+    "area": "place-value",
+    "skill": "identify-place",
+    "type": "choice",
+    "prompt": "In 8,609, what place is the digit 8 in?",
+    "answer": "Thousands",
+    "options": [
+      "Thousands",
+      "Hundreds",
+      "Tens",
+      "Ones"
+    ],
+    "explanation": "8 is in the thousands place.",
+    "tip": {
+      "title": "Place Value",
+      "concept": "The place of a digit tells us its value in the number. Read the places from left to right.",
+      "example": "Thousands: 8",
+      "visual": [
+        "place",
+        [
+          "8,609"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-PV-003",
+    "topic": "Numbers",
+    "area": "place-value",
+    "skill": "identify-place",
+    "type": "choice",
+    "prompt": "In 4,017, what place is the digit 7 in?",
+    "answer": "Ones",
+    "options": [
+      "Thousands",
+      "Hundreds",
+      "Tens",
+      "Ones"
+    ],
+    "explanation": "7 is in the ones place.",
+    "tip": {
+      "title": "Place Value",
+      "concept": "The place of a digit tells us its value in the number. Read the places from left to right.",
+      "example": "Ones: 7",
+      "visual": [
+        "place",
+        [
+          "4,017"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-PV-004",
+    "topic": "Numbers",
+    "area": "place-value",
+    "skill": "identify-place",
+    "type": "choice",
+    "prompt": "In 6,942, what place is the digit 4 in?",
+    "answer": "Tens",
+    "options": [
+      "Thousands",
+      "Hundreds",
+      "Tens",
+      "Ones"
+    ],
+    "explanation": "4 is in the tens place.",
+    "tip": {
+      "title": "Place Value",
+      "concept": "The place of a digit tells us its value in the number. Read the places from left to right.",
+      "example": "Tens: 4",
+      "visual": [
+        "place",
+        [
+          "6,942"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-PV-005",
+    "topic": "Numbers",
+    "area": "place-value",
+    "skill": "identify-place",
+    "type": "choice",
+    "prompt": "In 7,283, what place is the digit 3 in?",
+    "answer": "Ones",
+    "options": [
+      "Thousands",
+      "Hundreds",
+      "Tens",
+      "Ones"
+    ],
+    "explanation": "3 is in the ones place.",
+    "tip": {
+      "title": "Place Value",
+      "concept": "The place of a digit tells us its value in the number. Read the places from left to right.",
+      "example": "Ones: 3",
+      "visual": [
+        "place",
+        [
+          "7,283"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-PV-006",
+    "topic": "Numbers",
+    "area": "place-value",
+    "skill": "identify-place",
+    "type": "choice",
+    "prompt": "In 2,856, what place is the digit 2 in?",
+    "answer": "Thousands",
+    "options": [
+      "Thousands",
+      "Hundreds",
+      "Tens",
+      "Ones"
+    ],
+    "explanation": "2 is in the thousands place.",
+    "tip": {
+      "title": "Place Value",
+      "concept": "The place of a digit tells us its value in the number. Read the places from left to right.",
+      "example": "Thousands: 2",
+      "visual": [
+        "place",
+        [
+          "2,856"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-PV-007",
+    "topic": "Numbers",
+    "area": "place-value",
+    "skill": "identify-place",
+    "type": "choice",
+    "prompt": "In 9,091, what place is the digit 0 in?",
+    "answer": "Hundreds",
+    "options": [
+      "Thousands",
+      "Hundreds",
+      "Tens",
+      "Ones"
+    ],
+    "explanation": "0 is in the hundreds place.",
+    "tip": {
+      "title": "Place Value",
+      "concept": "The place of a digit tells us its value in the number. Read the places from left to right.",
+      "example": "Hundreds: 0",
+      "visual": [
+        "place",
+        [
+          "9,091"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-PV-008",
+    "topic": "Numbers",
+    "area": "place-value",
+    "skill": "identify-digit",
+    "type": "typing",
+    "prompt": "In 6,804, which digit is in the tens place?",
+    "answer": "0",
+    "answerMode": "number",
+    "explanation": "There are no tens, so the digit in that place is zero.",
+    "tip": {
+      "title": "Place Value",
+      "concept": "The place of a digit tells us its value in the number. Read the places from left to right.",
+      "example": "Tens digit = 0",
+      "visual": [
+        "place",
+        [
+          "6,804"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-PV-009",
+    "topic": "Numbers",
+    "area": "place-value",
+    "skill": "identify-digit",
+    "type": "typing",
+    "prompt": "In 4,932, which digit is in the thousands place?",
+    "answer": "4",
+    "answerMode": "number",
+    "explanation": "The digit in the thousands place is 4.",
+    "tip": {
+      "title": "Place Value",
+      "concept": "The place of a digit tells us its value in the number. Read the places from left to right.",
+      "example": "Thousands digit = 4",
+      "visual": [
+        "place",
+        [
+          "4,932"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-PV-010",
+    "topic": "Numbers",
+    "area": "place-value",
+    "skill": "identify-digit",
+    "type": "typing",
+    "prompt": "In 1,758, which digit is in the hundreds place?",
+    "answer": "7",
+    "answerMode": "number",
+    "explanation": "The digit in the hundreds place is 7.",
+    "tip": {
+      "title": "Place Value",
+      "concept": "The place of a digit tells us its value in the number. Read the places from left to right.",
+      "example": "Hundreds digit = 7",
+      "visual": [
+        "place",
+        [
+          "1,758"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-PV-011",
+    "topic": "Numbers",
+    "area": "place-value",
+    "skill": "identify-digit",
+    "type": "typing",
+    "prompt": "In 3,051, which digit is in the hundreds place?",
+    "answer": "0",
+    "answerMode": "number",
+    "explanation": "There are no hundreds, so the digit in that place is zero.",
+    "tip": {
+      "title": "Place Value",
+      "concept": "The place of a digit tells us its value in the number. Read the places from left to right.",
+      "example": "Hundreds digit = 0",
+      "visual": [
+        "place",
+        [
+          "3,051"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-PV-012",
+    "topic": "Numbers",
+    "area": "place-value",
+    "skill": "identify-digit",
+    "type": "typing",
+    "prompt": "In 8,027, which digit is in the ones place?",
+    "answer": "7",
+    "answerMode": "number",
+    "explanation": "The digit in the ones place is 7.",
+    "tip": {
+      "title": "Place Value",
+      "concept": "The place of a digit tells us its value in the number. Read the places from left to right.",
+      "example": "Ones digit = 7",
+      "visual": [
+        "place",
+        [
+          "8,027"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-PV-013",
+    "topic": "Numbers",
+    "area": "place-value",
+    "skill": "identify-digit",
+    "type": "typing",
+    "prompt": "In 9,164, which digit is in the tens place?",
+    "answer": "6",
+    "answerMode": "number",
+    "explanation": "The digit in the tens place is 6.",
+    "tip": {
+      "title": "Place Value",
+      "concept": "The place of a digit tells us its value in the number. Read the places from left to right.",
+      "example": "Tens digit = 6",
+      "visual": [
+        "place",
+        [
+          "9,164"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-PV-014",
+    "topic": "Numbers",
+    "area": "place-value",
+    "skill": "identify-digit",
+    "type": "typing",
+    "prompt": "In 2,705, which digit is in the ones place?",
+    "answer": "5",
+    "answerMode": "number",
+    "explanation": "The digit in the ones place is 5.",
+    "tip": {
+      "title": "Place Value",
+      "concept": "The place of a digit tells us its value in the number. Read the places from left to right.",
+      "example": "Ones digit = 5",
+      "visual": [
+        "place",
+        [
+          "2,705"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-PV-015",
+    "topic": "Numbers",
+    "area": "place-value",
+    "skill": "digit-value",
+    "type": "typing",
+    "prompt": "What is the digit value of 7 in 2,746?",
+    "answer": "700",
+    "answerMode": "number",
+    "explanation": "7 is in the hundreds place, so its value is 700.",
+    "tip": {
+      "title": "Digit Value",
+      "concept": "The place of a digit tells us its value in the number. Read the places from left to right.",
+      "example": "7 hundreds = 700",
+      "visual": [
+        "place",
+        [
+          "2,746"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-PV-016",
+    "topic": "Numbers",
+    "area": "place-value",
+    "skill": "digit-value",
+    "type": "typing",
+    "prompt": "What is the digit value of 8 in 8,132?",
+    "answer": "8000",
+    "answerMode": "number",
+    "explanation": "8 is in the thousands place, so its value is 8,000.",
+    "tip": {
+      "title": "Digit Value",
+      "concept": "The place of a digit tells us its value in the number. Read the places from left to right.",
+      "example": "8 thousands = 8,000",
+      "visual": [
+        "place",
+        [
+          "8,132"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-PV-017",
+    "topic": "Numbers",
+    "area": "place-value",
+    "skill": "digit-value",
+    "type": "typing",
+    "prompt": "What is the digit value of 9 in 5,694?",
+    "answer": "90",
+    "answerMode": "number",
+    "explanation": "9 is in the tens place, so its value is 90.",
+    "tip": {
+      "title": "Digit Value",
+      "concept": "The place of a digit tells us its value in the number. Read the places from left to right.",
+      "example": "9 tens = 90",
+      "visual": [
+        "place",
+        [
+          "5,694"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-PV-018",
+    "topic": "Numbers",
+    "area": "place-value",
+    "skill": "digit-value",
+    "type": "typing",
+    "prompt": "What is the digit value of 8 in 7,318?",
+    "answer": "8",
+    "answerMode": "number",
+    "explanation": "8 is in the ones place, so its value is 8.",
+    "tip": {
+      "title": "Digit Value",
+      "concept": "The place of a digit tells us its value in the number. Read the places from left to right.",
+      "example": "8 ones = 8",
+      "visual": [
+        "place",
+        [
+          "7,318"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-PV-019",
+    "topic": "Numbers",
+    "area": "place-value",
+    "skill": "digit-value",
+    "type": "typing",
+    "prompt": "What is the digit value of 0 in 6,089?",
+    "answer": "0",
+    "answerMode": "number",
+    "explanation": "0 is in the hundreds place, so its value is 0.",
+    "tip": {
+      "title": "Digit Value",
+      "concept": "The place of a digit tells us its value in the number. Read the places from left to right.",
+      "example": "0 hundreds = 0",
+      "visual": [
+        "place",
+        [
+          "6,089"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-PV-020",
+    "topic": "Numbers",
+    "area": "place-value",
+    "skill": "digit-value",
+    "type": "typing",
+    "prompt": "What is the digit value of 9 in 9,452?",
+    "answer": "9000",
+    "answerMode": "number",
+    "explanation": "9 is in the thousands place, so its value is 9,000.",
+    "tip": {
+      "title": "Digit Value",
+      "concept": "The place of a digit tells us its value in the number. Read the places from left to right.",
+      "example": "9 thousands = 9,000",
+      "visual": [
+        "place",
+        [
+          "9,452"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-PV-021",
+    "topic": "Numbers",
+    "area": "place-value",
+    "skill": "digit-value",
+    "type": "typing",
+    "prompt": "What is the digit value of 4 in 2,845?",
+    "answer": "40",
+    "answerMode": "number",
+    "explanation": "4 is in the tens place, so its value is 40.",
+    "tip": {
+      "title": "Digit Value",
+      "concept": "The place of a digit tells us its value in the number. Read the places from left to right.",
+      "example": "4 tens = 40",
+      "visual": [
+        "place",
+        [
+          "2,845"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-PV-022",
+    "topic": "Numbers",
+    "area": "place-value",
+    "skill": "repeated-digits",
+    "type": "matching",
+    "prompt": "Match each 4 in 4,424 to its value.",
+    "answer": [
+      "4,000",
+      "400",
+      "4"
+    ],
+    "pairs": [
+      {
+        "left": "First 4",
+        "right": "4,000"
+      },
+      {
+        "left": "Second 4",
+        "right": "400"
+      },
+      {
+        "left": "Third 4",
+        "right": "4"
+      }
+    ],
+    "explanation": "The same digit can have different values because it is in a different place.",
+    "tip": {
+      "title": "Place Value",
+      "concept": "The place of a digit tells us its value in the number. Read the places from left to right.",
+      "example": "4 thousands = 4,000 · 4 hundreds = 400 · 4 ones = 4",
+      "visual": [
+        "place",
+        [
+          "4,424"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-PV-023",
+    "topic": "Numbers",
+    "area": "place-value",
+    "skill": "repeated-digits",
+    "type": "matching",
+    "prompt": "Match each 7 in 7,272 to its value.",
+    "answer": [
+      "7,000",
+      "70"
+    ],
+    "pairs": [
+      {
+        "left": "First 7",
+        "right": "7,000"
+      },
+      {
+        "left": "Second 7",
+        "right": "70"
+      }
+    ],
+    "explanation": "The same digit can have different values because it is in a different place.",
+    "tip": {
+      "title": "Place Value",
+      "concept": "The place of a digit tells us its value in the number. Read the places from left to right.",
+      "example": "7 thousands = 7,000 · 7 tens = 70",
+      "visual": [
+        "place",
+        [
+          "7,272"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-PV-024",
+    "topic": "Numbers",
+    "area": "place-value",
+    "skill": "repeated-digits",
+    "type": "matching",
+    "prompt": "Match each 5 in 5,505 to its value.",
+    "answer": [
+      "5,000",
+      "500",
+      "5"
+    ],
+    "pairs": [
+      {
+        "left": "First 5",
+        "right": "5,000"
+      },
+      {
+        "left": "Second 5",
+        "right": "500"
+      },
+      {
+        "left": "Third 5",
+        "right": "5"
+      }
+    ],
+    "explanation": "The same digit can have different values because it is in a different place.",
+    "tip": {
+      "title": "Place Value",
+      "concept": "The place of a digit tells us its value in the number. Read the places from left to right.",
+      "example": "5 thousands = 5,000 · 5 hundreds = 500 · 5 ones = 5",
+      "visual": [
+        "place",
+        [
+          "5,505"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-PV-025",
+    "topic": "Numbers",
+    "area": "place-value",
+    "skill": "repeated-digits",
+    "type": "matching",
+    "prompt": "Match each 8 in 8,838 to its value.",
+    "answer": [
+      "8,000",
+      "800",
+      "8"
+    ],
+    "pairs": [
+      {
+        "left": "First 8",
+        "right": "8,000"
+      },
+      {
+        "left": "Second 8",
+        "right": "800"
+      },
+      {
+        "left": "Third 8",
+        "right": "8"
+      }
+    ],
+    "explanation": "The same digit can have different values because it is in a different place.",
+    "tip": {
+      "title": "Place Value",
+      "concept": "The place of a digit tells us its value in the number. Read the places from left to right.",
+      "example": "8 thousands = 8,000 · 8 hundreds = 800 · 8 ones = 8",
+      "visual": [
+        "place",
+        [
+          "8,838"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-PV-026",
+    "topic": "Numbers",
+    "area": "place-value",
+    "skill": "repeated-digits",
+    "type": "matching",
+    "prompt": "Match each 3 in 3,333 to its value.",
+    "answer": [
+      "3,000",
+      "300",
+      "30",
+      "3"
+    ],
+    "pairs": [
+      {
+        "left": "First 3",
+        "right": "3,000"
+      },
+      {
+        "left": "Second 3",
+        "right": "300"
+      },
+      {
+        "left": "Third 3",
+        "right": "30"
+      },
+      {
+        "left": "Fourth 3",
+        "right": "3"
+      }
+    ],
+    "explanation": "The same digit can have different values because it is in a different place.",
+    "tip": {
+      "title": "Place Value",
+      "concept": "The place of a digit tells us its value in the number. Read the places from left to right.",
+      "example": "3 thousands = 3,000 · 3 hundreds = 300 · 3 tens = 30 · 3 ones = 3",
+      "visual": [
+        "place",
+        [
+          "3,333"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-PV-027",
+    "topic": "Numbers",
+    "area": "place-value",
+    "skill": "repeated-digits",
+    "type": "matching",
+    "prompt": "Match each 6 in 6,996 to its value.",
+    "answer": [
+      "6,000",
+      "6"
+    ],
+    "pairs": [
+      {
+        "left": "First 6",
+        "right": "6,000"
+      },
+      {
+        "left": "Second 6",
+        "right": "6"
+      }
+    ],
+    "explanation": "The same digit can have different values because it is in a different place.",
+    "tip": {
+      "title": "Place Value",
+      "concept": "The place of a digit tells us its value in the number. Read the places from left to right.",
+      "example": "6 thousands = 6,000 · 6 ones = 6",
+      "visual": [
+        "place",
+        [
+          "6,996"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-PV-028",
+    "topic": "Numbers",
+    "area": "place-value",
+    "skill": "reverse-digit-value",
+    "type": "typing",
+    "prompt": "Which digit is worth 500 in 7,582?",
+    "answer": "5",
+    "answerMode": "number",
+    "explanation": "500 is the value of the digit 5 in the hundreds place.",
+    "tip": {
+      "title": "Digit Value",
+      "concept": "The place of a digit tells us its value in the number. Read the places from left to right.",
+      "example": "5 hundreds = 500",
+      "visual": [
+        "place",
+        [
+          "7,582"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-PV-029",
+    "topic": "Numbers",
+    "area": "place-value",
+    "skill": "reverse-digit-value",
+    "type": "typing",
+    "prompt": "Which digit is worth 2,000 in 2,146?",
+    "answer": "2",
+    "answerMode": "number",
+    "explanation": "2,000 is the value of the digit 2 in the thousands place.",
+    "tip": {
+      "title": "Digit Value",
+      "concept": "The place of a digit tells us its value in the number. Read the places from left to right.",
+      "example": "2 thousands = 2,000",
+      "visual": [
+        "place",
+        [
+          "2,146"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-PV-030",
+    "topic": "Numbers",
+    "area": "place-value",
+    "skill": "reverse-digit-value",
+    "type": "typing",
+    "prompt": "Which digit is worth 60 in 3,867?",
+    "answer": "6",
+    "answerMode": "number",
+    "explanation": "60 is the value of the digit 6 in the tens place.",
+    "tip": {
+      "title": "Digit Value",
+      "concept": "The place of a digit tells us its value in the number. Read the places from left to right.",
+      "example": "6 tens = 60",
+      "visual": [
+        "place",
+        [
+          "3,867"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-PV-031",
+    "topic": "Numbers",
+    "area": "place-value",
+    "skill": "reverse-digit-value",
+    "type": "typing",
+    "prompt": "Which digit is worth 8 in 9,068?",
+    "answer": "8",
+    "answerMode": "number",
+    "explanation": "8 is the value of the digit 8 in the ones place.",
+    "tip": {
+      "title": "Digit Value",
+      "concept": "The place of a digit tells us its value in the number. Read the places from left to right.",
+      "example": "8 ones = 8",
+      "visual": [
+        "place",
+        [
+          "9,068"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-PV-032",
+    "topic": "Numbers",
+    "area": "place-value",
+    "skill": "reverse-digit-value",
+    "type": "typing",
+    "prompt": "Which digit is worth 20 in 6,824?",
+    "answer": "2",
+    "answerMode": "number",
+    "explanation": "20 is the value of the digit 2 in the tens place.",
+    "tip": {
+      "title": "Digit Value",
+      "concept": "The place of a digit tells us its value in the number. Read the places from left to right.",
+      "example": "2 tens = 20",
+      "visual": [
+        "place",
+        [
+          "6,824"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-PV-033",
+    "topic": "Numbers",
+    "area": "place-value",
+    "skill": "reverse-digit-value",
+    "type": "typing",
+    "prompt": "Which digit is worth 900 in 4,973?",
+    "answer": "9",
+    "answerMode": "number",
+    "explanation": "900 is the value of the digit 9 in the hundreds place.",
+    "tip": {
+      "title": "Digit Value",
+      "concept": "The place of a digit tells us its value in the number. Read the places from left to right.",
+      "example": "9 hundreds = 900",
+      "visual": [
+        "place",
+        [
+          "4,973"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-PV-034",
+    "topic": "Numbers",
+    "area": "place-value",
+    "skill": "zero-placeholder",
+    "type": "choice",
+    "prompt": "Why is the hundreds digit zero in 6,031?",
+    "answer": "There are no hundreds.",
+    "options": [
+      "There are no thousands.",
+      "There are no hundreds.",
+      "There are no tens.",
+      "There are no ones."
+    ],
+    "explanation": "Zero holds the hundreds place so the other digits keep their correct positions.",
+    "tip": {
+      "title": "Place Value",
+      "concept": "Zero shows that there are no groups in a place. It keeps the other digits in their correct positions.",
+      "example": "Hundreds = 0",
+      "visual": [
+        "place",
+        [
+          "6,031"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-PV-035",
+    "topic": "Numbers",
+    "area": "place-value",
+    "skill": "zero-placeholder",
+    "type": "choice",
+    "prompt": "Why is the ones digit zero in 5,810?",
+    "answer": "There are no ones.",
+    "options": [
+      "There are no thousands.",
+      "There are no hundreds.",
+      "There are no tens.",
+      "There are no ones."
+    ],
+    "explanation": "Zero holds the ones place so the other digits keep their correct positions.",
+    "tip": {
+      "title": "Place Value",
+      "concept": "Zero shows that there are no groups in a place. It keeps the other digits in their correct positions.",
+      "example": "Ones = 0",
+      "visual": [
+        "place",
+        [
+          "5,810"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-PV-036",
+    "topic": "Numbers",
+    "area": "place-value",
+    "skill": "zero-placeholder",
+    "type": "choice",
+    "prompt": "Why is the hundreds digit zero in 9,074?",
+    "answer": "There are no hundreds.",
+    "options": [
+      "There are no thousands.",
+      "There are no hundreds.",
+      "There are no tens.",
+      "There are no ones."
+    ],
+    "explanation": "Zero holds the hundreds place so the other digits keep their correct positions.",
+    "tip": {
+      "title": "Place Value",
+      "concept": "Zero shows that there are no groups in a place. It keeps the other digits in their correct positions.",
+      "example": "Hundreds = 0",
+      "visual": [
+        "place",
+        [
+          "9,074"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-PV-037",
+    "topic": "Numbers",
+    "area": "place-value",
+    "skill": "zero-placeholder",
+    "type": "choice",
+    "prompt": "Why is the tens digit zero in 4,108?",
+    "answer": "There are no tens.",
+    "options": [
+      "There are no thousands.",
+      "There are no hundreds.",
+      "There are no tens.",
+      "There are no ones."
+    ],
+    "explanation": "Zero holds the tens place so the other digits keep their correct positions.",
+    "tip": {
+      "title": "Place Value",
+      "concept": "Zero shows that there are no groups in a place. It keeps the other digits in their correct positions.",
+      "example": "Tens = 0",
+      "visual": [
+        "place",
+        [
+          "4,108"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-PV-038",
+    "topic": "Numbers",
+    "area": "place-value",
+    "skill": "zero-placeholder",
+    "type": "choice",
+    "prompt": "Why is the tens digit zero in 1,207?",
+    "answer": "There are no tens.",
+    "options": [
+      "There are no thousands.",
+      "There are no hundreds.",
+      "There are no tens.",
+      "There are no ones."
+    ],
+    "explanation": "Zero holds the tens place so the other digits keep their correct positions.",
+    "tip": {
+      "title": "Place Value",
+      "concept": "Zero shows that there are no groups in a place. It keeps the other digits in their correct positions.",
+      "example": "Tens = 0",
+      "visual": [
+        "place",
+        [
+          "1,207"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-PV-039",
+    "topic": "Numbers",
+    "area": "place-value",
+    "skill": "visual-place-value",
+    "type": "typing",
+    "prompt": "Which number is represented by these place-value blocks?",
+    "answer": "3406",
+    "answerMode": "number",
+    "promptVisual": {
+      "kind": "base-ten-blocks",
+      "places": [
+        {
+          "name": "thousands",
+          "unit": 1000,
+          "count": 3
+        },
+        {
+          "name": "hundreds",
+          "unit": 100,
+          "count": 4
+        },
+        {
+          "name": "tens",
+          "unit": 10,
+          "count": 0
+        },
+        {
+          "name": "ones",
+          "unit": 1,
+          "count": 6
+        }
+      ]
+    },
+    "explanation": "Count the blocks in each place and write the digits in order.",
+    "tip": {
+      "title": "Place Value",
+      "concept": "A thousands block represents 1,000, a hundreds block represents 100, a tens block represents 10 and a ones block represents 1.",
+      "example": "3,000 + 400 + 6 = 3,406",
+      "visual": [
+        "place",
+        [
+          "3,406"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-PV-040",
+    "topic": "Numbers",
+    "area": "place-value",
+    "skill": "visual-place-value",
+    "type": "typing",
+    "prompt": "Which number is represented by these place-value blocks?",
+    "answer": "5621",
+    "answerMode": "number",
+    "promptVisual": {
+      "kind": "base-ten-blocks",
+      "places": [
+        {
+          "name": "thousands",
+          "unit": 1000,
+          "count": 5
+        },
+        {
+          "name": "hundreds",
+          "unit": 100,
+          "count": 6
+        },
+        {
+          "name": "tens",
+          "unit": 10,
+          "count": 2
+        },
+        {
+          "name": "ones",
+          "unit": 1,
+          "count": 1
+        }
+      ]
+    },
+    "explanation": "Count the blocks in each place and write the digits in order.",
+    "tip": {
+      "title": "Place Value",
+      "concept": "A thousands block represents 1,000, a hundreds block represents 100, a tens block represents 10 and a ones block represents 1.",
+      "example": "5,000 + 600 + 20 + 1 = 5,621",
+      "visual": [
+        "place",
+        [
+          "5,621"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-PV-041",
+    "topic": "Numbers",
+    "area": "place-value",
+    "skill": "visual-place-value",
+    "type": "typing",
+    "prompt": "Which number is represented by these place-value blocks?",
+    "answer": "7053",
+    "answerMode": "number",
+    "promptVisual": {
+      "kind": "base-ten-blocks",
+      "places": [
+        {
+          "name": "thousands",
+          "unit": 1000,
+          "count": 7
+        },
+        {
+          "name": "hundreds",
+          "unit": 100,
+          "count": 0
+        },
+        {
+          "name": "tens",
+          "unit": 10,
+          "count": 5
+        },
+        {
+          "name": "ones",
+          "unit": 1,
+          "count": 3
+        }
+      ]
+    },
+    "explanation": "Count the blocks in each place and write the digits in order.",
+    "tip": {
+      "title": "Place Value",
+      "concept": "A thousands block represents 1,000, a hundreds block represents 100, a tens block represents 10 and a ones block represents 1.",
+      "example": "7,000 + 50 + 3 = 7,053",
+      "visual": [
+        "place",
+        [
+          "7,053"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-PV-042",
+    "topic": "Numbers",
+    "area": "place-value",
+    "skill": "visual-place-value",
+    "type": "typing",
+    "prompt": "Which number is represented by these place-value blocks?",
+    "answer": "1824",
+    "answerMode": "number",
+    "promptVisual": {
+      "kind": "base-ten-blocks",
+      "places": [
+        {
+          "name": "thousands",
+          "unit": 1000,
+          "count": 1
+        },
+        {
+          "name": "hundreds",
+          "unit": 100,
+          "count": 8
+        },
+        {
+          "name": "tens",
+          "unit": 10,
+          "count": 2
+        },
+        {
+          "name": "ones",
+          "unit": 1,
+          "count": 4
+        }
+      ]
+    },
+    "explanation": "Count the blocks in each place and write the digits in order.",
+    "tip": {
+      "title": "Place Value",
+      "concept": "A thousands block represents 1,000, a hundreds block represents 100, a tens block represents 10 and a ones block represents 1.",
+      "example": "1,000 + 800 + 20 + 4 = 1,824",
+      "visual": [
+        "place",
+        [
+          "1,824"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-PV-043",
+    "topic": "Numbers",
+    "area": "place-value",
+    "skill": "visual-place-value",
+    "type": "typing",
+    "prompt": "Which number is represented by these place-value blocks?",
+    "answer": "9200",
+    "answerMode": "number",
+    "promptVisual": {
+      "kind": "base-ten-blocks",
+      "places": [
+        {
+          "name": "thousands",
+          "unit": 1000,
+          "count": 9
+        },
+        {
+          "name": "hundreds",
+          "unit": 100,
+          "count": 2
+        },
+        {
+          "name": "tens",
+          "unit": 10,
+          "count": 0
+        },
+        {
+          "name": "ones",
+          "unit": 1,
+          "count": 0
+        }
+      ]
+    },
+    "explanation": "Count the blocks in each place and write the digits in order.",
+    "tip": {
+      "title": "Place Value",
+      "concept": "A thousands block represents 1,000, a hundreds block represents 100, a tens block represents 10 and a ones block represents 1.",
+      "example": "9,000 + 200 = 9,200",
+      "visual": [
+        "place",
+        [
+          "9,200"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-PV-044",
+    "topic": "Numbers",
+    "area": "place-value",
+    "skill": "visual-place-value",
+    "type": "typing",
+    "prompt": "Which number is represented by these place-value blocks?",
+    "answer": "4062",
+    "answerMode": "number",
+    "promptVisual": {
+      "kind": "base-ten-blocks",
+      "places": [
+        {
+          "name": "thousands",
+          "unit": 1000,
+          "count": 4
+        },
+        {
+          "name": "hundreds",
+          "unit": 100,
+          "count": 0
+        },
+        {
+          "name": "tens",
+          "unit": 10,
+          "count": 6
+        },
+        {
+          "name": "ones",
+          "unit": 1,
+          "count": 2
+        }
+      ]
+    },
+    "explanation": "Count the blocks in each place and write the digits in order.",
+    "tip": {
+      "title": "Place Value",
+      "concept": "A thousands block represents 1,000, a hundreds block represents 100, a tens block represents 10 and a ones block represents 1.",
+      "example": "4,000 + 60 + 2 = 4,062",
+      "visual": [
+        "place",
+        [
+          "4,062"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-PV-045",
+    "topic": "Numbers",
+    "area": "place-value",
+    "skill": "visual-place-value",
+    "type": "typing",
+    "prompt": "Which number is represented by these place-value blocks?",
+    "answer": "2715",
+    "answerMode": "number",
+    "promptVisual": {
+      "kind": "base-ten-blocks",
+      "places": [
+        {
+          "name": "thousands",
+          "unit": 1000,
+          "count": 2
+        },
+        {
+          "name": "hundreds",
+          "unit": 100,
+          "count": 7
+        },
+        {
+          "name": "tens",
+          "unit": 10,
+          "count": 1
+        },
+        {
+          "name": "ones",
+          "unit": 1,
+          "count": 5
+        }
+      ]
+    },
+    "explanation": "Count the blocks in each place and write the digits in order.",
+    "tip": {
+      "title": "Place Value",
+      "concept": "A thousands block represents 1,000, a hundreds block represents 100, a tens block represents 10 and a ones block represents 1.",
+      "example": "2,000 + 700 + 10 + 5 = 2,715",
+      "visual": [
+        "place",
+        [
+          "2,715"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-PV-046",
+    "topic": "Numbers",
+    "area": "place-value",
+    "skill": "visual-place-value",
+    "type": "typing",
+    "prompt": "Which number is represented by these place-value blocks?",
+    "answer": "8034",
+    "answerMode": "number",
+    "promptVisual": {
+      "kind": "base-ten-blocks",
+      "places": [
+        {
+          "name": "thousands",
+          "unit": 1000,
+          "count": 8
+        },
+        {
+          "name": "hundreds",
+          "unit": 100,
+          "count": 0
+        },
+        {
+          "name": "tens",
+          "unit": 10,
+          "count": 3
+        },
+        {
+          "name": "ones",
+          "unit": 1,
+          "count": 4
+        }
+      ]
+    },
+    "explanation": "Count the blocks in each place and write the digits in order.",
+    "tip": {
+      "title": "Place Value",
+      "concept": "A thousands block represents 1,000, a hundreds block represents 100, a tens block represents 10 and a ones block represents 1.",
+      "example": "8,000 + 30 + 4 = 8,034",
+      "visual": [
+        "place",
+        [
+          "8,034"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-PV-047",
+    "topic": "Numbers",
+    "area": "place-value",
+    "skill": "number-limit",
+    "type": "choice",
+    "prompt": "What is the place value of 1 in 10,000?",
+    "answer": "Ten thousands",
+    "options": [
+      "Thousands",
+      "Hundreds",
+      "Ten thousands",
+      "Tens"
+    ],
+    "explanation": "The digit 1 is in the ten thousands place. The other four places contain zeros.",
+    "tip": {
+      "title": "Place Value",
+      "concept": "The place of a digit tells us its value in the number. Read the places from left to right.",
+      "example": "1 ten thousand = 10,000",
+      "visual": [
+        "place",
+        [
+          "10,000"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-PV-048",
+    "topic": "Numbers",
+    "area": "place-value",
+    "skill": "number-limit",
+    "type": "typing",
+    "prompt": "How many groups of one thousand make 10,000?",
+    "answer": "10",
+    "answerMode": "number",
+    "explanation": "Ten groups of one thousand make one ten thousand.",
+    "tip": {
+      "title": "Place Value",
+      "concept": "Ten groups of 1,000 make one group of 10,000.",
+      "example": "10 thousands = 10,000",
+      "visual": [
+        "place",
+        [
+          "10,000"
+        ]
+      ]
+    }
   }
 ]
