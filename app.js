@@ -376,8 +376,14 @@ function stopQuizTimer() {
 const quizLockedControls = new Map();
 const quizLockedPanels = new Map();
 let quizNavigationObserver = null;
+let quizNavigationLockRequested = false;
 function setStageNavigationDisabled(disabled) {
+  quizNavigationLockRequested = disabled;
+  syncStageNavigationLock();
+}
+function syncStageNavigationLock() {
   const page = document.getElementById("main-page");
+  const disabled = quizNavigationLockRequested && !document.body.hasAttribute("data-design-admin");
   if (!disabled) {
     quizNavigationObserver?.disconnect();
     quizNavigationObserver = null;
@@ -390,7 +396,7 @@ function setStageNavigationDisabled(disabled) {
   }
   page.setAttribute("data-quiz-running", "");
   const lock = () => {
-    for (const panel of page.querySelectorAll("#menu-stage, #navigation-stage, #subject-summary, #quiz-list, #planner-content, .wallet-dialog")) {
+    for (const panel of document.querySelectorAll("#menu-stage, #navigation-stage, #subject-summary, #quiz-list, #planner-content, .wallet-dialog")) {
       if (!quizLockedPanels.has(panel)) quizLockedPanels.set(panel, panel.inert);
       if (!panel.inert) panel.inert = true;
       for (const control of panel.querySelectorAll("button, input, select, textarea")) {
@@ -402,7 +408,7 @@ function setStageNavigationDisabled(disabled) {
   lock();
   if (!quizNavigationObserver) {
     quizNavigationObserver = new MutationObserver(lock);
-    quizNavigationObserver.observe(page, {childList:true, subtree:true, attributes:true, attributeFilter:["disabled","inert"]});
+    quizNavigationObserver.observe(document.body, {childList:true, subtree:true, attributes:true, attributeFilter:["disabled","inert"]});
   }
 }
 

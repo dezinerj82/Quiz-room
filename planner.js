@@ -745,7 +745,7 @@ function applyAdminDesign(values=effectiveAdminDesign(),merges=effectiveDesignMe
  root.setProperty('--design-t2-radius',designValue('field-style',values,merges)==='boxed'?'var(--field-padding)':'0');
  root.setProperty('--design-t2-bg',designValue('field-style',values,merges)==='boxed'?'var(--paper)':'transparent');
  // Existing absolute frame uses this shared gap for navigation alignment.
- frame.style.setProperty('--gap',getComputedStyle(mainPage).getPropertyValue('--gap'));alignStage3();renderScoreWindow();
+ frame.style.setProperty('--gap',getComputedStyle(mainPage).getPropertyValue('--gap'));alignStage3();renderScoreWindow();for(const win of adminMirrorWindows())syncAdminMirrorFrame(win);
 }
 function rememberLoginAppearance(data=adminData){
  if(!data)return;
@@ -760,7 +760,18 @@ function rememberLoginAppearance(data=adminData){
  loginStyleCache.save(out);
 }
 function refreshDetail(win){if(win.open){const opacity=win.querySelector('[data-mirror-opacity]')?.value||'100';win.innerHTML='<div class="wallet-form">'+renderAdminMirror(win.detailSpec.args[0])+'</div>';const range=win.querySelector('[data-mirror-opacity]');if(range)range.value=opacity;setScorePin(win,win.dataset.pinned==='true');prepareSharedText(win);}}
-function openAdminMirror(group){if(!group)return;for(const win of adminMirrorWindows())win.close();const win=document.createElement('dialog');win.className='wallet-dialog admin-design-mirror';win.dataset.quizPlanner='';win.detailSpec={kind:'adminDesign',args:[group]};win.innerHTML='<div class="wallet-form">'+renderAdminMirror(group)+'</div>';mainPage.append(win);detailWindows.set(group,win);win.addEventListener('close',()=>{detailWindows.delete(group);win.remove();});win.show();raiseWindow(win);setScorePin(win,false);installPopupDrag(win,(left,top)=>positionScoreWindow(win,left,top));prepareSharedText(win);}
+const adminMirrorStyleKeys=new WeakMap();
+function syncAdminMirrorFrame(win,center=false){
+ const style=getComputedStyle(mainPage),keys=new Set(Array.from(style).filter(key=>key.startsWith('--')));
+ for(const key of adminMirrorStyleKeys.get(win)||[])if(!keys.has(key))win.style.removeProperty(key);
+ for(const key of keys)win.style.setProperty(key,style.getPropertyValue(key));
+ adminMirrorStyleKeys.set(win,keys);
+ if(!win.open)return;
+ const r=win.getBoundingClientRect(),w=document.documentElement.clientWidth,h=document.documentElement.clientHeight;
+ positionDetail(win,center?(w-r.width)/2:r.left,center?(h-r.height)/2:r.top);
+}
+window.addEventListener('resize',()=>{for(const win of adminMirrorWindows())syncAdminMirrorFrame(win);});
+function openAdminMirror(group){if(!group)return;for(const win of adminMirrorWindows())win.close();const win=document.createElement('dialog');win.className='wallet-dialog admin-design-mirror';win.dataset.quizPlanner='';win.detailSpec={kind:'adminDesign',args:[group]};win.innerHTML='<div class="wallet-form">'+renderAdminMirror(group)+'</div>';document.body.append(win);detailWindows.set(group,win);win.addEventListener('close',()=>{if(detailWindows.get(group)===win)detailWindows.delete(group);win.remove();});win.show();syncAdminMirrorFrame(win,true);raiseWindow(win);setScorePin(win,false);installPopupDrag(win);prepareSharedText(win);}
 function redrawDesignMerge(){clearAdminDesignPoint();applyAdminDesign();if(viewName==='Admin')renderAdmin();for(const w of adminMirrorWindows())refreshDetail(w);}
 async function mergeAdminDesign(from,to){
  if(saving||!canEditDesign())return false;
@@ -858,11 +869,11 @@ async function saveAdminDesign(button,restore=false){
 document.addEventListener('input',e=>{if(e.target.matches('[data-mirror-opacity]')){e.target.closest('.admin-design-mirror')?.style.setProperty('--mirror-opacity',String(Number(e.target.value)/100));return;}if(e.target.matches('[data-design-key]'))editAdminDesign(e.target);});
 document.addEventListener('change',e=>{if(e.target.matches('[data-design-key]'))editAdminDesign(e.target);});
 document.addEventListener('submit',e=>{if(e.target.matches('[data-admin-design-form]'))e.preventDefault();});
-function syncAdminVisibility(){tab.hidden=!designAdminMode;gear.setAttribute('aria-pressed',String(designAdminMode));gear.title=designAdminMode?'Hide Project Planner':'Show Project Planner';gear.setAttribute('aria-label',gear.title);document.body.toggleAttribute('data-design-admin',designAdminMode);}
+function syncAdminVisibility(){tab.hidden=!designAdminMode;gear.setAttribute('aria-pressed',String(designAdminMode));gear.title=designAdminMode?'Hide Project Planner':'Show Project Planner';gear.setAttribute('aria-label',gear.title);document.body.toggleAttribute('data-design-admin',designAdminMode);syncStageNavigationLock();}
 async function leaveAdmin(){const keep=adminMirrorWindows().some(win=>win.dataset.pinned==='true');if(!keep){if(adminDesignDraft&&!await themeConfirm('Discard unsaved CSS changes and leave Planner?'))return false;if(adminDesignDraft){clearDesignDraft();applyAdminDesign();}closeDetailWindows();}else{for(const win of detailWindows.values())if(win.dataset.pinned!=='true'||win.detailSpec?.kind!=='adminDesign')win.close();}viewName='Quiz';walletContent.hidden=true;quizPanel.hidden=false;tab.setAttribute('aria-pressed','false');for(const b of document.querySelectorAll('#subject-navigation button'))b.setAttribute('aria-pressed',String(b.dataset.subject===navigationSubject));return true;}
 gear.addEventListener('click',async()=>{if(saving||adminLoading)return;if(designAdminMode){if(!await leaveAdmin())return;designAdminMode=false;syncAdminVisibility();}else{if(!adminData){await loadAdmin(true);if(!adminData){await themeAlert(adminError||'Could not open planner.');return;}}designAdminMode=true;syncAdminVisibility();}});
 tab.addEventListener('click',async()=>{if(saving)return;viewName='Admin';walletContent.hidden=false;quizPanel.hidden=true;tab.setAttribute('aria-pressed','true');for(const b of document.querySelectorAll('#subject-navigation button'))b.setAttribute('aria-pressed','false');renderAdmin();await loadAdmin();});
-document.getElementById('subject-navigation').addEventListener('click',async e=>{if(viewName!=='Admin')return;const b=e.target.closest('button[data-subject]');if(!b)return;e.stopImmediatePropagation();if(await leaveAdmin())openSubject(b.dataset.subject);},true);
+document.getElementById('subject-navigation').addEventListener('click',async e=>{if(viewName!=='Admin')return;const b=e.target.closest('button[data-subject]');if(!b)return;e.stopImmediatePropagation();if(await leaveAdmin()){if(b.dataset.subject!==navigationSubject||!activeQuiz)openSubject(b.dataset.subject);}},true);
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!b.closest('#planner-content,.wallet-dialog[data-quiz-planner]'))return;if(b.hasAttribute('data-admin-mirror-pin')){const win=b.closest('dialog');setScorePin(win,win.dataset.pinned!=='true');return;}if(b.hasAttribute('data-close')){b.closest('dialog')?.close();return;}if(b.hasAttribute('data-design-merge-undo')){undoAdminDesignMerge();return;}if(b.dataset.scroll!==undefined){const win=b.closest('dialog');if(win){win.querySelector('.admin-note-scroll,[data-popup-scroll-body]')?.scrollBy({top:Number(b.dataset.scroll)*180,behavior:'smooth'});}else scrollAdmin(Number(b.dataset.scroll));return;}handleAdminClick(b);});
 
 
