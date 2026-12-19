@@ -373,7 +373,7 @@ function setStageNavigationDisabled(disabled) {
   }
   page.setAttribute("data-quiz-running", "");
   const lock = () => {
-    for (const panel of document.querySelectorAll("#menu-stage, #navigation-stage, #subject-summary, #quiz-list, .wallet-dialog")) {
+    for (const panel of document.querySelectorAll("#menu-stage, #navigation-stage, #quiz-list, .wallet-dialog")) {
       if (!quizLockedPanels.has(panel)) quizLockedPanels.set(panel, panel.inert);
       if (!panel.inert) panel.inert = true;
       for (const control of panel.querySelectorAll("button, input, select, textarea")) {
