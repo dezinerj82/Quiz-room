@@ -5378,5 +5378,1615 @@
       ],
       "example": "8 thousands, 3 hundreds, 7 tens, 4 ones"
     }
+  },
+  {
+    "id": "PM3-NUM-CN-001",
+    "topic": "Numbers",
+    "area": "comparing-numbers",
+    "skill": "comparison-symbol",
+    "type": "choice",
+    "prompt": "Which symbol belongs between 4,086 and 4,806?",
+    "answer": "<",
+    "options": [
+      "<",
+      ">",
+      "="
+    ],
+    "explanation": "The first different digits are 0 and 8 in the hundreds place. That makes 4,086 less than 4,806.",
+    "tip": {
+      "title": "Comparing Numbers",
+      "concept": "Use < when the left number is smaller, > when it is greater and = when both values are equal.",
+      "example": "4,086 < 4,806",
+      "visual": [
+        "place",
+        [
+          "4,086",
+          "4,806"
+        ]
+      ]
+    },
+    "compareValues": [
+      4086,
+      4806
+    ]
+  },
+  {
+    "id": "PM3-NUM-CN-002",
+    "topic": "Numbers",
+    "area": "comparing-numbers",
+    "skill": "comparison-symbol",
+    "type": "choice",
+    "prompt": "Which symbol belongs between 999 and 1,000?",
+    "answer": "<",
+    "options": [
+      "<",
+      ">",
+      "="
+    ],
+    "explanation": "The first different digits are 0 and 1 in the thousands place. That makes 999 less than 1,000.",
+    "tip": {
+      "title": "Comparing Numbers",
+      "concept": "Use < when the left number is smaller, > when it is greater and = when both values are equal.",
+      "example": "999 < 1,000",
+      "visual": [
+        "place",
+        [
+          "999",
+          "1,000"
+        ]
+      ]
+    },
+    "compareValues": [
+      999,
+      1000
+    ]
+  },
+  {
+    "id": "PM3-NUM-CN-003",
+    "topic": "Numbers",
+    "area": "comparing-numbers",
+    "skill": "comparison-symbol",
+    "type": "choice",
+    "prompt": "Which symbol belongs between 2,160 and 2,169?",
+    "answer": "<",
+    "options": [
+      "<",
+      ">",
+      "="
+    ],
+    "explanation": "The first different digits are 0 and 9 in the ones place. That makes 2,160 less than 2,169.",
+    "tip": {
+      "title": "Comparing Numbers",
+      "concept": "Use < when the left number is smaller, > when it is greater and = when both values are equal.",
+      "example": "2,160 < 2,169",
+      "visual": [
+        "place",
+        [
+          "2,160",
+          "2,169"
+        ]
+      ]
+    },
+    "compareValues": [
+      2160,
+      2169
+    ]
+  },
+  {
+    "id": "PM3-NUM-CN-004",
+    "topic": "Numbers",
+    "area": "comparing-numbers",
+    "skill": "comparison-symbol",
+    "type": "choice",
+    "prompt": "Which symbol belongs between 7,908 and 7,980?",
+    "answer": "<",
+    "options": [
+      "<",
+      ">",
+      "="
+    ],
+    "explanation": "The first different digits are 0 and 8 in the tens place. That makes 7,908 less than 7,980.",
+    "tip": {
+      "title": "Comparing Numbers",
+      "concept": "Use < when the left number is smaller, > when it is greater and = when both values are equal.",
+      "example": "7,908 < 7,980",
+      "visual": [
+        "place",
+        [
+          "7,908",
+          "7,980"
+        ]
+      ]
+    },
+    "compareValues": [
+      7908,
+      7980
+    ]
+  },
+  {
+    "id": "PM3-NUM-CN-005",
+    "topic": "Numbers",
+    "area": "comparing-numbers",
+    "skill": "comparison-symbol",
+    "type": "choice",
+    "prompt": "Which symbol belongs between 9,999 and 10,000?",
+    "answer": "<",
+    "options": [
+      "<",
+      ">",
+      "="
+    ],
+    "explanation": "The first different digits are 0 and 1 in the ten thousands place. That makes 9,999 less than 10,000.",
+    "tip": {
+      "title": "Comparing Numbers",
+      "concept": "Use < when the left number is smaller, > when it is greater and = when both values are equal.",
+      "example": "9,999 < 10,000",
+      "visual": [
+        "place",
+        [
+          "9,999",
+          "10,000"
+        ]
+      ]
+    },
+    "compareValues": [
+      9999,
+      10000
+    ]
+  },
+  {
+    "id": "PM3-NUM-CN-006",
+    "topic": "Numbers",
+    "area": "comparing-numbers",
+    "skill": "comparison-symbol",
+    "type": "choice",
+    "prompt": "Which symbol belongs between 5,270 and 5,207?",
+    "answer": ">",
+    "options": [
+      "<",
+      ">",
+      "="
+    ],
+    "explanation": "The first different digits are 7 and 0 in the tens place. That makes 5,270 greater than 5,207.",
+    "tip": {
+      "title": "Comparing Numbers",
+      "concept": "Use < when the left number is smaller, > when it is greater and = when both values are equal.",
+      "example": "5,270 > 5,207",
+      "visual": [
+        "place",
+        [
+          "5,270",
+          "5,207"
+        ]
+      ]
+    },
+    "compareValues": [
+      5270,
+      5207
+    ]
+  },
+  {
+    "id": "PM3-NUM-CN-007",
+    "topic": "Numbers",
+    "area": "comparing-numbers",
+    "skill": "comparison-symbol",
+    "type": "choice",
+    "prompt": "Which symbol belongs between 1,004 and 999?",
+    "answer": ">",
+    "options": [
+      "<",
+      ">",
+      "="
+    ],
+    "explanation": "The first different digits are 1 and 0 in the thousands place. That makes 1,004 greater than 999.",
+    "tip": {
+      "title": "Comparing Numbers",
+      "concept": "Use < when the left number is smaller, > when it is greater and = when both values are equal.",
+      "example": "1,004 > 999",
+      "visual": [
+        "place",
+        [
+          "1,004",
+          "999"
+        ]
+      ]
+    },
+    "compareValues": [
+      1004,
+      999
+    ]
+  },
+  {
+    "id": "PM3-NUM-CN-008",
+    "topic": "Numbers",
+    "area": "comparing-numbers",
+    "skill": "comparison-symbol",
+    "type": "choice",
+    "prompt": "Which symbol belongs between 6,602 and 6,600?",
+    "answer": ">",
+    "options": [
+      "<",
+      ">",
+      "="
+    ],
+    "explanation": "The first different digits are 2 and 0 in the ones place. That makes 6,602 greater than 6,600.",
+    "tip": {
+      "title": "Comparing Numbers",
+      "concept": "Use < when the left number is smaller, > when it is greater and = when both values are equal.",
+      "example": "6,602 > 6,600",
+      "visual": [
+        "place",
+        [
+          "6,602",
+          "6,600"
+        ]
+      ]
+    },
+    "compareValues": [
+      6602,
+      6600
+    ]
+  },
+  {
+    "id": "PM3-NUM-CN-009",
+    "topic": "Numbers",
+    "area": "comparing-numbers",
+    "skill": "comparison-symbol",
+    "type": "choice",
+    "prompt": "Which symbol belongs between 1,840 and 1,480?",
+    "answer": ">",
+    "options": [
+      "<",
+      ">",
+      "="
+    ],
+    "explanation": "The first different digits are 8 and 4 in the hundreds place. That makes 1,840 greater than 1,480.",
+    "tip": {
+      "title": "Comparing Numbers",
+      "concept": "Use < when the left number is smaller, > when it is greater and = when both values are equal.",
+      "example": "1,840 > 1,480",
+      "visual": [
+        "place",
+        [
+          "1,840",
+          "1,480"
+        ]
+      ]
+    },
+    "compareValues": [
+      1840,
+      1480
+    ]
+  },
+  {
+    "id": "PM3-NUM-CN-010",
+    "topic": "Numbers",
+    "area": "comparing-numbers",
+    "skill": "comparison-symbol",
+    "type": "choice",
+    "prompt": "Which symbol belongs between 8,100 and 8,010?",
+    "answer": ">",
+    "options": [
+      "<",
+      ">",
+      "="
+    ],
+    "explanation": "The first different digits are 1 and 0 in the hundreds place. That makes 8,100 greater than 8,010.",
+    "tip": {
+      "title": "Comparing Numbers",
+      "concept": "Use < when the left number is smaller, > when it is greater and = when both values are equal.",
+      "example": "8,100 > 8,010",
+      "visual": [
+        "place",
+        [
+          "8,100",
+          "8,010"
+        ]
+      ]
+    },
+    "compareValues": [
+      8100,
+      8010
+    ]
+  },
+  {
+    "id": "PM3-NUM-CN-011",
+    "topic": "Numbers",
+    "area": "comparing-numbers",
+    "skill": "comparison-symbol",
+    "type": "choice",
+    "prompt": "Which symbol belongs between 3,478 and 3,478?",
+    "answer": "=",
+    "options": [
+      "<",
+      ">",
+      "="
+    ],
+    "explanation": "Both sides have the same value, so 3,478 = 3,478.",
+    "tip": {
+      "title": "Comparing Numbers",
+      "concept": "Use < when the left number is smaller, > when it is greater and = when both values are equal.",
+      "example": "3,478 = 3,478",
+      "visual": [
+        "place",
+        [
+          "3,478",
+          "3,478"
+        ]
+      ]
+    },
+    "compareValues": [
+      3478,
+      3478
+    ]
+  },
+  {
+    "id": "PM3-NUM-CN-012",
+    "topic": "Numbers",
+    "area": "comparing-numbers",
+    "skill": "comparison-symbol",
+    "type": "choice",
+    "prompt": "Which symbol belongs between 5,000 and 5,000?",
+    "answer": "=",
+    "options": [
+      "<",
+      ">",
+      "="
+    ],
+    "explanation": "Both sides have the same value, so 5,000 = 5,000.",
+    "tip": {
+      "title": "Comparing Numbers",
+      "concept": "Use < when the left number is smaller, > when it is greater and = when both values are equal.",
+      "example": "5,000 = 5,000",
+      "visual": [
+        "place",
+        [
+          "5,000",
+          "5,000"
+        ]
+      ]
+    },
+    "compareValues": [
+      5000,
+      5000
+    ]
+  },
+  {
+    "id": "PM3-NUM-CN-013",
+    "topic": "Numbers",
+    "area": "comparing-numbers",
+    "skill": "comparison-symbol",
+    "type": "choice",
+    "prompt": "Which symbol belongs between 7,060 and 7,060?",
+    "answer": "=",
+    "options": [
+      "<",
+      ">",
+      "="
+    ],
+    "explanation": "Both sides have the same value, so 7,060 = 7,060.",
+    "tip": {
+      "title": "Comparing Numbers",
+      "concept": "Use < when the left number is smaller, > when it is greater and = when both values are equal.",
+      "example": "7,060 = 7,060",
+      "visual": [
+        "place",
+        [
+          "7,060",
+          "7,060"
+        ]
+      ]
+    },
+    "compareValues": [
+      7060,
+      7060
+    ]
+  },
+  {
+    "id": "PM3-NUM-CN-014",
+    "topic": "Numbers",
+    "area": "comparing-numbers",
+    "skill": "comparison-symbol",
+    "type": "choice",
+    "prompt": "Which symbol belongs between 1,029 and 1,029?",
+    "answer": "=",
+    "options": [
+      "<",
+      ">",
+      "="
+    ],
+    "explanation": "Both sides have the same value, so 1,029 = 1,029.",
+    "tip": {
+      "title": "Comparing Numbers",
+      "concept": "Use < when the left number is smaller, > when it is greater and = when both values are equal.",
+      "example": "1,029 = 1,029",
+      "visual": [
+        "place",
+        [
+          "1,029",
+          "1,029"
+        ]
+      ]
+    },
+    "compareValues": [
+      1029,
+      1029
+    ]
+  },
+  {
+    "id": "PM3-NUM-CN-015",
+    "topic": "Numbers",
+    "area": "comparing-numbers",
+    "skill": "comparison-symbol",
+    "type": "choice",
+    "prompt": "Which symbol belongs between 10,000 and 10,000?",
+    "answer": "=",
+    "options": [
+      "<",
+      ">",
+      "="
+    ],
+    "explanation": "Both sides have the same value, so 10,000 = 10,000.",
+    "tip": {
+      "title": "Comparing Numbers",
+      "concept": "Use < when the left number is smaller, > when it is greater and = when both values are equal.",
+      "example": "10,000 = 10,000",
+      "visual": [
+        "place",
+        [
+          "10,000",
+          "10,000"
+        ]
+      ]
+    },
+    "compareValues": [
+      10000,
+      10000
+    ]
+  },
+  {
+    "id": "PM3-NUM-CN-016",
+    "topic": "Numbers",
+    "area": "comparing-numbers",
+    "skill": "smaller-than",
+    "type": "choice",
+    "prompt": "Which number is smaller than 7,520?",
+    "answer": "7,502",
+    "options": [
+      "7,520",
+      "7,502",
+      "7,530",
+      "8,520"
+    ],
+    "explanation": "The first different digits are 0 and 2 in the tens place. That makes 7,502 less than 7,520.",
+    "tip": {
+      "title": "Comparing Numbers",
+      "concept": "Compare the digits from left to right, beginning with the place worth the most. Equal values use the equals sign.",
+      "example": "7,502 < 7,520",
+      "visual": [
+        "place",
+        [
+          "7,502",
+          "7,520"
+        ]
+      ]
+    },
+    "threshold": 7520
+  },
+  {
+    "id": "PM3-NUM-CN-017",
+    "topic": "Numbers",
+    "area": "comparing-numbers",
+    "skill": "smaller-than",
+    "type": "choice",
+    "prompt": "Which number is smaller than 3,864?",
+    "answer": "3,846",
+    "options": [
+      "3,864",
+      "4,864",
+      "3,846",
+      "3,874"
+    ],
+    "explanation": "The first different digits are 4 and 6 in the tens place. That makes 3,846 less than 3,864.",
+    "tip": {
+      "title": "Comparing Numbers",
+      "concept": "Compare the digits from left to right, beginning with the place worth the most. Equal values use the equals sign.",
+      "example": "3,846 < 3,864",
+      "visual": [
+        "place",
+        [
+          "3,846",
+          "3,864"
+        ]
+      ]
+    },
+    "threshold": 3864
+  },
+  {
+    "id": "PM3-NUM-CN-018",
+    "topic": "Numbers",
+    "area": "comparing-numbers",
+    "skill": "smaller-than",
+    "type": "choice",
+    "prompt": "Which number is smaller than 6,010?",
+    "answer": "6,001",
+    "options": [
+      "7,010",
+      "6,010",
+      "6,001",
+      "6,100"
+    ],
+    "explanation": "The first different digits are 0 and 1 in the tens place. That makes 6,001 less than 6,010.",
+    "tip": {
+      "title": "Comparing Numbers",
+      "concept": "Compare the digits from left to right, beginning with the place worth the most. Equal values use the equals sign.",
+      "example": "6,001 < 6,010",
+      "visual": [
+        "place",
+        [
+          "6,001",
+          "6,010"
+        ]
+      ]
+    },
+    "threshold": 6010
+  },
+  {
+    "id": "PM3-NUM-CN-019",
+    "topic": "Numbers",
+    "area": "comparing-numbers",
+    "skill": "smaller-than",
+    "type": "choice",
+    "prompt": "Which number is smaller than 920?",
+    "answer": "902",
+    "options": [
+      "920",
+      "902",
+      "1,020",
+      "921"
+    ],
+    "explanation": "The first different digits are 0 and 2 in the tens place. That makes 902 less than 920.",
+    "tip": {
+      "title": "Comparing Numbers",
+      "concept": "Compare the digits from left to right, beginning with the place worth the most. Equal values use the equals sign.",
+      "example": "902 < 920",
+      "visual": [
+        "place",
+        [
+          "902",
+          "920"
+        ]
+      ]
+    },
+    "threshold": 920
+  },
+  {
+    "id": "PM3-NUM-CN-020",
+    "topic": "Numbers",
+    "area": "comparing-numbers",
+    "skill": "smaller-than",
+    "type": "choice",
+    "prompt": "Which number is smaller than 4,926?",
+    "answer": "4,916",
+    "options": [
+      "5,926",
+      "4,962",
+      "4,926",
+      "4,916"
+    ],
+    "explanation": "The first different digits are 1 and 2 in the tens place. That makes 4,916 less than 4,926.",
+    "tip": {
+      "title": "Comparing Numbers",
+      "concept": "Compare the digits from left to right, beginning with the place worth the most. Equal values use the equals sign.",
+      "example": "4,916 < 4,926",
+      "visual": [
+        "place",
+        [
+          "4,916",
+          "4,926"
+        ]
+      ]
+    },
+    "threshold": 4926
+  },
+  {
+    "id": "PM3-NUM-CN-021",
+    "topic": "Numbers",
+    "area": "comparing-numbers",
+    "skill": "smaller-than",
+    "type": "choice",
+    "prompt": "Which number is smaller than 8,052?",
+    "answer": "8,025",
+    "options": [
+      "8,052",
+      "9,052",
+      "8,025",
+      "8,502"
+    ],
+    "explanation": "The first different digits are 2 and 5 in the tens place. That makes 8,025 less than 8,052.",
+    "tip": {
+      "title": "Comparing Numbers",
+      "concept": "Compare the digits from left to right, beginning with the place worth the most. Equal values use the equals sign.",
+      "example": "8,025 < 8,052",
+      "visual": [
+        "place",
+        [
+          "8,025",
+          "8,052"
+        ]
+      ]
+    },
+    "threshold": 8052
+  },
+  {
+    "id": "PM3-NUM-CN-022",
+    "topic": "Numbers",
+    "area": "comparing-numbers",
+    "skill": "smallest-number",
+    "type": "choice",
+    "prompt": "Which number is the smallest?",
+    "answer": "4,019",
+    "options": [
+      "4,901",
+      "4,190",
+      "4,109",
+      "4,019"
+    ],
+    "explanation": "The first different digits are 0 and 1 in the hundreds place. That makes 4,019 less than 4,109.",
+    "tip": {
+      "title": "Comparing Numbers",
+      "concept": "Compare the digits from left to right, beginning with the place worth the most. Equal values use the equals sign.",
+      "example": "4,019 < 4,109 < 4,190 < 4,901",
+      "visual": [
+        "place",
+        [
+          "4,019",
+          "4,109",
+          "4,190",
+          "4,901"
+        ]
+      ]
+    },
+    "candidateValues": [
+      4190,
+      4019,
+      4109,
+      4901
+    ]
+  },
+  {
+    "id": "PM3-NUM-CN-023",
+    "topic": "Numbers",
+    "area": "comparing-numbers",
+    "skill": "smallest-number",
+    "type": "choice",
+    "prompt": "Which number is the smallest?",
+    "answer": "8,006",
+    "options": [
+      "8,060",
+      "8,006",
+      "8,066",
+      "8,600"
+    ],
+    "explanation": "The first different digits are 0 and 6 in the tens place. That makes 8,006 less than 8,060.",
+    "tip": {
+      "title": "Comparing Numbers",
+      "concept": "Compare the digits from left to right, beginning with the place worth the most. Equal values use the equals sign.",
+      "example": "8,006 < 8,060 < 8,066 < 8,600",
+      "visual": [
+        "place",
+        [
+          "8,006",
+          "8,060",
+          "8,066",
+          "8,600"
+        ]
+      ]
+    },
+    "candidateValues": [
+      8060,
+      8006,
+      8600,
+      8066
+    ]
+  },
+  {
+    "id": "PM3-NUM-CN-024",
+    "topic": "Numbers",
+    "area": "comparing-numbers",
+    "skill": "smallest-number",
+    "type": "choice",
+    "prompt": "Which number is the smallest?",
+    "answer": "909",
+    "options": [
+      "1,000",
+      "999",
+      "990",
+      "909"
+    ],
+    "explanation": "The first different digits are 0 and 9 in the tens place. That makes 909 less than 990.",
+    "tip": {
+      "title": "Comparing Numbers",
+      "concept": "Compare the digits from left to right, beginning with the place worth the most. Equal values use the equals sign.",
+      "example": "909 < 990 < 999 < 1,000",
+      "visual": [
+        "place",
+        [
+          "909",
+          "990",
+          "999",
+          "1,000"
+        ]
+      ]
+    },
+    "candidateValues": [
+      999,
+      909,
+      990,
+      1000
+    ]
+  },
+  {
+    "id": "PM3-NUM-CN-025",
+    "topic": "Numbers",
+    "area": "comparing-numbers",
+    "skill": "smallest-number",
+    "type": "choice",
+    "prompt": "Which number is the smallest?",
+    "answer": "2,185",
+    "options": [
+      "2,851",
+      "2,518",
+      "2,185",
+      "2,815"
+    ],
+    "explanation": "The first different digits are 1 and 5 in the hundreds place. That makes 2,185 less than 2,518.",
+    "tip": {
+      "title": "Comparing Numbers",
+      "concept": "Compare the digits from left to right, beginning with the place worth the most. Equal values use the equals sign.",
+      "example": "2,185 < 2,518 < 2,815 < 2,851",
+      "visual": [
+        "place",
+        [
+          "2,185",
+          "2,518",
+          "2,815",
+          "2,851"
+        ]
+      ]
+    },
+    "candidateValues": [
+      2815,
+      2185,
+      2518,
+      2851
+    ]
+  },
+  {
+    "id": "PM3-NUM-CN-026",
+    "topic": "Numbers",
+    "area": "comparing-numbers",
+    "skill": "smallest-number",
+    "type": "choice",
+    "prompt": "Which number is the smallest?",
+    "answer": "6,024",
+    "options": [
+      "6,240",
+      "6,042",
+      "6,024",
+      "6,402"
+    ],
+    "explanation": "The first different digits are 2 and 4 in the tens place. That makes 6,024 less than 6,042.",
+    "tip": {
+      "title": "Comparing Numbers",
+      "concept": "Compare the digits from left to right, beginning with the place worth the most. Equal values use the equals sign.",
+      "example": "6,024 < 6,042 < 6,240 < 6,402",
+      "visual": [
+        "place",
+        [
+          "6,024",
+          "6,042",
+          "6,240",
+          "6,402"
+        ]
+      ]
+    },
+    "candidateValues": [
+      6042,
+      6024,
+      6402,
+      6240
+    ]
+  },
+  {
+    "id": "PM3-NUM-CN-027",
+    "topic": "Numbers",
+    "area": "comparing-numbers",
+    "skill": "smallest-number",
+    "type": "choice",
+    "prompt": "Which number is the smallest?",
+    "answer": "7,138",
+    "options": [
+      "7,138",
+      "7,318",
+      "7,381",
+      "7,183"
+    ],
+    "explanation": "The first different digits are 3 and 8 in the tens place. That makes 7,138 less than 7,183.",
+    "tip": {
+      "title": "Comparing Numbers",
+      "concept": "Compare the digits from left to right, beginning with the place worth the most. Equal values use the equals sign.",
+      "example": "7,138 < 7,183 < 7,318 < 7,381",
+      "visual": [
+        "place",
+        [
+          "7,138",
+          "7,183",
+          "7,318",
+          "7,381"
+        ]
+      ]
+    },
+    "candidateValues": [
+      7138,
+      7183,
+      7318,
+      7381
+    ]
+  },
+  {
+    "id": "PM3-NUM-CN-028",
+    "topic": "Numbers",
+    "area": "comparing-numbers",
+    "skill": "greatest-number",
+    "type": "choice",
+    "prompt": "Which number is the greatest?",
+    "answer": "3,920",
+    "options": [
+      "3,920",
+      "3,290"
+    ],
+    "explanation": "The first different digits are 9 and 2 in the hundreds place. That makes 3,920 greater than 3,290.",
+    "tip": {
+      "title": "Comparing Numbers",
+      "concept": "Compare the digits from left to right, beginning with the place worth the most. Equal values use the equals sign.",
+      "example": "3,920 > 3,290",
+      "visual": [
+        "place",
+        [
+          "3,920",
+          "3,290"
+        ]
+      ]
+    },
+    "candidateValues": [
+      3290,
+      3920
+    ]
+  },
+  {
+    "id": "PM3-NUM-CN-029",
+    "topic": "Numbers",
+    "area": "comparing-numbers",
+    "skill": "greatest-number",
+    "type": "choice",
+    "prompt": "Which number is the greatest?",
+    "answer": "7,052",
+    "options": [
+      "7,025",
+      "7,052"
+    ],
+    "explanation": "The first different digits are 5 and 2 in the tens place. That makes 7,052 greater than 7,025.",
+    "tip": {
+      "title": "Comparing Numbers",
+      "concept": "Compare the digits from left to right, beginning with the place worth the most. Equal values use the equals sign.",
+      "example": "7,052 > 7,025",
+      "visual": [
+        "place",
+        [
+          "7,052",
+          "7,025"
+        ]
+      ]
+    },
+    "candidateValues": [
+      7052,
+      7025
+    ]
+  },
+  {
+    "id": "PM3-NUM-CN-030",
+    "topic": "Numbers",
+    "area": "comparing-numbers",
+    "skill": "greatest-number",
+    "type": "choice",
+    "prompt": "Which number is the greatest?",
+    "answer": "1,089",
+    "options": [
+      "809",
+      "1,089"
+    ],
+    "explanation": "The first different digits are 1 and 0 in the thousands place. That makes 1,089 greater than 809.",
+    "tip": {
+      "title": "Comparing Numbers",
+      "concept": "Compare the digits from left to right, beginning with the place worth the most. Equal values use the equals sign.",
+      "example": "1,089 > 809",
+      "visual": [
+        "place",
+        [
+          "1,089",
+          "809"
+        ]
+      ]
+    },
+    "candidateValues": [
+      809,
+      1089
+    ]
+  },
+  {
+    "id": "PM3-NUM-CN-031",
+    "topic": "Numbers",
+    "area": "comparing-numbers",
+    "skill": "greatest-number",
+    "type": "choice",
+    "prompt": "Which number is the greatest?",
+    "answer": "5,143",
+    "options": [
+      "5,143",
+      "5,134"
+    ],
+    "explanation": "The first different digits are 4 and 3 in the tens place. That makes 5,143 greater than 5,134.",
+    "tip": {
+      "title": "Comparing Numbers",
+      "concept": "Compare the digits from left to right, beginning with the place worth the most. Equal values use the equals sign.",
+      "example": "5,143 > 5,134",
+      "visual": [
+        "place",
+        [
+          "5,143",
+          "5,134"
+        ]
+      ]
+    },
+    "candidateValues": [
+      5134,
+      5143
+    ]
+  },
+  {
+    "id": "PM3-NUM-CN-032",
+    "topic": "Numbers",
+    "area": "comparing-numbers",
+    "skill": "greatest-number",
+    "type": "choice",
+    "prompt": "Which number is the greatest?",
+    "answer": "9,969",
+    "options": [
+      "9,969",
+      "9,699"
+    ],
+    "explanation": "The first different digits are 9 and 6 in the hundreds place. That makes 9,969 greater than 9,699.",
+    "tip": {
+      "title": "Comparing Numbers",
+      "concept": "Compare the digits from left to right, beginning with the place worth the most. Equal values use the equals sign.",
+      "example": "9,969 > 9,699",
+      "visual": [
+        "place",
+        [
+          "9,969",
+          "9,699"
+        ]
+      ]
+    },
+    "candidateValues": [
+      9969,
+      9699
+    ]
+  },
+  {
+    "id": "PM3-NUM-CN-033",
+    "topic": "Numbers",
+    "area": "comparing-numbers",
+    "skill": "greatest-number",
+    "type": "choice",
+    "prompt": "Which number is the greatest?",
+    "answer": "6,708",
+    "options": [
+      "6,708",
+      "6,078"
+    ],
+    "explanation": "The first different digits are 7 and 0 in the hundreds place. That makes 6,708 greater than 6,078.",
+    "tip": {
+      "title": "Comparing Numbers",
+      "concept": "Compare the digits from left to right, beginning with the place worth the most. Equal values use the equals sign.",
+      "example": "6,708 > 6,078",
+      "visual": [
+        "place",
+        [
+          "6,708",
+          "6,078"
+        ]
+      ]
+    },
+    "candidateValues": [
+      6708,
+      6078
+    ]
+  },
+  {
+    "id": "PM3-NUM-CN-034",
+    "topic": "Numbers",
+    "area": "comparing-numbers",
+    "skill": "greatest-number",
+    "type": "choice",
+    "prompt": "Which number is the greatest?",
+    "answer": "4,650",
+    "options": [
+      "4,605",
+      "4,560",
+      "4,506",
+      "4,650"
+    ],
+    "explanation": "The first different digits are 5 and 0 in the tens place. That makes 4,650 greater than 4,605.",
+    "tip": {
+      "title": "Comparing Numbers",
+      "concept": "Compare the digits from left to right, beginning with the place worth the most. Equal values use the equals sign.",
+      "example": "4,650 > 4,605 > 4,560 > 4,506",
+      "visual": [
+        "place",
+        [
+          "4,650",
+          "4,605",
+          "4,560",
+          "4,506"
+        ]
+      ]
+    },
+    "candidateValues": [
+      4560,
+      4650,
+      4506,
+      4605
+    ]
+  },
+  {
+    "id": "PM3-NUM-CN-035",
+    "topic": "Numbers",
+    "area": "comparing-numbers",
+    "skill": "greatest-number",
+    "type": "choice",
+    "prompt": "Which number is the greatest?",
+    "answer": "9,231",
+    "options": [
+      "9,231",
+      "9,213",
+      "9,132",
+      "9,123"
+    ],
+    "explanation": "The first different digits are 3 and 1 in the tens place. That makes 9,231 greater than 9,213.",
+    "tip": {
+      "title": "Comparing Numbers",
+      "concept": "Compare the digits from left to right, beginning with the place worth the most. Equal values use the equals sign.",
+      "example": "9,231 > 9,213 > 9,132 > 9,123",
+      "visual": [
+        "place",
+        [
+          "9,231",
+          "9,213",
+          "9,132",
+          "9,123"
+        ]
+      ]
+    },
+    "candidateValues": [
+      9123,
+      9213,
+      9132,
+      9231
+    ]
+  },
+  {
+    "id": "PM3-NUM-CN-036",
+    "topic": "Numbers",
+    "area": "comparing-numbers",
+    "skill": "greatest-number",
+    "type": "choice",
+    "prompt": "Which number is the greatest?",
+    "answer": "1,700",
+    "options": [
+      "1,700",
+      "1,007",
+      "1,000",
+      "1,070"
+    ],
+    "explanation": "The first different digits are 7 and 0 in the hundreds place. That makes 1,700 greater than 1,070.",
+    "tip": {
+      "title": "Comparing Numbers",
+      "concept": "Compare the digits from left to right, beginning with the place worth the most. Equal values use the equals sign.",
+      "example": "1,700 > 1,070 > 1,007 > 1,000",
+      "visual": [
+        "place",
+        [
+          "1,700",
+          "1,070",
+          "1,007",
+          "1,000"
+        ]
+      ]
+    },
+    "candidateValues": [
+      1070,
+      1700,
+      1007,
+      1000
+    ]
+  },
+  {
+    "id": "PM3-NUM-CN-037",
+    "topic": "Numbers",
+    "area": "comparing-numbers",
+    "skill": "greatest-number",
+    "type": "choice",
+    "prompt": "Which number is the greatest?",
+    "answer": "7,920",
+    "options": [
+      "7,290",
+      "7,209",
+      "7,920",
+      "7,902"
+    ],
+    "explanation": "The first different digits are 2 and 0 in the tens place. That makes 7,920 greater than 7,902.",
+    "tip": {
+      "title": "Comparing Numbers",
+      "concept": "Compare the digits from left to right, beginning with the place worth the most. Equal values use the equals sign.",
+      "example": "7,920 > 7,902 > 7,290 > 7,209",
+      "visual": [
+        "place",
+        [
+          "7,920",
+          "7,902",
+          "7,290",
+          "7,209"
+        ]
+      ]
+    },
+    "candidateValues": [
+      7290,
+      7920,
+      7209,
+      7902
+    ]
+  },
+  {
+    "id": "PM3-NUM-CN-038",
+    "topic": "Numbers",
+    "area": "comparing-numbers",
+    "skill": "greatest-number",
+    "type": "choice",
+    "prompt": "Which number is the greatest?",
+    "answer": "6,641",
+    "options": [
+      "6,614",
+      "6,641",
+      "6,146",
+      "6,164"
+    ],
+    "explanation": "The first different digits are 4 and 1 in the tens place. That makes 6,641 greater than 6,614.",
+    "tip": {
+      "title": "Comparing Numbers",
+      "concept": "Compare the digits from left to right, beginning with the place worth the most. Equal values use the equals sign.",
+      "example": "6,641 > 6,614 > 6,164 > 6,146",
+      "visual": [
+        "place",
+        [
+          "6,641",
+          "6,614",
+          "6,164",
+          "6,146"
+        ]
+      ]
+    },
+    "candidateValues": [
+      6164,
+      6614,
+      6146,
+      6641
+    ]
+  },
+  {
+    "id": "PM3-NUM-CN-039",
+    "topic": "Numbers",
+    "area": "comparing-numbers",
+    "skill": "greatest-number",
+    "type": "choice",
+    "prompt": "Which number is the greatest?",
+    "answer": "10,000",
+    "options": [
+      "9,908",
+      "9,980",
+      "9,089",
+      "10,000"
+    ],
+    "explanation": "The first different digits are 1 and 0 in the ten thousands place. That makes 10,000 greater than 9,980.",
+    "tip": {
+      "title": "Comparing Numbers",
+      "concept": "Compare the digits from left to right, beginning with the place worth the most. Equal values use the equals sign.",
+      "example": "10,000 > 9,980 > 9,908 > 9,089",
+      "visual": [
+        "place",
+        [
+          "10,000",
+          "9,980",
+          "9,908",
+          "9,089"
+        ]
+      ]
+    },
+    "candidateValues": [
+      9980,
+      9089,
+      9908,
+      10000
+    ]
+  },
+  {
+    "id": "PM3-NUM-CN-040",
+    "topic": "Numbers",
+    "area": "comparing-numbers",
+    "skill": "compare-representations",
+    "type": "choice",
+    "prompt": "Complete 3,000 + 500 ___ 3,500.",
+    "answer": "=",
+    "options": [
+      "<",
+      ">",
+      "="
+    ],
+    "explanation": "Both forms represent the same number, 3,500. Use the equals sign.",
+    "tip": {
+      "title": "Comparing Numbers",
+      "concept": "A number written in expanded form has the same value as its usual numeral. Compare the two values.",
+      "example": "3,000 + 500 = 3,500",
+      "visual": [
+        "place",
+        [
+          "3,500",
+          "3,500"
+        ]
+      ]
+    },
+    "compareValues": [
+      3500,
+      3500
+    ],
+    "expandedTerms": [
+      3000,
+      500
+    ]
+  },
+  {
+    "id": "PM3-NUM-CN-041",
+    "topic": "Numbers",
+    "area": "comparing-numbers",
+    "skill": "compare-representations",
+    "type": "choice",
+    "prompt": "Complete 4,000 + 800 + 20 + 6 ___ 4,826.",
+    "answer": "=",
+    "options": [
+      "<",
+      ">",
+      "="
+    ],
+    "explanation": "Both forms represent the same number, 4,826. Use the equals sign.",
+    "tip": {
+      "title": "Comparing Numbers",
+      "concept": "A number written in expanded form has the same value as its usual numeral. Compare the two values.",
+      "example": "4,000 + 800 + 20 + 6 = 4,826",
+      "visual": [
+        "place",
+        [
+          "4,826",
+          "4,826"
+        ]
+      ]
+    },
+    "compareValues": [
+      4826,
+      4826
+    ],
+    "expandedTerms": [
+      4000,
+      800,
+      20,
+      6
+    ]
+  },
+  {
+    "id": "PM3-NUM-CN-042",
+    "topic": "Numbers",
+    "area": "comparing-numbers",
+    "skill": "compare-representations",
+    "type": "choice",
+    "prompt": "Complete 7,000 + 60 + 3 ___ 7,063.",
+    "answer": "=",
+    "options": [
+      "<",
+      ">",
+      "="
+    ],
+    "explanation": "Both forms represent the same number, 7,063. Use the equals sign.",
+    "tip": {
+      "title": "Comparing Numbers",
+      "concept": "A number written in expanded form has the same value as its usual numeral. Compare the two values.",
+      "example": "7,000 + 60 + 3 = 7,063",
+      "visual": [
+        "place",
+        [
+          "7,063",
+          "7,063"
+        ]
+      ]
+    },
+    "compareValues": [
+      7063,
+      7063
+    ],
+    "expandedTerms": [
+      7000,
+      60,
+      3
+    ]
+  },
+  {
+    "id": "PM3-NUM-CN-043",
+    "topic": "Numbers",
+    "area": "comparing-numbers",
+    "skill": "compare-representations",
+    "type": "choice",
+    "prompt": "Complete 9,000 + 10 ___ 9,010.",
+    "answer": "=",
+    "options": [
+      "<",
+      ">",
+      "="
+    ],
+    "explanation": "Both forms represent the same number, 9,010. Use the equals sign.",
+    "tip": {
+      "title": "Comparing Numbers",
+      "concept": "A number written in expanded form has the same value as its usual numeral. Compare the two values.",
+      "example": "9,000 + 10 = 9,010",
+      "visual": [
+        "place",
+        [
+          "9,010",
+          "9,010"
+        ]
+      ]
+    },
+    "compareValues": [
+      9010,
+      9010
+    ],
+    "expandedTerms": [
+      9000,
+      10
+    ]
+  },
+  {
+    "id": "PM3-NUM-CN-044",
+    "topic": "Numbers",
+    "area": "comparing-numbers",
+    "skill": "compare-representations",
+    "type": "choice",
+    "prompt": "Complete 3,000 + 50 + 8 ___ 3,508.",
+    "answer": "<",
+    "options": [
+      "<",
+      ">",
+      "="
+    ],
+    "explanation": "The expanded form represents 3,058. The first different digits are 0 and 5 in the hundreds place. That makes 3,058 less than 3,508.",
+    "tip": {
+      "title": "Comparing Numbers",
+      "concept": "A number written in expanded form has the same value as its usual numeral. Compare the two values.",
+      "example": "3,000 + 50 + 8 = 3,058 · 3,058 < 3,508",
+      "visual": [
+        "place",
+        [
+          "3,058",
+          "3,508"
+        ]
+      ]
+    },
+    "compareValues": [
+      3058,
+      3508
+    ],
+    "expandedTerms": [
+      3000,
+      50,
+      8
+    ]
+  },
+  {
+    "id": "PM3-NUM-CN-045",
+    "topic": "Numbers",
+    "area": "comparing-numbers",
+    "skill": "compare-representations",
+    "type": "choice",
+    "prompt": "Complete 6,000 + 200 + 80 ___ 6,820.",
+    "answer": "<",
+    "options": [
+      "<",
+      ">",
+      "="
+    ],
+    "explanation": "The expanded form represents 6,280. The first different digits are 2 and 8 in the hundreds place. That makes 6,280 less than 6,820.",
+    "tip": {
+      "title": "Comparing Numbers",
+      "concept": "A number written in expanded form has the same value as its usual numeral. Compare the two values.",
+      "example": "6,000 + 200 + 80 = 6,280 · 6,280 < 6,820",
+      "visual": [
+        "place",
+        [
+          "6,280",
+          "6,820"
+        ]
+      ]
+    },
+    "compareValues": [
+      6280,
+      6820
+    ],
+    "expandedTerms": [
+      6000,
+      200,
+      80
+    ]
+  },
+  {
+    "id": "PM3-NUM-CN-046",
+    "topic": "Numbers",
+    "area": "comparing-numbers",
+    "skill": "compare-representations",
+    "type": "choice",
+    "prompt": "Complete 1,000 + 90 + 9 ___ 1,100.",
+    "answer": "<",
+    "options": [
+      "<",
+      ">",
+      "="
+    ],
+    "explanation": "The expanded form represents 1,099. The first different digits are 0 and 1 in the hundreds place. That makes 1,099 less than 1,100.",
+    "tip": {
+      "title": "Comparing Numbers",
+      "concept": "A number written in expanded form has the same value as its usual numeral. Compare the two values.",
+      "example": "1,000 + 90 + 9 = 1,099 · 1,099 < 1,100",
+      "visual": [
+        "place",
+        [
+          "1,099",
+          "1,100"
+        ]
+      ]
+    },
+    "compareValues": [
+      1099,
+      1100
+    ],
+    "expandedTerms": [
+      1000,
+      90,
+      9
+    ]
+  },
+  {
+    "id": "PM3-NUM-CN-047",
+    "topic": "Numbers",
+    "area": "comparing-numbers",
+    "skill": "compare-representations",
+    "type": "choice",
+    "prompt": "Complete 5,000 + 400 + 60 + 2 ___ 5,426.",
+    "answer": ">",
+    "options": [
+      "<",
+      ">",
+      "="
+    ],
+    "explanation": "The expanded form represents 5,462. The first different digits are 6 and 2 in the tens place. That makes 5,462 greater than 5,426.",
+    "tip": {
+      "title": "Comparing Numbers",
+      "concept": "A number written in expanded form has the same value as its usual numeral. Compare the two values.",
+      "example": "5,000 + 400 + 60 + 2 = 5,462 · 5,462 > 5,426",
+      "visual": [
+        "place",
+        [
+          "5,462",
+          "5,426"
+        ]
+      ]
+    },
+    "compareValues": [
+      5462,
+      5426
+    ],
+    "expandedTerms": [
+      5000,
+      400,
+      60,
+      2
+    ]
+  },
+  {
+    "id": "PM3-NUM-CN-048",
+    "topic": "Numbers",
+    "area": "comparing-numbers",
+    "skill": "compare-representations",
+    "type": "choice",
+    "prompt": "Complete 8,000 + 30 + 5 ___ 805.",
+    "answer": ">",
+    "options": [
+      "<",
+      ">",
+      "="
+    ],
+    "explanation": "The expanded form represents 8,035. The first different digits are 8 and 0 in the thousands place. That makes 8,035 greater than 805.",
+    "tip": {
+      "title": "Comparing Numbers",
+      "concept": "A number written in expanded form has the same value as its usual numeral. Compare the two values.",
+      "example": "8,000 + 30 + 5 = 8,035 · 8,035 > 805",
+      "visual": [
+        "place",
+        [
+          "8,035",
+          "805"
+        ]
+      ]
+    },
+    "compareValues": [
+      8035,
+      805
+    ],
+    "expandedTerms": [
+      8000,
+      30,
+      5
+    ]
+  },
+  {
+    "id": "PM3-NUM-CN-049",
+    "topic": "Numbers",
+    "area": "comparing-numbers",
+    "skill": "compare-representations",
+    "type": "choice",
+    "prompt": "Complete 9,000 + 700 ___ 9,070.",
+    "answer": ">",
+    "options": [
+      "<",
+      ">",
+      "="
+    ],
+    "explanation": "The expanded form represents 9,700. The first different digits are 7 and 0 in the hundreds place. That makes 9,700 greater than 9,070.",
+    "tip": {
+      "title": "Comparing Numbers",
+      "concept": "A number written in expanded form has the same value as its usual numeral. Compare the two values.",
+      "example": "9,000 + 700 = 9,700 · 9,700 > 9,070",
+      "visual": [
+        "place",
+        [
+          "9,700",
+          "9,070"
+        ]
+      ]
+    },
+    "compareValues": [
+      9700,
+      9070
+    ],
+    "expandedTerms": [
+      9000,
+      700
+    ]
   }
 ]
