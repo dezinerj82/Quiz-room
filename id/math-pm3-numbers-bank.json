@@ -1,0 +1,1547 @@
+[
+  {
+    "id": "PM3-MB-001",
+    "topic": "Numbers",
+    "type": "choice",
+    "prompt": "Which number has 4 thousands, 2 hundreds and 5 ones?",
+    "answer": "4,205",
+    "options": [
+      "4,205",
+      "4,250",
+      "4,025",
+      "2,405"
+    ],
+    "explanation": "4,205 has 4 thousands, 2 hundreds, 0 tens and 5 ones.",
+    "tip": {
+      "title": "Place Value",
+      "concept": "Each digit has a value depending on its position."
+    },
+    "area": "place-value"
+  },
+  {
+    "id": "PM3-MB-002",
+    "topic": "Numbers",
+    "type": "choice",
+    "prompt": "Which number is the biggest?",
+    "answer": "7,800",
+    "options": [
+      "7,080",
+      "7,800",
+      "7,008",
+      "7,088"
+    ],
+    "explanation": "All four numbers have 7 thousands, but 7,800 has 8 hundreds. The others have no hundreds.",
+    "tip": {
+      "title": "Comparing Numbers",
+      "concept": "Compare numbers from the left, starting with the digit worth the most.",
+      "example": "7,008 < 7,080 < 7,088 < 7,800",
+      "visual": [
+        "place",
+        [
+          "7,008",
+          "7,080",
+          "7,088",
+          "7,800"
+        ]
+      ]
+    },
+    "area": "comparing-numbers"
+  },
+  {
+    "id": "PM3-MB-003",
+    "topic": "Numbers",
+    "type": "choice",
+    "prompt": "Which number is even?",
+    "answer": "6,248",
+    "options": [
+      "3,715",
+      "6,248",
+      "7,329",
+      "9,111"
+    ],
+    "explanation": "6,248 ends in 8, so it is even.",
+    "tip": {
+      "title": "Even Numbers",
+      "concept": "An even number can be split into two equal groups with nothing left over.",
+      "example": "8 = 4 + 4. Even numbers end in 0, 2, 4, 6 or 8.",
+      "visual": [
+        "groups",
+        2,
+        4
+      ]
+    },
+    "area": "odd-even"
+  },
+  {
+    "id": "PM3-MB-004",
+    "topic": "Numbers",
+    "type": "choice",
+    "prompt": "What is the value of 6 in 6,432?",
+    "answer": "6,000",
+    "options": [
+      "6",
+      "60",
+      "600",
+      "6,000"
+    ],
+    "explanation": "The 6 is in the thousands place. It is worth 6,000, not just 6.",
+    "tip": {
+      "title": "Place Value",
+      "concept": "The position of a digit tells us how much it is worth.",
+      "example": "6,432 = 6,000 + 400 + 30 + 2",
+      "visual": [
+        "place",
+        [
+          "6,432"
+        ]
+      ]
+    },
+    "area": "place-value"
+  },
+  {
+    "id": "PM3-MB-005",
+    "topic": "Numbers",
+    "type": "typing",
+    "prompt": "What is 300 more than 2,400?",
+    "answer": "2700",
+    "explanation": "2,400 + 300 = 2,700. The thousands, tens and ones remain unchanged.",
+    "tip": {
+      "title": "Addition",
+      "concept": "Adding 300 means increasing the number by three hundreds."
+    },
+    "area": "number-patterns"
+  },
+  {
+    "id": "PM3-MB-006",
+    "topic": "Numbers",
+    "type": "typing",
+    "prompt": "What is 10 less than 5,010?",
+    "answer": "5000",
+    "explanation": "5,010 has one ten. Take it away and 5,000 remains.",
+    "tip": {
+      "title": "Subtraction",
+      "concept": "Ten less means taking away one group of ten.",
+      "example": "5,010 − 10 = 5,000",
+      "visual": [
+        "steps",
+        [
+          "5,010",
+          "−10",
+          "5,000"
+        ]
+      ]
+    },
+    "area": "number-patterns"
+  },
+  {
+    "id": "PM3-MB-007",
+    "topic": "Numbers",
+    "type": "typing",
+    "prompt": "Round 4,672 to the nearest ten.",
+    "answer": "4670",
+    "explanation": "The ones digit is 2. It is only 2 away from 4,670, so round down.",
+    "tip": {
+      "title": "Rounding to Tens",
+      "concept": "To round to the nearest ten, look at the ones digit. Round down for 0 to 4 and up for 5 to 9.",
+      "example": "4,670 ← 4,672 → 4,680",
+      "visual": [
+        "line",
+        [
+          4670,
+          4672,
+          4675,
+          4680
+        ],
+        [
+          "4,670",
+          "4,672",
+          "4,675",
+          "4,680"
+        ]
+      ]
+    },
+    "area": "rounding"
+  },
+  {
+    "id": "PM3-MB-008",
+    "topic": "Numbers",
+    "type": "sort",
+    "prompt": "Order the numbers from smallest to biggest.",
+    "answer": [
+      "1,052",
+      "1,205",
+      "1,250",
+      "1,520"
+    ],
+    "values": [
+      "1,052",
+      "1,205",
+      "1,250",
+      "1,520"
+    ],
+    "explanation": "When the thousands are the same, compare the hundreds, then the tens and ones.",
+    "tip": {
+      "title": "Number Order",
+      "concept": "Compare the digits from left to right, starting with the thousands."
+    },
+    "area": "ordering-numbers"
+  },
+  {
+    "id": "PM3-MB-009",
+    "topic": "Numbers",
+    "type": "sort",
+    "prompt": "Order the numbers from biggest to smallest.",
+    "answer": [
+      "1,090",
+      "990",
+      "909",
+      "900"
+    ],
+    "values": [
+      "1,090",
+      "990",
+      "909",
+      "900"
+    ],
+    "explanation": "1,090 has a thousands digit. For the remaining numbers, compare the tens and then the ones.",
+    "tip": {
+      "title": "Number Order",
+      "concept": "To order numbers from biggest to smallest, start with the number worth the most.",
+      "example": "1,090 > 990 > 909 > 900",
+      "visual": [
+        "place",
+        [
+          "1,090",
+          "990",
+          "909",
+          "900"
+        ]
+      ]
+    },
+    "area": "ordering-numbers"
+  },
+  {
+    "id": "PM3-MB-010",
+    "topic": "Numbers",
+    "type": "sort",
+    "prompt": "Order the numbers from smallest to biggest.",
+    "answer": [
+      "4,006",
+      "4,060",
+      "4,600",
+      "4,640"
+    ],
+    "values": [
+      "4,006",
+      "4,060",
+      "4,600",
+      "4,640"
+    ],
+    "explanation": "All have 4 thousands. Compare the hundreds first, then the tens and ones.",
+    "tip": {
+      "title": "Number Order",
+      "concept": "Compare the digits from left to right, starting with the thousands."
+    },
+    "area": "ordering-numbers"
+  },
+  {
+    "id": "PM3-NUM-RN-001",
+    "topic": "Numbers",
+    "area": "reading-numbers",
+    "type": "choice",
+    "prompt": "How do you read 3,482?",
+    "answer": "Three thousand four hundred and eighty-two",
+    "options": [
+      "Three thousand four hundred and twenty-eight",
+      "Three thousand four hundred and eighty-two",
+      "Three thousand eight hundred and forty-two",
+      "Four thousand three hundred and eighty-two"
+    ],
+    "explanation": "Read the 3 thousands, 4 hundreds, 8 tens and 2 ones in order, starting from the left.",
+    "tip": {
+      "title": "Reading Numbers",
+      "concept": "Read the number from left to right using its place values.",
+      "example": "Three thousand four hundred and eighty-two",
+      "visual": [
+        "place",
+        [
+          "3,482"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-RN-002",
+    "topic": "Numbers",
+    "area": "reading-numbers",
+    "type": "choice",
+    "prompt": "How do you read 7,045?",
+    "answer": "Seven thousand and forty-five",
+    "options": [
+      "Seven thousand four hundred and five",
+      "Seven thousand and fifty-four",
+      "Seven thousand four hundred and fifty",
+      "Seven thousand and forty-five"
+    ],
+    "explanation": "The zero means there are no hundreds, so we skip that place when reading the number.",
+    "tip": {
+      "title": "Reading Numbers",
+      "concept": "Read the number from left to right using its place values.",
+      "example": "Seven thousand and forty-five",
+      "visual": [
+        "place",
+        [
+          "7,045"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-RN-003",
+    "topic": "Numbers",
+    "area": "reading-numbers",
+    "type": "choice",
+    "prompt": "How do you read 9,600?",
+    "answer": "Nine thousand six hundred",
+    "options": [
+      "Nine thousand six hundred",
+      "Nine thousand and sixty",
+      "Nine hundred and sixty",
+      "Six thousand nine hundred"
+    ],
+    "explanation": "The zeros mean there are no tens and ones, so we skip those places when reading the number.",
+    "tip": {
+      "title": "Reading Numbers",
+      "concept": "Read the number from left to right using its place values.",
+      "example": "Nine thousand six hundred",
+      "visual": [
+        "place",
+        [
+          "9,600"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-RN-004",
+    "topic": "Numbers",
+    "area": "reading-numbers",
+    "type": "choice",
+    "prompt": "How do you read 7,000?",
+    "answer": "Seven thousand",
+    "options": [
+      "Six thousand",
+      "Seven thousand",
+      "Six thousand nine hundred and ninety-nine",
+      "Seven thousand one hundred"
+    ],
+    "explanation": "The zeros mean there are no hundreds, tens and ones, so we skip those places when reading the number.",
+    "tip": {
+      "title": "Reading Numbers",
+      "concept": "Read the number from left to right using its place values.",
+      "example": "Seven thousand",
+      "visual": [
+        "place",
+        [
+          "7,000"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-RN-005",
+    "topic": "Numbers",
+    "area": "reading-numbers",
+    "type": "choice",
+    "prompt": "How do you read 2,572?",
+    "answer": "Two thousand five hundred and seventy-two",
+    "options": [
+      "Five thousand two hundred and seventy-two",
+      "Two thousand five hundred and seventy-two",
+      "Two thousand seven hundred and fifty-two",
+      "Two thousand two hundred and seventy-five"
+    ],
+    "explanation": "Read the 2 thousands, 5 hundreds, 7 tens and 2 ones in order, starting from the left.",
+    "tip": {
+      "title": "Reading Numbers",
+      "concept": "Read the number from left to right using its place values.",
+      "example": "Two thousand five hundred and seventy-two",
+      "visual": [
+        "place",
+        [
+          "2,572"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-RN-006",
+    "topic": "Numbers",
+    "area": "reading-numbers",
+    "type": "choice",
+    "prompt": "How do you read 3,771?",
+    "answer": "Three thousand seven hundred and seventy-one",
+    "options": [
+      "Three thousand seven hundred and seventy-one",
+      "Three thousand six hundred and seventy-one",
+      "Three thousand seven hundred and seventeen",
+      "One thousand seven hundred and seventy-three"
+    ],
+    "explanation": "Read the 3 thousands, 7 hundreds, 7 tens and 1 one in order, starting from the left.",
+    "tip": {
+      "title": "Reading Numbers",
+      "concept": "Read the number from left to right using its place values.",
+      "example": "Three thousand seven hundred and seventy-one",
+      "visual": [
+        "place",
+        [
+          "3,771"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-RN-007",
+    "topic": "Numbers",
+    "area": "reading-numbers",
+    "type": "choice",
+    "prompt": "How do you read 633?",
+    "answer": "Six hundred and thirty-three",
+    "options": [
+      "One thousand six hundred and thirty-three",
+      "Six hundred and forty-three",
+      "Six hundred and twenty-three",
+      "Six hundred and thirty-three"
+    ],
+    "explanation": "Read the 6 hundreds, 3 tens and 3 ones in order, starting from the left.",
+    "tip": {
+      "title": "Reading Numbers",
+      "concept": "Read the number from left to right using its place values.",
+      "example": "Six hundred and thirty-three",
+      "visual": [
+        "place",
+        [
+          "633"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-RN-008",
+    "topic": "Numbers",
+    "area": "reading-numbers",
+    "type": "choice",
+    "prompt": "How do you read 9,737?",
+    "answer": "Nine thousand seven hundred and thirty-seven",
+    "options": [
+      "Nine thousand seven hundred and thirty-seven",
+      "Three thousand seven hundred and ninety-seven",
+      "Nine thousand three hundred and seventy-seven",
+      "Nine hundred and seventy-three"
+    ],
+    "explanation": "Read the 9 thousands, 7 hundreds, 3 tens and 7 ones in order, starting from the left.",
+    "tip": {
+      "title": "Reading Numbers",
+      "concept": "Read the number from left to right using its place values.",
+      "example": "Nine thousand seven hundred and thirty-seven",
+      "visual": [
+        "place",
+        [
+          "9,737"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-RN-009",
+    "topic": "Numbers",
+    "area": "reading-numbers",
+    "type": "choice",
+    "prompt": "How do you read 8,100?",
+    "answer": "Eight thousand one hundred",
+    "options": [
+      "Nine thousand one hundred",
+      "Eight hundred and ten",
+      "Eight thousand one hundred and ten",
+      "Eight thousand one hundred"
+    ],
+    "explanation": "The zeros mean there are no tens and ones, so we skip those places when reading the number.",
+    "tip": {
+      "title": "Reading Numbers",
+      "concept": "Read the number from left to right using its place values.",
+      "example": "Eight thousand one hundred",
+      "visual": [
+        "place",
+        [
+          "8,100"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-RN-010",
+    "topic": "Numbers",
+    "area": "reading-numbers",
+    "type": "choice",
+    "prompt": "How do you read 833?",
+    "answer": "Eight hundred and thirty-three",
+    "options": [
+      "Eight hundred and thirty-three",
+      "Eighty-three",
+      "Seven hundred and thirty-three",
+      "Eight hundred and forty-three"
+    ],
+    "explanation": "Read the 8 hundreds, 3 tens and 3 ones in order, starting from the left.",
+    "tip": {
+      "title": "Reading Numbers",
+      "concept": "Read the number from left to right using its place values.",
+      "example": "Eight hundred and thirty-three",
+      "visual": [
+        "place",
+        [
+          "833"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-RN-011",
+    "topic": "Numbers",
+    "area": "reading-numbers",
+    "type": "choice",
+    "prompt": "How do you read 3,000?",
+    "answer": "Three thousand",
+    "options": [
+      "Three thousand",
+      "Three hundred",
+      "Three thousand and ten",
+      "Three thousand one hundred"
+    ],
+    "explanation": "The zeros mean there are no hundreds, tens and ones, so we skip those places when reading the number.",
+    "tip": {
+      "title": "Reading Numbers",
+      "concept": "Read the number from left to right using its place values.",
+      "example": "Three thousand",
+      "visual": [
+        "place",
+        [
+          "3,000"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-RN-012",
+    "topic": "Numbers",
+    "area": "reading-numbers",
+    "type": "choice",
+    "prompt": "How do you read 8,040?",
+    "answer": "Eight thousand and forty",
+    "options": [
+      "Eight thousand and forty",
+      "Four thousand and eighty",
+      "Eight thousand four hundred",
+      "Eight hundred and forty"
+    ],
+    "explanation": "The zeros mean there are no hundreds and ones, so we skip those places when reading the number.",
+    "tip": {
+      "title": "Reading Numbers",
+      "concept": "Read the number from left to right using its place values.",
+      "example": "Eight thousand and forty",
+      "visual": [
+        "place",
+        [
+          "8,040"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-RN-013",
+    "topic": "Numbers",
+    "area": "reading-numbers",
+    "type": "choice",
+    "prompt": "How do you read 8,044?",
+    "answer": "Eight thousand and forty-four",
+    "options": [
+      "Eight thousand four hundred and four",
+      "Seven thousand and forty-four",
+      "Eight thousand and forty-five",
+      "Eight thousand and forty-four"
+    ],
+    "explanation": "The zero means there are no hundreds, so we skip that place when reading the number.",
+    "tip": {
+      "title": "Reading Numbers",
+      "concept": "Read the number from left to right using its place values.",
+      "example": "Eight thousand and forty-four",
+      "visual": [
+        "place",
+        [
+          "8,044"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-RN-014",
+    "topic": "Numbers",
+    "area": "reading-numbers",
+    "type": "choice",
+    "prompt": "How do you read 3,510?",
+    "answer": "Three thousand five hundred and ten",
+    "options": [
+      "Four thousand five hundred and ten",
+      "Three thousand five hundred and ten",
+      "Three thousand five hundred and nine",
+      "Three thousand five hundred and eleven"
+    ],
+    "explanation": "The zero means there are no ones, so we skip that place when reading the number.",
+    "tip": {
+      "title": "Reading Numbers",
+      "concept": "Read the number from left to right using its place values.",
+      "example": "Three thousand five hundred and ten",
+      "visual": [
+        "place",
+        [
+          "3,510"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-RN-015",
+    "topic": "Numbers",
+    "area": "reading-numbers",
+    "type": "choice",
+    "prompt": "How do you read 8,595?",
+    "answer": "Eight thousand five hundred and ninety-five",
+    "options": [
+      "Eight thousand five hundred and ninety-four",
+      "Eight thousand six hundred and five",
+      "Eight thousand five hundred and ninety-five",
+      "Eight thousand nine hundred and fifty-five"
+    ],
+    "explanation": "Read the 8 thousands, 5 hundreds, 9 tens and 5 ones in order, starting from the left.",
+    "tip": {
+      "title": "Reading Numbers",
+      "concept": "Read the number from left to right using its place values.",
+      "example": "Eight thousand five hundred and ninety-five",
+      "visual": [
+        "place",
+        [
+          "8,595"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-RN-016",
+    "topic": "Numbers",
+    "area": "reading-numbers",
+    "type": "choice",
+    "prompt": "How do you read 6,064?",
+    "answer": "Six thousand and sixty-four",
+    "options": [
+      "Six hundred and six",
+      "Seven thousand and sixty-four",
+      "Six thousand and sixty-four",
+      "Six thousand and sixty-five"
+    ],
+    "explanation": "The zero means there are no hundreds, so we skip that place when reading the number.",
+    "tip": {
+      "title": "Reading Numbers",
+      "concept": "Read the number from left to right using its place values.",
+      "example": "Six thousand and sixty-four",
+      "visual": [
+        "place",
+        [
+          "6,064"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-RN-017",
+    "topic": "Numbers",
+    "area": "reading-numbers",
+    "type": "choice",
+    "prompt": "How do you read 5,000?",
+    "answer": "Five thousand",
+    "options": [
+      "Fifty",
+      "Five thousand and ten",
+      "Four thousand nine hundred and ninety-nine",
+      "Five thousand"
+    ],
+    "explanation": "The zeros mean there are no hundreds, tens and ones, so we skip those places when reading the number.",
+    "tip": {
+      "title": "Reading Numbers",
+      "concept": "Read the number from left to right using its place values.",
+      "example": "Five thousand",
+      "visual": [
+        "place",
+        [
+          "5,000"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-RN-018",
+    "topic": "Numbers",
+    "area": "reading-numbers",
+    "type": "choice",
+    "prompt": "How do you read 917?",
+    "answer": "Nine hundred and seventeen",
+    "options": [
+      "Nine hundred and sixteen",
+      "Nine hundred and seventeen",
+      "One thousand and seventeen",
+      "Nine hundred and eighteen"
+    ],
+    "explanation": "Read the 9 hundreds, 1 ten and 7 ones in order, starting from the left.",
+    "tip": {
+      "title": "Reading Numbers",
+      "concept": "Read the number from left to right using its place values.",
+      "example": "Nine hundred and seventeen",
+      "visual": [
+        "place",
+        [
+          "917"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-RN-019",
+    "topic": "Numbers",
+    "area": "reading-numbers",
+    "type": "choice",
+    "prompt": "How do you read 3,163?",
+    "answer": "Three thousand one hundred and sixty-three",
+    "options": [
+      "Three thousand two hundred and sixty-three",
+      "Two thousand one hundred and sixty-three",
+      "Three thousand one hundred and sixty-three",
+      "Three thousand and sixty-three"
+    ],
+    "explanation": "Read the 3 thousands, 1 hundred, 6 tens and 3 ones in order, starting from the left.",
+    "tip": {
+      "title": "Reading Numbers",
+      "concept": "Read the number from left to right using its place values.",
+      "example": "Three thousand one hundred and sixty-three",
+      "visual": [
+        "place",
+        [
+          "3,163"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-RN-020",
+    "topic": "Numbers",
+    "area": "reading-numbers",
+    "type": "choice",
+    "prompt": "How do you read 2,046?",
+    "answer": "Two thousand and forty-six",
+    "options": [
+      "One thousand nine hundred and forty-six",
+      "Two thousand and forty-five",
+      "Two thousand four hundred and six",
+      "Two thousand and forty-six"
+    ],
+    "explanation": "The zero means there are no hundreds, so we skip that place when reading the number.",
+    "tip": {
+      "title": "Reading Numbers",
+      "concept": "Read the number from left to right using its place values.",
+      "example": "Two thousand and forty-six",
+      "visual": [
+        "place",
+        [
+          "2,046"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-RN-021",
+    "topic": "Numbers",
+    "area": "reading-numbers",
+    "type": "choice",
+    "prompt": "How do you read 734?",
+    "answer": "Seven hundred and thirty-four",
+    "options": [
+      "Four thousand seven hundred and thirty",
+      "Eight hundred and thirty-four",
+      "Seven hundred and thirty-four",
+      "Three thousand seven hundred and four"
+    ],
+    "explanation": "Read the 7 hundreds, 3 tens and 4 ones in order, starting from the left.",
+    "tip": {
+      "title": "Reading Numbers",
+      "concept": "Read the number from left to right using its place values.",
+      "example": "Seven hundred and thirty-four",
+      "visual": [
+        "place",
+        [
+          "734"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-RN-022",
+    "topic": "Numbers",
+    "area": "reading-numbers",
+    "type": "choice",
+    "prompt": "How do you read 5,268?",
+    "answer": "Five thousand two hundred and sixty-eight",
+    "options": [
+      "Five thousand two hundred and fifty-eight",
+      "Five thousand six hundred and twenty-eight",
+      "Six thousand two hundred and sixty-eight",
+      "Five thousand two hundred and sixty-eight"
+    ],
+    "explanation": "Read the 5 thousands, 2 hundreds, 6 tens and 8 ones in order, starting from the left.",
+    "tip": {
+      "title": "Reading Numbers",
+      "concept": "Read the number from left to right using its place values.",
+      "example": "Five thousand two hundred and sixty-eight",
+      "visual": [
+        "place",
+        [
+          "5,268"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-RN-023",
+    "topic": "Numbers",
+    "area": "reading-numbers",
+    "type": "choice",
+    "prompt": "How do you read 6,400?",
+    "answer": "Six thousand four hundred",
+    "options": [
+      "Four hundred and six",
+      "Six thousand five hundred",
+      "Four hundred and sixty",
+      "Six thousand four hundred"
+    ],
+    "explanation": "The zeros mean there are no tens and ones, so we skip those places when reading the number.",
+    "tip": {
+      "title": "Reading Numbers",
+      "concept": "Read the number from left to right using its place values.",
+      "example": "Six thousand four hundred",
+      "visual": [
+        "place",
+        [
+          "6,400"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-RN-024",
+    "topic": "Numbers",
+    "area": "reading-numbers",
+    "type": "choice",
+    "prompt": "How do you read 5,596?",
+    "answer": "Five thousand five hundred and ninety-six",
+    "options": [
+      "Five thousand five hundred and ninety-five",
+      "Five thousand five hundred and sixty-nine",
+      "Five hundred and fifty-nine",
+      "Five thousand five hundred and ninety-six"
+    ],
+    "explanation": "Read the 5 thousands, 5 hundreds, 9 tens and 6 ones in order, starting from the left.",
+    "tip": {
+      "title": "Reading Numbers",
+      "concept": "Read the number from left to right using its place values.",
+      "example": "Five thousand five hundred and ninety-six",
+      "visual": [
+        "place",
+        [
+          "5,596"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-RN-025",
+    "topic": "Numbers",
+    "area": "reading-numbers",
+    "type": "choice",
+    "prompt": "How do you read 9,000?",
+    "answer": "Nine thousand",
+    "options": [
+      "Eight thousand",
+      "Eight thousand nine hundred and ninety-nine",
+      "Nine thousand",
+      "Nine"
+    ],
+    "explanation": "The zeros mean there are no hundreds, tens and ones, so we skip those places when reading the number.",
+    "tip": {
+      "title": "Reading Numbers",
+      "concept": "Read the number from left to right using its place values.",
+      "example": "Nine thousand",
+      "visual": [
+        "place",
+        [
+          "9,000"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-RN-026",
+    "topic": "Numbers",
+    "area": "reading-numbers",
+    "type": "choice",
+    "prompt": "How do you read 549?",
+    "answer": "Five hundred and forty-nine",
+    "options": [
+      "Five hundred and ninety-four",
+      "Five hundred and forty-nine",
+      "Four hundred and forty-nine",
+      "Five thousand and forty-nine"
+    ],
+    "explanation": "Read the 5 hundreds, 4 tens and 9 ones in order, starting from the left.",
+    "tip": {
+      "title": "Reading Numbers",
+      "concept": "Read the number from left to right using its place values.",
+      "example": "Five hundred and forty-nine",
+      "visual": [
+        "place",
+        [
+          "549"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-RN-027",
+    "topic": "Numbers",
+    "area": "reading-numbers",
+    "type": "choice",
+    "prompt": "How do you read 7,025?",
+    "answer": "Seven thousand and twenty-five",
+    "options": [
+      "Seven thousand and thirty-five",
+      "Seven thousand five hundred and twenty",
+      "Seven thousand and twenty-five",
+      "Seven hundred and two"
+    ],
+    "explanation": "The zero means there are no hundreds, so we skip that place when reading the number.",
+    "tip": {
+      "title": "Reading Numbers",
+      "concept": "Read the number from left to right using its place values.",
+      "example": "Seven thousand and twenty-five",
+      "visual": [
+        "place",
+        [
+          "7,025"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-RN-028",
+    "topic": "Numbers",
+    "area": "reading-numbers",
+    "type": "choice",
+    "prompt": "How do you read 6,682?",
+    "answer": "Six thousand six hundred and eighty-two",
+    "options": [
+      "Six thousand six hundred and eighty-one",
+      "Seven thousand six hundred and eighty-two",
+      "Six thousand six hundred and eighty-two",
+      "Six thousand eight hundred and sixty-two"
+    ],
+    "explanation": "Read the 6 thousands, 6 hundreds, 8 tens and 2 ones in order, starting from the left.",
+    "tip": {
+      "title": "Reading Numbers",
+      "concept": "Read the number from left to right using its place values.",
+      "example": "Six thousand six hundred and eighty-two",
+      "visual": [
+        "place",
+        [
+          "6,682"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-RN-029",
+    "topic": "Numbers",
+    "area": "reading-numbers",
+    "type": "choice",
+    "prompt": "How do you read 9,754?",
+    "answer": "Nine thousand seven hundred and fifty-four",
+    "options": [
+      "Eight thousand seven hundred and fifty-four",
+      "Nine thousand eight hundred and fifty-four",
+      "Nine thousand seven hundred and fifty-five",
+      "Nine thousand seven hundred and fifty-four"
+    ],
+    "explanation": "Read the 9 thousands, 7 hundreds, 5 tens and 4 ones in order, starting from the left.",
+    "tip": {
+      "title": "Reading Numbers",
+      "concept": "Read the number from left to right using its place values.",
+      "example": "Nine thousand seven hundred and fifty-four",
+      "visual": [
+        "place",
+        [
+          "9,754"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-RN-030",
+    "topic": "Numbers",
+    "area": "reading-numbers",
+    "type": "choice",
+    "prompt": "How do you read 4,680?",
+    "answer": "Four thousand six hundred and eighty",
+    "options": [
+      "Four thousand seven hundred and eighty",
+      "Four thousand six hundred and seventy-nine",
+      "Four thousand five hundred and eighty",
+      "Four thousand six hundred and eighty"
+    ],
+    "explanation": "The zero means there are no ones, so we skip that place when reading the number.",
+    "tip": {
+      "title": "Reading Numbers",
+      "concept": "Read the number from left to right using its place values.",
+      "example": "Four thousand six hundred and eighty",
+      "visual": [
+        "place",
+        [
+          "4,680"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-RN-031",
+    "topic": "Numbers",
+    "area": "reading-numbers",
+    "type": "choice",
+    "prompt": "How do you read 8,685?",
+    "answer": "Eight thousand six hundred and eighty-five",
+    "options": [
+      "Eight thousand six hundred and eighty-five",
+      "Seven thousand six hundred and eighty-five",
+      "Six thousand eight hundred and eighty-five",
+      "Eight thousand six hundred and seventy-five"
+    ],
+    "explanation": "Read the 8 thousands, 6 hundreds, 8 tens and 5 ones in order, starting from the left.",
+    "tip": {
+      "title": "Reading Numbers",
+      "concept": "Read the number from left to right using its place values.",
+      "example": "Eight thousand six hundred and eighty-five",
+      "visual": [
+        "place",
+        [
+          "8,685"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-RN-032",
+    "topic": "Numbers",
+    "area": "reading-numbers",
+    "type": "choice",
+    "prompt": "How do you read 7,590?",
+    "answer": "Seven thousand five hundred and ninety",
+    "options": [
+      "Seven thousand nine hundred and fifty",
+      "Five hundred and ninety-seven",
+      "Seven thousand five hundred and ninety",
+      "Seven hundred and fifty-nine"
+    ],
+    "explanation": "The zero means there are no ones, so we skip that place when reading the number.",
+    "tip": {
+      "title": "Reading Numbers",
+      "concept": "Read the number from left to right using its place values.",
+      "example": "Seven thousand five hundred and ninety",
+      "visual": [
+        "place",
+        [
+          "7,590"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-RN-033",
+    "topic": "Numbers",
+    "area": "reading-numbers",
+    "type": "choice",
+    "prompt": "How do you read 316?",
+    "answer": "Three hundred and sixteen",
+    "options": [
+      "Six thousand three hundred and ten",
+      "Three thousand one hundred and sixty",
+      "One thousand three hundred and sixteen",
+      "Three hundred and sixteen"
+    ],
+    "explanation": "Read the 3 hundreds, 1 ten and 6 ones in order, starting from the left.",
+    "tip": {
+      "title": "Reading Numbers",
+      "concept": "Read the number from left to right using its place values.",
+      "example": "Three hundred and sixteen",
+      "visual": [
+        "place",
+        [
+          "316"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-RN-034",
+    "topic": "Numbers",
+    "area": "reading-numbers",
+    "type": "choice",
+    "prompt": "How do you read 5,088?",
+    "answer": "Five thousand and eighty-eight",
+    "options": [
+      "Five thousand and eighty-nine",
+      "Five thousand and eighty-eight",
+      "Four thousand and eighty-eight",
+      "Five thousand and ninety-eight"
+    ],
+    "explanation": "The zero means there are no hundreds, so we skip that place when reading the number.",
+    "tip": {
+      "title": "Reading Numbers",
+      "concept": "Read the number from left to right using its place values.",
+      "example": "Five thousand and eighty-eight",
+      "visual": [
+        "place",
+        [
+          "5,088"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-RN-035",
+    "topic": "Numbers",
+    "area": "reading-numbers",
+    "type": "choice",
+    "prompt": "How do you read 4,000?",
+    "answer": "Four thousand",
+    "options": [
+      "Three thousand",
+      "Four thousand one hundred",
+      "Four thousand",
+      "Four hundred"
+    ],
+    "explanation": "The zeros mean there are no hundreds, tens and ones, so we skip those places when reading the number.",
+    "tip": {
+      "title": "Reading Numbers",
+      "concept": "Read the number from left to right using its place values.",
+      "example": "Four thousand",
+      "visual": [
+        "place",
+        [
+          "4,000"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-RN-036",
+    "topic": "Numbers",
+    "area": "reading-numbers",
+    "type": "choice",
+    "prompt": "How do you read 3,035?",
+    "answer": "Three thousand and thirty-five",
+    "options": [
+      "Three thousand and thirty-five",
+      "Five thousand and thirty-three",
+      "Three thousand and twenty-five",
+      "Three hundred and three"
+    ],
+    "explanation": "The zero means there are no hundreds, so we skip that place when reading the number.",
+    "tip": {
+      "title": "Reading Numbers",
+      "concept": "Read the number from left to right using its place values.",
+      "example": "Three thousand and thirty-five",
+      "visual": [
+        "place",
+        [
+          "3,035"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-RN-037",
+    "topic": "Numbers",
+    "area": "reading-numbers",
+    "type": "choice",
+    "prompt": "How do you read 1,070?",
+    "answer": "One thousand and seventy",
+    "options": [
+      "One hundred and seventy",
+      "One thousand and eighty",
+      "One thousand and seventy",
+      "Nine hundred and seventy"
+    ],
+    "explanation": "The zeros mean there are no hundreds and ones, so we skip those places when reading the number.",
+    "tip": {
+      "title": "Reading Numbers",
+      "concept": "Read the number from left to right using its place values.",
+      "example": "One thousand and seventy",
+      "visual": [
+        "place",
+        [
+          "1,070"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-RN-038",
+    "topic": "Numbers",
+    "area": "reading-numbers",
+    "type": "choice",
+    "prompt": "How do you read 3,039?",
+    "answer": "Three thousand and thirty-nine",
+    "options": [
+      "Three thousand and ninety-three",
+      "Three thousand nine hundred and thirty",
+      "Three thousand and thirty-nine",
+      "Two thousand nine hundred and thirty-nine"
+    ],
+    "explanation": "The zero means there are no hundreds, so we skip that place when reading the number.",
+    "tip": {
+      "title": "Reading Numbers",
+      "concept": "Read the number from left to right using its place values.",
+      "example": "Three thousand and thirty-nine",
+      "visual": [
+        "place",
+        [
+          "3,039"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-RN-039",
+    "topic": "Numbers",
+    "area": "reading-numbers",
+    "type": "choice",
+    "prompt": "How do you read 5,250?",
+    "answer": "Five thousand two hundred and fifty",
+    "options": [
+      "Five thousand three hundred and fifty",
+      "Five thousand two hundred and fifty",
+      "Five thousand two hundred and five",
+      "Two hundred and fifty-five"
+    ],
+    "explanation": "The zero means there are no ones, so we skip that place when reading the number.",
+    "tip": {
+      "title": "Reading Numbers",
+      "concept": "Read the number from left to right using its place values.",
+      "example": "Five thousand two hundred and fifty",
+      "visual": [
+        "place",
+        [
+          "5,250"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-RN-040",
+    "topic": "Numbers",
+    "area": "reading-numbers",
+    "type": "choice",
+    "prompt": "How do you read 4,950?",
+    "answer": "Four thousand nine hundred and fifty",
+    "options": [
+      "Four hundred and ninety-five",
+      "Five thousand and fifty",
+      "Four thousand nine hundred and fifty",
+      "Four thousand nine hundred and sixty"
+    ],
+    "explanation": "The zero means there are no ones, so we skip that place when reading the number.",
+    "tip": {
+      "title": "Reading Numbers",
+      "concept": "Read the number from left to right using its place values.",
+      "example": "Four thousand nine hundred and fifty",
+      "visual": [
+        "place",
+        [
+          "4,950"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-RN-041",
+    "topic": "Numbers",
+    "area": "reading-numbers",
+    "type": "choice",
+    "prompt": "How do you read 2,070?",
+    "answer": "Two thousand and seventy",
+    "options": [
+      "Two hundred and seventy",
+      "Two thousand and seventy",
+      "Two thousand and seven",
+      "Two thousand one hundred and seventy"
+    ],
+    "explanation": "The zeros mean there are no hundreds and ones, so we skip those places when reading the number.",
+    "tip": {
+      "title": "Reading Numbers",
+      "concept": "Read the number from left to right using its place values.",
+      "example": "Two thousand and seventy",
+      "visual": [
+        "place",
+        [
+          "2,070"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-RN-042",
+    "topic": "Numbers",
+    "area": "reading-numbers",
+    "type": "choice",
+    "prompt": "How do you read 2,200?",
+    "answer": "Two thousand two hundred",
+    "options": [
+      "Two thousand one hundred",
+      "One thousand two hundred",
+      "Two thousand one hundred and ninety-nine",
+      "Two thousand two hundred"
+    ],
+    "explanation": "The zeros mean there are no tens and ones, so we skip those places when reading the number.",
+    "tip": {
+      "title": "Reading Numbers",
+      "concept": "Read the number from left to right using its place values.",
+      "example": "Two thousand two hundred",
+      "visual": [
+        "place",
+        [
+          "2,200"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-RN-043",
+    "topic": "Numbers",
+    "area": "reading-numbers",
+    "type": "choice",
+    "prompt": "How do you read 4,913?",
+    "answer": "Four thousand nine hundred and thirteen",
+    "options": [
+      "Four thousand nine hundred and thirteen",
+      "Four hundred and ninety-one",
+      "Four thousand nine hundred and fourteen",
+      "Three thousand nine hundred and thirteen"
+    ],
+    "explanation": "Read the 4 thousands, 9 hundreds, 1 ten and 3 ones in order, starting from the left.",
+    "tip": {
+      "title": "Reading Numbers",
+      "concept": "Read the number from left to right using its place values.",
+      "example": "Four thousand nine hundred and thirteen",
+      "visual": [
+        "place",
+        [
+          "4,913"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-RN-044",
+    "topic": "Numbers",
+    "area": "reading-numbers",
+    "type": "choice",
+    "prompt": "How do you read 1,004?",
+    "answer": "One thousand and four",
+    "options": [
+      "One thousand and five",
+      "One thousand and fourteen",
+      "One thousand and four",
+      "One hundred and four"
+    ],
+    "explanation": "The zeros mean there are no hundreds and tens, so we skip those places when reading the number.",
+    "tip": {
+      "title": "Reading Numbers",
+      "concept": "Read the number from left to right using its place values.",
+      "example": "One thousand and four",
+      "visual": [
+        "place",
+        [
+          "1,004"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-RN-045",
+    "topic": "Numbers",
+    "area": "reading-numbers",
+    "type": "choice",
+    "prompt": "How do you read 4,178?",
+    "answer": "Four thousand one hundred and seventy-eight",
+    "options": [
+      "Four thousand one hundred and seventy-eight",
+      "Five thousand one hundred and seventy-eight",
+      "Four thousand one hundred and eighty-eight",
+      "Seven thousand one hundred and forty-eight"
+    ],
+    "explanation": "Read the 4 thousands, 1 hundred, 7 tens and 8 ones in order, starting from the left.",
+    "tip": {
+      "title": "Reading Numbers",
+      "concept": "Read the number from left to right using its place values.",
+      "example": "Four thousand one hundred and seventy-eight",
+      "visual": [
+        "place",
+        [
+          "4,178"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-RN-046",
+    "topic": "Numbers",
+    "area": "reading-numbers",
+    "type": "choice",
+    "prompt": "How do you read 8,052?",
+    "answer": "Eight thousand and fifty-two",
+    "options": [
+      "Eight thousand and fifty-three",
+      "Seven thousand and fifty-two",
+      "Eight thousand and fifty-two",
+      "Eight thousand and twenty-five"
+    ],
+    "explanation": "The zero means there are no hundreds, so we skip that place when reading the number.",
+    "tip": {
+      "title": "Reading Numbers",
+      "concept": "Read the number from left to right using its place values.",
+      "example": "Eight thousand and fifty-two",
+      "visual": [
+        "place",
+        [
+          "8,052"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-RN-047",
+    "topic": "Numbers",
+    "area": "reading-numbers",
+    "type": "choice",
+    "prompt": "How do you read 2,475?",
+    "answer": "Two thousand four hundred and seventy-five",
+    "options": [
+      "Two thousand four hundred and seventy-five",
+      "Seven thousand four hundred and twenty-five",
+      "Two thousand four hundred and fifty-seven",
+      "Three thousand four hundred and seventy-five"
+    ],
+    "explanation": "Read the 2 thousands, 4 hundreds, 7 tens and 5 ones in order, starting from the left.",
+    "tip": {
+      "title": "Reading Numbers",
+      "concept": "Read the number from left to right using its place values.",
+      "example": "Two thousand four hundred and seventy-five",
+      "visual": [
+        "place",
+        [
+          "2,475"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-RN-048",
+    "topic": "Numbers",
+    "area": "reading-numbers",
+    "type": "choice",
+    "prompt": "How do you read 6,323?",
+    "answer": "Six thousand three hundred and twenty-three",
+    "options": [
+      "Six thousand three hundred and thirty-three",
+      "Six thousand three hundred and twenty-three",
+      "Three thousand three hundred and twenty-six",
+      "Six thousand two hundred and thirty-three"
+    ],
+    "explanation": "Read the 6 thousands, 3 hundreds, 2 tens and 3 ones in order, starting from the left.",
+    "tip": {
+      "title": "Reading Numbers",
+      "concept": "Read the number from left to right using its place values.",
+      "example": "Six thousand three hundred and twenty-three",
+      "visual": [
+        "place",
+        [
+          "6,323"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-RN-049",
+    "topic": "Numbers",
+    "area": "reading-numbers",
+    "type": "choice",
+    "prompt": "How do you read 1,005?",
+    "answer": "One thousand and five",
+    "options": [
+      "One thousand and four",
+      "One thousand and five",
+      "One thousand five hundred",
+      "One hundred"
+    ],
+    "explanation": "The zeros mean there are no hundreds and tens, so we skip those places when reading the number.",
+    "tip": {
+      "title": "Reading Numbers",
+      "concept": "Read the number from left to right using its place values.",
+      "example": "One thousand and five",
+      "visual": [
+        "place",
+        [
+          "1,005"
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-NUM-RN-050",
+    "topic": "Numbers",
+    "area": "reading-numbers",
+    "type": "choice",
+    "prompt": "How do you read 8,708?",
+    "answer": "Eight thousand seven hundred and eight",
+    "options": [
+      "Eight thousand seven hundred and eighteen",
+      "Eight thousand six hundred and ninety-eight",
+      "Eight thousand seven hundred and eight",
+      "Eight thousand seven hundred and seven"
+    ],
+    "explanation": "The zero means there are no tens, so we skip that place when reading the number.",
+    "tip": {
+      "title": "Reading Numbers",
+      "concept": "Read the number from left to right using its place values.",
+      "example": "Eight thousand seven hundred and eight",
+      "visual": [
+        "place",
+        [
+          "8,708"
+        ]
+      ]
+    }
+  }
+]
