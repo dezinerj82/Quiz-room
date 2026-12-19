@@ -1245,7 +1245,6 @@
     "tip": {
       "title": "Months of the Year",
       "concept": "Months follow the same order every year.",
-      "example": "May → June → July → August",
       "visual": [
         "steps",
         [
@@ -1307,17 +1306,16 @@
     "tip": {
       "title": "Days of the Week",
       "concept": "A week is one complete cycle of seven days.",
-      "example": "Monday → Tuesday → Wednesday → Thursday → Friday → Saturday → Sunday",
       "visual": [
         "steps",
         [
-          "Mon",
-          "Tue",
-          "Wed",
-          "Thu",
-          "Fri",
-          "Sat",
-          "Sun"
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
         ]
       ]
     }
@@ -1478,14 +1476,13 @@
     "tip": {
       "title": "Ordering Days",
       "concept": "The days follow a repeating weekly order.",
-      "example": "Monday → Tuesday → Wednesday → Thursday",
       "visual": [
         "steps",
         [
-          "Mon",
-          "Tue",
-          "Wed",
-          "Thu"
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday"
         ]
       ]
     }
@@ -1511,14 +1508,13 @@
     "tip": {
       "title": "Ordering Months",
       "concept": "Use each month's position in the year to compare dates.",
-      "example": "January (1) → March (3) → May (5) → July (7)",
       "visual": [
         "steps",
         [
-          "Jan (1)",
-          "Mar (3)",
+          "January (1)",
+          "March (3)",
           "May (5)",
-          "Jul (7)"
+          "July (7)"
         ]
       ]
     }
