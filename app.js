@@ -196,7 +196,8 @@ const quizCatalog = [
   { level: "Equation", subject: "Math", name: "Times Tables", open: loadMathQuiz },
   { level: "Primary 3", subject: "Math", name: "Numbers", open: () => loadPM3MathBasics("Numbers") },
   { level: "Primary 3", subject: "Math", name: "Operations", open: () => loadPM3MathBasics("Operations") },
-  { level: "Primary 3", subject: "Math", name: "Fractions", open: () => loadPM3MathBasics("Fractions") }
+  { level: "Primary 3", subject: "Math", name: "Fractions", open: () => loadPM3MathBasics("Fractions") },
+  { level: "Primary 3", subject: "Math", name: "Money", open: () => loadPM3MathBasics("Money") }
 ];
 const homeSubjects = ["Math", "English", "Malay", "Korean", "Science", "History", "Geography"];
 // Subject identity is independent of the number of saved results.
