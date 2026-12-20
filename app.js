@@ -1546,7 +1546,8 @@ function pm3FillBlanksAnswer(question) {
   }
   const sentence = document.createElement("div");
   sentence.className = "quiz-fill-sentence";
-  const fields = [], marks = [];
+  const fields = [];
+  const mark = pm3AnswerMark();
   const normalize = value => String(value).normalize("NFC").trim().replace(/\s+/g, " ").toLowerCase();
   parts.forEach((part, index) => {
     if (part) {
@@ -1565,9 +1566,7 @@ function pm3FillBlanksAnswer(question) {
     input.className = "math-quiz-answer";
     input.autocomplete = "off";
     input.setAttribute("aria-label", "Blank " + (index + 1));
-    const mark = pm3AnswerMark();
     fields.push(input);
-    marks.push(mark);
     input.addEventListener("keydown", event => {
       if (event.key !== "Enter" || event.isComposing) return;
       event.preventDefault();
@@ -1579,15 +1578,17 @@ function pm3FillBlanksAnswer(question) {
         const accepted = Array.isArray(expected[i]) ? expected[i] : [expected[i]];
         const matched = accepted.some(value => normalize(value) === normalize(field.value));
         correct = correct && matched;
-        pm3SetMark(marks[i], matched);
-        marks[i].innerHTML = matched ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
+        field.setAttribute("aria-invalid", String(!matched));
       });
+      pm3SetMark(mark, correct);
+      mark.innerHTML = correct ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
       input.blur();
       pm3CommitAnswer(correct);
     });
-    field.append(input, mark);
+    field.append(input);
     sentence.append(field);
   });
+  sentence.append(mark);
   return sentence;
 }
 
