@@ -2661,5 +2661,8125 @@
         ]
       ]
     }
+  },
+  {
+    "id": "PM3-EX-OP-001",
+    "topic": "Operations",
+    "area": "mixed-operations",
+    "type": "typing",
+    "prompt": "What is 1,240 + 560 − 300?",
+    "answer": "1500",
+    "explanation": "Complete the first operation, then the second.",
+    "tip": {
+      "title": "Mixed Operations",
+      "concept": "For addition and subtraction together, work from left to right.",
+      "example": "1,240 + 560 = 1,800; 1,800 − 300 = 1,500"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-OP-002",
+    "topic": "Operations",
+    "area": "mixed-operations",
+    "type": "typing",
+    "prompt": "What is 4,500 − 1,200 + 700?",
+    "answer": "4000",
+    "explanation": "Complete the first operation, then the second.",
+    "tip": {
+      "title": "Mixed Operations",
+      "concept": "For addition and subtraction together, work from left to right.",
+      "example": "4,500 − 1,200 = 3,300; 3,300 + 700 = 4,000"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-OP-003",
+    "topic": "Operations",
+    "area": "mixed-operations",
+    "type": "typing",
+    "prompt": "What is 980 + 245 − 130?",
+    "answer": "1095",
+    "explanation": "Complete the first operation, then the second.",
+    "tip": {
+      "title": "Mixed Operations",
+      "concept": "For addition and subtraction together, work from left to right.",
+      "example": "980 + 245 = 1,225; 1,225 − 130 = 1,095"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-OP-004",
+    "topic": "Operations",
+    "area": "mixed-operations",
+    "type": "typing",
+    "prompt": "What is 6,040 − 2,150 + 500?",
+    "answer": "4390",
+    "explanation": "Complete the first operation, then the second.",
+    "tip": {
+      "title": "Mixed Operations",
+      "concept": "For addition and subtraction together, work from left to right.",
+      "example": "6,040 − 2,150 = 3,890; 3,890 + 500 = 4,390"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-OP-005",
+    "topic": "Operations",
+    "area": "mixed-operations",
+    "type": "typing",
+    "prompt": "What is 2,400 + 1,700 − 900?",
+    "answer": "3200",
+    "explanation": "Complete the first operation, then the second.",
+    "tip": {
+      "title": "Mixed Operations",
+      "concept": "For addition and subtraction together, work from left to right.",
+      "example": "2,400 + 1,700 = 4,100; 4,100 − 900 = 3,200"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-OP-006",
+    "topic": "Operations",
+    "area": "mixed-operations",
+    "type": "typing",
+    "prompt": "What is 9,000 − 2,500 + 1,000?",
+    "answer": "7500",
+    "explanation": "Complete the first operation, then the second.",
+    "tip": {
+      "title": "Mixed Operations",
+      "concept": "For addition and subtraction together, work from left to right.",
+      "example": "9,000 − 2,500 = 6,500; 6,500 + 1,000 = 7,500"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-OP-007",
+    "topic": "Operations",
+    "area": "mixed-operations",
+    "type": "typing",
+    "prompt": "What is 1,356 + 430 − 215?",
+    "answer": "1571",
+    "explanation": "Complete the first operation, then the second.",
+    "tip": {
+      "title": "Mixed Operations",
+      "concept": "For addition and subtraction together, work from left to right.",
+      "example": "1,356 + 430 = 1,786; 1,786 − 215 = 1,571"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-OP-008",
+    "topic": "Operations",
+    "area": "mixed-operations",
+    "type": "typing",
+    "prompt": "What is 4,000 − 1,300 + 950?",
+    "answer": "3650",
+    "explanation": "Complete the first operation, then the second.",
+    "tip": {
+      "title": "Mixed Operations",
+      "concept": "For addition and subtraction together, work from left to right.",
+      "example": "4,000 − 1,300 = 2,700; 2,700 + 950 = 3,650"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-OP-009",
+    "topic": "Operations",
+    "area": "mixed-operations",
+    "type": "typing",
+    "prompt": "What is 7,250 + 450 − 320?",
+    "answer": "7380",
+    "explanation": "Complete the first operation, then the second.",
+    "tip": {
+      "title": "Mixed Operations",
+      "concept": "For addition and subtraction together, work from left to right.",
+      "example": "7,250 + 450 = 7,700; 7,700 − 320 = 7,380"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-OP-010",
+    "topic": "Operations",
+    "area": "mixed-operations",
+    "type": "typing",
+    "prompt": "What is 3,200 − 1,400 + 650?",
+    "answer": "2450",
+    "explanation": "Complete the first operation, then the second.",
+    "tip": {
+      "title": "Mixed Operations",
+      "concept": "For addition and subtraction together, work from left to right.",
+      "example": "3,200 − 1,400 = 1,800; 1,800 + 650 = 2,450"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-OP-011",
+    "topic": "Operations",
+    "area": "missing-numbers",
+    "type": "typing",
+    "prompt": "Find the missing number: ___ + 130 = 550",
+    "answer": "420",
+    "explanation": "Use the related operation to find the missing value.",
+    "tip": {
+      "title": "Missing Numbers",
+      "concept": "Addition and subtraction undo each other.",
+      "example": "550 − 130 = 420"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-OP-012",
+    "topic": "Operations",
+    "area": "missing-numbers",
+    "type": "typing",
+    "prompt": "Find the missing number: 3,500 + ___ = 4,200",
+    "answer": "700",
+    "explanation": "Use the related operation to find the missing value.",
+    "tip": {
+      "title": "Missing Numbers",
+      "concept": "Addition and subtraction undo each other.",
+      "example": "4,200 − 3,500 = 700"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-OP-013",
+    "topic": "Operations",
+    "area": "missing-numbers",
+    "type": "typing",
+    "prompt": "Find the missing number: ___ − 240 = 620",
+    "answer": "860",
+    "explanation": "Use the related operation to find the missing value.",
+    "tip": {
+      "title": "Missing Numbers",
+      "concept": "Add back the part taken away.",
+      "example": "620 + 240 = 860"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-OP-014",
+    "topic": "Operations",
+    "area": "missing-numbers",
+    "type": "typing",
+    "prompt": "Find the missing number: 1,500 − ___ = 1,150",
+    "answer": "350",
+    "explanation": "Use the related operation to find the missing value.",
+    "tip": {
+      "title": "Missing Numbers",
+      "concept": "Find the difference to discover what was taken away.",
+      "example": "1,500 − 1,150 = 350"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-OP-015",
+    "topic": "Operations",
+    "area": "missing-numbers",
+    "type": "typing",
+    "prompt": "Find the missing number: ___ + 1,150 = 2,750",
+    "answer": "1600",
+    "explanation": "Use the related operation to find the missing value.",
+    "tip": {
+      "title": "Missing Numbers",
+      "concept": "Addition and subtraction undo each other.",
+      "example": "2,750 − 1,150 = 1,600"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-OP-016",
+    "topic": "Operations",
+    "area": "missing-numbers",
+    "type": "typing",
+    "prompt": "Find the missing number: ___ − 2,300 = 4,700",
+    "answer": "7000",
+    "explanation": "Use the related operation to find the missing value.",
+    "tip": {
+      "title": "Missing Numbers",
+      "concept": "Add back the part taken away.",
+      "example": "4,700 + 2,300 = 7,000"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-OP-017",
+    "topic": "Operations",
+    "area": "missing-numbers",
+    "type": "typing",
+    "prompt": "Find the missing number: ___ × 8 = 48",
+    "answer": "6",
+    "explanation": "Use the related operation to find the missing value.",
+    "tip": {
+      "title": "Missing Numbers",
+      "concept": "Multiplication and division undo each other.",
+      "example": "48 ÷ 8 = 6"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-OP-018",
+    "topic": "Operations",
+    "area": "missing-numbers",
+    "type": "typing",
+    "prompt": "Find the missing number: ___ × 9 = 63",
+    "answer": "7",
+    "explanation": "Use the related operation to find the missing value.",
+    "tip": {
+      "title": "Missing Numbers",
+      "concept": "Multiplication and division undo each other.",
+      "example": "63 ÷ 9 = 7"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-OP-019",
+    "topic": "Operations",
+    "area": "missing-numbers",
+    "type": "typing",
+    "prompt": "Find the missing number: ___ ÷ 8 = 12",
+    "answer": "96",
+    "explanation": "Use the related operation to find the missing value.",
+    "tip": {
+      "title": "Missing Numbers",
+      "concept": "Multiplication and division undo each other.",
+      "example": "12 × 8 = 96"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-OP-020",
+    "topic": "Operations",
+    "area": "missing-numbers",
+    "type": "typing",
+    "prompt": "Find the missing number: 72 ÷ ___ = 8",
+    "answer": "9",
+    "explanation": "Use the related operation to find the missing value.",
+    "tip": {
+      "title": "Missing Numbers",
+      "concept": "Multiplication and division undo each other.",
+      "example": "72 ÷ 8 = 9"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-OP-021",
+    "topic": "Operations",
+    "area": "larger-multiplication",
+    "type": "typing",
+    "prompt": "What is 124 × 3?",
+    "answer": "372",
+    "explanation": "3 groups of 124 make 372.",
+    "tip": {
+      "title": "Larger Multiplication",
+      "concept": "Multiplication makes equal-sized groups. Use place value to multiply.",
+      "example": "124 × 3 = 372"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-OP-022",
+    "topic": "Operations",
+    "area": "larger-multiplication",
+    "type": "typing",
+    "prompt": "What is 215 × 4?",
+    "answer": "860",
+    "explanation": "4 groups of 215 make 860.",
+    "tip": {
+      "title": "Larger Multiplication",
+      "concept": "Multiplication makes equal-sized groups. Use place value to multiply.",
+      "example": "215 × 4 = 860"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-OP-023",
+    "topic": "Operations",
+    "area": "larger-multiplication",
+    "type": "typing",
+    "prompt": "What is 306 × 5?",
+    "answer": "1530",
+    "explanation": "5 groups of 306 make 1,530.",
+    "tip": {
+      "title": "Larger Multiplication",
+      "concept": "Multiplication makes equal-sized groups. Use place value to multiply.",
+      "example": "306 × 5 = 1,530"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-OP-024",
+    "topic": "Operations",
+    "area": "larger-multiplication",
+    "type": "typing",
+    "prompt": "What is 1,275 × 6?",
+    "answer": "7650",
+    "explanation": "6 groups of 1,275 make 7,650.",
+    "tip": {
+      "title": "Larger Multiplication",
+      "concept": "Multiplication makes equal-sized groups. Use place value to multiply.",
+      "example": "1,275 × 6 = 7,650"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-OP-025",
+    "topic": "Operations",
+    "area": "larger-multiplication",
+    "type": "typing",
+    "prompt": "What is 1,432 × 4?",
+    "answer": "5728",
+    "explanation": "4 groups of 1,432 make 5,728.",
+    "tip": {
+      "title": "Larger Multiplication",
+      "concept": "Multiplication makes equal-sized groups. Use place value to multiply.",
+      "example": "1,432 × 4 = 5,728"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-OP-026",
+    "topic": "Operations",
+    "area": "larger-multiplication",
+    "type": "typing",
+    "prompt": "What is 902 × 8?",
+    "answer": "7216",
+    "explanation": "8 groups of 902 make 7,216.",
+    "tip": {
+      "title": "Larger Multiplication",
+      "concept": "Multiplication makes equal-sized groups. Use place value to multiply.",
+      "example": "902 × 8 = 7,216"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-OP-027",
+    "topic": "Operations",
+    "area": "larger-multiplication",
+    "type": "typing",
+    "prompt": "What is 37 × 10?",
+    "answer": "370",
+    "explanation": "10 groups of 37 make 370.",
+    "tip": {
+      "title": "Larger Multiplication",
+      "concept": "Multiplication makes equal-sized groups. Use place value to multiply.",
+      "example": "37 × 10 = 370"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-OP-028",
+    "topic": "Operations",
+    "area": "larger-multiplication",
+    "type": "typing",
+    "prompt": "What is 64 × 100?",
+    "answer": "6400",
+    "explanation": "100 groups of 64 make 6,400.",
+    "tip": {
+      "title": "Larger Multiplication",
+      "concept": "Multiplication makes equal-sized groups. Use place value to multiply.",
+      "example": "64 × 100 = 6,400"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-OP-029",
+    "topic": "Operations",
+    "area": "larger-multiplication",
+    "type": "typing",
+    "prompt": "What is 8 × 1,000?",
+    "answer": "8000",
+    "explanation": "1,000 groups of 8 make 8,000.",
+    "tip": {
+      "title": "Larger Multiplication",
+      "concept": "Multiplication makes equal-sized groups. Use place value to multiply.",
+      "example": "8 × 1,000 = 8,000"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-OP-030",
+    "topic": "Operations",
+    "area": "larger-multiplication",
+    "type": "typing",
+    "prompt": "What is 507 × 9?",
+    "answer": "4563",
+    "explanation": "9 groups of 507 make 4,563.",
+    "tip": {
+      "title": "Larger Multiplication",
+      "concept": "Multiplication makes equal-sized groups. Use place value to multiply.",
+      "example": "507 × 9 = 4,563"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-OP-031",
+    "topic": "Operations",
+    "area": "larger-division",
+    "type": "typing",
+    "prompt": "What is 369 ÷ 3?",
+    "answer": "123",
+    "explanation": "123 × 3 = 369, so the division is correct.",
+    "tip": {
+      "title": "Larger Division",
+      "concept": "Division splits a total into equal groups.",
+      "example": "369 ÷ 3 = 123"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-OP-032",
+    "topic": "Operations",
+    "area": "larger-division",
+    "type": "typing",
+    "prompt": "What is 848 ÷ 4?",
+    "answer": "212",
+    "explanation": "212 × 4 = 848, so the division is correct.",
+    "tip": {
+      "title": "Larger Division",
+      "concept": "Division splits a total into equal groups.",
+      "example": "848 ÷ 4 = 212"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-OP-033",
+    "topic": "Operations",
+    "area": "larger-division",
+    "type": "typing",
+    "prompt": "What is 1,525 ÷ 5?",
+    "answer": "305",
+    "explanation": "305 × 5 = 1,525, so the division is correct.",
+    "tip": {
+      "title": "Larger Division",
+      "concept": "Division splits a total into equal groups.",
+      "example": "1,525 ÷ 5 = 305"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-OP-034",
+    "topic": "Operations",
+    "area": "larger-division",
+    "type": "typing",
+    "prompt": "What is 7,650 ÷ 6?",
+    "answer": "1275",
+    "explanation": "1,275 × 6 = 7,650, so the division is correct.",
+    "tip": {
+      "title": "Larger Division",
+      "concept": "Division splits a total into equal groups.",
+      "example": "7,650 ÷ 6 = 1,275"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-OP-035",
+    "topic": "Operations",
+    "area": "larger-division",
+    "type": "typing",
+    "prompt": "What is 5,728 ÷ 4?",
+    "answer": "1432",
+    "explanation": "1,432 × 4 = 5,728, so the division is correct.",
+    "tip": {
+      "title": "Larger Division",
+      "concept": "Division splits a total into equal groups.",
+      "example": "5,728 ÷ 4 = 1,432"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-OP-036",
+    "topic": "Operations",
+    "area": "larger-division",
+    "type": "typing",
+    "prompt": "What is 7,216 ÷ 8?",
+    "answer": "902",
+    "explanation": "902 × 8 = 7,216, so the division is correct.",
+    "tip": {
+      "title": "Larger Division",
+      "concept": "Division splits a total into equal groups.",
+      "example": "7,216 ÷ 8 = 902"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-OP-037",
+    "topic": "Operations",
+    "area": "larger-division",
+    "type": "typing",
+    "prompt": "What is 370 ÷ 10?",
+    "answer": "37",
+    "explanation": "37 × 10 = 370, so the division is correct.",
+    "tip": {
+      "title": "Larger Division",
+      "concept": "Division splits a total into equal groups.",
+      "example": "370 ÷ 10 = 37"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-OP-038",
+    "topic": "Operations",
+    "area": "larger-division",
+    "type": "typing",
+    "prompt": "What is 6,400 ÷ 100?",
+    "answer": "64",
+    "explanation": "64 × 100 = 6,400, so the division is correct.",
+    "tip": {
+      "title": "Larger Division",
+      "concept": "Division splits a total into equal groups.",
+      "example": "6,400 ÷ 100 = 64"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-OP-039",
+    "topic": "Operations",
+    "area": "larger-division",
+    "type": "typing",
+    "prompt": "What is 8,000 ÷ 1,000?",
+    "answer": "8",
+    "explanation": "8 × 1,000 = 8,000, so the division is correct.",
+    "tip": {
+      "title": "Larger Division",
+      "concept": "Division splits a total into equal groups.",
+      "example": "8,000 ÷ 1,000 = 8"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-OP-040",
+    "topic": "Operations",
+    "area": "larger-division",
+    "type": "typing",
+    "prompt": "What is 4,563 ÷ 9?",
+    "answer": "507",
+    "explanation": "507 × 9 = 4,563, so the division is correct.",
+    "tip": {
+      "title": "Larger Division",
+      "concept": "Division splits a total into equal groups.",
+      "example": "4,563 ÷ 9 = 507"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-FR-001",
+    "topic": "Fractions",
+    "area": "equivalent-fractions",
+    "type": "choice",
+    "prompt": "Which fraction is equal to 1/2?",
+    "answer": "2/4",
+    "explanation": "Both fractions show the same part of a whole.",
+    "tip": {
+      "title": "Equivalent Fractions",
+      "concept": "Equivalent fractions are different ways of showing the same amount.",
+      "example": "1/2 = 2/4",
+      "visual": [
+        "fraction",
+        [
+          [
+            1,
+            2,
+            "1/2"
+          ],
+          [
+            2,
+            4,
+            "2/4"
+          ]
+        ]
+      ]
+    },
+    "options": [
+      "2/4",
+      "1/4",
+      "2/5"
+    ]
+  },
+  {
+    "id": "PM3-EX-FR-002",
+    "topic": "Fractions",
+    "area": "equivalent-fractions",
+    "type": "choice",
+    "prompt": "Which fraction is equal to 1/2?",
+    "answer": "3/6",
+    "explanation": "Both fractions show the same part of a whole.",
+    "tip": {
+      "title": "Equivalent Fractions",
+      "concept": "Equivalent fractions are different ways of showing the same amount.",
+      "example": "1/2 = 3/6",
+      "visual": [
+        "fraction",
+        [
+          [
+            1,
+            2,
+            "1/2"
+          ],
+          [
+            3,
+            6,
+            "3/6"
+          ]
+        ]
+      ]
+    },
+    "options": [
+      "3/6",
+      "1/6",
+      "2/6",
+      "3/7"
+    ]
+  },
+  {
+    "id": "PM3-EX-FR-003",
+    "topic": "Fractions",
+    "area": "equivalent-fractions",
+    "type": "choice",
+    "prompt": "Which fraction is equal to 1/3?",
+    "answer": "2/6",
+    "explanation": "Both fractions show the same part of a whole.",
+    "tip": {
+      "title": "Equivalent Fractions",
+      "concept": "Equivalent fractions are different ways of showing the same amount.",
+      "example": "1/3 = 2/6",
+      "visual": [
+        "fraction",
+        [
+          [
+            1,
+            3,
+            "1/3"
+          ],
+          [
+            2,
+            6,
+            "2/6"
+          ]
+        ]
+      ]
+    },
+    "options": [
+      "2/6",
+      "1/6",
+      "2/7"
+    ]
+  },
+  {
+    "id": "PM3-EX-FR-004",
+    "topic": "Fractions",
+    "area": "equivalent-fractions",
+    "type": "choice",
+    "prompt": "Which fraction is equal to 2/3?",
+    "answer": "6/9",
+    "explanation": "Both fractions show the same part of a whole.",
+    "tip": {
+      "title": "Equivalent Fractions",
+      "concept": "Equivalent fractions are different ways of showing the same amount.",
+      "example": "2/3 = 6/9",
+      "visual": [
+        "fraction",
+        [
+          [
+            2,
+            3,
+            "2/3"
+          ],
+          [
+            6,
+            9,
+            "6/9"
+          ]
+        ]
+      ]
+    },
+    "options": [
+      "6/9",
+      "2/9",
+      "5/9",
+      "6/10"
+    ]
+  },
+  {
+    "id": "PM3-EX-FR-005",
+    "topic": "Fractions",
+    "area": "equivalent-fractions",
+    "type": "choice",
+    "prompt": "Which fraction is equal to 1/4?",
+    "answer": "2/8",
+    "explanation": "Both fractions show the same part of a whole.",
+    "tip": {
+      "title": "Equivalent Fractions",
+      "concept": "Equivalent fractions are different ways of showing the same amount.",
+      "example": "1/4 = 2/8",
+      "visual": [
+        "fraction",
+        [
+          [
+            1,
+            4,
+            "1/4"
+          ],
+          [
+            2,
+            8,
+            "2/8"
+          ]
+        ]
+      ]
+    },
+    "options": [
+      "2/8",
+      "1/8",
+      "2/9"
+    ]
+  },
+  {
+    "id": "PM3-EX-FR-006",
+    "topic": "Fractions",
+    "area": "equivalent-fractions",
+    "type": "choice",
+    "prompt": "Which fraction is equal to 3/4?",
+    "answer": "6/8",
+    "explanation": "Both fractions show the same part of a whole.",
+    "tip": {
+      "title": "Equivalent Fractions",
+      "concept": "Equivalent fractions are different ways of showing the same amount.",
+      "example": "3/4 = 6/8",
+      "visual": [
+        "fraction",
+        [
+          [
+            3,
+            4,
+            "3/4"
+          ],
+          [
+            6,
+            8,
+            "6/8"
+          ]
+        ]
+      ]
+    },
+    "options": [
+      "6/8",
+      "3/8",
+      "5/8",
+      "6/9"
+    ]
+  },
+  {
+    "id": "PM3-EX-FR-007",
+    "topic": "Fractions",
+    "area": "equivalent-fractions",
+    "type": "choice",
+    "prompt": "Which fraction is equal to 1/5?",
+    "answer": "2/10",
+    "explanation": "Both fractions show the same part of a whole.",
+    "tip": {
+      "title": "Equivalent Fractions",
+      "concept": "Equivalent fractions are different ways of showing the same amount.",
+      "example": "1/5 = 2/10",
+      "visual": [
+        "fraction",
+        [
+          [
+            1,
+            5,
+            "1/5"
+          ],
+          [
+            2,
+            10,
+            "2/10"
+          ]
+        ]
+      ]
+    },
+    "options": [
+      "2/10",
+      "1/10",
+      "2/11"
+    ]
+  },
+  {
+    "id": "PM3-EX-FR-008",
+    "topic": "Fractions",
+    "area": "equivalent-fractions",
+    "type": "choice",
+    "prompt": "Which fraction is equal to 2/5?",
+    "answer": "4/10",
+    "explanation": "Both fractions show the same part of a whole.",
+    "tip": {
+      "title": "Equivalent Fractions",
+      "concept": "Equivalent fractions are different ways of showing the same amount.",
+      "example": "2/5 = 4/10",
+      "visual": [
+        "fraction",
+        [
+          [
+            2,
+            5,
+            "2/5"
+          ],
+          [
+            4,
+            10,
+            "4/10"
+          ]
+        ]
+      ]
+    },
+    "options": [
+      "4/10",
+      "2/10",
+      "3/10",
+      "4/11"
+    ]
+  },
+  {
+    "id": "PM3-EX-FR-009",
+    "topic": "Fractions",
+    "area": "equivalent-fractions",
+    "type": "choice",
+    "prompt": "Which fraction is equal to 3/5?",
+    "answer": "6/10",
+    "explanation": "Both fractions show the same part of a whole.",
+    "tip": {
+      "title": "Equivalent Fractions",
+      "concept": "Equivalent fractions are different ways of showing the same amount.",
+      "example": "3/5 = 6/10",
+      "visual": [
+        "fraction",
+        [
+          [
+            3,
+            5,
+            "3/5"
+          ],
+          [
+            6,
+            10,
+            "6/10"
+          ]
+        ]
+      ]
+    },
+    "options": [
+      "6/10",
+      "3/10",
+      "5/10",
+      "6/11"
+    ]
+  },
+  {
+    "id": "PM3-EX-FR-010",
+    "topic": "Fractions",
+    "area": "equivalent-fractions",
+    "type": "choice",
+    "prompt": "Which fraction is equal to 1/3?",
+    "answer": "3/9",
+    "explanation": "Both fractions show the same part of a whole.",
+    "tip": {
+      "title": "Equivalent Fractions",
+      "concept": "Equivalent fractions are different ways of showing the same amount.",
+      "example": "1/3 = 3/9",
+      "visual": [
+        "fraction",
+        [
+          [
+            1,
+            3,
+            "1/3"
+          ],
+          [
+            3,
+            9,
+            "3/9"
+          ]
+        ]
+      ]
+    },
+    "options": [
+      "3/9",
+      "1/9",
+      "2/9",
+      "3/10"
+    ]
+  },
+  {
+    "id": "PM3-EX-FR-011",
+    "topic": "Fractions",
+    "area": "simplest-form",
+    "type": "choice",
+    "prompt": "Write 2/4 in its simplest form.",
+    "answer": "1/2",
+    "explanation": "2 divides both 2 and 4, leaving 1/2.",
+    "tip": {
+      "title": "Simplest Form",
+      "concept": "Divide the top and bottom by the same number until the fraction cannot be reduced further.",
+      "example": "2/4 = 1/2",
+      "visual": [
+        "fraction",
+        [
+          [
+            2,
+            4,
+            "2/4"
+          ],
+          [
+            1,
+            2,
+            "1/2"
+          ]
+        ]
+      ]
+    },
+    "options": [
+      "1/2",
+      "2/4",
+      "1/4",
+      "1/3"
+    ]
+  },
+  {
+    "id": "PM3-EX-FR-012",
+    "topic": "Fractions",
+    "area": "simplest-form",
+    "type": "choice",
+    "prompt": "Write 3/6 in its simplest form.",
+    "answer": "1/2",
+    "explanation": "3 divides both 3 and 6, leaving 1/2.",
+    "tip": {
+      "title": "Simplest Form",
+      "concept": "Divide the top and bottom by the same number until the fraction cannot be reduced further.",
+      "example": "3/6 = 1/2",
+      "visual": [
+        "fraction",
+        [
+          [
+            3,
+            6,
+            "3/6"
+          ],
+          [
+            1,
+            2,
+            "1/2"
+          ]
+        ]
+      ]
+    },
+    "options": [
+      "1/2",
+      "3/6",
+      "1/6",
+      "1/3"
+    ]
+  },
+  {
+    "id": "PM3-EX-FR-013",
+    "topic": "Fractions",
+    "area": "simplest-form",
+    "type": "choice",
+    "prompt": "Write 4/6 in its simplest form.",
+    "answer": "2/3",
+    "explanation": "2 divides both 4 and 6, leaving 2/3.",
+    "tip": {
+      "title": "Simplest Form",
+      "concept": "Divide the top and bottom by the same number until the fraction cannot be reduced further.",
+      "example": "4/6 = 2/3",
+      "visual": [
+        "fraction",
+        [
+          [
+            4,
+            6,
+            "4/6"
+          ],
+          [
+            2,
+            3,
+            "2/3"
+          ]
+        ]
+      ]
+    },
+    "options": [
+      "2/3",
+      "4/6",
+      "2/6",
+      "2/4"
+    ]
+  },
+  {
+    "id": "PM3-EX-FR-014",
+    "topic": "Fractions",
+    "area": "simplest-form",
+    "type": "choice",
+    "prompt": "Write 2/8 in its simplest form.",
+    "answer": "1/4",
+    "explanation": "2 divides both 2 and 8, leaving 1/4.",
+    "tip": {
+      "title": "Simplest Form",
+      "concept": "Divide the top and bottom by the same number until the fraction cannot be reduced further.",
+      "example": "2/8 = 1/4",
+      "visual": [
+        "fraction",
+        [
+          [
+            2,
+            8,
+            "2/8"
+          ],
+          [
+            1,
+            4,
+            "1/4"
+          ]
+        ]
+      ]
+    },
+    "options": [
+      "1/4",
+      "2/8",
+      "1/8",
+      "1/5"
+    ]
+  },
+  {
+    "id": "PM3-EX-FR-015",
+    "topic": "Fractions",
+    "area": "simplest-form",
+    "type": "choice",
+    "prompt": "Write 4/8 in its simplest form.",
+    "answer": "1/2",
+    "explanation": "4 divides both 4 and 8, leaving 1/2.",
+    "tip": {
+      "title": "Simplest Form",
+      "concept": "Divide the top and bottom by the same number until the fraction cannot be reduced further.",
+      "example": "4/8 = 1/2",
+      "visual": [
+        "fraction",
+        [
+          [
+            4,
+            8,
+            "4/8"
+          ],
+          [
+            1,
+            2,
+            "1/2"
+          ]
+        ]
+      ]
+    },
+    "options": [
+      "1/2",
+      "4/8",
+      "1/8",
+      "1/3"
+    ]
+  },
+  {
+    "id": "PM3-EX-FR-016",
+    "topic": "Fractions",
+    "area": "simplest-form",
+    "type": "choice",
+    "prompt": "Write 6/8 in its simplest form.",
+    "answer": "3/4",
+    "explanation": "2 divides both 6 and 8, leaving 3/4.",
+    "tip": {
+      "title": "Simplest Form",
+      "concept": "Divide the top and bottom by the same number until the fraction cannot be reduced further.",
+      "example": "6/8 = 3/4",
+      "visual": [
+        "fraction",
+        [
+          [
+            6,
+            8,
+            "6/8"
+          ],
+          [
+            3,
+            4,
+            "3/4"
+          ]
+        ]
+      ]
+    },
+    "options": [
+      "3/4",
+      "6/8",
+      "3/8",
+      "3/5"
+    ]
+  },
+  {
+    "id": "PM3-EX-FR-017",
+    "topic": "Fractions",
+    "area": "simplest-form",
+    "type": "choice",
+    "prompt": "Write 2/10 in its simplest form.",
+    "answer": "1/5",
+    "explanation": "2 divides both 2 and 10, leaving 1/5.",
+    "tip": {
+      "title": "Simplest Form",
+      "concept": "Divide the top and bottom by the same number until the fraction cannot be reduced further.",
+      "example": "2/10 = 1/5",
+      "visual": [
+        "fraction",
+        [
+          [
+            2,
+            10,
+            "2/10"
+          ],
+          [
+            1,
+            5,
+            "1/5"
+          ]
+        ]
+      ]
+    },
+    "options": [
+      "1/5",
+      "2/10",
+      "1/10",
+      "1/6"
+    ]
+  },
+  {
+    "id": "PM3-EX-FR-018",
+    "topic": "Fractions",
+    "area": "simplest-form",
+    "type": "choice",
+    "prompt": "Write 4/10 in its simplest form.",
+    "answer": "2/5",
+    "explanation": "2 divides both 4 and 10, leaving 2/5.",
+    "tip": {
+      "title": "Simplest Form",
+      "concept": "Divide the top and bottom by the same number until the fraction cannot be reduced further.",
+      "example": "4/10 = 2/5",
+      "visual": [
+        "fraction",
+        [
+          [
+            4,
+            10,
+            "4/10"
+          ],
+          [
+            2,
+            5,
+            "2/5"
+          ]
+        ]
+      ]
+    },
+    "options": [
+      "2/5",
+      "4/10",
+      "2/10",
+      "2/6"
+    ]
+  },
+  {
+    "id": "PM3-EX-FR-019",
+    "topic": "Fractions",
+    "area": "simplest-form",
+    "type": "choice",
+    "prompt": "Write 6/10 in its simplest form.",
+    "answer": "3/5",
+    "explanation": "2 divides both 6 and 10, leaving 3/5.",
+    "tip": {
+      "title": "Simplest Form",
+      "concept": "Divide the top and bottom by the same number until the fraction cannot be reduced further.",
+      "example": "6/10 = 3/5",
+      "visual": [
+        "fraction",
+        [
+          [
+            6,
+            10,
+            "6/10"
+          ],
+          [
+            3,
+            5,
+            "3/5"
+          ]
+        ]
+      ]
+    },
+    "options": [
+      "3/5",
+      "6/10",
+      "3/10",
+      "3/6"
+    ]
+  },
+  {
+    "id": "PM3-EX-FR-020",
+    "topic": "Fractions",
+    "area": "simplest-form",
+    "type": "choice",
+    "prompt": "Write 8/10 in its simplest form.",
+    "answer": "4/5",
+    "explanation": "2 divides both 8 and 10, leaving 4/5.",
+    "tip": {
+      "title": "Simplest Form",
+      "concept": "Divide the top and bottom by the same number until the fraction cannot be reduced further.",
+      "example": "8/10 = 4/5",
+      "visual": [
+        "fraction",
+        [
+          [
+            8,
+            10,
+            "8/10"
+          ],
+          [
+            4,
+            5,
+            "4/5"
+          ]
+        ]
+      ]
+    },
+    "options": [
+      "4/5",
+      "8/10",
+      "4/10",
+      "4/6"
+    ]
+  },
+  {
+    "id": "PM3-EX-FR-021",
+    "topic": "Fractions",
+    "area": "mixed-numbers",
+    "type": "choice",
+    "prompt": "Which mixed number is shown?",
+    "answer": "1 1/2",
+    "explanation": "Count the whole shapes and then the shaded fraction.",
+    "tip": {
+      "title": "Mixed Numbers",
+      "concept": "A mixed number has whole numbers and part of another whole.",
+      "example": "1 whole and 1/2 = 1 1/2"
+    },
+    "options": [
+      "1 1/2",
+      "2 1/2",
+      "1 1/3"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "fraction",
+        [
+          [
+            2,
+            2,
+            "One whole"
+          ],
+          [
+            1,
+            2,
+            "1/2"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-FR-022",
+    "topic": "Fractions",
+    "area": "mixed-numbers",
+    "type": "choice",
+    "prompt": "Which improper fraction is shown by all the shaded parts?",
+    "answer": "5/3",
+    "explanation": "Count all the shaded pieces, including the full shapes.",
+    "tip": {
+      "title": "Mixed Numbers",
+      "concept": "An improper fraction has a numerator at least as large as its denominator.",
+      "example": "5 shaded pieces of size 1/3 = 5/3"
+    },
+    "options": [
+      "5/3",
+      "3/3",
+      "4/3",
+      "6/3"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "fraction",
+        [
+          [
+            3,
+            3,
+            "One whole"
+          ],
+          [
+            2,
+            3,
+            "2/3"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-FR-023",
+    "topic": "Fractions",
+    "area": "mixed-numbers",
+    "type": "choice",
+    "prompt": "Which mixed number is shown?",
+    "answer": "2 1/4",
+    "explanation": "Count the whole shapes and then the shaded fraction.",
+    "tip": {
+      "title": "Mixed Numbers",
+      "concept": "A mixed number has whole numbers and part of another whole.",
+      "example": "2 wholes and 1/4 = 2 1/4"
+    },
+    "options": [
+      "2 1/4",
+      "3 1/4",
+      "2 3/4",
+      "2 1/5"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "fraction",
+        [
+          [
+            4,
+            4,
+            "One whole"
+          ],
+          [
+            4,
+            4,
+            "One whole"
+          ],
+          [
+            1,
+            4,
+            "1/4"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-FR-024",
+    "topic": "Fractions",
+    "area": "mixed-numbers",
+    "type": "choice",
+    "prompt": "Which improper fraction is shown by all the shaded parts?",
+    "answer": "8/5",
+    "explanation": "Count all the shaded pieces, including the full shapes.",
+    "tip": {
+      "title": "Mixed Numbers",
+      "concept": "An improper fraction has a numerator at least as large as its denominator.",
+      "example": "8 shaded pieces of size 1/5 = 8/5"
+    },
+    "options": [
+      "8/5",
+      "4/5",
+      "7/5",
+      "9/5"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "fraction",
+        [
+          [
+            5,
+            5,
+            "One whole"
+          ],
+          [
+            3,
+            5,
+            "3/5"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-FR-025",
+    "topic": "Fractions",
+    "area": "mixed-numbers",
+    "type": "choice",
+    "prompt": "Which mixed number is shown?",
+    "answer": "2 2/3",
+    "explanation": "Count the whole shapes and then the shaded fraction.",
+    "tip": {
+      "title": "Mixed Numbers",
+      "concept": "A mixed number has whole numbers and part of another whole.",
+      "example": "2 wholes and 2/3 = 2 2/3"
+    },
+    "options": [
+      "2 2/3",
+      "3 2/3",
+      "2 1/3",
+      "2 2/4"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "fraction",
+        [
+          [
+            3,
+            3,
+            "One whole"
+          ],
+          [
+            3,
+            3,
+            "One whole"
+          ],
+          [
+            2,
+            3,
+            "2/3"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-FR-026",
+    "topic": "Fractions",
+    "area": "mixed-numbers",
+    "type": "choice",
+    "prompt": "Which improper fraction is shown by all the shaded parts?",
+    "answer": "7/2",
+    "explanation": "Count all the shaded pieces, including the full shapes.",
+    "tip": {
+      "title": "Mixed Numbers",
+      "concept": "An improper fraction has a numerator at least as large as its denominator.",
+      "example": "7 shaded pieces of size 1/2 = 7/2"
+    },
+    "options": [
+      "7/2",
+      "4/2",
+      "6/2",
+      "8/2"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "fraction",
+        [
+          [
+            2,
+            2,
+            "One whole"
+          ],
+          [
+            2,
+            2,
+            "One whole"
+          ],
+          [
+            2,
+            2,
+            "One whole"
+          ],
+          [
+            1,
+            2,
+            "1/2"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-FR-027",
+    "topic": "Fractions",
+    "area": "mixed-numbers",
+    "type": "choice",
+    "prompt": "Which mixed number is shown?",
+    "answer": "1 3/4",
+    "explanation": "Count the whole shapes and then the shaded fraction.",
+    "tip": {
+      "title": "Mixed Numbers",
+      "concept": "A mixed number has whole numbers and part of another whole.",
+      "example": "1 whole and 3/4 = 1 3/4"
+    },
+    "options": [
+      "1 3/4",
+      "2 3/4",
+      "1 1/4",
+      "1 3/5"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "fraction",
+        [
+          [
+            4,
+            4,
+            "One whole"
+          ],
+          [
+            3,
+            4,
+            "3/4"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-FR-028",
+    "topic": "Fractions",
+    "area": "mixed-numbers",
+    "type": "choice",
+    "prompt": "Which improper fraction is shown by all the shaded parts?",
+    "answer": "11/5",
+    "explanation": "Count all the shaded pieces, including the full shapes.",
+    "tip": {
+      "title": "Mixed Numbers",
+      "concept": "An improper fraction has a numerator at least as large as its denominator.",
+      "example": "11 shaded pieces of size 1/5 = 11/5"
+    },
+    "options": [
+      "11/5",
+      "3/5",
+      "10/5",
+      "12/5"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "fraction",
+        [
+          [
+            5,
+            5,
+            "One whole"
+          ],
+          [
+            5,
+            5,
+            "One whole"
+          ],
+          [
+            1,
+            5,
+            "1/5"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-FR-029",
+    "topic": "Fractions",
+    "area": "mixed-numbers",
+    "type": "choice",
+    "prompt": "Which mixed number is shown?",
+    "answer": "1 5/6",
+    "explanation": "Count the whole shapes and then the shaded fraction.",
+    "tip": {
+      "title": "Mixed Numbers",
+      "concept": "A mixed number has whole numbers and part of another whole.",
+      "example": "1 whole and 5/6 = 1 5/6"
+    },
+    "options": [
+      "1 5/6",
+      "2 5/6",
+      "1 1/6",
+      "1 5/7"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "fraction",
+        [
+          [
+            6,
+            6,
+            "One whole"
+          ],
+          [
+            5,
+            6,
+            "5/6"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-FR-030",
+    "topic": "Fractions",
+    "area": "mixed-numbers",
+    "type": "choice",
+    "prompt": "Which improper fraction is shown by all the shaded parts?",
+    "answer": "11/4",
+    "explanation": "Count all the shaded pieces, including the full shapes.",
+    "tip": {
+      "title": "Mixed Numbers",
+      "concept": "An improper fraction has a numerator at least as large as its denominator.",
+      "example": "11 shaded pieces of size 1/4 = 11/4"
+    },
+    "options": [
+      "11/4",
+      "5/4",
+      "10/4",
+      "12/4"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "fraction",
+        [
+          [
+            4,
+            4,
+            "One whole"
+          ],
+          [
+            4,
+            4,
+            "One whole"
+          ],
+          [
+            3,
+            4,
+            "3/4"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-FR-031",
+    "topic": "Fractions",
+    "area": "decimals",
+    "type": "choice",
+    "prompt": "Which decimal is represented by the shaded hundred-square grid?",
+    "answer": "0.07",
+    "explanation": "7 of 100 squares are shaded.",
+    "tip": {
+      "title": "Decimals",
+      "concept": "A hundred-square has 100 equal parts. Each shaded square is one hundredth.",
+      "example": "7/100 = 0.07"
+    },
+    "options": [
+      "0.07",
+      "0.17",
+      "0.10",
+      "0.27"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "grid-shaded",
+        7
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-FR-032",
+    "topic": "Fractions",
+    "area": "decimals",
+    "type": "choice",
+    "prompt": "Which decimal is represented by the shaded hundred-square grid?",
+    "answer": "0.24",
+    "explanation": "24 of 100 squares are shaded.",
+    "tip": {
+      "title": "Decimals",
+      "concept": "A hundred-square has 100 equal parts. Each shaded square is one hundredth.",
+      "example": "24/100 = 0.24"
+    },
+    "options": [
+      "0.24",
+      "0.34",
+      "0.27",
+      "0.44"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "grid-shaded",
+        24
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-FR-033",
+    "topic": "Fractions",
+    "area": "decimals",
+    "type": "choice",
+    "prompt": "Which decimal is represented by the shaded hundred-square grid?",
+    "answer": "0.58",
+    "explanation": "58 of 100 squares are shaded.",
+    "tip": {
+      "title": "Decimals",
+      "concept": "A hundred-square has 100 equal parts. Each shaded square is one hundredth.",
+      "example": "58/100 = 0.58"
+    },
+    "options": [
+      "0.58",
+      "0.68",
+      "0.61",
+      "0.78"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "grid-shaded",
+        58
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-FR-034",
+    "topic": "Fractions",
+    "area": "decimals",
+    "type": "choice",
+    "prompt": "Which decimal is represented by the shaded hundred-square grid?",
+    "answer": "0.91",
+    "explanation": "91 of 100 squares are shaded.",
+    "tip": {
+      "title": "Decimals",
+      "concept": "A hundred-square has 100 equal parts. Each shaded square is one hundredth.",
+      "example": "91/100 = 0.91"
+    },
+    "options": [
+      "0.91",
+      "0.01",
+      "0.94",
+      "0.11"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "grid-shaded",
+        91
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-FR-035",
+    "topic": "Fractions",
+    "area": "decimals",
+    "type": "choice",
+    "prompt": "Which decimal is greater?",
+    "answer": "0.60",
+    "explanation": "Compare the values as hundredths.",
+    "tip": {
+      "title": "Decimals",
+      "concept": "Compare the tenths first, then the hundredths.",
+      "example": "0.60 > 0.06"
+    },
+    "options": [
+      "0.60",
+      "0.06",
+      "They are equal"
+    ]
+  },
+  {
+    "id": "PM3-EX-FR-036",
+    "topic": "Fractions",
+    "area": "decimals",
+    "type": "choice",
+    "prompt": "Which decimal is greater?",
+    "answer": "0.53",
+    "explanation": "Compare the values as hundredths.",
+    "tip": {
+      "title": "Decimals",
+      "concept": "Compare the tenths first, then the hundredths.",
+      "example": "0.53 > 0.35"
+    },
+    "options": [
+      "0.53",
+      "0.35",
+      "They are equal"
+    ]
+  },
+  {
+    "id": "PM3-EX-FR-037",
+    "topic": "Fractions",
+    "area": "decimals",
+    "type": "choice",
+    "prompt": "Which decimal is greater?",
+    "answer": "0.82",
+    "explanation": "Compare the values as hundredths.",
+    "tip": {
+      "title": "Decimals",
+      "concept": "Compare the tenths first, then the hundredths.",
+      "example": "0.82 > 0.28"
+    },
+    "options": [
+      "0.82",
+      "0.28",
+      "They are equal"
+    ]
+  },
+  {
+    "id": "PM3-EX-FR-038",
+    "topic": "Fractions",
+    "area": "decimals",
+    "type": "choice",
+    "prompt": "What is 0.24 + 0.15?",
+    "answer": "0.39",
+    "explanation": "The result is 39 hundredths.",
+    "tip": {
+      "title": "Decimals",
+      "concept": "Line up the decimal points and work with hundredths.",
+      "example": "0.24 + 0.15 = 0.39"
+    },
+    "options": [
+      "0.39",
+      "0.49",
+      "0.40",
+      "0.59"
+    ]
+  },
+  {
+    "id": "PM3-EX-FR-039",
+    "topic": "Fractions",
+    "area": "decimals",
+    "type": "choice",
+    "prompt": "What is 0.62 − 0.30?",
+    "answer": "0.32",
+    "explanation": "The result is 32 hundredths.",
+    "tip": {
+      "title": "Decimals",
+      "concept": "Line up the decimal points and work with hundredths.",
+      "example": "0.62 − 0.30 = 0.32"
+    },
+    "options": [
+      "0.32",
+      "0.42",
+      "0.33",
+      "0.52"
+    ]
+  },
+  {
+    "id": "PM3-EX-FR-040",
+    "topic": "Fractions",
+    "area": "decimals",
+    "type": "choice",
+    "prompt": "What is 0.43 + 0.36?",
+    "answer": "0.79",
+    "explanation": "The result is 79 hundredths.",
+    "tip": {
+      "title": "Decimals",
+      "concept": "Line up the decimal points and work with hundredths.",
+      "example": "0.43 + 0.36 = 0.79"
+    },
+    "options": [
+      "0.79",
+      "0.89",
+      "0.80",
+      "0.99"
+    ]
+  },
+  {
+    "id": "PM3-EX-FR-041",
+    "topic": "Fractions",
+    "area": "percentages",
+    "type": "choice",
+    "prompt": "What percentage of the hundred-square is shaded?",
+    "answer": "15%",
+    "explanation": "15 of the 100 squares are shaded.",
+    "tip": {
+      "title": "Percentages",
+      "concept": "Percent means out of 100.",
+      "example": "15 out of 100 = 15%"
+    },
+    "options": [
+      "15%",
+      "25%",
+      "20%",
+      "35%"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "grid-shaded",
+        15
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-FR-042",
+    "topic": "Fractions",
+    "area": "percentages",
+    "type": "choice",
+    "prompt": "What percentage of the hundred-square is shaded?",
+    "answer": "38%",
+    "explanation": "38 of the 100 squares are shaded.",
+    "tip": {
+      "title": "Percentages",
+      "concept": "Percent means out of 100.",
+      "example": "38 out of 100 = 38%"
+    },
+    "options": [
+      "38%",
+      "48%",
+      "43%",
+      "58%"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "grid-shaded",
+        38
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-FR-043",
+    "topic": "Fractions",
+    "area": "percentages",
+    "type": "choice",
+    "prompt": "What percentage of the hundred-square is shaded?",
+    "answer": "62%",
+    "explanation": "62 of the 100 squares are shaded.",
+    "tip": {
+      "title": "Percentages",
+      "concept": "Percent means out of 100.",
+      "example": "62 out of 100 = 62%"
+    },
+    "options": [
+      "62%",
+      "72%",
+      "67%",
+      "82%"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "grid-shaded",
+        62
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-FR-044",
+    "topic": "Fractions",
+    "area": "percentages",
+    "type": "choice",
+    "prompt": "What percentage of the hundred-square is shaded?",
+    "answer": "84%",
+    "explanation": "84 of the 100 squares are shaded.",
+    "tip": {
+      "title": "Percentages",
+      "concept": "Percent means out of 100.",
+      "example": "84 out of 100 = 84%"
+    },
+    "options": [
+      "84%",
+      "94%",
+      "89%",
+      "4%"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "grid-shaded",
+        84
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-FR-045",
+    "topic": "Fractions",
+    "area": "percentages",
+    "type": "choice",
+    "prompt": "Which percentage is equal to 4/100?",
+    "answer": "4%",
+    "explanation": "4 hundredths means 4 percent.",
+    "tip": {
+      "title": "Percentages",
+      "concept": "A fraction with denominator 100 can be written as a percentage.",
+      "example": "4/100 = 0.04 = 4%"
+    },
+    "options": [
+      "4%",
+      "14%",
+      "5%",
+      "24%"
+    ]
+  },
+  {
+    "id": "PM3-EX-FR-046",
+    "topic": "Fractions",
+    "area": "percentages",
+    "type": "choice",
+    "prompt": "Which percentage is equal to 25/100?",
+    "answer": "25%",
+    "explanation": "25 hundredths means 25 percent.",
+    "tip": {
+      "title": "Percentages",
+      "concept": "A fraction with denominator 100 can be written as a percentage.",
+      "example": "25/100 = 0.25 = 25%"
+    },
+    "options": [
+      "25%",
+      "35%",
+      "26%",
+      "45%"
+    ]
+  },
+  {
+    "id": "PM3-EX-FR-047",
+    "topic": "Fractions",
+    "area": "percentages",
+    "type": "choice",
+    "prompt": "Which percentage is equal to 50/100?",
+    "answer": "50%",
+    "explanation": "50 hundredths means 50 percent.",
+    "tip": {
+      "title": "Percentages",
+      "concept": "A fraction with denominator 100 can be written as a percentage.",
+      "example": "50/100 = 0.50 = 50%"
+    },
+    "options": [
+      "50%",
+      "60%",
+      "51%",
+      "70%"
+    ]
+  },
+  {
+    "id": "PM3-EX-FR-048",
+    "topic": "Fractions",
+    "area": "percentages",
+    "type": "choice",
+    "prompt": "Which percentage is equal to 75/100?",
+    "answer": "75%",
+    "explanation": "75 hundredths means 75 percent.",
+    "tip": {
+      "title": "Percentages",
+      "concept": "A fraction with denominator 100 can be written as a percentage.",
+      "example": "75/100 = 0.75 = 75%"
+    },
+    "options": [
+      "75%",
+      "85%",
+      "76%",
+      "95%"
+    ]
+  },
+  {
+    "id": "PM3-EX-FR-049",
+    "topic": "Fractions",
+    "area": "percentages",
+    "type": "choice",
+    "prompt": "Which percentage is equal to 90/100?",
+    "answer": "90%",
+    "explanation": "90 hundredths means 90 percent.",
+    "tip": {
+      "title": "Percentages",
+      "concept": "A fraction with denominator 100 can be written as a percentage.",
+      "example": "90/100 = 0.90 = 90%"
+    },
+    "options": [
+      "90%",
+      "0%",
+      "91%",
+      "10%"
+    ]
+  },
+  {
+    "id": "PM3-EX-FR-050",
+    "topic": "Fractions",
+    "area": "percentages",
+    "type": "choice",
+    "prompt": "Which percentage is equal to 99/100?",
+    "answer": "99%",
+    "explanation": "99 hundredths means 99 percent.",
+    "tip": {
+      "title": "Percentages",
+      "concept": "A fraction with denominator 100 can be written as a percentage.",
+      "example": "99/100 = 0.99 = 99%"
+    },
+    "options": [
+      "99%",
+      "9%",
+      "0%",
+      "19%"
+    ]
+  },
+  {
+    "id": "PM3-EX-MO-001",
+    "topic": "Money",
+    "area": "foreign-currencies",
+    "type": "choice",
+    "prompt": "Which currency is used in Malaysia?",
+    "answer": "Malaysian ringgit",
+    "explanation": "Malaysian ringgit is used in Malaysia.",
+    "tip": {
+      "title": "Foreign Currencies",
+      "concept": "Different countries use different currencies.",
+      "example": "Malaysia → Malaysian ringgit"
+    },
+    "options": [
+      "Malaysian ringgit",
+      "Singapore dollar",
+      "Thai baht",
+      "Brunei dollar"
+    ]
+  },
+  {
+    "id": "PM3-EX-MO-002",
+    "topic": "Money",
+    "area": "foreign-currencies",
+    "type": "choice",
+    "prompt": "Which currency is used in Singapore?",
+    "answer": "Singapore dollar",
+    "explanation": "Singapore dollar is used in Singapore.",
+    "tip": {
+      "title": "Foreign Currencies",
+      "concept": "Different countries use different currencies.",
+      "example": "Singapore → Singapore dollar"
+    },
+    "options": [
+      "Singapore dollar",
+      "Indonesian rupiah",
+      "Philippine peso",
+      "Cambodian riel"
+    ]
+  },
+  {
+    "id": "PM3-EX-MO-003",
+    "topic": "Money",
+    "area": "foreign-currencies",
+    "type": "choice",
+    "prompt": "Which currency is used in Indonesia?",
+    "answer": "Indonesian rupiah",
+    "explanation": "Indonesian rupiah is used in Indonesia.",
+    "tip": {
+      "title": "Foreign Currencies",
+      "concept": "Different countries use different currencies.",
+      "example": "Indonesia → Indonesian rupiah"
+    },
+    "options": [
+      "Indonesian rupiah",
+      "Thai baht",
+      "Vietnamese dong",
+      "Lao kip"
+    ]
+  },
+  {
+    "id": "PM3-EX-MO-004",
+    "topic": "Money",
+    "area": "foreign-currencies",
+    "type": "choice",
+    "prompt": "Which currency is used in Thailand?",
+    "answer": "Thai baht",
+    "explanation": "Thai baht is used in Thailand.",
+    "tip": {
+      "title": "Foreign Currencies",
+      "concept": "Different countries use different currencies.",
+      "example": "Thailand → Thai baht"
+    },
+    "options": [
+      "Thai baht",
+      "Philippine peso",
+      "Brunei dollar",
+      "Myanmar kyat"
+    ]
+  },
+  {
+    "id": "PM3-EX-MO-005",
+    "topic": "Money",
+    "area": "foreign-currencies",
+    "type": "choice",
+    "prompt": "Which currency is used in Philippines?",
+    "answer": "Philippine peso",
+    "explanation": "Philippine peso is used in Philippines.",
+    "tip": {
+      "title": "Foreign Currencies",
+      "concept": "Different countries use different currencies.",
+      "example": "Philippines → Philippine peso"
+    },
+    "options": [
+      "Philippine peso",
+      "Vietnamese dong",
+      "Cambodian riel",
+      "Malaysian ringgit"
+    ]
+  },
+  {
+    "id": "PM3-EX-MO-006",
+    "topic": "Money",
+    "area": "foreign-currencies",
+    "type": "choice",
+    "prompt": "Which currency is used in Vietnam?",
+    "answer": "Vietnamese dong",
+    "explanation": "Vietnamese dong is used in Vietnam.",
+    "tip": {
+      "title": "Foreign Currencies",
+      "concept": "Different countries use different currencies.",
+      "example": "Vietnam → Vietnamese dong"
+    },
+    "options": [
+      "Vietnamese dong",
+      "Brunei dollar",
+      "Lao kip",
+      "Singapore dollar"
+    ]
+  },
+  {
+    "id": "PM3-EX-MO-007",
+    "topic": "Money",
+    "area": "foreign-currencies",
+    "type": "choice",
+    "prompt": "Which currency is used in Brunei?",
+    "answer": "Brunei dollar",
+    "explanation": "Brunei dollar is used in Brunei.",
+    "tip": {
+      "title": "Foreign Currencies",
+      "concept": "Different countries use different currencies.",
+      "example": "Brunei → Brunei dollar"
+    },
+    "options": [
+      "Brunei dollar",
+      "Cambodian riel",
+      "Myanmar kyat",
+      "Indonesian rupiah"
+    ]
+  },
+  {
+    "id": "PM3-EX-MO-008",
+    "topic": "Money",
+    "area": "foreign-currencies",
+    "type": "choice",
+    "prompt": "Which currency is used in Cambodia?",
+    "answer": "Cambodian riel",
+    "explanation": "Cambodian riel is used in Cambodia.",
+    "tip": {
+      "title": "Foreign Currencies",
+      "concept": "Different countries use different currencies.",
+      "example": "Cambodia → Cambodian riel"
+    },
+    "options": [
+      "Cambodian riel",
+      "Lao kip",
+      "Malaysian ringgit",
+      "Thai baht"
+    ]
+  },
+  {
+    "id": "PM3-EX-MO-009",
+    "topic": "Money",
+    "area": "foreign-currencies",
+    "type": "choice",
+    "prompt": "Which currency is used in Laos?",
+    "answer": "Lao kip",
+    "explanation": "Lao kip is used in Laos.",
+    "tip": {
+      "title": "Foreign Currencies",
+      "concept": "Different countries use different currencies.",
+      "example": "Laos → Lao kip"
+    },
+    "options": [
+      "Lao kip",
+      "Myanmar kyat",
+      "Singapore dollar",
+      "Philippine peso"
+    ]
+  },
+  {
+    "id": "PM3-EX-MO-010",
+    "topic": "Money",
+    "area": "foreign-currencies",
+    "type": "choice",
+    "prompt": "Which currency is used in Myanmar?",
+    "answer": "Myanmar kyat",
+    "explanation": "Myanmar kyat is used in Myanmar.",
+    "tip": {
+      "title": "Foreign Currencies",
+      "concept": "Different countries use different currencies.",
+      "example": "Myanmar → Myanmar kyat"
+    },
+    "options": [
+      "Myanmar kyat",
+      "Malaysian ringgit",
+      "Indonesian rupiah",
+      "Vietnamese dong"
+    ]
+  },
+  {
+    "id": "PM3-EX-MO-011",
+    "topic": "Money",
+    "area": "saving",
+    "type": "choice",
+    "prompt": "You receive RM5 and want to buy a book next month. What helps you save?",
+    "answer": "Put some money aside for the book",
+    "explanation": "Saving helps you plan for things you may need later.",
+    "tip": {
+      "title": "Saving",
+      "concept": "Saving means keeping some money for a future purpose.",
+      "example": "Put some money aside for the book"
+    },
+    "options": [
+      "Put some money aside for the book",
+      "Spend all the money now",
+      "Throw the money away",
+      "Buy something you do not need"
+    ]
+  },
+  {
+    "id": "PM3-EX-MO-012",
+    "topic": "Money",
+    "area": "saving",
+    "type": "choice",
+    "prompt": "You want a new pencil case but your old one works. What helps save money?",
+    "answer": "Keep using the old pencil case",
+    "explanation": "Saving helps you plan for things you may need later.",
+    "tip": {
+      "title": "Saving",
+      "concept": "Saving means keeping some money for a future purpose.",
+      "example": "Keep using the old pencil case"
+    },
+    "options": [
+      "Keep using the old pencil case",
+      "Buy several new cases",
+      "Spend all your savings",
+      "Buy a new case every day"
+    ]
+  },
+  {
+    "id": "PM3-EX-MO-013",
+    "topic": "Money",
+    "area": "saving",
+    "type": "choice",
+    "prompt": "What does saving money mean?",
+    "answer": "Keeping money for later use",
+    "explanation": "Saving helps you plan for things you may need later.",
+    "tip": {
+      "title": "Saving",
+      "concept": "Saving means keeping some money for a future purpose.",
+      "example": "Keeping money for later use"
+    },
+    "options": [
+      "Keeping money for later use",
+      "Spending everything immediately",
+      "Losing money",
+      "Borrowing money to spend"
+    ]
+  },
+  {
+    "id": "PM3-EX-MO-014",
+    "topic": "Money",
+    "area": "saving",
+    "type": "choice",
+    "prompt": "You have a small amount of pocket money left. What is one way to save it?",
+    "answer": "Put it in your savings box",
+    "explanation": "Saving helps you plan for things you may need later.",
+    "tip": {
+      "title": "Saving",
+      "concept": "Saving means keeping some money for a future purpose.",
+      "example": "Put it in your savings box"
+    },
+    "options": [
+      "Put it in your savings box",
+      "Buy something just to use it up",
+      "Give it away without asking",
+      "Leave it where it may get lost"
+    ]
+  },
+  {
+    "id": "PM3-EX-MO-015",
+    "topic": "Money",
+    "area": "saving",
+    "type": "choice",
+    "prompt": "Why might you save a little each week?",
+    "answer": "To keep money for something you need later",
+    "explanation": "Saving helps you plan for things you may need later.",
+    "tip": {
+      "title": "Saving",
+      "concept": "Saving means keeping some money for a future purpose.",
+      "example": "To keep money for something you need later"
+    },
+    "options": [
+      "To keep money for something you need later",
+      "To make money disappear",
+      "To spend everything today",
+      "To avoid keeping track"
+    ]
+  },
+  {
+    "id": "PM3-EX-MO-016",
+    "topic": "Money",
+    "area": "saving",
+    "type": "choice",
+    "prompt": "Which is a savings goal?",
+    "answer": "Putting aside money for a school bag",
+    "explanation": "Saving helps you plan for things you may need later.",
+    "tip": {
+      "title": "Saving",
+      "concept": "Saving means keeping some money for a future purpose.",
+      "example": "Putting aside money for a school bag"
+    },
+    "options": [
+      "Putting aside money for a school bag",
+      "Buying a snack immediately",
+      "Spending every coin in the shop",
+      "Throwing away coins"
+    ]
+  },
+  {
+    "id": "PM3-EX-MO-017",
+    "topic": "Money",
+    "area": "saving",
+    "type": "choice",
+    "prompt": "Which action is an example of saving?",
+    "answer": "Keep part of your pocket money for later",
+    "explanation": "Saving helps you plan for things you may need later.",
+    "tip": {
+      "title": "Saving",
+      "concept": "Saving means keeping some money for a future purpose.",
+      "example": "Keep part of your pocket money for later"
+    },
+    "options": [
+      "Keep part of your pocket money for later",
+      "Spend the entire amount on sweets",
+      "Buy another toy you do not need",
+      "Use all your money today"
+    ]
+  },
+  {
+    "id": "PM3-EX-MO-018",
+    "topic": "Money",
+    "area": "saving",
+    "type": "choice",
+    "prompt": "What can help you remember how much you have saved?",
+    "answer": "Keep a simple record of your savings",
+    "explanation": "Saving helps you plan for things you may need later.",
+    "tip": {
+      "title": "Saving",
+      "concept": "Saving means keeping some money for a future purpose.",
+      "example": "Keep a simple record of your savings"
+    },
+    "options": [
+      "Keep a simple record of your savings",
+      "Never count your money",
+      "Mix savings with discarded paper",
+      "Spend everything without checking"
+    ]
+  },
+  {
+    "id": "PM3-EX-MO-019",
+    "topic": "Money",
+    "area": "saving",
+    "type": "choice",
+    "prompt": "You planned to save for a book. A toy catches your eye. Which action follows your plan?",
+    "answer": "Keep your money for the book",
+    "explanation": "Saving helps you plan for things you may need later.",
+    "tip": {
+      "title": "Saving",
+      "concept": "Saving means keeping some money for a future purpose.",
+      "example": "Keep your money for the book"
+    },
+    "options": [
+      "Keep your money for the book",
+      "Spend it all on the toy",
+      "Throw away your savings plan",
+      "Buy both even if you have no money"
+    ]
+  },
+  {
+    "id": "PM3-EX-MO-020",
+    "topic": "Money",
+    "area": "saving",
+    "type": "choice",
+    "prompt": "Why is it useful to plan before spending?",
+    "answer": "So you can keep enough for important things",
+    "explanation": "Saving helps you plan for things you may need later.",
+    "tip": {
+      "title": "Saving",
+      "concept": "Saving means keeping some money for a future purpose.",
+      "example": "So you can keep enough for important things"
+    },
+    "options": [
+      "So you can keep enough for important things",
+      "So you must spend every ringgit",
+      "So you never have to check prices",
+      "So you can buy everything you see"
+    ]
+  },
+  {
+    "id": "PM3-EX-MO-021",
+    "topic": "Money",
+    "area": "needs-and-wants",
+    "type": "choice",
+    "prompt": "Which is a basic need?",
+    "answer": "Clean drinking water",
+    "explanation": "Decide whether the item is essential in the situation.",
+    "tip": {
+      "title": "Needs And Wants",
+      "concept": "A need is necessary. A want is something extra that you would like.",
+      "example": "Clean drinking water"
+    },
+    "options": [
+      "Clean drinking water",
+      "A new video game",
+      "A decorative toy",
+      "A fancy keyring"
+    ]
+  },
+  {
+    "id": "PM3-EX-MO-022",
+    "topic": "Money",
+    "area": "needs-and-wants",
+    "type": "choice",
+    "prompt": "Which is a basic need?",
+    "answer": "Food for meals",
+    "explanation": "Decide whether the item is essential in the situation.",
+    "tip": {
+      "title": "Needs And Wants",
+      "concept": "A need is necessary. A want is something extra that you would like.",
+      "example": "Food for meals"
+    },
+    "options": [
+      "Food for meals",
+      "A collectible sticker",
+      "A toy car",
+      "An extra game"
+    ]
+  },
+  {
+    "id": "PM3-EX-MO-023",
+    "topic": "Money",
+    "area": "needs-and-wants",
+    "type": "choice",
+    "prompt": "Which is a basic need?",
+    "answer": "A safe home",
+    "explanation": "Decide whether the item is essential in the situation.",
+    "tip": {
+      "title": "Needs And Wants",
+      "concept": "A need is necessary. A want is something extra that you would like.",
+      "example": "A safe home"
+    },
+    "options": [
+      "A safe home",
+      "A new game console",
+      "A fancy watch",
+      "An extra toy"
+    ]
+  },
+  {
+    "id": "PM3-EX-MO-024",
+    "topic": "Money",
+    "area": "needs-and-wants",
+    "type": "choice",
+    "prompt": "Which is usually a want rather than a basic need?",
+    "answer": "A new toy robot",
+    "explanation": "Decide whether the item is essential in the situation.",
+    "tip": {
+      "title": "Needs And Wants",
+      "concept": "A need is necessary. A want is something extra that you would like.",
+      "example": "A new toy robot"
+    },
+    "options": [
+      "A new toy robot",
+      "Drinking water",
+      "Food",
+      "A safe home"
+    ]
+  },
+  {
+    "id": "PM3-EX-MO-025",
+    "topic": "Money",
+    "area": "needs-and-wants",
+    "type": "choice",
+    "prompt": "Which is usually a want rather than a basic need?",
+    "answer": "An extra decorative bag",
+    "explanation": "Decide whether the item is essential in the situation.",
+    "tip": {
+      "title": "Needs And Wants",
+      "concept": "A need is necessary. A want is something extra that you would like.",
+      "example": "An extra decorative bag"
+    },
+    "options": [
+      "An extra decorative bag",
+      "Enough food",
+      "Clothes to wear",
+      "Clean water"
+    ]
+  },
+  {
+    "id": "PM3-EX-MO-026",
+    "topic": "Money",
+    "area": "needs-and-wants",
+    "type": "choice",
+    "prompt": "You need a pencil for school and want an extra toy. Which is the school need?",
+    "answer": "A pencil",
+    "explanation": "Decide whether the item is essential in the situation.",
+    "tip": {
+      "title": "Needs And Wants",
+      "concept": "A need is necessary. A want is something extra that you would like.",
+      "example": "A pencil"
+    },
+    "options": [
+      "A pencil",
+      "An extra toy",
+      "A collectible card",
+      "A decoration"
+    ]
+  },
+  {
+    "id": "PM3-EX-MO-027",
+    "topic": "Money",
+    "area": "needs-and-wants",
+    "type": "choice",
+    "prompt": "You already have a working ruler. Which purchase is a want?",
+    "answer": "A second ruler just because it looks pretty",
+    "explanation": "Decide whether the item is essential in the situation.",
+    "tip": {
+      "title": "Needs And Wants",
+      "concept": "A need is necessary. A want is something extra that you would like.",
+      "example": "A second ruler just because it looks pretty"
+    },
+    "options": [
+      "A second ruler just because it looks pretty",
+      "Food for lunch",
+      "Water to drink",
+      "A needed school book"
+    ]
+  },
+  {
+    "id": "PM3-EX-MO-028",
+    "topic": "Money",
+    "area": "needs-and-wants",
+    "type": "choice",
+    "prompt": "What is the difference between a need and a want?",
+    "answer": "A need is necessary; a want is something extra",
+    "explanation": "Decide whether the item is essential in the situation.",
+    "tip": {
+      "title": "Needs And Wants",
+      "concept": "A need is necessary. A want is something extra that you would like.",
+      "example": "A need is necessary; a want is something extra"
+    },
+    "options": [
+      "A need is necessary; a want is something extra",
+      "All wants are necessary",
+      "Needs are always toys",
+      "There is no difference"
+    ]
+  },
+  {
+    "id": "PM3-EX-MO-029",
+    "topic": "Money",
+    "area": "needs-and-wants",
+    "type": "choice",
+    "prompt": "Which should come first when money is limited?",
+    "answer": "Necessary food",
+    "explanation": "Decide whether the item is essential in the situation.",
+    "tip": {
+      "title": "Needs And Wants",
+      "concept": "A need is necessary. A want is something extra that you would like.",
+      "example": "Necessary food"
+    },
+    "options": [
+      "Necessary food",
+      "An extra game",
+      "A fancy sticker set",
+      "A toy collection"
+    ]
+  },
+  {
+    "id": "PM3-EX-MO-030",
+    "topic": "Money",
+    "area": "needs-and-wants",
+    "type": "choice",
+    "prompt": "Your shoes no longer fit and you also want a new toy. Which is the need?",
+    "answer": "Shoes that fit",
+    "explanation": "Decide whether the item is essential in the situation.",
+    "tip": {
+      "title": "Needs And Wants",
+      "concept": "A need is necessary. A want is something extra that you would like.",
+      "example": "Shoes that fit"
+    },
+    "options": [
+      "Shoes that fit",
+      "A new toy",
+      "Another sticker",
+      "A decoration"
+    ]
+  },
+  {
+    "id": "PM3-EX-TI-001",
+    "topic": "Time",
+    "area": "reading-clocks",
+    "type": "choice",
+    "prompt": "What time is shown on the clock?",
+    "answer": "2:05",
+    "explanation": "The minute hand shows 5 minutes past 2.",
+    "tip": {
+      "title": "Reading Clocks",
+      "concept": "The short hand shows the hour. The long hand shows the minutes.",
+      "example": "2:05"
+    },
+    "options": [
+      "2:05",
+      "2:10",
+      "3:05",
+      "2:20"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "clock-face",
+        2,
+        5
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-TI-002",
+    "topic": "Time",
+    "area": "reading-clocks",
+    "type": "choice",
+    "prompt": "What time is shown on the clock?",
+    "answer": "3:12",
+    "explanation": "The minute hand shows 12 minutes past 3.",
+    "tip": {
+      "title": "Reading Clocks",
+      "concept": "The short hand shows the hour. The long hand shows the minutes.",
+      "example": "3:12"
+    },
+    "options": [
+      "3:12",
+      "3:17",
+      "4:12",
+      "3:27"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "clock-face",
+        3,
+        12
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-TI-003",
+    "topic": "Time",
+    "area": "reading-clocks",
+    "type": "choice",
+    "prompt": "What time is shown on the clock?",
+    "answer": "4:15",
+    "explanation": "The minute hand shows 15 minutes past 4.",
+    "tip": {
+      "title": "Reading Clocks",
+      "concept": "The short hand shows the hour. The long hand shows the minutes.",
+      "example": "4:15"
+    },
+    "options": [
+      "4:15",
+      "4:20",
+      "5:15",
+      "4:30"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "clock-face",
+        4,
+        15
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-TI-004",
+    "topic": "Time",
+    "area": "reading-clocks",
+    "type": "choice",
+    "prompt": "What time is shown on the clock?",
+    "answer": "5:23",
+    "explanation": "The minute hand shows 23 minutes past 5.",
+    "tip": {
+      "title": "Reading Clocks",
+      "concept": "The short hand shows the hour. The long hand shows the minutes.",
+      "example": "5:23"
+    },
+    "options": [
+      "5:23",
+      "5:28",
+      "6:23",
+      "5:38"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "clock-face",
+        5,
+        23
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-TI-005",
+    "topic": "Time",
+    "area": "reading-clocks",
+    "type": "choice",
+    "prompt": "What time is shown on the clock?",
+    "answer": "6:25",
+    "explanation": "The minute hand shows 25 minutes past 6.",
+    "tip": {
+      "title": "Reading Clocks",
+      "concept": "The short hand shows the hour. The long hand shows the minutes.",
+      "example": "6:25"
+    },
+    "options": [
+      "6:25",
+      "6:30",
+      "7:25",
+      "6:40"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "clock-face",
+        6,
+        25
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-TI-006",
+    "topic": "Time",
+    "area": "reading-clocks",
+    "type": "choice",
+    "prompt": "What time is shown on the clock?",
+    "answer": "7:34",
+    "explanation": "The minute hand shows 34 minutes past 7.",
+    "tip": {
+      "title": "Reading Clocks",
+      "concept": "The short hand shows the hour. The long hand shows the minutes.",
+      "example": "7:34"
+    },
+    "options": [
+      "7:34",
+      "7:39",
+      "8:34",
+      "7:49"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "clock-face",
+        7,
+        34
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-TI-007",
+    "topic": "Time",
+    "area": "reading-clocks",
+    "type": "choice",
+    "prompt": "What time is shown on the clock?",
+    "answer": "8:35",
+    "explanation": "The minute hand shows 35 minutes past 8.",
+    "tip": {
+      "title": "Reading Clocks",
+      "concept": "The short hand shows the hour. The long hand shows the minutes.",
+      "example": "8:35"
+    },
+    "options": [
+      "8:35",
+      "8:40",
+      "9:35",
+      "8:50"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "clock-face",
+        8,
+        35
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-TI-008",
+    "topic": "Time",
+    "area": "reading-clocks",
+    "type": "choice",
+    "prompt": "What time is shown on the clock?",
+    "answer": "9:41",
+    "explanation": "The minute hand shows 41 minutes past 9.",
+    "tip": {
+      "title": "Reading Clocks",
+      "concept": "The short hand shows the hour. The long hand shows the minutes.",
+      "example": "9:41"
+    },
+    "options": [
+      "9:41",
+      "9:46",
+      "10:41",
+      "9:56"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "clock-face",
+        9,
+        41
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-TI-009",
+    "topic": "Time",
+    "area": "reading-clocks",
+    "type": "choice",
+    "prompt": "What time is shown on the clock?",
+    "answer": "10:47",
+    "explanation": "The minute hand shows 47 minutes past 10.",
+    "tip": {
+      "title": "Reading Clocks",
+      "concept": "The short hand shows the hour. The long hand shows the minutes.",
+      "example": "10:47"
+    },
+    "options": [
+      "10:47",
+      "10:52",
+      "11:47",
+      "10:02"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "clock-face",
+        10,
+        47
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-TI-010",
+    "topic": "Time",
+    "area": "reading-clocks",
+    "type": "choice",
+    "prompt": "What time is shown on the clock?",
+    "answer": "11:55",
+    "explanation": "The minute hand shows 55 minutes past 11.",
+    "tip": {
+      "title": "Reading Clocks",
+      "concept": "The short hand shows the hour. The long hand shows the minutes.",
+      "example": "11:55"
+    },
+    "options": [
+      "11:55",
+      "11:00",
+      "12:55",
+      "11:10"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "clock-face",
+        11,
+        55
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-TI-011",
+    "topic": "Time",
+    "area": "calendars",
+    "type": "choice",
+    "prompt": "Which day of the week is 13 January 2026?",
+    "answer": "Tuesday",
+    "explanation": "Find 13 in the calendar and read the day at the top of its column.",
+    "tip": {
+      "title": "Calendars",
+      "concept": "A calendar shows dates arranged by the days of the week.",
+      "example": "13 January → Tuesday"
+    },
+    "options": [
+      "Tuesday",
+      "Wednesday",
+      "Friday",
+      "Sunday"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "table",
+        [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        [
+          [
+            "",
+            "",
+            "",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          [
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11"
+          ],
+          [
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18"
+          ],
+          [
+            "19",
+            "20",
+            "21",
+            "22",
+            "23",
+            "24",
+            "25"
+          ],
+          [
+            "26",
+            "27",
+            "28",
+            "29",
+            "30",
+            "31",
+            ""
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-TI-012",
+    "topic": "Time",
+    "area": "calendars",
+    "type": "choice",
+    "prompt": "Which day of the week is 21 February 2026?",
+    "answer": "Saturday",
+    "explanation": "Find 21 in the calendar and read the day at the top of its column.",
+    "tip": {
+      "title": "Calendars",
+      "concept": "A calendar shows dates arranged by the days of the week.",
+      "example": "21 February → Saturday"
+    },
+    "options": [
+      "Saturday",
+      "Sunday",
+      "Tuesday",
+      "Thursday"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "table",
+        [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        [
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "1"
+          ],
+          [
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          [
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15"
+          ],
+          [
+            "16",
+            "17",
+            "18",
+            "19",
+            "20",
+            "21",
+            "22"
+          ],
+          [
+            "23",
+            "24",
+            "25",
+            "26",
+            "27",
+            "28",
+            ""
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-TI-013",
+    "topic": "Time",
+    "area": "calendars",
+    "type": "choice",
+    "prompt": "Which day of the week is 9 March 2026?",
+    "answer": "Monday",
+    "explanation": "Find 9 in the calendar and read the day at the top of its column.",
+    "tip": {
+      "title": "Calendars",
+      "concept": "A calendar shows dates arranged by the days of the week.",
+      "example": "9 March → Monday"
+    },
+    "options": [
+      "Monday",
+      "Tuesday",
+      "Thursday",
+      "Saturday"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "table",
+        [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        [
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "1"
+          ],
+          [
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          [
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15"
+          ],
+          [
+            "16",
+            "17",
+            "18",
+            "19",
+            "20",
+            "21",
+            "22"
+          ],
+          [
+            "23",
+            "24",
+            "25",
+            "26",
+            "27",
+            "28",
+            "29"
+          ],
+          [
+            "30",
+            "31",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-TI-014",
+    "topic": "Time",
+    "area": "calendars",
+    "type": "choice",
+    "prompt": "Which day of the week is 18 April 2026?",
+    "answer": "Saturday",
+    "explanation": "Find 18 in the calendar and read the day at the top of its column.",
+    "tip": {
+      "title": "Calendars",
+      "concept": "A calendar shows dates arranged by the days of the week.",
+      "example": "18 April → Saturday"
+    },
+    "options": [
+      "Saturday",
+      "Sunday",
+      "Tuesday",
+      "Thursday"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "table",
+        [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        [
+          [
+            "",
+            "",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          [
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12"
+          ],
+          [
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19"
+          ],
+          [
+            "20",
+            "21",
+            "22",
+            "23",
+            "24",
+            "25",
+            "26"
+          ],
+          [
+            "27",
+            "28",
+            "29",
+            "30",
+            "",
+            "",
+            ""
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-TI-015",
+    "topic": "Time",
+    "area": "calendars",
+    "type": "choice",
+    "prompt": "Which day of the week is 26 May 2026?",
+    "answer": "Tuesday",
+    "explanation": "Find 26 in the calendar and read the day at the top of its column.",
+    "tip": {
+      "title": "Calendars",
+      "concept": "A calendar shows dates arranged by the days of the week.",
+      "example": "26 May → Tuesday"
+    },
+    "options": [
+      "Tuesday",
+      "Wednesday",
+      "Friday",
+      "Sunday"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "table",
+        [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        [
+          [
+            "",
+            "",
+            "",
+            "",
+            "1",
+            "2",
+            "3"
+          ],
+          [
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ],
+          [
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17"
+          ],
+          [
+            "18",
+            "19",
+            "20",
+            "21",
+            "22",
+            "23",
+            "24"
+          ],
+          [
+            "25",
+            "26",
+            "27",
+            "28",
+            "29",
+            "30",
+            "31"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-TI-016",
+    "topic": "Time",
+    "area": "calendars",
+    "type": "choice",
+    "prompt": "Which day of the week is 12 June 2026?",
+    "answer": "Friday",
+    "explanation": "Find 12 in the calendar and read the day at the top of its column.",
+    "tip": {
+      "title": "Calendars",
+      "concept": "A calendar shows dates arranged by the days of the week.",
+      "example": "12 June → Friday"
+    },
+    "options": [
+      "Friday",
+      "Saturday",
+      "Monday",
+      "Wednesday"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "table",
+        [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        [
+          [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7"
+          ],
+          [
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14"
+          ],
+          [
+            "15",
+            "16",
+            "17",
+            "18",
+            "19",
+            "20",
+            "21"
+          ],
+          [
+            "22",
+            "23",
+            "24",
+            "25",
+            "26",
+            "27",
+            "28"
+          ],
+          [
+            "29",
+            "30",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-TI-017",
+    "topic": "Time",
+    "area": "calendars",
+    "type": "choice",
+    "prompt": "Which day of the week is 15 July 2026?",
+    "answer": "Wednesday",
+    "explanation": "Find 15 in the calendar and read the day at the top of its column.",
+    "tip": {
+      "title": "Calendars",
+      "concept": "A calendar shows dates arranged by the days of the week.",
+      "example": "15 July → Wednesday"
+    },
+    "options": [
+      "Wednesday",
+      "Thursday",
+      "Saturday",
+      "Monday"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "table",
+        [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        [
+          [
+            "",
+            "",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          [
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12"
+          ],
+          [
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19"
+          ],
+          [
+            "20",
+            "21",
+            "22",
+            "23",
+            "24",
+            "25",
+            "26"
+          ],
+          [
+            "27",
+            "28",
+            "29",
+            "30",
+            "31",
+            "",
+            ""
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-TI-018",
+    "topic": "Time",
+    "area": "calendars",
+    "type": "choice",
+    "prompt": "Which day of the week is 23 August 2026?",
+    "answer": "Sunday",
+    "explanation": "Find 23 in the calendar and read the day at the top of its column.",
+    "tip": {
+      "title": "Calendars",
+      "concept": "A calendar shows dates arranged by the days of the week.",
+      "example": "23 August → Sunday"
+    },
+    "options": [
+      "Sunday",
+      "Monday",
+      "Wednesday",
+      "Friday"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "table",
+        [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        [
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "1",
+            "2"
+          ],
+          [
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ],
+          [
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16"
+          ],
+          [
+            "17",
+            "18",
+            "19",
+            "20",
+            "21",
+            "22",
+            "23"
+          ],
+          [
+            "24",
+            "25",
+            "26",
+            "27",
+            "28",
+            "29",
+            "30"
+          ],
+          [
+            "31",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-TI-019",
+    "topic": "Time",
+    "area": "calendars",
+    "type": "choice",
+    "prompt": "Which day of the week is 7 September 2026?",
+    "answer": "Monday",
+    "explanation": "Find 7 in the calendar and read the day at the top of its column.",
+    "tip": {
+      "title": "Calendars",
+      "concept": "A calendar shows dates arranged by the days of the week.",
+      "example": "7 September → Monday"
+    },
+    "options": [
+      "Monday",
+      "Tuesday",
+      "Thursday",
+      "Saturday"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "table",
+        [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        [
+          [
+            "",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          [
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13"
+          ],
+          [
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19",
+            "20"
+          ],
+          [
+            "21",
+            "22",
+            "23",
+            "24",
+            "25",
+            "26",
+            "27"
+          ],
+          [
+            "28",
+            "29",
+            "30",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-TI-020",
+    "topic": "Time",
+    "area": "calendars",
+    "type": "choice",
+    "prompt": "Which day of the week is 19 October 2026?",
+    "answer": "Monday",
+    "explanation": "Find 19 in the calendar and read the day at the top of its column.",
+    "tip": {
+      "title": "Calendars",
+      "concept": "A calendar shows dates arranged by the days of the week.",
+      "example": "19 October → Monday"
+    },
+    "options": [
+      "Monday",
+      "Tuesday",
+      "Thursday",
+      "Saturday"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "table",
+        [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        [
+          [
+            "",
+            "",
+            "",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          [
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11"
+          ],
+          [
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18"
+          ],
+          [
+            "19",
+            "20",
+            "21",
+            "22",
+            "23",
+            "24",
+            "25"
+          ],
+          [
+            "26",
+            "27",
+            "28",
+            "29",
+            "30",
+            "31",
+            ""
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-TI-021",
+    "topic": "Time",
+    "area": "timetables",
+    "type": "choice",
+    "prompt": "What time is maths on this timetable?",
+    "answer": "8:30 am",
+    "explanation": "Read the time beside maths.",
+    "tip": {
+      "title": "Timetables",
+      "concept": "A timetable matches activities with their scheduled times.",
+      "example": "Maths → 8:30 am"
+    },
+    "options": [
+      "8:30 am",
+      "8:00 am",
+      "9:00 am"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "table",
+        [
+          "Activity",
+          "Time"
+        ],
+        [
+          [
+            "Reading",
+            "8:00 am"
+          ],
+          [
+            "Maths",
+            "8:30 am"
+          ],
+          [
+            "Art",
+            "9:00 am"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-TI-022",
+    "topic": "Time",
+    "area": "timetables",
+    "type": "choice",
+    "prompt": "What time is assembly on this timetable?",
+    "answer": "7:30 am",
+    "explanation": "Read the time beside assembly.",
+    "tip": {
+      "title": "Timetables",
+      "concept": "A timetable matches activities with their scheduled times.",
+      "example": "Assembly → 7:30 am"
+    },
+    "options": [
+      "7:30 am",
+      "8:00 am",
+      "10:00 am"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "table",
+        [
+          "Activity",
+          "Time"
+        ],
+        [
+          [
+            "Assembly",
+            "7:30 am"
+          ],
+          [
+            "English",
+            "8:00 am"
+          ],
+          [
+            "Break",
+            "10:00 am"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-TI-023",
+    "topic": "Time",
+    "area": "timetables",
+    "type": "choice",
+    "prompt": "What time is games on this timetable?",
+    "answer": "1:00 pm",
+    "explanation": "Read the time beside games.",
+    "tip": {
+      "title": "Timetables",
+      "concept": "A timetable matches activities with their scheduled times.",
+      "example": "Games → 1:00 pm"
+    },
+    "options": [
+      "1:00 pm",
+      "12:00 pm",
+      "12:30 pm"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "table",
+        [
+          "Activity",
+          "Time"
+        ],
+        [
+          [
+            "Lunch",
+            "12:00 pm"
+          ],
+          [
+            "Library",
+            "12:30 pm"
+          ],
+          [
+            "Games",
+            "1:00 pm"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-TI-024",
+    "topic": "Time",
+    "area": "timetables",
+    "type": "choice",
+    "prompt": "What time is music on this timetable?",
+    "answer": "9:30 am",
+    "explanation": "Read the time beside music.",
+    "tip": {
+      "title": "Timetables",
+      "concept": "A timetable matches activities with their scheduled times.",
+      "example": "Music → 9:30 am"
+    },
+    "options": [
+      "9:30 am",
+      "9:00 am",
+      "10:15 am"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "table",
+        [
+          "Activity",
+          "Time"
+        ],
+        [
+          [
+            "Science",
+            "9:00 am"
+          ],
+          [
+            "Music",
+            "9:30 am"
+          ],
+          [
+            "Break",
+            "10:15 am"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-TI-025",
+    "topic": "Time",
+    "area": "timetables",
+    "type": "choice",
+    "prompt": "What time is lunch on this timetable?",
+    "answer": "12:30 pm",
+    "explanation": "Read the time beside lunch.",
+    "tip": {
+      "title": "Timetables",
+      "concept": "A timetable matches activities with their scheduled times.",
+      "example": "Lunch → 12:30 pm"
+    },
+    "options": [
+      "12:30 pm",
+      "7:00 am",
+      "8:00 am"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "table",
+        [
+          "Activity",
+          "Time"
+        ],
+        [
+          [
+            "Breakfast",
+            "7:00 am"
+          ],
+          [
+            "School",
+            "8:00 am"
+          ],
+          [
+            "Lunch",
+            "12:30 pm"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-TI-026",
+    "topic": "Time",
+    "area": "timetables",
+    "type": "choice",
+    "prompt": "What time is bus arrives on this timetable?",
+    "answer": "7:15 am",
+    "explanation": "Read the time beside bus arrives.",
+    "tip": {
+      "title": "Timetables",
+      "concept": "A timetable matches activities with their scheduled times.",
+      "example": "Bus arrives → 7:15 am"
+    },
+    "options": [
+      "7:15 am",
+      "7:45 am",
+      "10:00 am"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "table",
+        [
+          "Activity",
+          "Time"
+        ],
+        [
+          [
+            "Bus arrives",
+            "7:15 am"
+          ],
+          [
+            "School starts",
+            "7:45 am"
+          ],
+          [
+            "Break",
+            "10:00 am"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-TI-027",
+    "topic": "Time",
+    "area": "timetables",
+    "type": "choice",
+    "prompt": "What time is maths on this timetable?",
+    "answer": "11:00 am",
+    "explanation": "Read the time beside maths.",
+    "tip": {
+      "title": "Timetables",
+      "concept": "A timetable matches activities with their scheduled times.",
+      "example": "Maths → 11:00 am"
+    },
+    "options": [
+      "11:00 am",
+      "10:00 am",
+      "10:30 am"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "table",
+        [
+          "Activity",
+          "Time"
+        ],
+        [
+          [
+            "Art",
+            "10:00 am"
+          ],
+          [
+            "Reading",
+            "10:30 am"
+          ],
+          [
+            "Maths",
+            "11:00 am"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-TI-028",
+    "topic": "Time",
+    "area": "timetables",
+    "type": "choice",
+    "prompt": "What time is play on this timetable?",
+    "answer": "2:00 pm",
+    "explanation": "Read the time beside play.",
+    "tip": {
+      "title": "Timetables",
+      "concept": "A timetable matches activities with their scheduled times.",
+      "example": "Play → 2:00 pm"
+    },
+    "options": [
+      "2:00 pm",
+      "1:00 pm",
+      "3:30 pm"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "table",
+        [
+          "Activity",
+          "Time"
+        ],
+        [
+          [
+            "Lunch",
+            "1:00 pm"
+          ],
+          [
+            "Play",
+            "2:00 pm"
+          ],
+          [
+            "Homework",
+            "3:30 pm"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-TI-029",
+    "topic": "Time",
+    "area": "timetables",
+    "type": "choice",
+    "prompt": "What time is music on this timetable?",
+    "answer": "10:15 am",
+    "explanation": "Read the time beside music.",
+    "tip": {
+      "title": "Timetables",
+      "concept": "A timetable matches activities with their scheduled times.",
+      "example": "Music → 10:15 am"
+    },
+    "options": [
+      "10:15 am",
+      "11:00 am",
+      "12:00 pm"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "table",
+        [
+          "Activity",
+          "Time"
+        ],
+        [
+          [
+            "Music",
+            "10:15 am"
+          ],
+          [
+            "Science",
+            "11:00 am"
+          ],
+          [
+            "Lunch",
+            "12:00 pm"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-TI-030",
+    "topic": "Time",
+    "area": "timetables",
+    "type": "choice",
+    "prompt": "What time is home on this timetable?",
+    "answer": "3:15 pm",
+    "explanation": "Read the time beside home.",
+    "tip": {
+      "title": "Timetables",
+      "concept": "A timetable matches activities with their scheduled times.",
+      "example": "Home → 3:15 pm"
+    },
+    "options": [
+      "3:15 pm",
+      "2:00 pm",
+      "2:45 pm"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "table",
+        [
+          "Activity",
+          "Time"
+        ],
+        [
+          [
+            "Games",
+            "2:00 pm"
+          ],
+          [
+            "Reading",
+            "2:45 pm"
+          ],
+          [
+            "Home",
+            "3:15 pm"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-TI-031",
+    "topic": "Time",
+    "area": "seconds-and-time-units",
+    "type": "typing",
+    "prompt": "How many seconds are in 1 minute?",
+    "answer": "60",
+    "explanation": "Use the relationship of 60 between the units.",
+    "tip": {
+      "title": "Seconds And Time Units",
+      "concept": "One minute contains 60 seconds.",
+      "example": "1 × 60 = 60 seconds"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-TI-032",
+    "topic": "Time",
+    "area": "seconds-and-time-units",
+    "type": "typing",
+    "prompt": "How many seconds are in 2 minutes?",
+    "answer": "120",
+    "explanation": "Use the relationship of 60 between the units.",
+    "tip": {
+      "title": "Seconds And Time Units",
+      "concept": "One minute contains 60 seconds.",
+      "example": "2 × 60 = 120 seconds"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-TI-033",
+    "topic": "Time",
+    "area": "seconds-and-time-units",
+    "type": "typing",
+    "prompt": "How many seconds are in 3 minutes?",
+    "answer": "180",
+    "explanation": "Use the relationship of 60 between the units.",
+    "tip": {
+      "title": "Seconds And Time Units",
+      "concept": "One minute contains 60 seconds.",
+      "example": "3 × 60 = 180 seconds"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-TI-034",
+    "topic": "Time",
+    "area": "seconds-and-time-units",
+    "type": "typing",
+    "prompt": "How many seconds are in 5 minutes?",
+    "answer": "300",
+    "explanation": "Use the relationship of 60 between the units.",
+    "tip": {
+      "title": "Seconds And Time Units",
+      "concept": "One minute contains 60 seconds.",
+      "example": "5 × 60 = 300 seconds"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-TI-035",
+    "topic": "Time",
+    "area": "seconds-and-time-units",
+    "type": "typing",
+    "prompt": "120 seconds make how many minutes?",
+    "answer": "2",
+    "explanation": "Use the relationship of 60 between the units.",
+    "tip": {
+      "title": "Seconds And Time Units",
+      "concept": "Sixty seconds make one minute.",
+      "example": "120 ÷ 60 = 2 minutes"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-TI-036",
+    "topic": "Time",
+    "area": "seconds-and-time-units",
+    "type": "typing",
+    "prompt": "180 seconds make how many minutes?",
+    "answer": "3",
+    "explanation": "Use the relationship of 60 between the units.",
+    "tip": {
+      "title": "Seconds And Time Units",
+      "concept": "Sixty seconds make one minute.",
+      "example": "180 ÷ 60 = 3 minutes"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-TI-037",
+    "topic": "Time",
+    "area": "seconds-and-time-units",
+    "type": "typing",
+    "prompt": "300 seconds make how many minutes?",
+    "answer": "5",
+    "explanation": "Use the relationship of 60 between the units.",
+    "tip": {
+      "title": "Seconds And Time Units",
+      "concept": "Sixty seconds make one minute.",
+      "example": "300 ÷ 60 = 5 minutes"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-TI-038",
+    "topic": "Time",
+    "area": "seconds-and-time-units",
+    "type": "choice",
+    "prompt": "How can 70 seconds be written in minutes and seconds?",
+    "answer": "1 minute 10 seconds",
+    "explanation": "Find the full minutes and the seconds left over.",
+    "tip": {
+      "title": "Seconds And Time Units",
+      "concept": "One minute contains 60 seconds.",
+      "example": "70 seconds = 1 minute 10 seconds"
+    },
+    "options": [
+      "1 minute 10 seconds",
+      "2 minutes 10 seconds",
+      "1 minute 15 seconds",
+      "3 minutes"
+    ]
+  },
+  {
+    "id": "PM3-EX-TI-039",
+    "topic": "Time",
+    "area": "seconds-and-time-units",
+    "type": "choice",
+    "prompt": "How can 125 seconds be written in minutes and seconds?",
+    "answer": "2 minutes 5 seconds",
+    "explanation": "Find the full minutes and the seconds left over.",
+    "tip": {
+      "title": "Seconds And Time Units",
+      "concept": "One minute contains 60 seconds.",
+      "example": "125 seconds = 2 minutes 5 seconds"
+    },
+    "options": [
+      "2 minutes 5 seconds",
+      "3 minutes 5 seconds",
+      "2 minutes 10 seconds",
+      "4 minutes"
+    ]
+  },
+  {
+    "id": "PM3-EX-TI-040",
+    "topic": "Time",
+    "area": "seconds-and-time-units",
+    "type": "choice",
+    "prompt": "How can 190 seconds be written in minutes and seconds?",
+    "answer": "3 minutes 10 seconds",
+    "explanation": "Find the full minutes and the seconds left over.",
+    "tip": {
+      "title": "Seconds And Time Units",
+      "concept": "One minute contains 60 seconds.",
+      "example": "190 seconds = 3 minutes 10 seconds"
+    },
+    "options": [
+      "3 minutes 10 seconds",
+      "4 minutes 10 seconds",
+      "3 minutes 15 seconds",
+      "5 minutes"
+    ]
+  },
+  {
+    "id": "PM3-EX-ME-001",
+    "topic": "Measurement",
+    "area": "kilometres",
+    "type": "typing",
+    "prompt": "1 km is how many metres?",
+    "answer": "1000",
+    "explanation": "Kilometres measure longer distances.",
+    "tip": {
+      "title": "Kilometres",
+      "concept": "One kilometre is 1,000 metres.",
+      "example": "1 km = 1,000 m"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-ME-002",
+    "topic": "Measurement",
+    "area": "kilometres",
+    "type": "typing",
+    "prompt": "2 km is how many metres?",
+    "answer": "2000",
+    "explanation": "Kilometres measure longer distances.",
+    "tip": {
+      "title": "Kilometres",
+      "concept": "One kilometre is 1,000 metres.",
+      "example": "2 km = 2,000 m"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-ME-003",
+    "topic": "Measurement",
+    "area": "kilometres",
+    "type": "typing",
+    "prompt": "3 km is how many metres?",
+    "answer": "3000",
+    "explanation": "Kilometres measure longer distances.",
+    "tip": {
+      "title": "Kilometres",
+      "concept": "One kilometre is 1,000 metres.",
+      "example": "3 km = 3,000 m"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-ME-004",
+    "topic": "Measurement",
+    "area": "kilometres",
+    "type": "typing",
+    "prompt": "5 km is how many metres?",
+    "answer": "5000",
+    "explanation": "Kilometres measure longer distances.",
+    "tip": {
+      "title": "Kilometres",
+      "concept": "One kilometre is 1,000 metres.",
+      "example": "5 km = 5,000 m"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-ME-005",
+    "topic": "Measurement",
+    "area": "kilometres",
+    "type": "typing",
+    "prompt": "7 km is how many metres?",
+    "answer": "7000",
+    "explanation": "Kilometres measure longer distances.",
+    "tip": {
+      "title": "Kilometres",
+      "concept": "One kilometre is 1,000 metres.",
+      "example": "7 km = 7,000 m"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-ME-006",
+    "topic": "Measurement",
+    "area": "kilometres",
+    "type": "typing",
+    "prompt": "1,000 m is how many kilometres?",
+    "answer": "1",
+    "explanation": "Kilometres measure longer distances.",
+    "tip": {
+      "title": "Kilometres",
+      "concept": "One kilometre is 1,000 metres.",
+      "example": "1,000 m = 1 km"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-ME-007",
+    "topic": "Measurement",
+    "area": "kilometres",
+    "type": "typing",
+    "prompt": "2,000 m is how many kilometres?",
+    "answer": "2",
+    "explanation": "Kilometres measure longer distances.",
+    "tip": {
+      "title": "Kilometres",
+      "concept": "One kilometre is 1,000 metres.",
+      "example": "2,000 m = 2 km"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-ME-008",
+    "topic": "Measurement",
+    "area": "kilometres",
+    "type": "typing",
+    "prompt": "4,000 m is how many kilometres?",
+    "answer": "4",
+    "explanation": "Kilometres measure longer distances.",
+    "tip": {
+      "title": "Kilometres",
+      "concept": "One kilometre is 1,000 metres.",
+      "example": "4,000 m = 4 km"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-ME-009",
+    "topic": "Measurement",
+    "area": "kilometres",
+    "type": "typing",
+    "prompt": "6,000 m is how many kilometres?",
+    "answer": "6",
+    "explanation": "Kilometres measure longer distances.",
+    "tip": {
+      "title": "Kilometres",
+      "concept": "One kilometre is 1,000 metres.",
+      "example": "6,000 m = 6 km"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-ME-010",
+    "topic": "Measurement",
+    "area": "kilometres",
+    "type": "typing",
+    "prompt": "9,000 m is how many kilometres?",
+    "answer": "9",
+    "explanation": "Kilometres measure longer distances.",
+    "tip": {
+      "title": "Kilometres",
+      "concept": "One kilometre is 1,000 metres.",
+      "example": "9,000 m = 9 km"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-ME-011",
+    "topic": "Measurement",
+    "area": "reading-scales",
+    "type": "typing",
+    "prompt": "What reading is shown on the ruler?",
+    "answer": "4",
+    "explanation": "The marker points to 4 cm.",
+    "tip": {
+      "title": "Reading Scales",
+      "concept": "Read the numbered marks and the value of each small interval.",
+      "example": "4 cm"
+    },
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "measure-scale",
+        "cm",
+        1,
+        4,
+        10
+      ]
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-ME-012",
+    "topic": "Measurement",
+    "area": "reading-scales",
+    "type": "typing",
+    "prompt": "What reading is shown on the ruler?",
+    "answer": "7",
+    "explanation": "The marker points to 7 cm.",
+    "tip": {
+      "title": "Reading Scales",
+      "concept": "Read the numbered marks and the value of each small interval.",
+      "example": "7 cm"
+    },
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "measure-scale",
+        "cm",
+        1,
+        7,
+        10
+      ]
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-ME-013",
+    "topic": "Measurement",
+    "area": "reading-scales",
+    "type": "typing",
+    "prompt": "What reading is shown on the ruler?",
+    "answer": "6",
+    "explanation": "The marker points to 6 cm.",
+    "tip": {
+      "title": "Reading Scales",
+      "concept": "Read the numbered marks and the value of each small interval.",
+      "example": "6 cm"
+    },
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "measure-scale",
+        "cm",
+        2,
+        3,
+        10
+      ]
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-ME-014",
+    "topic": "Measurement",
+    "area": "reading-scales",
+    "type": "typing",
+    "prompt": "What reading is shown on the ruler?",
+    "answer": "10",
+    "explanation": "The marker points to 10 cm.",
+    "tip": {
+      "title": "Reading Scales",
+      "concept": "Read the numbered marks and the value of each small interval.",
+      "example": "10 cm"
+    },
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "measure-scale",
+        "cm",
+        2,
+        5,
+        10
+      ]
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-ME-015",
+    "topic": "Measurement",
+    "area": "reading-scales",
+    "type": "typing",
+    "prompt": "What reading is shown on the scale?",
+    "answer": "300",
+    "explanation": "The marker points to 300 g.",
+    "tip": {
+      "title": "Reading Scales",
+      "concept": "Read the numbered marks and the value of each small interval.",
+      "example": "300 g"
+    },
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "measure-scale",
+        "g",
+        100,
+        3,
+        10
+      ]
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-ME-016",
+    "topic": "Measurement",
+    "area": "reading-scales",
+    "type": "typing",
+    "prompt": "What reading is shown on the scale?",
+    "answer": "700",
+    "explanation": "The marker points to 700 g.",
+    "tip": {
+      "title": "Reading Scales",
+      "concept": "Read the numbered marks and the value of each small interval.",
+      "example": "700 g"
+    },
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "measure-scale",
+        "g",
+        100,
+        7,
+        10
+      ]
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-ME-017",
+    "topic": "Measurement",
+    "area": "reading-scales",
+    "type": "typing",
+    "prompt": "What reading is shown on the scale?",
+    "answer": "800",
+    "explanation": "The marker points to 800 g.",
+    "tip": {
+      "title": "Reading Scales",
+      "concept": "Read the numbered marks and the value of each small interval.",
+      "example": "800 g"
+    },
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "measure-scale",
+        "g",
+        200,
+        4,
+        10
+      ]
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-ME-018",
+    "topic": "Measurement",
+    "area": "reading-scales",
+    "type": "typing",
+    "prompt": "What reading is shown on the measuring jug?",
+    "answer": "400",
+    "explanation": "The marker points to 400 mL.",
+    "tip": {
+      "title": "Reading Scales",
+      "concept": "Read the numbered marks and the value of each small interval.",
+      "example": "400 mL"
+    },
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "measure-scale",
+        "mL",
+        100,
+        4,
+        10
+      ]
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-ME-019",
+    "topic": "Measurement",
+    "area": "reading-scales",
+    "type": "typing",
+    "prompt": "What reading is shown on the measuring jug?",
+    "answer": "600",
+    "explanation": "The marker points to 600 mL.",
+    "tip": {
+      "title": "Reading Scales",
+      "concept": "Read the numbered marks and the value of each small interval.",
+      "example": "600 mL"
+    },
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "measure-scale",
+        "mL",
+        100,
+        6,
+        10
+      ]
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-ME-020",
+    "topic": "Measurement",
+    "area": "reading-scales",
+    "type": "typing",
+    "prompt": "What reading is shown on the measuring jug?",
+    "answer": "350",
+    "explanation": "The marker points to 350 mL.",
+    "tip": {
+      "title": "Reading Scales",
+      "concept": "Read the numbered marks and the value of each small interval.",
+      "example": "350 mL"
+    },
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "measure-scale",
+        "mL",
+        50,
+        7,
+        10
+      ]
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-ME-021",
+    "topic": "Measurement",
+    "area": "unit-conversions",
+    "type": "typing",
+    "prompt": "3 m is how many cm?",
+    "answer": "300",
+    "explanation": "Convert using the relationship between the two units.",
+    "tip": {
+      "title": "Unit Conversions",
+      "concept": "1 m equals 100 cm.",
+      "example": "3 m = 300 cm"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-ME-022",
+    "topic": "Measurement",
+    "area": "unit-conversions",
+    "type": "choice",
+    "prompt": "How can 450 cm be written in metres and centimetres?",
+    "answer": "4 m 50 cm",
+    "explanation": "Every 100 centimetres makes 1 metre.",
+    "tip": {
+      "title": "Unit Conversions",
+      "concept": "1 m equals 100 cm.",
+      "example": "450 cm = 4 m 50 cm"
+    },
+    "options": [
+      "4 m 50 cm",
+      "5 m 50 cm",
+      "4 m 60 cm",
+      "3 m 50 cm"
+    ]
+  },
+  {
+    "id": "PM3-EX-ME-023",
+    "topic": "Measurement",
+    "area": "unit-conversions",
+    "type": "typing",
+    "prompt": "6 kg is how many g?",
+    "answer": "6000",
+    "explanation": "Convert using the relationship between the two units.",
+    "tip": {
+      "title": "Unit Conversions",
+      "concept": "1 kg equals 1000 g.",
+      "example": "6 kg = 6,000 g"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-ME-024",
+    "topic": "Measurement",
+    "area": "unit-conversions",
+    "type": "typing",
+    "prompt": "2 L is how many mL?",
+    "answer": "2000",
+    "explanation": "Convert using the relationship between the two units.",
+    "tip": {
+      "title": "Unit Conversions",
+      "concept": "1 L equals 1000 mL.",
+      "example": "2 L = 2,000 mL"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-ME-025",
+    "topic": "Measurement",
+    "area": "unit-conversions",
+    "type": "typing",
+    "prompt": "5,000 g is how many kg?",
+    "answer": "5",
+    "explanation": "Convert using the relationship between the two units.",
+    "tip": {
+      "title": "Unit Conversions",
+      "concept": "1 kg equals 1000 g.",
+      "example": "5,000 g = 5 kg"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-ME-026",
+    "topic": "Measurement",
+    "area": "unit-conversions",
+    "type": "typing",
+    "prompt": "4,000 mL is how many L?",
+    "answer": "4",
+    "explanation": "Convert using the relationship between the two units.",
+    "tip": {
+      "title": "Unit Conversions",
+      "concept": "1 L equals 1000 mL.",
+      "example": "4,000 mL = 4 L"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-ME-027",
+    "topic": "Measurement",
+    "area": "unit-conversions",
+    "type": "typing",
+    "prompt": "8 m is how many cm?",
+    "answer": "800",
+    "explanation": "Convert using the relationship between the two units.",
+    "tip": {
+      "title": "Unit Conversions",
+      "concept": "1 m equals 100 cm.",
+      "example": "8 m = 800 cm"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-ME-028",
+    "topic": "Measurement",
+    "area": "unit-conversions",
+    "type": "typing",
+    "prompt": "7 kg is how many g?",
+    "answer": "7000",
+    "explanation": "Convert using the relationship between the two units.",
+    "tip": {
+      "title": "Unit Conversions",
+      "concept": "1 kg equals 1000 g.",
+      "example": "7 kg = 7,000 g"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-ME-029",
+    "topic": "Measurement",
+    "area": "unit-conversions",
+    "type": "typing",
+    "prompt": "3 L is how many mL?",
+    "answer": "3000",
+    "explanation": "Convert using the relationship between the two units.",
+    "tip": {
+      "title": "Unit Conversions",
+      "concept": "1 L equals 1000 mL.",
+      "example": "3 L = 3,000 mL"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-ME-030",
+    "topic": "Measurement",
+    "area": "unit-conversions",
+    "type": "typing",
+    "prompt": "900 cm is how many m?",
+    "answer": "9",
+    "explanation": "Convert using the relationship between the two units.",
+    "tip": {
+      "title": "Unit Conversions",
+      "concept": "1 m equals 100 cm.",
+      "example": "900 cm = 9 m"
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-SH-001",
+    "topic": "Shapes",
+    "area": "three-dimensional-shapes",
+    "type": "choice",
+    "prompt": "Which three-dimensional shape is shown?",
+    "answer": "Cube",
+    "explanation": "A cube has six equal square faces.",
+    "tip": {
+      "title": "Three Dimensional Shapes",
+      "concept": "A three-dimensional shape has length, width and height.",
+      "example": "Cube"
+    },
+    "options": [
+      "Cube",
+      "Cuboid",
+      "Triangular prism",
+      "Cone"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "solid",
+        "cube"
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-SH-002",
+    "topic": "Shapes",
+    "area": "three-dimensional-shapes",
+    "type": "choice",
+    "prompt": "Which three-dimensional shape is shown?",
+    "answer": "Cuboid",
+    "explanation": "A cuboid has rectangular faces.",
+    "tip": {
+      "title": "Three Dimensional Shapes",
+      "concept": "A three-dimensional shape has length, width and height.",
+      "example": "Cuboid"
+    },
+    "options": [
+      "Cuboid",
+      "Triangular prism",
+      "Cylinder",
+      "Sphere"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "solid",
+        "cuboid"
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-SH-003",
+    "topic": "Shapes",
+    "area": "three-dimensional-shapes",
+    "type": "choice",
+    "prompt": "Which three-dimensional shape is shown?",
+    "answer": "Triangular prism",
+    "explanation": "A triangular prism has two matching triangular ends.",
+    "tip": {
+      "title": "Three Dimensional Shapes",
+      "concept": "A three-dimensional shape has length, width and height.",
+      "example": "Triangular prism"
+    },
+    "options": [
+      "Triangular prism",
+      "Cylinder",
+      "Cone",
+      "Square-based pyramid"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "solid",
+        "triangular-prism"
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-SH-004",
+    "topic": "Shapes",
+    "area": "three-dimensional-shapes",
+    "type": "choice",
+    "prompt": "Which three-dimensional shape is shown?",
+    "answer": "Cylinder",
+    "explanation": "A cylinder has two circular faces and a curved surface.",
+    "tip": {
+      "title": "Three Dimensional Shapes",
+      "concept": "A three-dimensional shape has length, width and height.",
+      "example": "Cylinder"
+    },
+    "options": [
+      "Cylinder",
+      "Cone",
+      "Sphere",
+      "Cube"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "solid",
+        "cylinder"
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-SH-005",
+    "topic": "Shapes",
+    "area": "three-dimensional-shapes",
+    "type": "choice",
+    "prompt": "Which three-dimensional shape is shown?",
+    "answer": "Cone",
+    "explanation": "A cone has one circular base and a pointed top.",
+    "tip": {
+      "title": "Three Dimensional Shapes",
+      "concept": "A three-dimensional shape has length, width and height.",
+      "example": "Cone"
+    },
+    "options": [
+      "Cone",
+      "Sphere",
+      "Square-based pyramid",
+      "Cuboid"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "solid",
+        "cone"
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-SH-006",
+    "topic": "Shapes",
+    "area": "three-dimensional-shapes",
+    "type": "choice",
+    "prompt": "Which three-dimensional shape is shown?",
+    "answer": "Sphere",
+    "explanation": "A sphere is round in every direction.",
+    "tip": {
+      "title": "Three Dimensional Shapes",
+      "concept": "A three-dimensional shape has length, width and height.",
+      "example": "Sphere"
+    },
+    "options": [
+      "Sphere",
+      "Square-based pyramid",
+      "Cube",
+      "Triangular prism"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "solid",
+        "sphere"
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-SH-007",
+    "topic": "Shapes",
+    "area": "three-dimensional-shapes",
+    "type": "choice",
+    "prompt": "Which three-dimensional shape is shown?",
+    "answer": "Square-based pyramid",
+    "explanation": "A square-based pyramid has a square base and triangular sides.",
+    "tip": {
+      "title": "Three Dimensional Shapes",
+      "concept": "A three-dimensional shape has length, width and height.",
+      "example": "Square-based pyramid"
+    },
+    "options": [
+      "Square-based pyramid",
+      "Cube",
+      "Cuboid",
+      "Cylinder"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "solid",
+        "square-pyramid"
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-SH-008",
+    "topic": "Shapes",
+    "area": "three-dimensional-shapes",
+    "type": "choice",
+    "prompt": "How many square faces does a cube have?",
+    "answer": "6",
+    "explanation": "A cube has six equal square faces.",
+    "tip": {
+      "title": "Three Dimensional Shapes",
+      "concept": "A cube has square faces.",
+      "example": "6 equal square faces"
+    },
+    "options": [
+      "6",
+      "4",
+      "5",
+      "8"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "solid",
+        "cube"
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-SH-009",
+    "topic": "Shapes",
+    "area": "three-dimensional-shapes",
+    "type": "choice",
+    "prompt": "How many faces does a cuboid have?",
+    "answer": "6",
+    "explanation": "A cuboid has six faces.",
+    "tip": {
+      "title": "Three Dimensional Shapes",
+      "concept": "A cuboid is a solid shape with flat rectangular faces.",
+      "example": "6 faces"
+    },
+    "options": [
+      "6",
+      "4",
+      "5",
+      "8"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "solid",
+        "cuboid"
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-SH-010",
+    "topic": "Shapes",
+    "area": "three-dimensional-shapes",
+    "type": "choice",
+    "prompt": "What shape are the two flat faces of a cylinder?",
+    "answer": "Circles",
+    "explanation": "A cylinder has two circular faces and a curved surface.",
+    "tip": {
+      "title": "Three Dimensional Shapes",
+      "concept": "A cylinder has two flat faces and one curved surface.",
+      "example": "Two circular faces"
+    },
+    "options": [
+      "Circles",
+      "Squares",
+      "Triangles",
+      "Rectangles"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "solid",
+        "cylinder"
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-SH-011",
+    "topic": "Shapes",
+    "area": "prisms",
+    "type": "choice",
+    "prompt": "Is this shape a prism or a non-prism?",
+    "answer": "Prism",
+    "explanation": "This shape has two matching polygon ends.",
+    "tip": {
+      "title": "Prisms",
+      "concept": "A prism has two matching, parallel polygon ends and flat side faces.",
+      "example": "Prism"
+    },
+    "options": [
+      "Prism",
+      "Non-prism"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "solid",
+        "cube"
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-SH-012",
+    "topic": "Shapes",
+    "area": "prisms",
+    "type": "choice",
+    "prompt": "Is this shape a prism or a non-prism?",
+    "answer": "Prism",
+    "explanation": "This shape has two matching polygon ends.",
+    "tip": {
+      "title": "Prisms",
+      "concept": "A prism has two matching, parallel polygon ends and flat side faces.",
+      "example": "Prism"
+    },
+    "options": [
+      "Prism",
+      "Non-prism"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "solid",
+        "cuboid"
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-SH-013",
+    "topic": "Shapes",
+    "area": "prisms",
+    "type": "choice",
+    "prompt": "Is this shape a prism or a non-prism?",
+    "answer": "Prism",
+    "explanation": "This shape has two matching polygon ends.",
+    "tip": {
+      "title": "Prisms",
+      "concept": "A prism has two matching, parallel polygon ends and flat side faces.",
+      "example": "Prism"
+    },
+    "options": [
+      "Prism",
+      "Non-prism"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "solid",
+        "triangular-prism"
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-SH-014",
+    "topic": "Shapes",
+    "area": "prisms",
+    "type": "choice",
+    "prompt": "Is this shape a prism or a non-prism?",
+    "answer": "Non-prism",
+    "explanation": "This shape does not have two matching polygon ends.",
+    "tip": {
+      "title": "Prisms",
+      "concept": "A prism has two matching, parallel polygon ends and flat side faces.",
+      "example": "Non-prism"
+    },
+    "options": [
+      "Non-prism",
+      "Prism"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "solid",
+        "cylinder"
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-SH-015",
+    "topic": "Shapes",
+    "area": "prisms",
+    "type": "choice",
+    "prompt": "Is this shape a prism or a non-prism?",
+    "answer": "Non-prism",
+    "explanation": "This shape does not have two matching polygon ends.",
+    "tip": {
+      "title": "Prisms",
+      "concept": "A prism has two matching, parallel polygon ends and flat side faces.",
+      "example": "Non-prism"
+    },
+    "options": [
+      "Non-prism",
+      "Prism"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "solid",
+        "cone"
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-SH-016",
+    "topic": "Shapes",
+    "area": "prisms",
+    "type": "choice",
+    "prompt": "Is this shape a prism or a non-prism?",
+    "answer": "Non-prism",
+    "explanation": "This shape does not have two matching polygon ends.",
+    "tip": {
+      "title": "Prisms",
+      "concept": "A prism has two matching, parallel polygon ends and flat side faces.",
+      "example": "Non-prism"
+    },
+    "options": [
+      "Non-prism",
+      "Prism"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "solid",
+        "sphere"
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-SH-017",
+    "topic": "Shapes",
+    "area": "prisms",
+    "type": "choice",
+    "prompt": "Is this shape a prism or a non-prism?",
+    "answer": "Non-prism",
+    "explanation": "This shape does not have two matching polygon ends.",
+    "tip": {
+      "title": "Prisms",
+      "concept": "A prism has two matching, parallel polygon ends and flat side faces.",
+      "example": "Non-prism"
+    },
+    "options": [
+      "Non-prism",
+      "Prism"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "solid",
+        "square-pyramid"
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-SH-018",
+    "topic": "Shapes",
+    "area": "prisms",
+    "type": "choice",
+    "prompt": "Which shape has two matching triangular ends?",
+    "answer": "Triangular prism",
+    "explanation": "The matching triangular ends identify this prism.",
+    "tip": {
+      "title": "Prisms",
+      "concept": "A prism has two matching flat polygon ends.",
+      "example": "Triangular prism → two triangular ends",
+      "visual": [
+        "solid",
+        "triangular-prism"
+      ]
+    },
+    "options": [
+      "Triangular prism",
+      "Cube",
+      "Cone",
+      "Sphere"
+    ]
+  },
+  {
+    "id": "PM3-EX-SH-019",
+    "topic": "Shapes",
+    "area": "prisms",
+    "type": "choice",
+    "prompt": "Which shape is a rectangular prism?",
+    "answer": "Cuboid",
+    "explanation": "A cuboid is a rectangular prism.",
+    "tip": {
+      "title": "Prisms",
+      "concept": "Rectangular prisms have matching rectangular ends.",
+      "example": "Rectangular prism = cuboid",
+      "visual": [
+        "solid",
+        "cuboid"
+      ]
+    },
+    "options": [
+      "Cuboid",
+      "Cone",
+      "Sphere",
+      "Cylinder"
+    ]
+  },
+  {
+    "id": "PM3-EX-SH-020",
+    "topic": "Shapes",
+    "area": "prisms",
+    "type": "choice",
+    "prompt": "Why is a square-based pyramid not a prism?",
+    "answer": "It has a pointed top instead of two matching ends",
+    "explanation": "The top of a pyramid is a point, not a matching polygon.",
+    "tip": {
+      "title": "Prisms",
+      "concept": "A prism has matching polygon ends.",
+      "example": "Pyramid → one base and pointed top",
+      "visual": [
+        "solid",
+        "square-pyramid"
+      ]
+    },
+    "options": [
+      "It has a pointed top instead of two matching ends",
+      "It has a square base",
+      "It has flat faces",
+      "It is three-dimensional"
+    ]
+  },
+  {
+    "id": "PM3-EX-SH-021",
+    "topic": "Shapes",
+    "area": "regular-polygons",
+    "type": "choice",
+    "prompt": "Is the polygon shown regular?",
+    "answer": "Regular polygon",
+    "explanation": "The shape has equal sides and angles.",
+    "tip": {
+      "title": "Regular Polygons",
+      "concept": "A regular polygon has all sides equal and all angles equal.",
+      "example": "Regular polygon"
+    },
+    "options": [
+      "Regular polygon",
+      "Not a regular polygon"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "polygon",
+        3,
+        true
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-SH-022",
+    "topic": "Shapes",
+    "area": "regular-polygons",
+    "type": "choice",
+    "prompt": "Is the polygon shown regular?",
+    "answer": "Regular polygon",
+    "explanation": "The shape has equal sides and angles.",
+    "tip": {
+      "title": "Regular Polygons",
+      "concept": "A regular polygon has all sides equal and all angles equal.",
+      "example": "Regular polygon"
+    },
+    "options": [
+      "Regular polygon",
+      "Not a regular polygon"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "polygon",
+        4,
+        true
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-SH-023",
+    "topic": "Shapes",
+    "area": "regular-polygons",
+    "type": "choice",
+    "prompt": "Is the polygon shown regular?",
+    "answer": "Regular polygon",
+    "explanation": "The shape has equal sides and angles.",
+    "tip": {
+      "title": "Regular Polygons",
+      "concept": "A regular polygon has all sides equal and all angles equal.",
+      "example": "Regular polygon"
+    },
+    "options": [
+      "Regular polygon",
+      "Not a regular polygon"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "polygon",
+        5,
+        true
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-SH-024",
+    "topic": "Shapes",
+    "area": "regular-polygons",
+    "type": "choice",
+    "prompt": "Is the polygon shown regular?",
+    "answer": "Regular polygon",
+    "explanation": "The shape has equal sides and angles.",
+    "tip": {
+      "title": "Regular Polygons",
+      "concept": "A regular polygon has all sides equal and all angles equal.",
+      "example": "Regular polygon"
+    },
+    "options": [
+      "Regular polygon",
+      "Not a regular polygon"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "polygon",
+        6,
+        true
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-SH-025",
+    "topic": "Shapes",
+    "area": "regular-polygons",
+    "type": "choice",
+    "prompt": "Is the polygon shown regular?",
+    "answer": "Not a regular polygon",
+    "explanation": "The shape does not have all sides and angles equal.",
+    "tip": {
+      "title": "Regular Polygons",
+      "concept": "A regular polygon has all sides equal and all angles equal.",
+      "example": "Not a regular polygon"
+    },
+    "options": [
+      "Not a regular polygon",
+      "Regular polygon"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "polygon",
+        3,
+        false
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-SH-026",
+    "topic": "Shapes",
+    "area": "regular-polygons",
+    "type": "choice",
+    "prompt": "Is the polygon shown regular?",
+    "answer": "Not a regular polygon",
+    "explanation": "The shape does not have all sides and angles equal.",
+    "tip": {
+      "title": "Regular Polygons",
+      "concept": "A regular polygon has all sides equal and all angles equal.",
+      "example": "Not a regular polygon"
+    },
+    "options": [
+      "Not a regular polygon",
+      "Regular polygon"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "polygon",
+        4,
+        false
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-SH-027",
+    "topic": "Shapes",
+    "area": "regular-polygons",
+    "type": "choice",
+    "prompt": "Is the polygon shown regular?",
+    "answer": "Not a regular polygon",
+    "explanation": "The shape does not have all sides and angles equal.",
+    "tip": {
+      "title": "Regular Polygons",
+      "concept": "A regular polygon has all sides equal and all angles equal.",
+      "example": "Not a regular polygon"
+    },
+    "options": [
+      "Not a regular polygon",
+      "Regular polygon"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "polygon",
+        5,
+        false
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-SH-028",
+    "topic": "Shapes",
+    "area": "regular-polygons",
+    "type": "choice",
+    "prompt": "Is the polygon shown regular?",
+    "answer": "Not a regular polygon",
+    "explanation": "The shape does not have all sides and angles equal.",
+    "tip": {
+      "title": "Regular Polygons",
+      "concept": "A regular polygon has all sides equal and all angles equal.",
+      "example": "Not a regular polygon"
+    },
+    "options": [
+      "Not a regular polygon",
+      "Regular polygon"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "polygon",
+        6,
+        false
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-SH-029",
+    "topic": "Shapes",
+    "area": "regular-polygons",
+    "type": "choice",
+    "prompt": "Is the polygon shown regular?",
+    "answer": "Regular polygon",
+    "explanation": "The shape has equal sides and angles.",
+    "tip": {
+      "title": "Regular Polygons",
+      "concept": "A regular polygon has all sides equal and all angles equal.",
+      "example": "Regular polygon"
+    },
+    "options": [
+      "Regular polygon",
+      "Not a regular polygon"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "polygon",
+        7,
+        true
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-SH-030",
+    "topic": "Shapes",
+    "area": "regular-polygons",
+    "type": "choice",
+    "prompt": "Is the polygon shown regular?",
+    "answer": "Regular polygon",
+    "explanation": "The shape has equal sides and angles.",
+    "tip": {
+      "title": "Regular Polygons",
+      "concept": "A regular polygon has all sides equal and all angles equal.",
+      "example": "Regular polygon"
+    },
+    "options": [
+      "Regular polygon",
+      "Not a regular polygon"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "polygon",
+        8,
+        true
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-SH-031",
+    "topic": "Shapes",
+    "area": "symmetry",
+    "type": "choice",
+    "prompt": "How many lines of symmetry does this shape have?",
+    "answer": "4",
+    "explanation": "Imagine folding the shape. Count the folds that make both halves match.",
+    "tip": {
+      "title": "Symmetry",
+      "concept": "A line of symmetry divides a shape into two matching halves.",
+      "example": "4 lines of symmetry",
+      "visual": [
+        "symmetry-shape",
+        "square",
+        true
+      ]
+    },
+    "options": [
+      "4",
+      "5",
+      "3",
+      "6"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "symmetry-shape",
+        "square",
+        false
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-SH-032",
+    "topic": "Shapes",
+    "area": "symmetry",
+    "type": "choice",
+    "prompt": "How many lines of symmetry does this shape have?",
+    "answer": "2",
+    "explanation": "Imagine folding the shape. Count the folds that make both halves match.",
+    "tip": {
+      "title": "Symmetry",
+      "concept": "A line of symmetry divides a shape into two matching halves.",
+      "example": "2 lines of symmetry",
+      "visual": [
+        "symmetry-shape",
+        "rectangle",
+        true
+      ]
+    },
+    "options": [
+      "2",
+      "3",
+      "1",
+      "4"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "symmetry-shape",
+        "rectangle",
+        false
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-SH-033",
+    "topic": "Shapes",
+    "area": "symmetry",
+    "type": "choice",
+    "prompt": "How many lines of symmetry does this shape have?",
+    "answer": "3",
+    "explanation": "Imagine folding the shape. Count the folds that make both halves match.",
+    "tip": {
+      "title": "Symmetry",
+      "concept": "A line of symmetry divides a shape into two matching halves.",
+      "example": "3 lines of symmetry",
+      "visual": [
+        "symmetry-shape",
+        "equilateral-triangle",
+        true
+      ]
+    },
+    "options": [
+      "3",
+      "4",
+      "2",
+      "5"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "symmetry-shape",
+        "equilateral-triangle",
+        false
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-SH-034",
+    "topic": "Shapes",
+    "area": "symmetry",
+    "type": "choice",
+    "prompt": "How many lines of symmetry does this shape have?",
+    "answer": "5",
+    "explanation": "Imagine folding the shape. Count the folds that make both halves match.",
+    "tip": {
+      "title": "Symmetry",
+      "concept": "A line of symmetry divides a shape into two matching halves.",
+      "example": "5 lines of symmetry",
+      "visual": [
+        "symmetry-shape",
+        "regular-pentagon",
+        true
+      ]
+    },
+    "options": [
+      "5",
+      "6",
+      "4",
+      "7"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "symmetry-shape",
+        "regular-pentagon",
+        false
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-SH-035",
+    "topic": "Shapes",
+    "area": "symmetry",
+    "type": "choice",
+    "prompt": "How many lines of symmetry does this shape have?",
+    "answer": "6",
+    "explanation": "Imagine folding the shape. Count the folds that make both halves match.",
+    "tip": {
+      "title": "Symmetry",
+      "concept": "A line of symmetry divides a shape into two matching halves.",
+      "example": "6 lines of symmetry",
+      "visual": [
+        "symmetry-shape",
+        "regular-hexagon",
+        true
+      ]
+    },
+    "options": [
+      "6",
+      "7",
+      "5",
+      "8"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "symmetry-shape",
+        "regular-hexagon",
+        false
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-SH-036",
+    "topic": "Shapes",
+    "area": "symmetry",
+    "type": "choice",
+    "prompt": "How many lines of symmetry does this shape have?",
+    "answer": "1",
+    "explanation": "Imagine folding the shape. Count the folds that make both halves match.",
+    "tip": {
+      "title": "Symmetry",
+      "concept": "A line of symmetry divides a shape into two matching halves.",
+      "example": "1 line of symmetry",
+      "visual": [
+        "symmetry-shape",
+        "isosceles-triangle",
+        true
+      ]
+    },
+    "options": [
+      "1",
+      "2",
+      "0",
+      "3"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "symmetry-shape",
+        "isosceles-triangle",
+        false
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-SH-037",
+    "topic": "Shapes",
+    "area": "symmetry",
+    "type": "choice",
+    "prompt": "How many lines of symmetry does this shape have?",
+    "answer": "0",
+    "explanation": "Imagine folding the shape. Count the folds that make both halves match.",
+    "tip": {
+      "title": "Symmetry",
+      "concept": "A line of symmetry divides a shape into two matching halves.",
+      "example": "0 lines of symmetry",
+      "visual": [
+        "symmetry-shape",
+        "scalene-triangle",
+        true
+      ]
+    },
+    "options": [
+      "0",
+      "1",
+      "2"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "symmetry-shape",
+        "scalene-triangle",
+        false
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-SH-038",
+    "topic": "Shapes",
+    "area": "symmetry",
+    "type": "choice",
+    "prompt": "How many lines of symmetry does this shape have?",
+    "answer": "8",
+    "explanation": "Imagine folding the shape. Count the folds that make both halves match.",
+    "tip": {
+      "title": "Symmetry",
+      "concept": "A line of symmetry divides a shape into two matching halves.",
+      "example": "8 lines of symmetry",
+      "visual": [
+        "symmetry-shape",
+        "regular-octagon",
+        true
+      ]
+    },
+    "options": [
+      "8",
+      "9",
+      "7",
+      "10"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "symmetry-shape",
+        "regular-octagon",
+        false
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-SH-039",
+    "topic": "Shapes",
+    "area": "symmetry",
+    "type": "choice",
+    "prompt": "How many lines of symmetry does this shape have?",
+    "answer": "7",
+    "explanation": "Imagine folding the shape. Count the folds that make both halves match.",
+    "tip": {
+      "title": "Symmetry",
+      "concept": "A line of symmetry divides a shape into two matching halves.",
+      "example": "7 lines of symmetry",
+      "visual": [
+        "symmetry-shape",
+        "regular-heptagon",
+        true
+      ]
+    },
+    "options": [
+      "7",
+      "8",
+      "6",
+      "9"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "symmetry-shape",
+        "regular-heptagon",
+        false
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-SH-040",
+    "topic": "Shapes",
+    "area": "symmetry",
+    "type": "choice",
+    "prompt": "How many lines of symmetry does this shape have?",
+    "answer": "0",
+    "explanation": "Imagine folding the shape. Count the folds that make both halves match.",
+    "tip": {
+      "title": "Symmetry",
+      "concept": "A line of symmetry divides a shape into two matching halves.",
+      "example": "0 lines of symmetry",
+      "visual": [
+        "symmetry-shape",
+        "irregular-quadrilateral",
+        true
+      ]
+    },
+    "options": [
+      "0",
+      "1",
+      "2"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "symmetry-shape",
+        "irregular-quadrilateral",
+        false
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-CO-001",
+    "topic": "Coordinates",
+    "area": "reading-grids",
+    "type": "choice",
+    "prompt": "What are the coordinates of the marked point?",
+    "answer": "(1, 3)",
+    "explanation": "The point is 1 across and 3 up from the origin.",
+    "tip": {
+      "title": "Reading Grids",
+      "concept": "Read the horizontal position first, then the vertical position.",
+      "example": "(1, 3)"
+    },
+    "options": [
+      "(1, 3)",
+      "(3, 1)",
+      "(2, 3)",
+      "(1, 4)"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "points",
+        [
+          [
+            1,
+            3
+          ]
+        ],
+        false
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-CO-002",
+    "topic": "Coordinates",
+    "area": "reading-grids",
+    "type": "choice",
+    "prompt": "What are the coordinates of the marked point?",
+    "answer": "(2, 4)",
+    "explanation": "The point is 2 across and 4 up from the origin.",
+    "tip": {
+      "title": "Reading Grids",
+      "concept": "Read the horizontal position first, then the vertical position.",
+      "example": "(2, 4)"
+    },
+    "options": [
+      "(2, 4)",
+      "(4, 2)",
+      "(3, 4)",
+      "(2, 5)"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "points",
+        [
+          [
+            2,
+            4
+          ]
+        ],
+        false
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-CO-003",
+    "topic": "Coordinates",
+    "area": "reading-grids",
+    "type": "choice",
+    "prompt": "What are the coordinates of the marked point?",
+    "answer": "(3, 1)",
+    "explanation": "The point is 3 across and 1 up from the origin.",
+    "tip": {
+      "title": "Reading Grids",
+      "concept": "Read the horizontal position first, then the vertical position.",
+      "example": "(3, 1)"
+    },
+    "options": [
+      "(3, 1)",
+      "(1, 3)",
+      "(4, 1)",
+      "(3, 2)"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "points",
+        [
+          [
+            3,
+            1
+          ]
+        ],
+        false
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-CO-004",
+    "topic": "Coordinates",
+    "area": "reading-grids",
+    "type": "choice",
+    "prompt": "What are the coordinates of the marked point?",
+    "answer": "(4, 2)",
+    "explanation": "The point is 4 across and 2 up from the origin.",
+    "tip": {
+      "title": "Reading Grids",
+      "concept": "Read the horizontal position first, then the vertical position.",
+      "example": "(4, 2)"
+    },
+    "options": [
+      "(4, 2)",
+      "(2, 4)",
+      "(5, 2)",
+      "(4, 3)"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "points",
+        [
+          [
+            4,
+            2
+          ]
+        ],
+        false
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-CO-005",
+    "topic": "Coordinates",
+    "area": "reading-grids",
+    "type": "choice",
+    "prompt": "What are the coordinates of the marked point?",
+    "answer": "(5, 3)",
+    "explanation": "The point is 5 across and 3 up from the origin.",
+    "tip": {
+      "title": "Reading Grids",
+      "concept": "Read the horizontal position first, then the vertical position.",
+      "example": "(5, 3)"
+    },
+    "options": [
+      "(5, 3)",
+      "(3, 5)",
+      "(0, 3)",
+      "(5, 4)"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "points",
+        [
+          [
+            5,
+            3
+          ]
+        ],
+        false
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-CO-006",
+    "topic": "Coordinates",
+    "area": "reading-grids",
+    "type": "choice",
+    "prompt": "What are the coordinates of the marked point?",
+    "answer": "(0, 4)",
+    "explanation": "The point is 0 across and 4 up from the origin.",
+    "tip": {
+      "title": "Reading Grids",
+      "concept": "Read the horizontal position first, then the vertical position.",
+      "example": "(0, 4)"
+    },
+    "options": [
+      "(0, 4)",
+      "(4, 0)",
+      "(1, 4)",
+      "(0, 5)"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "points",
+        [
+          [
+            0,
+            4
+          ]
+        ],
+        false
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-CO-007",
+    "topic": "Coordinates",
+    "area": "reading-grids",
+    "type": "choice",
+    "prompt": "What are the coordinates of the marked point?",
+    "answer": "(4, 0)",
+    "explanation": "The point is 4 across and 0 up from the origin.",
+    "tip": {
+      "title": "Reading Grids",
+      "concept": "Read the horizontal position first, then the vertical position.",
+      "example": "(4, 0)"
+    },
+    "options": [
+      "(4, 0)",
+      "(0, 4)",
+      "(5, 0)",
+      "(4, 1)"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "points",
+        [
+          [
+            4,
+            0
+          ]
+        ],
+        false
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-CO-008",
+    "topic": "Coordinates",
+    "area": "reading-grids",
+    "type": "choice",
+    "prompt": "What are the coordinates of the marked point?",
+    "answer": "(2, 5)",
+    "explanation": "The point is 2 across and 5 up from the origin.",
+    "tip": {
+      "title": "Reading Grids",
+      "concept": "Read the horizontal position first, then the vertical position.",
+      "example": "(2, 5)"
+    },
+    "options": [
+      "(2, 5)",
+      "(5, 2)",
+      "(3, 5)",
+      "(2, 0)"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "points",
+        [
+          [
+            2,
+            5
+          ]
+        ],
+        false
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-CO-009",
+    "topic": "Coordinates",
+    "area": "reading-grids",
+    "type": "choice",
+    "prompt": "What are the coordinates of the marked point?",
+    "answer": "(5, 5)",
+    "explanation": "The point is 5 across and 5 up from the origin.",
+    "tip": {
+      "title": "Reading Grids",
+      "concept": "Read the horizontal position first, then the vertical position.",
+      "example": "(5, 5)"
+    },
+    "options": [
+      "(5, 5)",
+      "(0, 5)",
+      "(5, 0)",
+      "(1, 5)"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "points",
+        [
+          [
+            5,
+            5
+          ]
+        ],
+        false
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-CO-010",
+    "topic": "Coordinates",
+    "area": "reading-grids",
+    "type": "choice",
+    "prompt": "What are the coordinates of the marked point?",
+    "answer": "(0, 2)",
+    "explanation": "The point is 0 across and 2 up from the origin.",
+    "tip": {
+      "title": "Reading Grids",
+      "concept": "Read the horizontal position first, then the vertical position.",
+      "example": "(0, 2)"
+    },
+    "options": [
+      "(0, 2)",
+      "(2, 0)",
+      "(1, 2)",
+      "(0, 3)"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "points",
+        [
+          [
+            0,
+            2
+          ]
+        ],
+        false
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-CO-011",
+    "topic": "Coordinates",
+    "area": "identifying-positions",
+    "type": "choice",
+    "prompt": "In which direction is B from A?",
+    "answer": "Right",
+    "explanation": "B is 1 step right from A.",
+    "tip": {
+      "title": "Identifying Positions",
+      "concept": "A reference point helps describe where another object is located.",
+      "example": "A → right → B"
+    },
+    "options": [
+      "Right",
+      "Left",
+      "Up",
+      "Down"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "labelled-points",
+        [
+          [
+            2,
+            2,
+            "A"
+          ],
+          [
+            3,
+            2,
+            "B"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-CO-012",
+    "topic": "Coordinates",
+    "area": "identifying-positions",
+    "type": "choice",
+    "prompt": "In which direction is B from A?",
+    "answer": "Left",
+    "explanation": "B is 1 step left from A.",
+    "tip": {
+      "title": "Identifying Positions",
+      "concept": "A reference point helps describe where another object is located.",
+      "example": "A → left → B"
+    },
+    "options": [
+      "Left",
+      "Right",
+      "Up",
+      "Down"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "labelled-points",
+        [
+          [
+            3,
+            2,
+            "A"
+          ],
+          [
+            2,
+            2,
+            "B"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-CO-013",
+    "topic": "Coordinates",
+    "area": "identifying-positions",
+    "type": "choice",
+    "prompt": "In which direction is B from A?",
+    "answer": "Up",
+    "explanation": "B is 1 step up from A.",
+    "tip": {
+      "title": "Identifying Positions",
+      "concept": "A reference point helps describe where another object is located.",
+      "example": "A → up → B"
+    },
+    "options": [
+      "Up",
+      "Right",
+      "Left",
+      "Down"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "labelled-points",
+        [
+          [
+            1,
+            1,
+            "A"
+          ],
+          [
+            1,
+            2,
+            "B"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-CO-014",
+    "topic": "Coordinates",
+    "area": "identifying-positions",
+    "type": "choice",
+    "prompt": "In which direction is B from A?",
+    "answer": "Down",
+    "explanation": "B is 1 step down from A.",
+    "tip": {
+      "title": "Identifying Positions",
+      "concept": "A reference point helps describe where another object is located.",
+      "example": "A → down → B"
+    },
+    "options": [
+      "Down",
+      "Right",
+      "Left",
+      "Up"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "labelled-points",
+        [
+          [
+            4,
+            4,
+            "A"
+          ],
+          [
+            4,
+            3,
+            "B"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-CO-015",
+    "topic": "Coordinates",
+    "area": "identifying-positions",
+    "type": "choice",
+    "prompt": "In which direction is B from A?",
+    "answer": "Right",
+    "explanation": "B is 2 steps right from A.",
+    "tip": {
+      "title": "Identifying Positions",
+      "concept": "A reference point helps describe where another object is located.",
+      "example": "A → right → B"
+    },
+    "options": [
+      "Right",
+      "Left",
+      "Up",
+      "Down"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "labelled-points",
+        [
+          [
+            2,
+            3,
+            "A"
+          ],
+          [
+            4,
+            3,
+            "B"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-CO-016",
+    "topic": "Coordinates",
+    "area": "identifying-positions",
+    "type": "choice",
+    "prompt": "In which direction is B from A?",
+    "answer": "Left",
+    "explanation": "B is 2 steps left from A.",
+    "tip": {
+      "title": "Identifying Positions",
+      "concept": "A reference point helps describe where another object is located.",
+      "example": "A → left → B"
+    },
+    "options": [
+      "Left",
+      "Right",
+      "Up",
+      "Down"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "labelled-points",
+        [
+          [
+            4,
+            2,
+            "A"
+          ],
+          [
+            2,
+            2,
+            "B"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-CO-017",
+    "topic": "Coordinates",
+    "area": "identifying-positions",
+    "type": "choice",
+    "prompt": "In which direction is B from A?",
+    "answer": "Up",
+    "explanation": "B is 2 steps up from A.",
+    "tip": {
+      "title": "Identifying Positions",
+      "concept": "A reference point helps describe where another object is located.",
+      "example": "A → up → B"
+    },
+    "options": [
+      "Up",
+      "Right",
+      "Left",
+      "Down"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "labelled-points",
+        [
+          [
+            3,
+            1,
+            "A"
+          ],
+          [
+            3,
+            3,
+            "B"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-CO-018",
+    "topic": "Coordinates",
+    "area": "identifying-positions",
+    "type": "choice",
+    "prompt": "In which direction is B from A?",
+    "answer": "Down",
+    "explanation": "B is 2 steps down from A.",
+    "tip": {
+      "title": "Identifying Positions",
+      "concept": "A reference point helps describe where another object is located.",
+      "example": "A → down → B"
+    },
+    "options": [
+      "Down",
+      "Right",
+      "Left",
+      "Up"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "labelled-points",
+        [
+          [
+            1,
+            4,
+            "A"
+          ],
+          [
+            1,
+            2,
+            "B"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-CO-019",
+    "topic": "Coordinates",
+    "area": "identifying-positions",
+    "type": "choice",
+    "prompt": "In which direction is B from A?",
+    "answer": "Right",
+    "explanation": "B is 3 steps right from A.",
+    "tip": {
+      "title": "Identifying Positions",
+      "concept": "A reference point helps describe where another object is located.",
+      "example": "A → right → B"
+    },
+    "options": [
+      "Right",
+      "Left",
+      "Up",
+      "Down"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "labelled-points",
+        [
+          [
+            1,
+            2,
+            "A"
+          ],
+          [
+            4,
+            2,
+            "B"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-CO-020",
+    "topic": "Coordinates",
+    "area": "identifying-positions",
+    "type": "choice",
+    "prompt": "In which direction is B from A?",
+    "answer": "Up",
+    "explanation": "B is 3 steps up from A.",
+    "tip": {
+      "title": "Identifying Positions",
+      "concept": "A reference point helps describe where another object is located.",
+      "example": "A → up → B"
+    },
+    "options": [
+      "Up",
+      "Right",
+      "Left",
+      "Down"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "labelled-points",
+        [
+          [
+            2,
+            1,
+            "A"
+          ],
+          [
+            2,
+            4,
+            "B"
+          ]
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-DA-001",
+    "topic": "Data",
+    "area": "collecting-data",
+    "type": "choice",
+    "prompt": "These are survey responses: red, blue, red, green, blue, red. How many responses are “red”?",
+    "answer": "3",
+    "explanation": "Count each occurrence of red once.",
+    "tip": {
+      "title": "Collecting Data",
+      "concept": "Collect data, then group matching responses.",
+      "example": "red: 3"
+    },
+    "options": [
+      "3",
+      "4",
+      "2",
+      "5"
+    ]
+  },
+  {
+    "id": "PM3-EX-DA-002",
+    "topic": "Data",
+    "area": "collecting-data",
+    "type": "choice",
+    "prompt": "These are survey responses: cat, dog, cat, bird, dog, cat, dog. How many responses are “dog”?",
+    "answer": "3",
+    "explanation": "Count each occurrence of dog once.",
+    "tip": {
+      "title": "Collecting Data",
+      "concept": "Collect data, then group matching responses.",
+      "example": "dog: 3"
+    },
+    "options": [
+      "3",
+      "4",
+      "2",
+      "5"
+    ]
+  },
+  {
+    "id": "PM3-EX-DA-003",
+    "topic": "Data",
+    "area": "collecting-data",
+    "type": "choice",
+    "prompt": "These are survey responses: apple, pear, apple, orange, pear, pear. How many responses are “pear”?",
+    "answer": "3",
+    "explanation": "Count each occurrence of pear once.",
+    "tip": {
+      "title": "Collecting Data",
+      "concept": "Collect data, then group matching responses.",
+      "example": "pear: 3"
+    },
+    "options": [
+      "3",
+      "4",
+      "2",
+      "5"
+    ]
+  },
+  {
+    "id": "PM3-EX-DA-004",
+    "topic": "Data",
+    "area": "collecting-data",
+    "type": "choice",
+    "prompt": "These are survey responses: car, bus, car, bike, car, bus. How many responses are “car”?",
+    "answer": "3",
+    "explanation": "Count each occurrence of car once.",
+    "tip": {
+      "title": "Collecting Data",
+      "concept": "Collect data, then group matching responses.",
+      "example": "car: 3"
+    },
+    "options": [
+      "3",
+      "4",
+      "2",
+      "5"
+    ]
+  },
+  {
+    "id": "PM3-EX-DA-005",
+    "topic": "Data",
+    "area": "collecting-data",
+    "type": "choice",
+    "prompt": "These are survey responses: Art, Music, Art, Sport, Sport, Music, Art. How many responses are “Art”?",
+    "answer": "3",
+    "explanation": "Count each occurrence of Art once.",
+    "tip": {
+      "title": "Collecting Data",
+      "concept": "Collect data, then group matching responses.",
+      "example": "Art: 3"
+    },
+    "options": [
+      "3",
+      "4",
+      "2",
+      "5"
+    ]
+  },
+  {
+    "id": "PM3-EX-DA-006",
+    "topic": "Data",
+    "area": "collecting-data",
+    "type": "choice",
+    "prompt": "These are survey responses: circle, square, triangle, circle, square, circle. How many responses are “circle”?",
+    "answer": "3",
+    "explanation": "Count each occurrence of circle once.",
+    "tip": {
+      "title": "Collecting Data",
+      "concept": "Collect data, then group matching responses.",
+      "example": "circle: 3"
+    },
+    "options": [
+      "3",
+      "4",
+      "2",
+      "5"
+    ]
+  },
+  {
+    "id": "PM3-EX-DA-007",
+    "topic": "Data",
+    "area": "collecting-data",
+    "type": "choice",
+    "prompt": "These are survey responses: Monday, Tuesday, Tuesday, Friday, Monday, Tuesday. How many responses are “Tuesday”?",
+    "answer": "3",
+    "explanation": "Count each occurrence of Tuesday once.",
+    "tip": {
+      "title": "Collecting Data",
+      "concept": "Collect data, then group matching responses.",
+      "example": "Tuesday: 3"
+    },
+    "options": [
+      "3",
+      "4",
+      "2",
+      "5"
+    ]
+  },
+  {
+    "id": "PM3-EX-DA-008",
+    "topic": "Data",
+    "area": "collecting-data",
+    "type": "choice",
+    "prompt": "These are survey responses: blue, yellow, yellow, green, yellow, blue. How many responses are “yellow”?",
+    "answer": "3",
+    "explanation": "Count each occurrence of yellow once.",
+    "tip": {
+      "title": "Collecting Data",
+      "concept": "Collect data, then group matching responses.",
+      "example": "yellow: 3"
+    },
+    "options": [
+      "3",
+      "4",
+      "2",
+      "5"
+    ]
+  },
+  {
+    "id": "PM3-EX-DA-009",
+    "topic": "Data",
+    "area": "collecting-data",
+    "type": "choice",
+    "prompt": "These are survey responses: pen, pencil, pen, ruler, pen, pencil. How many responses are “pen”?",
+    "answer": "3",
+    "explanation": "Count each occurrence of pen once.",
+    "tip": {
+      "title": "Collecting Data",
+      "concept": "Collect data, then group matching responses.",
+      "example": "pen: 3"
+    },
+    "options": [
+      "3",
+      "4",
+      "2",
+      "5"
+    ]
+  },
+  {
+    "id": "PM3-EX-DA-010",
+    "topic": "Data",
+    "area": "collecting-data",
+    "type": "choice",
+    "prompt": "These are survey responses: rabbit, cat, rabbit, dog, rabbit, dog. How many responses are “rabbit”?",
+    "answer": "3",
+    "explanation": "Count each occurrence of rabbit once.",
+    "tip": {
+      "title": "Collecting Data",
+      "concept": "Collect data, then group matching responses.",
+      "example": "rabbit: 3"
+    },
+    "options": [
+      "3",
+      "4",
+      "2",
+      "5"
+    ]
+  },
+  {
+    "id": "PM3-EX-DA-011",
+    "topic": "Data",
+    "area": "pictographs",
+    "type": "choice",
+    "prompt": "How many does Blue represent in this pictograph?",
+    "answer": "5",
+    "explanation": "Each symbol stands for 1. Count the symbols in the correct row.",
+    "tip": {
+      "title": "Pictographs",
+      "concept": "A pictograph uses pictures to represent quantities. Check the key.",
+      "example": "5 symbols × 1 = 5"
+    },
+    "options": [
+      "5",
+      "6",
+      "4",
+      "7"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "pictograph",
+        [
+          "Red",
+          "Blue",
+          "Green"
+        ],
+        [
+          3,
+          5,
+          2
+        ],
+        1
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-DA-012",
+    "topic": "Data",
+    "area": "pictographs",
+    "type": "choice",
+    "prompt": "How many does Apples represent in this pictograph?",
+    "answer": "8",
+    "explanation": "Each symbol stands for 2. Count the symbols in the correct row.",
+    "tip": {
+      "title": "Pictographs",
+      "concept": "A pictograph uses pictures to represent quantities. Check the key.",
+      "example": "4 symbols × 2 = 8"
+    },
+    "options": [
+      "8",
+      "10",
+      "6",
+      "12"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "pictograph",
+        [
+          "Apples",
+          "Pears",
+          "Oranges"
+        ],
+        [
+          4,
+          2,
+          3
+        ],
+        2
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-DA-013",
+    "topic": "Data",
+    "area": "pictographs",
+    "type": "choice",
+    "prompt": "How many does Dogs represent in this pictograph?",
+    "answer": "8",
+    "explanation": "Each symbol stands for 2. Count the symbols in the correct row.",
+    "tip": {
+      "title": "Pictographs",
+      "concept": "A pictograph uses pictures to represent quantities. Check the key.",
+      "example": "4 symbols × 2 = 8"
+    },
+    "options": [
+      "8",
+      "10",
+      "6",
+      "12"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "pictograph",
+        [
+          "Cats",
+          "Dogs",
+          "Birds"
+        ],
+        [
+          2,
+          4,
+          3
+        ],
+        2
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-DA-014",
+    "topic": "Data",
+    "area": "pictographs",
+    "type": "choice",
+    "prompt": "How many does Sport represent in this pictograph?",
+    "answer": "5",
+    "explanation": "Each symbol stands for 1. Count the symbols in the correct row.",
+    "tip": {
+      "title": "Pictographs",
+      "concept": "A pictograph uses pictures to represent quantities. Check the key.",
+      "example": "5 symbols × 1 = 5"
+    },
+    "options": [
+      "5",
+      "6",
+      "4",
+      "7"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "pictograph",
+        [
+          "Art",
+          "Music",
+          "Sport"
+        ],
+        [
+          3,
+          2,
+          5
+        ],
+        1
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-DA-015",
+    "topic": "Data",
+    "area": "pictographs",
+    "type": "choice",
+    "prompt": "How many does Tuesday represent in this pictograph?",
+    "answer": "15",
+    "explanation": "Each symbol stands for 5. Count the symbols in the correct row.",
+    "tip": {
+      "title": "Pictographs",
+      "concept": "A pictograph uses pictures to represent quantities. Check the key.",
+      "example": "3 symbols × 5 = 15"
+    },
+    "options": [
+      "15",
+      "20",
+      "10",
+      "25"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "pictograph",
+        [
+          "Monday",
+          "Tuesday",
+          "Wednesday"
+        ],
+        [
+          2,
+          3,
+          4
+        ],
+        5
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-DA-016",
+    "topic": "Data",
+    "area": "pictographs",
+    "type": "choice",
+    "prompt": "How many does Buses represent in this pictograph?",
+    "answer": "2",
+    "explanation": "Each symbol stands for 2. Count the symbols in the correct row.",
+    "tip": {
+      "title": "Pictographs",
+      "concept": "A pictograph uses pictures to represent quantities. Check the key.",
+      "example": "1 symbols × 2 = 2"
+    },
+    "options": [
+      "2",
+      "4",
+      "0",
+      "6"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "pictograph",
+        [
+          "Bikes",
+          "Cars",
+          "Buses"
+        ],
+        [
+          4,
+          3,
+          1
+        ],
+        2
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-DA-017",
+    "topic": "Data",
+    "area": "pictographs",
+    "type": "choice",
+    "prompt": "How many does Pages Mon represent in this pictograph?",
+    "answer": "15",
+    "explanation": "Each symbol stands for 5. Count the symbols in the correct row.",
+    "tip": {
+      "title": "Pictographs",
+      "concept": "A pictograph uses pictures to represent quantities. Check the key.",
+      "example": "3 symbols × 5 = 15"
+    },
+    "options": [
+      "15",
+      "20",
+      "10",
+      "25"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "pictograph",
+        [
+          "Pages Mon",
+          "Pages Tue",
+          "Pages Wed"
+        ],
+        [
+          3,
+          4,
+          2
+        ],
+        5
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-DA-018",
+    "topic": "Data",
+    "area": "pictographs",
+    "type": "choice",
+    "prompt": "How many does Tulips represent in this pictograph?",
+    "answer": "5",
+    "explanation": "Each symbol stands for 1. Count the symbols in the correct row.",
+    "tip": {
+      "title": "Pictographs",
+      "concept": "A pictograph uses pictures to represent quantities. Check the key.",
+      "example": "5 symbols × 1 = 5"
+    },
+    "options": [
+      "5",
+      "6",
+      "4",
+      "7"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "pictograph",
+        [
+          "Roses",
+          "Tulips",
+          "Daisies"
+        ],
+        [
+          2,
+          5,
+          3
+        ],
+        1
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-DA-019",
+    "topic": "Data",
+    "area": "pictographs",
+    "type": "choice",
+    "prompt": "How many does Stickers C represent in this pictograph?",
+    "answer": "10",
+    "explanation": "Each symbol stands for 2. Count the symbols in the correct row.",
+    "tip": {
+      "title": "Pictographs",
+      "concept": "A pictograph uses pictures to represent quantities. Check the key.",
+      "example": "5 symbols × 2 = 10"
+    },
+    "options": [
+      "10",
+      "12",
+      "8",
+      "14"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "pictograph",
+        [
+          "Stickers A",
+          "Stickers B",
+          "Stickers C"
+        ],
+        [
+          4,
+          2,
+          5
+        ],
+        2
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-DA-020",
+    "topic": "Data",
+    "area": "pictographs",
+    "type": "choice",
+    "prompt": "How many does Water represent in this pictograph?",
+    "answer": "4",
+    "explanation": "Each symbol stands for 1. Count the symbols in the correct row.",
+    "tip": {
+      "title": "Pictographs",
+      "concept": "A pictograph uses pictures to represent quantities. Check the key.",
+      "example": "4 symbols × 1 = 4"
+    },
+    "options": [
+      "4",
+      "5",
+      "3",
+      "6"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "pictograph",
+        [
+          "Tea",
+          "Juice",
+          "Water"
+        ],
+        [
+          2,
+          3,
+          4
+        ],
+        1
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-DA-021",
+    "topic": "Data",
+    "area": "pie-charts",
+    "type": "choice",
+    "prompt": "Which group has the most in the pie chart?",
+    "answer": "Red",
+    "explanation": "Red is the largest slice.",
+    "tip": {
+      "title": "Pie Charts",
+      "concept": "A pie chart shows parts of a whole. Compare the sizes of its slices.",
+      "example": "Red has the most."
+    },
+    "options": [
+      "Red",
+      "Blue",
+      "Green"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "pie",
+        [
+          "Red",
+          "Blue",
+          "Green"
+        ],
+        [
+          6,
+          3,
+          3
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-DA-022",
+    "topic": "Data",
+    "area": "pie-charts",
+    "type": "choice",
+    "prompt": "Which group has the most in the pie chart?",
+    "answer": "Sport",
+    "explanation": "Sport is the largest slice.",
+    "tip": {
+      "title": "Pie Charts",
+      "concept": "A pie chart shows parts of a whole. Compare the sizes of its slices.",
+      "example": "Sport has the most."
+    },
+    "options": [
+      "Sport",
+      "Art",
+      "Music"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "pie",
+        [
+          "Art",
+          "Music",
+          "Sport"
+        ],
+        [
+          2,
+          3,
+          7
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-DA-023",
+    "topic": "Data",
+    "area": "pie-charts",
+    "type": "choice",
+    "prompt": "Which group has the least in the pie chart?",
+    "answer": "Birds",
+    "explanation": "Birds is the smallest slice.",
+    "tip": {
+      "title": "Pie Charts",
+      "concept": "A pie chart shows parts of a whole. Compare the sizes of its slices.",
+      "example": "Birds has the least."
+    },
+    "options": [
+      "Birds",
+      "Cats",
+      "Dogs"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "pie",
+        [
+          "Cats",
+          "Dogs",
+          "Birds"
+        ],
+        [
+          5,
+          4,
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-DA-024",
+    "topic": "Data",
+    "area": "pie-charts",
+    "type": "choice",
+    "prompt": "Which group has the most in the pie chart?",
+    "answer": "Pears",
+    "explanation": "Pears is the largest slice.",
+    "tip": {
+      "title": "Pie Charts",
+      "concept": "A pie chart shows parts of a whole. Compare the sizes of its slices.",
+      "example": "Pears has the most."
+    },
+    "options": [
+      "Pears",
+      "Apples",
+      "Oranges"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "pie",
+        [
+          "Apples",
+          "Pears",
+          "Oranges"
+        ],
+        [
+          3,
+          6,
+          3
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-DA-025",
+    "topic": "Data",
+    "area": "pie-charts",
+    "type": "choice",
+    "prompt": "Which group has the least in the pie chart?",
+    "answer": "Books",
+    "explanation": "Books is the smallest slice.",
+    "tip": {
+      "title": "Pie Charts",
+      "concept": "A pie chart shows parts of a whole. Compare the sizes of its slices.",
+      "example": "Books has the least."
+    },
+    "options": [
+      "Books",
+      "Games",
+      "Music"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "pie",
+        [
+          "Books",
+          "Games",
+          "Music"
+        ],
+        [
+          2,
+          7,
+          3
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-DA-026",
+    "topic": "Data",
+    "area": "pie-charts",
+    "type": "choice",
+    "prompt": "Which group has the most in the pie chart?",
+    "answer": "Car",
+    "explanation": "Car is the largest slice.",
+    "tip": {
+      "title": "Pie Charts",
+      "concept": "A pie chart shows parts of a whole. Compare the sizes of its slices.",
+      "example": "Car has the most."
+    },
+    "options": [
+      "Car",
+      "Walk",
+      "Bus"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "pie",
+        [
+          "Walk",
+          "Bus",
+          "Car"
+        ],
+        [
+          4,
+          2,
+          6
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-DA-027",
+    "topic": "Data",
+    "area": "pie-charts",
+    "type": "choice",
+    "prompt": "Which group has the least in the pie chart?",
+    "answer": "Tea",
+    "explanation": "Tea is the smallest slice.",
+    "tip": {
+      "title": "Pie Charts",
+      "concept": "A pie chart shows parts of a whole. Compare the sizes of its slices.",
+      "example": "Tea has the least."
+    },
+    "options": [
+      "Tea",
+      "Juice",
+      "Water"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "pie",
+        [
+          "Tea",
+          "Juice",
+          "Water"
+        ],
+        [
+          1,
+          4,
+          7
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-DA-028",
+    "topic": "Data",
+    "area": "pie-charts",
+    "type": "choice",
+    "prompt": "Which group has the most in the pie chart?",
+    "answer": "Wednesday",
+    "explanation": "Wednesday is the largest slice.",
+    "tip": {
+      "title": "Pie Charts",
+      "concept": "A pie chart shows parts of a whole. Compare the sizes of its slices.",
+      "example": "Wednesday has the most."
+    },
+    "options": [
+      "Wednesday",
+      "Monday",
+      "Tuesday"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "pie",
+        [
+          "Monday",
+          "Tuesday",
+          "Wednesday"
+        ],
+        [
+          3,
+          1,
+          8
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-DA-029",
+    "topic": "Data",
+    "area": "pie-charts",
+    "type": "choice",
+    "prompt": "Which group has the least in the pie chart?",
+    "answer": "Triangle",
+    "explanation": "Triangle is the smallest slice.",
+    "tip": {
+      "title": "Pie Charts",
+      "concept": "A pie chart shows parts of a whole. Compare the sizes of its slices.",
+      "example": "Triangle has the least."
+    },
+    "options": [
+      "Triangle",
+      "Circle",
+      "Square"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "pie",
+        [
+          "Circle",
+          "Square",
+          "Triangle"
+        ],
+        [
+          5,
+          6,
+          1
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-DA-030",
+    "topic": "Data",
+    "area": "pie-charts",
+    "type": "choice",
+    "prompt": "Which group has the most in the pie chart?",
+    "answer": "Yellow",
+    "explanation": "Yellow is the largest slice.",
+    "tip": {
+      "title": "Pie Charts",
+      "concept": "A pie chart shows parts of a whole. Compare the sizes of its slices.",
+      "example": "Yellow has the most."
+    },
+    "options": [
+      "Yellow",
+      "Red",
+      "Blue"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "pie",
+        [
+          "Red",
+          "Yellow",
+          "Blue"
+        ],
+        [
+          4,
+          5,
+          3
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-DA-031",
+    "topic": "Data",
+    "area": "interpreting-graphs",
+    "type": "choice",
+    "prompt": "What is the value for Red in the bar chart?",
+    "answer": "3",
+    "explanation": "The bar for Red reaches 3.",
+    "tip": {
+      "title": "Interpreting Graphs",
+      "concept": "A bar chart uses bars to show quantities. Read the bar for the correct category.",
+      "example": "Red → 3"
+    },
+    "options": [
+      "3",
+      "5",
+      "2",
+      "4"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "bar-plot",
+        [
+          "Red",
+          "Blue",
+          "Green"
+        ],
+        [
+          3,
+          5,
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-DA-032",
+    "topic": "Data",
+    "area": "interpreting-graphs",
+    "type": "choice",
+    "prompt": "What is the value for Dogs in the bar chart?",
+    "answer": "6",
+    "explanation": "The bar for Dogs reaches 6.",
+    "tip": {
+      "title": "Interpreting Graphs",
+      "concept": "A bar chart uses bars to show quantities. Read the bar for the correct category.",
+      "example": "Dogs → 6"
+    },
+    "options": [
+      "6",
+      "4",
+      "3",
+      "7"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "bar-plot",
+        [
+          "Cats",
+          "Dogs",
+          "Birds"
+        ],
+        [
+          4,
+          6,
+          3
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-DA-033",
+    "topic": "Data",
+    "area": "interpreting-graphs",
+    "type": "choice",
+    "prompt": "What is the value for Sport in the bar chart?",
+    "answer": "5",
+    "explanation": "The bar for Sport reaches 5.",
+    "tip": {
+      "title": "Interpreting Graphs",
+      "concept": "A bar chart uses bars to show quantities. Read the bar for the correct category.",
+      "example": "Sport → 5"
+    },
+    "options": [
+      "5",
+      "6",
+      "2"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "bar-plot",
+        [
+          "Art",
+          "Music",
+          "Sport"
+        ],
+        [
+          6,
+          2,
+          5
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-DA-034",
+    "topic": "Data",
+    "area": "interpreting-graphs",
+    "type": "choice",
+    "prompt": "What is the value for Tue in the bar chart?",
+    "answer": "7",
+    "explanation": "The bar for Tue reaches 7.",
+    "tip": {
+      "title": "Interpreting Graphs",
+      "concept": "A bar chart uses bars to show quantities. Read the bar for the correct category.",
+      "example": "Tue → 7"
+    },
+    "options": [
+      "7",
+      "2",
+      "4",
+      "8"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "bar-plot",
+        [
+          "Mon",
+          "Tue",
+          "Wed"
+        ],
+        [
+          2,
+          7,
+          4
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-DA-035",
+    "topic": "Data",
+    "area": "interpreting-graphs",
+    "type": "choice",
+    "prompt": "What is the value for Oranges in the bar chart?",
+    "answer": "6",
+    "explanation": "The bar for Oranges reaches 6.",
+    "tip": {
+      "title": "Interpreting Graphs",
+      "concept": "A bar chart uses bars to show quantities. Read the bar for the correct category.",
+      "example": "Oranges → 6"
+    },
+    "options": [
+      "6",
+      "5",
+      "3",
+      "7"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "bar-plot",
+        [
+          "Apples",
+          "Pears",
+          "Oranges"
+        ],
+        [
+          5,
+          3,
+          6
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-DA-036",
+    "topic": "Data",
+    "area": "interpreting-graphs",
+    "type": "choice",
+    "prompt": "What is the value for Ali in the bar chart?",
+    "answer": "8",
+    "explanation": "The bar for Ali reaches 8.",
+    "tip": {
+      "title": "Interpreting Graphs",
+      "concept": "A bar chart uses bars to show quantities. Read the bar for the correct category.",
+      "example": "Ali → 8"
+    },
+    "options": [
+      "8",
+      "5",
+      "3",
+      "9"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "bar-plot",
+        [
+          "Ali",
+          "Mia",
+          "Noor"
+        ],
+        [
+          8,
+          5,
+          3
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-DA-037",
+    "topic": "Data",
+    "area": "interpreting-graphs",
+    "type": "choice",
+    "prompt": "What is the value for Buses in the bar chart?",
+    "answer": "2",
+    "explanation": "The bar for Buses reaches 2.",
+    "tip": {
+      "title": "Interpreting Graphs",
+      "concept": "A bar chart uses bars to show quantities. Read the bar for the correct category.",
+      "example": "Buses → 2"
+    },
+    "options": [
+      "2",
+      "4",
+      "7",
+      "3"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "bar-plot",
+        [
+          "Bikes",
+          "Cars",
+          "Buses"
+        ],
+        [
+          4,
+          7,
+          2
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-DA-038",
+    "topic": "Data",
+    "area": "interpreting-graphs",
+    "type": "choice",
+    "prompt": "What is the value for Green in the bar chart?",
+    "answer": "5",
+    "explanation": "The bar for Green reaches 5.",
+    "tip": {
+      "title": "Interpreting Graphs",
+      "concept": "A bar chart uses bars to show quantities. Read the bar for the correct category.",
+      "example": "Green → 5"
+    },
+    "options": [
+      "5",
+      "2",
+      "7",
+      "6"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "bar-plot",
+        [
+          "Pink",
+          "Green",
+          "Blue"
+        ],
+        [
+          2,
+          5,
+          7
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-DA-039",
+    "topic": "Data",
+    "area": "interpreting-graphs",
+    "type": "choice",
+    "prompt": "What is the value for Pencil in the bar chart?",
+    "answer": "8",
+    "explanation": "The bar for Pencil reaches 8.",
+    "tip": {
+      "title": "Interpreting Graphs",
+      "concept": "A bar chart uses bars to show quantities. Read the bar for the correct category.",
+      "example": "Pencil → 8"
+    },
+    "options": [
+      "8",
+      "6",
+      "4",
+      "9"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "bar-plot",
+        [
+          "Pen",
+          "Pencil",
+          "Ruler"
+        ],
+        [
+          6,
+          8,
+          4
+        ]
+      ]
+    }
+  },
+  {
+    "id": "PM3-EX-DA-040",
+    "topic": "Data",
+    "area": "interpreting-graphs",
+    "type": "choice",
+    "prompt": "What is the value for Water in the bar chart?",
+    "answer": "6",
+    "explanation": "The bar for Water reaches 6.",
+    "tip": {
+      "title": "Interpreting Graphs",
+      "concept": "A bar chart uses bars to show quantities. Read the bar for the correct category.",
+      "example": "Water → 6"
+    },
+    "options": [
+      "6",
+      "2",
+      "4",
+      "7"
+    ],
+    "promptVisual": {
+      "kind": "figure",
+      "spec": [
+        "bar-plot",
+        [
+          "Tea",
+          "Juice",
+          "Water"
+        ],
+        [
+          2,
+          4,
+          6
+        ]
+      ]
+    }
   }
 ]
