@@ -348,6 +348,7 @@ const quizToolbarActions = document.getElementById("quiz-toolbar-actions");
 const quizFinishButton = document.getElementById("quiz-finish");
 let quizRenderRun = 0;
 let activeQuiz = null;
+const PM3_SETTINGS = Object.freeze({questionsPerAttempt:15,answerTimeMinutes:15,pauseDuringTip:true});
 let quizTimerId = null;
 let quizDeadline = 0;
 let quizSaving = false;
@@ -459,7 +460,8 @@ function updateQuizProgress() {
 
 function updateQuizClock() {
   if (!activeQuiz || activeQuiz.completed || activeQuiz.expired) return;
-  const remaining = Math.max(0, Math.ceil((quizDeadline - Date.now()) / 1000));
+  const milliseconds = activeQuiz.clockPaused ? activeQuiz.remainingMs : quizDeadline - Date.now();
+  const remaining = Math.max(0, Math.ceil(milliseconds / 1000));
   const minutes = Math.floor(remaining / 60), seconds = remaining % 60;
   quizClock.querySelector("strong").textContent = minutes;
   quizClock.querySelector("[data-time-rest]").textContent =
@@ -475,13 +477,33 @@ function updateQuizClock() {
   }
 }
 
-function startQuiz(questions, answers) {
+function pausePM3Clock() {
+  const session=activeQuiz;
+  if(!session||session.kind!=="pm3-basics"||!PM3_SETTINGS.pauseDuringTip||session.clockPaused)return;
+  session.remainingMs=Math.max(0,quizDeadline-Date.now());
+  session.clockPaused=true;
+  stopQuizTimer();
+  updateQuizClock();
+}
+function resumePM3Clock() {
+  const session=activeQuiz;
+  if(!session||session.kind!=="pm3-basics"||!session.clockPaused||session.expired||session.completed)return;
+  quizDeadline=Date.now()+session.remainingMs;
+  session.clockPaused=false;
+  updateQuizClock();
+  if(!session.expired)quizTimerId=setInterval(updateQuizClock,1000);
+}
+function startQuiz(questions, answers, kind=null) {
   stopQuizTimer();
   setStageNavigationDisabled(true);
   activeQuiz = {
     questions,
     answers,
     startedAt: new Date().toISOString(),
+    kind,
+    currentIndex:kind==="pm3-basics"?0:undefined,
+    clockPaused:false,
+    remainingMs:(kind==="pm3-basics"?PM3_SETTINGS.answerTimeMinutes:30)*60*1000,
     completed: false,
     expired: false
   };
@@ -493,7 +515,7 @@ function startQuiz(questions, answers) {
   quizFinishButton.disabled = false;
   quizFinishButton.textContent = "Finish";
   quizFinishButton.hidden = true;
-  quizDeadline = Date.now() + 30 * 60 * 1000;
+  quizDeadline = Date.now() + activeQuiz.remainingMs;
   updateQuizProgress();
   updateQuizClock();
   quizTimerId = setInterval(updateQuizClock, 1000);
@@ -755,6 +777,7 @@ async function finishMathQuiz() {
   }
 
   try {
+    if(session.kind==="pm3-basics") await pm3FlushHistory(session.owner,true);
     const token = await freshScoreToken();
     await saveCompletedScore(token, session.finalScore);
     if (activeQuiz !== session) return;
@@ -1159,12 +1182,183 @@ function shufflePM3(items) {
   return result;
 }
 
-function selectPM3TopicQuestions(bank, topic) {
-  const questions = bank.filter(question => question.topic === topic);
-  if (questions.length !== 10 || new Set(questions.map(question => question.id)).size !== 10) {
-    throw new Error("Each quiz needs ten unique questions.");
+function selectPM3TopicQuestions(bank, topic, stats = new Map()) {
+  const questions=bank.filter(q=>q.topic===topic);
+  const limit=PM3_SETTINGS.questionsPerAttempt;
+  if(questions.length<limit||new Set(questions.map(q=>q.id)).size!==questions.length)throw new Error("Each quiz needs at least fifteen unique questions.");
+  const areas=new Map();
+  for(const q of questions){
+    const key=q.area||"existing-basics";
+    if(!areas.has(key))areas.set(key,[]);
+    areas.get(key).push(q);
   }
-  return shufflePM3(questions);
+  if(areas.size>limit)throw new Error("Too many knowledge areas for a balanced quiz.");
+  const get=q=>stats.get(q.id)||{answered:0,wrong:0};
+  const wrong=q=>{const s=get(q);return s.answered?s.wrong/s.answered:0;};
+  const selected=[],used=new Set(),byArea=new Map();
+  const choose=key=>{
+    const options=shufflePM3(areas.get(key).filter(q=>!used.has(q.id)));
+    if(!options.length)return false;
+    // Unanswered always comes first. After coverage, fewer submitted answers,
+    // then the higher incorrect-answer frequency; random ties.
+    options.sort((a,b)=>get(a).answered-get(b).answered||wrong(b)-wrong(a));
+    const q=options[0];selected.push(q);used.add(q.id);byArea.set(key,(byArea.get(key)||0)+1);return true;
+  };
+  for(const key of shufflePM3([...areas.keys()]))choose(key);
+  while(selected.length<limit){
+    let available=[...areas.keys()].filter(k=>areas.get(k).some(q=>!used.has(q.id)));
+    if(!available.length)throw Error("Not enough distinct questions.");
+    const hasUnanswered=k=>areas.get(k).some(q=>!used.has(q.id)&&get(q).answered===0);
+    if(available.some(hasUnanswered))available=available.filter(hasUnanswered);
+    const practice=k=>(areas.get(k).reduce((n,q)=>n+get(q).answered,0)+(byArea.get(k)||0))/areas.get(k).length;
+    available=shufflePM3(available).sort((a,b)=>practice(a)-practice(b));
+    choose(available[0]);
+  }
+  return shufflePM3(selected);
+}
+
+// One answered-question journal per attempt; no question is counted merely for showing it.
+// Pending writes survive an exit and are private to the signed-in Google account.
+var pm3HistoryQueues = new Map();
+var pm3HistoryPending = new Map();
+var pm3HistoryFolderCache = new Map();
+var pm3JournalDriveIds = new Map();
+const pm3HistoryTag = "pm3-answer-journal-v1";
+const pm3DriveFiles = "https://www.googleapis.com/drive/v3/files";
+const pm3HistoryKey = owner => "quiz-room-answer-journals-v1:" + owner;
+function pm3Pending(owner) {
+  const memory = pm3HistoryPending.get(owner) || {};
+  try {
+    const stored = JSON.parse(localStorage.getItem(pm3HistoryKey(owner)) || "{}");
+    for (const [id,value] of Object.entries(stored)) {
+      if (!memory[id] || value.answers?.length > memory[id].answers?.length) memory[id] = value;
+    }
+  } catch (error) {}
+  pm3HistoryPending.set(owner,memory);
+  return memory;
+}
+function pm3WritePending(owner, records) {
+  pm3HistoryPending.set(owner,records);
+  try {
+    if (Object.keys(records).length) localStorage.setItem(pm3HistoryKey(owner),JSON.stringify(records));
+    else localStorage.removeItem(pm3HistoryKey(owner));
+  } catch (error) {}
+}
+async function pm3FindFolder(token, name, parent) {
+  const q = "name = '"+name+"' and mimeType = 'application/vnd.google-apps.folder' and trashed = false" +
+    (parent ? " and '"+parent+"' in parents" : "");
+  const found = await scoreDriveRequest(pm3DriveFiles+"?q="+encodeURIComponent(q)+"&fields=files(id)&pageSize=100",token);
+  if (found.files?.length) return found.files[0].id;
+  const created = await scoreDriveRequest(pm3DriveFiles+"?fields=id",token,{
+    method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({name,mimeType:"application/vnd.google-apps.folder",...(parent?{parents:[parent]}:{})})
+  });
+  if(!created.id)throw new Error("Answer history folder unavailable.");
+  return created.id;
+}
+async function pm3HistoryFolder(token,owner) {
+  if(pm3HistoryFolderCache.has(owner))return pm3HistoryFolderCache.get(owner);
+  const root = await pm3FindFolder(token,"Quiz Room");
+  const id = await pm3FindFolder(token,"Answer History",root);
+  pm3HistoryFolderCache.set(owner,id);
+  return id;
+}
+function pm3JournalBody(record) {
+  return {schemaVersion:1,kind:pm3HistoryTag,attemptId:record.attemptId,topic:record.topic,
+    startedAt:record.startedAt,answers:record.answers.map(x=>({questionId:x.questionId,correct:x.correct}))};
+}
+async function pm3SaveJournal(owner, token, attemptId) {
+  let record=pm3Pending(owner)[attemptId];if(!record)return;
+  if(signedInUserId!==owner)throw new Error("Reconnect to your original account.");
+  if(!record.driveId){
+    const generated=await scoreDriveRequest(pm3DriveFiles+"/generateIds?count=1&space=drive&type=files",token);
+    if(!generated.ids?.[0])throw new Error("Answer history ID unavailable.");
+    const records=pm3Pending(owner);record=records[attemptId];if(!record)return;
+    record.driveId=generated.ids[0];pm3WritePending(owner,records);
+  }
+  pm3JournalDriveIds.set(owner+":"+attemptId,record.driveId);
+  const snapshot=JSON.parse(JSON.stringify(record)),body=pm3JournalBody(snapshot);
+  const upload="https://www.googleapis.com/upload/drive/v3/files",fileUrl=pm3DriveFiles+"/"+encodeURIComponent(snapshot.driveId);
+  const patch=()=>scoreDriveRequest(upload+"/"+encodeURIComponent(snapshot.driveId)+"?uploadType=media&fields=id",token,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+  let saved;
+  try {
+    // A reserved ID may already exist after an earlier interrupted save.
+    saved=await patch();
+  } catch(error){
+    if(error.status!==404)throw error;
+    const folder=await pm3HistoryFolder(token,owner);
+    const boundary="quiz_history_"+snapshot.attemptId.replace(/[^a-zA-Z0-9]/g,"");
+    const metadata={id:snapshot.driveId,name:"Primary 3 "+snapshot.topic+" "+snapshot.attemptId+".json",mimeType:"application/json",parents:[folder],appProperties:{quizRoomHistory:pm3HistoryTag}};
+    const multipart=["--"+boundary,"Content-Type: application/json; charset=UTF-8","",JSON.stringify(metadata),"--"+boundary,"Content-Type: application/json; charset=UTF-8","",JSON.stringify(body),"--"+boundary+"--",""].join("\r\n");
+    try{
+      saved=await scoreDriveRequest(upload+"?uploadType=multipart&fields=id",token,{method:"POST",headers:{"Content-Type":"multipart/related; boundary="+boundary},body:multipart});
+    }catch(createError){
+      if(createError.status!==409)throw createError;
+      const existing=await scoreDriveRequest(fileUrl+"?alt=media",token);
+      if(existing.kind!==pm3HistoryTag||existing.attemptId!==snapshot.attemptId)throw createError;
+      // Never replace a longer journal, e.g. if another retry finished first.
+      saved=existing.answers?.length>=body.answers.length?{id:snapshot.driveId}:await patch();
+    }
+  }
+  if(saved.id!==snapshot.driveId)throw Error("Answer history was not confirmed.");
+  const records=pm3Pending(owner),current=records[attemptId];
+  if(current&&current.answers.length===snapshot.answers.length&&current.driveId===snapshot.driveId)delete records[attemptId];
+  pm3WritePending(owner,records);
+}
+function pm3FlushHistory(owner, interactive=false) {
+  if(!owner)return Promise.reject(new Error("Google account unavailable."));
+  const previous=pm3HistoryQueues.get(owner)||Promise.resolve();
+  const work=previous.catch(()=>{}).then(async()=>{
+    if(signedInUserId!==owner)throw Error("Reconnect using the original Google account.");
+    const ids=Object.keys(pm3Pending(owner));if(!ids.length)return;
+    const token=interactive?await freshScoreToken():getSavedLogin();
+    if(!token)throw Error("Answer history will sync when you reconnect.");
+    for(const id of ids)await pm3SaveJournal(owner,token,id);
+  });
+  pm3HistoryQueues.set(owner,work);
+  work.finally(()=>{if(pm3HistoryQueues.get(owner)===work)pm3HistoryQueues.delete(owner);}).catch(()=>{});
+  return work;
+}
+function pm3RecordSubmittedAnswer(session,question,correct) {
+  if(!session.history||!session.owner)return;
+  if(session.history.answers.some(x=>x.questionId===question.id))return;
+  session.history.answers.push({questionId:question.id,correct:correct===null?null:!!correct});
+  const records=pm3Pending(session.owner),current=records[session.history.attemptId];
+  records[session.history.attemptId]={...pm3JournalBody(session.history),...(current?.driveId?{driveId:current.driveId}:session.history.driveId?{driveId:session.history.driveId}:{})};
+  // Retain the reserved Drive ID even when the previous snapshot has synced.
+  const reserved=pm3JournalDriveIds.get(session.owner+":"+session.history.attemptId);
+  if(!records[session.history.attemptId].driveId&&reserved)records[session.history.attemptId].driveId=reserved;
+  pm3WritePending(session.owner,records);
+  pm3FlushHistory(session.owner).catch(()=>{});
+}
+async function pm3ReadHistory(owner) {
+  const token=await freshScoreToken();
+  await pm3FlushHistory(owner,true);
+  if(owner!==signedInUserId)throw Error("Account changed.");
+  const activeToken=getSavedLogin()||token;
+  const q="appProperties has { key='quizRoomHistory' and value='"+pm3HistoryTag+"' } and trashed = false";
+  const files=[];let page="";
+  do{
+    const r=await scoreDriveRequest(pm3DriveFiles+"?q="+encodeURIComponent(q)+"&fields="+encodeURIComponent("nextPageToken,files(id)")+"&pageSize=1000"+(page?"&pageToken="+encodeURIComponent(page):""),activeToken);
+    files.push(...(r.files||[]));page=r.nextPageToken||"";
+  }while(page);
+  const journals=new Map();
+  const collect=record=>{
+    if(record?.kind!==pm3HistoryTag||typeof record.attemptId!=="string"||!Array.isArray(record.answers))return;
+    const events=journals.get(record.attemptId)||new Map();
+    for(const e of record.answers){if(typeof e.questionId==="string"&&(e.correct===true||e.correct===false||e.correct===null))events.set(e.questionId,e.correct);}
+    journals.set(record.attemptId,events);
+  };
+  for(let i=0;i<files.length;i+=8){
+    const batch=await Promise.all(files.slice(i,i+8).map(f=>scoreDriveRequest(pm3DriveFiles+"/"+encodeURIComponent(f.id)+"?alt=media",activeToken)));
+    batch.forEach(collect);
+  }
+  Object.values(pm3Pending(owner)).forEach(collect);
+  const stats=new Map();
+  for(const events of journals.values())for(const [id,correct] of events){
+    const value=stats.get(id)||{answered:0,wrong:0};value.answered++;if(correct===false)value.wrong++;stats.set(id,value);
+  }
+  return stats;
 }
 
 function pm3Shape(shape) {
@@ -1215,9 +1409,10 @@ function pm3SetMark(mark, correct) {
 
 function pm3CanAnswer() {
   const session = activeQuiz;
-  return !!session && session.kind === "pm3-basics" &&
-    !session.completed && !session.expired && !quizSaving &&
-    session.answers[session.currentIndex].dataset.checked !== "true";
+  if(!session||session.kind!=="pm3-basics"||session.completed||session.expired||quizSaving||
+     session.answers[session.currentIndex].dataset.checked==="true")return false;
+  if(!session.clockPaused&&Date.now()>=quizDeadline){updateQuizClock();return false;}
+  return !session.clockPaused;
 }
 
 function pm3CommitAnswer(correct) {
@@ -1226,6 +1421,8 @@ function pm3CommitAnswer(correct) {
   const answer = session.answers[session.currentIndex];
   answer.dataset.checked = "true";
   answer.dataset.correct = correct === null ? "ungraded" : String(correct);
+  pausePM3Clock();
+  pm3RecordSubmittedAnswer(session,session.questions[session.currentIndex],correct);
   const tipSheet = quizContent.querySelector(".quiz-tip-sheet");
   if (tipSheet) {
     tipSheet.setAttribute("aria-hidden", "false");
@@ -1291,22 +1488,29 @@ function pm3ChoiceOptions(question, imageOptions) {
   return choices;
 }
 
+function pm3NormalizeWords(value){
+  return String(value).normalize("NFC").toLowerCase().trim().replace(/[\-‐‑]/g," ").replace(/\s+/g," ");
+}
 function pm3TypingAnswer(question) {
   const row = document.createElement("div");
   row.className = "math-basics-input-row";
   const input = document.createElement("input");
   input.className = "math-quiz-answer math-basics-input";
   input.type = "text";
-  input.inputMode = "numeric";
-  input.autocomplete = "off";
-  input.maxLength = 8;
+  const words=question.answerMode==="words";
+  input.inputMode=words?"text":"numeric";
+  input.autocomplete="off";
+  input.maxLength=words?100:12;
+  if(words){row.style.setProperty("--quiz-answer-width","36em");input.spellcheck=false;input.autocapitalize="off";}
   input.setAttribute("aria-label", "Type your answer and press Enter");
   const mark = pm3AnswerMark();
   input.addEventListener("keydown", event => {
-    if (event.key !== "Enter") return;
+    if (event.key !== "Enter"||event.isComposing) return;
     event.preventDefault();
-    if (!pm3CanAnswer() || !/^\d+$/.test(input.value.trim())) return;
-    const correct = Number(input.value.trim()) === Number(question.answer);
+    const entered=input.value.trim();
+    if(!pm3CanAnswer()||!entered)return;
+    if(!words&&!/^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(entered))return;
+    const correct=words?pm3NormalizeWords(entered)===pm3NormalizeWords(question.answer):Number(entered.replace(/,/g,""))===Number(question.answer);
     input.classList.add(correct ? "is-right" : "is-wrong");
     pm3SetMark(mark, correct);
     mark.innerHTML = correct ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
@@ -1748,13 +1952,125 @@ function quizTipVisual(spec) {
   }
   if(kind==="place"){
     const table=document.createElement("div");table.className="quiz-tip-values";
-    const titles=b?["Ringgit","Tenths","Hundredths","Amount"]:["Thousands","Hundreds","Tens","Ones"];
-    titles.forEach((name,i)=>{const cell=document.createElement("div");cell.append(textPart(name));a.forEach(v=>{const n=document.createElement("strong");const s=String(v);n.textContent=b?(i===0?s.split(".")[0]:i===3?s:s.split(".")[1]?.[i-1]||"0"):s.replace(/,/g,"").padStart(4,"0")[i];cell.append(n);});table.append(cell);});return table;
+    const five=!b&&a.some(v=>String(v).replace(/,/g,"").length===5);
+    const titles=b?["Ringgit","Tenths","Hundredths","Amount"]:five?["Ten thousands","Thousands","Hundreds","Tens","Ones"]:["Thousands","Hundreds","Tens","Ones"];
+    if(five)table.style.setProperty("--quiz-tip-columns","5");
+    titles.forEach((name,i)=>{const cell=document.createElement("div");cell.append(textPart(name));a.forEach(v=>{const n=document.createElement("strong");const s=String(v);n.textContent=b?(i===0?s.split(".")[0]:i===3?s:s.split(".")[1]?.[i-1]||"0"):s.replace(/,/g,"").padStart(five?5:4,"0")[i];cell.append(n);});table.append(cell);});return table;
   }
   if(kind==="groups"){
     const groups=document.createElement("div");groups.className="quiz-tip-groups";
     for(let i=0;i<a;i++){const group=document.createElement("div");group.className="quiz-tip-group";const dots=document.createElement("div");dots.className="quiz-tip-dots";dots.setAttribute("aria-hidden","true");for(let j=0;j<b;j++){const dot=document.createElement("span");if(c&&i<c){dot.style.background="transparent";dot.style.borderColor="var(--design-pending)";}dots.append(dot);}group.append(dots,textPart(c&&i<c?"Used "+b:b));groups.append(group);}return groups;
   }
+  if(kind==="table"){
+    const table=document.createElement("div");table.className="quiz-tip-values";
+    table.style.setProperty("--quiz-tip-columns",String(a.length));if(a.length>5)table.style.setProperty("--quiz-tip-table-width","100%");
+    a.forEach((name,i)=>{const cell=document.createElement("div");cell.append(textPart(name));b.forEach(r=>{const item=document.createElement("strong");item.textContent=r[i]||"\u00a0";cell.append(item);});table.append(cell);});return table;
+  }
+  if(kind==="base-ten-blocks"){
+    const names=["Thousands","Hundreds","Tens","Ones"];
+    a.forEach((p,i)=>{
+      const x0=6+i*40;
+      label(x0+17,12,names[i]);
+      for(let j=0;j<p.count;j++){
+        const x=x0+(j%3)*12,y=24+Math.floor(j/3)*17;
+        if(p.unit===1000){
+          add("polygon",{points:`${x},${y+3} ${x+7},${y+3} ${x+7},${y+10} ${x},${y+10}`,fill:tint,stroke:accent,"stroke-width":.5});
+          add("polygon",{points:`${x},${y+3} ${x+3},${y} ${x+10},${y} ${x+7},${y+3}`,fill:"var(--paper)",stroke:accent,"stroke-width":.5});
+          add("polygon",{points:`${x+7},${y+3} ${x+10},${y} ${x+10},${y+7} ${x+7},${y+10}`,fill:tint,stroke:accent,"stroke-width":.5});
+        }else if(p.unit===100){
+          rect(x,y,9,9,tint,{"stroke-width":.5});for(let z=1;z<10;z++){line(x+z*.9,y,x+z*.9,y+9,accent,{"stroke-width":.15});line(x,y+z*.9,x+9,y+z*.9,accent,{"stroke-width":.15});}
+        }else if(p.unit===10){
+          rect(x+3,y,3,13,tint,{"stroke-width":.5});for(let z=1;z<10;z++)line(x+3,y+z*1.3,x+6,y+z*1.3,accent,{"stroke-width":.2});
+        }else rect(x+3,y+4,5,5,tint,{"stroke-width":.6});
+      }
+    });
+  }else if(kind==="estimate-counters"){
+    const target=a.target,ref=a.reference,groups=ref?[ref,target]:[target];
+    const cols=groups.reduce((n,g)=>n+g.columns,0);
+    const gap=ref?12:0,pitch=Math.min(7,(154-gap)/cols,89/Math.max(...groups.map(g=>g.rows)));
+    let x=(170-(cols*pitch+gap))/2;
+    groups.forEach((g,i)=>{
+      g.cells.forEach(cell=>{const cx=x+(cell%g.columns+.5)*pitch,cy=10+(Math.floor(cell/g.columns)+.5)*pitch;add("circle",{cx,cy,r:pitch*.33,fill:tint,stroke:accent,"stroke-width":.4});});
+      if(ref&&i===0)label(x+g.columns*pitch/2,15+g.rows*pitch,ref.label);
+      x+=g.columns*pitch+gap;
+    });
+  }else if(kind==="clock-face"){
+    const cx=85,cy=56,r=45;
+    add("circle",{cx,cy,r,fill:"var(--paper)",stroke:accent,"stroke-width":1.4});
+    for(let j=0;j<60;j++){const t=j*Math.PI/30,len=j%5===0?4:1.6;line(cx+(r-len)*Math.sin(t),cy-(r-len)*Math.cos(t),cx+r*Math.sin(t),cy-r*Math.cos(t),accent,{"stroke-width":j%5===0?1:.5});}
+    for(let j=1;j<=12;j++){const t=j*Math.PI/6;label(cx+(r-10)*Math.sin(t),cy-(r-10)*Math.cos(t)+2.6,j);}
+    for(const [v,len,weight] of [[(a%12+b/60)/12,r*.53,2.2],[b/60,r*.85,1.4]]){const t=v*2*Math.PI;line(cx,cy,cx+len*Math.sin(t),cy-len*Math.cos(t),ink,{"stroke-width":weight,"stroke-linecap":"round"});}
+    add("circle",{cx,cy,r:1.5,fill:ink});
+  }else if(kind==="grid-shaded"){
+    const side=60,d=side/10,x=55,y=8;
+    for(let j=0;j<100;j++)rect(x+j%10*d,y+Math.floor(j/10)*d,d,d,j<a?tint:"var(--paper)",{"stroke-width":.35});
+  }else if(kind==="measure-scale"){
+    const unit=a,step=b,level=c,max=spec[4];
+    if(unit==="mL"){
+      rect(65,10,56,95,"var(--paper)");rect(65,105-95*level/max,56,95*level/max,tint,{"stroke-width":.3});
+      for(let j=0;j<=max;j++){const y=105-j*95/max;line(65,y,75,y);if(j%2===0||j===max)label(58,y+2.5,j*step,"end");}
+      label(99,8,unit);
+    }else{
+      const x0=12,x1=154,y=44;rect(x0,y,x1-x0,22,"var(--paper)");for(let j=0;j<=max;j++){const x=x0+(x1-x0)*j/max;line(x,y,x,y+8);if(j%2===0||j===max)label(x,y+17,j*step);}
+      const x=x0+(x1-x0)*level/max;
+      if(unit==="cm"){line(x0,y-9,x,y-9,ink,{"stroke-width":4,"stroke-linecap":"round"});line(x,y-15,x,y-2,ink,{"stroke-width":1.8});}
+      else{add("polygon",{points:`${x-3},${y-10} ${x+3},${y-10} ${x},${y}`,fill:ink});}
+      label(85,y+33,unit);
+    }
+  }else if(kind==="solid"){
+    const poly=(points,fill=tint)=>add("polygon",{points,fill,stroke:accent,"stroke-width":1.2,"stroke-linejoin":"round"});
+    if(a==="cube"||a==="cuboid"){
+      const w=a==="cube"?48:85,h=48,x=85-w/2-10,y=38,k=18;
+      poly(`${x},${y} ${x+w},${y} ${x+w},${y+h} ${x},${y+h}`);
+      poly(`${x},${y} ${x+k},${y-k} ${x+w+k},${y-k} ${x+w},${y}`,"var(--paper)");
+      poly(`${x+w},${y} ${x+w+k},${y-k} ${x+w+k},${y+h-k} ${x+w},${y+h}`);
+    }else if(a==="triangular-prism"){
+      poly("62,26 98,11 138,69 102,84","var(--paper)");poly("22,84 62,26 102,84");poly("102,84 138,69 98,11 62,26",tint);line(22,84,58,69,accent,{"stroke-dasharray":"3 2"});line(58,69,98,11,accent,{"stroke-dasharray":"3 2"});
+    }else if(a==="cylinder"){
+      add("path",{d:"M 53 30 L 53 79 A 32 11 0 0 0 117 79 L 117 30 Z",fill:tint,stroke:accent,"stroke-width":1.2});
+      add("ellipse",{cx:85,cy:30,rx:32,ry:11,fill:"var(--paper)",stroke:accent});
+    }else if(a==="cone"){
+      add("path",{d:"M 85 14 L 48 78 A 37 11 0 0 0 122 78 Z",fill:tint,stroke:accent,"stroke-width":1.2});
+      add("path",{d:"M 48 78 A 37 11 0 0 1 122 78",fill:"none",stroke:accent,"stroke-dasharray":"3 2"});
+    }else if(a==="sphere"){
+      add("circle",{cx:85,cy:56,r:40,fill:tint,stroke:accent,"stroke-width":1.2});
+      add("ellipse",{cx:85,cy:56,rx:40,ry:13,fill:"none",stroke:accent});
+    }else if(a==="square-pyramid"){
+      poly("85,15 43,78 85,97");poly("85,15 85,97 127,78","var(--paper)");line(43,78,85,61,accent,{"stroke-dasharray":"3 2"});line(85,61,127,78,accent,{"stroke-dasharray":"3 2"});
+    }
+  }else if(kind==="polygon"||kind==="symmetry-shape"){
+    const cx=85,cy=52,r=35;
+    const regularPoints=n=>Array.from({length:n},(_,i)=>{const t=-Math.PI/2+(n===4?Math.PI/4:0)+i*2*Math.PI/n;return [cx+r*Math.cos(t),cy+r*Math.sin(t)];});
+    let pts,axes=0;
+    if(kind==="polygon"){pts=regularPoints(a);if(!b){pts[0]=[cx+(pts[0][0]-cx)*.57+9,cy+(pts[0][1]-cy)*.7];}}
+    else if(a==="rectangle"){pts=[[43,29],[127,29],[127,75],[43,75]];axes=2;}
+    else if(a==="isosceles-triangle"){pts=[[85,11],[53,80],[117,80]];axes=1;}
+    else if(a==="scalene-triangle"){pts=[[68,16],[40,80],[129,73]];}
+    else if(a==="irregular-quadrilateral"){pts=[[47,16],[114,23],[129,77],[40,86]];}
+    else{const n={"square":4,"equilateral-triangle":3,"regular-pentagon":5,"regular-hexagon":6,"regular-heptagon":7,"regular-octagon":8}[a];pts=regularPoints(n);axes=n;}
+    add("polygon",{points:pts.map(p=>p.join(",")).join(" "),fill:tint,stroke:accent,"stroke-width":1.2});
+    if(kind==="symmetry-shape"&&b){
+      if(a==="rectangle"){line(cx,23,cx,81,ink,{"stroke-dasharray":"3 2"});line(37,cy,133,cy,ink,{"stroke-dasharray":"3 2"});}
+      else if(a==="isosceles-triangle")line(cx,7,cx,85,ink,{"stroke-dasharray":"3 2"});
+      else for(let i=0;i<axes;i++){const t=-Math.PI/2+(a==="square"?Math.PI/4:0)+i*Math.PI/axes;line(cx+r*1.15*Math.cos(t),cy+r*1.15*Math.sin(t),cx-r*1.15*Math.cos(t),cy-r*1.15*Math.sin(t),ink,{"stroke-dasharray":"3 2","stroke-width":.7});}
+    }
+  }else if(kind==="labelled-points"){
+    const mx=5,my=5,s=15,ox=29,oy=95;
+    for(let i=0;i<=mx;i++){line(ox+i*s,oy,ox+i*s,oy-my*s,muted);label(ox+i*s,oy+11,i);}
+    for(let i=1;i<=my;i++){line(ox,oy-i*s,ox+mx*s,oy-i*s,muted);label(ox-6,oy-i*s+3,i,"end");}
+    line(ox,oy,ox+mx*s+4,oy,ink);line(ox,oy,ox,oy-my*s-4,ink);
+    a.forEach(([x,y,name])=>{const px=ox+x*s,py=oy-y*s;add("circle",{cx:px,cy:py,r:3,fill:tint,stroke:accent});label(px+7,py-5,name);});
+  }else if(kind==="pictograph"){
+    a.forEach((name,i)=>{const y=13+i*20;label(55,y+3,name,"end");for(let j=0;j<b[i];j++)add("circle",{cx:65+j*12,cy:y,r:4,fill:tint,stroke:accent});});add("circle",{cx:57,cy:82,r:4,fill:tint,stroke:accent});label(66,85,"= "+c,"start");
+  }else if(kind==="pie"){
+    const palette=["var(--design-group-1,var(--subject-colour,var(--marker)))","var(--design-group-2)","var(--design-group-3)","var(--design-group-4)"],total=b.reduce((n,v)=>n+v,0),cx=49,cy=49,r=36;let start=-Math.PI/2;
+    a.forEach((name,i)=>{const end=start+b[i]/total*2*Math.PI;const x=cx+r*Math.cos(start),y=cy+r*Math.sin(start),ex=cx+r*Math.cos(end),ey=cy+r*Math.sin(end),fill=palette[i];add("path",{d:`M ${cx} ${cy} L ${x} ${y} A ${r} ${r} 0 ${end-start>Math.PI?1:0} 1 ${ex} ${ey} Z`,fill,stroke:accent,"stroke-width":.7});rect(96,26+i*17,8,8,fill);label(108,33+i*17,name,"start");start=end;});
+  }else if(kind==="bar-plot"){
+    const max=Math.max(...b),x0=58,span=100,y0=18,step=19;
+    for(let j=0;j<=max;j++){const x=x0+j/max*span;line(x,9,x,y0+(a.length-1)*step+11,muted);label(x,y0+a.length*step+3,j);}
+    a.forEach((name,i)=>{const y=y0+i*step;label(x0-6,y+3,name,"end");rect(x0,y-5,b[i]/max*span,10);});
+    line(x0,9,x0,y0+(a.length-1)*step+11,ink);
+  }else
   if(kind==="bars"){
     const max=Math.max(...b,1), h=Math.min(17,88/a.length);
     a.forEach((v,i)=>{const y=8+i*(h+9);label(48,y+h*.72,v,"end");rect(54,y,b[i]/max*83,h);label(58+b[i]/max*83,y+h*.72,b[i],"start");});
@@ -1998,6 +2314,16 @@ function fitQuizTipDiagrams(card) {
   }
 }
 
+function pm3PromptVisual(spec){
+  if(!spec)return null;
+  const data=spec.kind==="figure"?spec.spec:spec.kind==="base-ten-blocks"?["base-ten-blocks",spec.places]:spec.kind==="estimate-counters"?["estimate-counters",spec]:null;
+  const element=quizTipVisual(data);
+  if(element){
+    if(data[0]==="fraction")element.querySelectorAll("text").forEach(t=>t.remove());
+    element.querySelectorAll("svg").forEach(svg=>svg.setAttribute("aria-label","Picture for this question"));
+  }
+  return element;
+}
 function renderPM3Question() {
   const session = activeQuiz;
   if (!session || session.kind !== "pm3-basics") return;
@@ -2009,10 +2335,15 @@ function renderPM3Question() {
   card.classList.add("math-basics-card");
   card.dataset.questionId = question.id;
   card.replaceChildren();
-  const prompt = document.createElement("div");
+  let prompt = document.createElement("div");
   prompt.className = "math-basics-question-text";
   addEnglishWordHints(prompt, question.prompt);
-   if (question.type === "image-question") {
+  if(question.promptVisual){
+    const picture=pm3PromptVisual(question.promptVisual);
+    if(!picture)throw Error("Question picture is unavailable.");
+    const row=document.createElement("div");row.className="math-basics-visual-row";row.append(prompt,picture);prompt=row;
+  }
+  if (question.type === "image-question") {
     const row = document.createElement("div");
     row.className = "math-basics-visual-row";
     const picture = document.createElement("div");
@@ -2046,15 +2377,15 @@ async function loadPM3MathBasics(topic) {
   resetQuizContent();
   const run = quizRenderRun;
   try {
-    const response = await fetch("./id/math-pm3-basics.json", { cache: "no-store" });
-    if (!response.ok) throw new Error("Questions could not load.");
-    const bank = await response.json();
-    if (!Array.isArray(bank) || bank.length < 10 ||
-        bank.some(question => !question.explanation)) {
-      throw new Error("Questions or explanations are missing.");
-    }
-    if (run !== quizRenderRun) return;
-    const questions = selectPM3TopicQuestions(bank, topic);
+    const owner=signedInUserId;
+    const path=topic==="Numbers"?"./id/math-pm3-numbers-bank.json":"./id/math-pm3-basics.json";
+    const response=await fetch(path,{cache:"no-store"});
+    if(!response.ok)throw new Error("Questions could not load.");
+    const bank=await response.json();
+    if(!Array.isArray(bank)||bank.length<PM3_SETTINGS.questionsPerAttempt||bank.some(question=>!question.explanation))throw new Error("Questions or explanations are missing.");
+    const history=await pm3ReadHistory(owner);
+    if(run!==quizRenderRun||owner!==signedInUserId)return;
+    const questions=selectPM3TopicQuestions(bank,topic,history);
     quizToolbarName.textContent = topic;
     const answers = questions.map(() => {
       const state = document.createElement("input");
@@ -2062,10 +2393,10 @@ async function loadPM3MathBasics(topic) {
       state.dataset.correct = "false";
       return state;
     });
-    startQuiz(questions, answers);
-    activeQuiz.kind = "pm3-basics";
-    activeQuiz.quizName = topic;
-    activeQuiz.currentIndex = 0;
+    startQuiz(questions,answers,"pm3-basics");
+    activeQuiz.quizName=topic;
+    activeQuiz.owner=owner;
+    activeQuiz.history={attemptId:crypto.randomUUID(),topic,startedAt:activeQuiz.startedAt,answers:[]};
     renderPM3Question();
   } catch (error) {
     if (run !== quizRenderRun) return;
@@ -2109,6 +2440,7 @@ quizNextButton.addEventListener("click", () => {
   if (session.currentIndex >= session.questions.length - 1) return;
   session.currentIndex += 1;
   renderPM3Question();
+  resumePM3Clock();
 });
 ;(() => {
 "use strict";
