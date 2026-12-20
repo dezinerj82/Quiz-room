@@ -131,6 +131,11 @@ h1 {
 
 /* Shared PP header and design controls. */
 #main-page {
+  /* Centre the actual page inside the existing fixed-size scaling frame. */
+  position:absolute;
+  inset:0;
+  height:min(100%,calc(var(--stage-2-bottom,248px) + var(--gap) + var(--design-workspace-height)));
+  margin-block:auto;
   --orange:#dfe6e5;
   --design-group-2:#db9b7a;
   --design-group-3:#da7b8a;
