@@ -1078,6 +1078,15 @@ function textPart(value) {
   return item;
 }
 
+// Exact short answers; properly grouped thousands separators are optional.
+function quizTypedAnswerMatches(entered, expected) {
+  const normalize = value => {
+    const text = String(value).normalize("NFC").trim();
+    return /^[+-]?\d{1,3}(?:,\d{3})+(?:\.\d+)?$/.test(text) ? text.replace(/,/g, "") : text;
+  };
+  return expected != null && String(entered).trim() !== "" && normalize(entered) === normalize(expected);
+}
+
 function makeMathQuiz(questions) {
   quizToolbarName.textContent = "Times Tables";
   const quiz = document.createElement("div");
@@ -1132,9 +1141,10 @@ function makeMathQuiz(questions) {
     const input = document.createElement("input");
     input.className = "math-quiz-answer";
     input.type = "text";
-    input.inputMode = "numeric";
-    input.maxLength = 2;
+    input.inputMode = "text";
     input.autocomplete = "off";
+    input.spellcheck = false;
+    input.autocapitalize = "off";
     input.setAttribute("aria-label", "Missing number in multiplication equation");
 
     equation.append(
@@ -1163,18 +1173,19 @@ function makeMathQuiz(questions) {
       mark.removeAttribute("aria-label");
       const entered = input.value.trim();
       const expected = question.blank === "a" ? question.a : question.b;
-      rememberQuizDraft(input,entered ? /^\d+$/.test(entered) && Number(entered) === expected : undefined);
+      rememberQuizDraft(input,entered ? quizTypedAnswerMatches(entered,expected) : undefined);
     });
 
     input.addEventListener("keydown", event => {
-      if (event.key !== "Enter") return;
+      if (event.key !== "Enter" || event.isComposing) return;
       event.preventDefault();
       if (!activeQuiz || activeQuiz.expired || activeQuiz.completed || activeQuiz.clockPaused || quizSaving) return;
       if (quizRemaining(activeQuiz) <= 0) { updateQuizClock(); return; }
-      if (!/^\d+$/.test(input.value.trim())) return;
+      const entered = input.value.trim();
+      if (!entered) return;
 
       const correctAnswer = question.blank === "a" ? question.a : question.b;
-      const correct = Number(input.value) === correctAnswer;
+      const correct = quizTypedAnswerMatches(entered,correctAnswer);
       const state = correct ? "is-right" : "is-wrong";
 
       input.dataset.checked = "true";
@@ -1592,14 +1603,15 @@ function pm3TypingAnswer(question) {
   input.className = "math-quiz-answer math-basics-input";
   input.type = "text";
   const words=question.answerMode==="words";
-  input.inputMode=words?"text":"numeric";
+  input.inputMode="text";
   input.autocomplete="off";
-  input.maxLength=words?100:12;
-  if(words){row.style.setProperty("--quiz-answer-width","36em");input.spellcheck=false;input.autocapitalize="off";}
+  input.spellcheck=false;
+  input.autocapitalize="off";
+  if(words)row.style.setProperty("--quiz-answer-width","36em");
   input.setAttribute("aria-label", "Type your answer and press Enter");
   const mark = pm3AnswerMark();
   const grade = entered => words ? pm3NormalizeWords(entered) === pm3NormalizeWords(question.answer) :
-    /^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(entered) && Number(entered.replace(/,/g,"")) === Number(question.answer);
+    quizTypedAnswerMatches(entered,question.answer);
   input.addEventListener("input", () => {
     const entered = input.value.trim();
     rememberPM3Draft(entered ? grade(entered) : undefined);
@@ -1609,7 +1621,6 @@ function pm3TypingAnswer(question) {
     event.preventDefault();
     const entered=input.value.trim();
     if(!pm3CanAnswer()||!entered)return;
-    if(!words&&!/^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(entered))return;
     const correct=grade(entered);
     input.classList.add(correct ? "is-right" : "is-wrong");
     pm3SetMark(mark, correct);
@@ -1633,7 +1644,6 @@ function pm3FillBlanksAnswer(question) {
   sentence.className = "quiz-fill-sentence";
   const fields = [];
   const mark = pm3AnswerMark();
-  const normalize = value => String(value).normalize("NFC").trim().replace(/\s+/g, " ").toLowerCase();
   parts.forEach((part, index) => {
     if (part) {
       const text = document.createElement("span");
@@ -1649,13 +1659,16 @@ function pm3FillBlanksAnswer(question) {
     const input = document.createElement("input");
     input.type = "text";
     input.className = "math-quiz-answer";
+    input.inputMode = "text";
     input.autocomplete = "off";
+    input.spellcheck = false;
+    input.autocapitalize = "off";
     input.setAttribute("aria-label", "Blank " + (index + 1));
     fields.push(input);
     input.addEventListener("input", () => {
       const attempted = fields.some(field => field.value.trim());
       const correct = fields.every((field,i) => field.value.trim() &&
-        (Array.isArray(expected[i]) ? expected[i] : [expected[i]]).some(value => normalize(value) === normalize(field.value)));
+        (Array.isArray(expected[i]) ? expected[i] : [expected[i]]).some(value => quizTypedAnswerMatches(field.value,value)));
       rememberPM3Draft(attempted ? correct : undefined);
     });
     input.addEventListener("keydown", event => {
@@ -1667,7 +1680,7 @@ function pm3FillBlanksAnswer(question) {
       let correct = true;
       fields.forEach((field, i) => {
         const accepted = Array.isArray(expected[i]) ? expected[i] : [expected[i]];
-        const matched = accepted.some(value => normalize(value) === normalize(field.value));
+        const matched = accepted.some(value => quizTypedAnswerMatches(field.value,value));
         correct = correct && matched;
         field.setAttribute("aria-invalid", String(!matched));
       });
