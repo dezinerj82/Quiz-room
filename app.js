@@ -465,7 +465,7 @@ function updateQuizClock() {
   const minutes = Math.floor(remaining / 60), seconds = remaining % 60;
   quizClock.querySelector("strong").textContent = minutes;
   quizClock.querySelector("[data-time-rest]").textContent =
-    (minutes === 1 ? " minute " : " minutes ") + seconds + (seconds === 1 ? " second" : " seconds");
+    " min " + seconds + " sec";
 
   if (remaining === 0) {
     stopQuizTimer();
