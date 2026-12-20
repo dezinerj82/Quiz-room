@@ -730,9 +730,8 @@ h1 {
 }
 .quiz-fill-field {
   display:inline-grid;
-  grid-template-columns:minmax(0,var(--quiz-blank-width,4ch)) var(--design-icon-size);
+  grid-template-columns:minmax(0,var(--quiz-blank-width,4ch));
   align-items:center;
-  gap:var(--compact-gap);
   max-width:100%;
 }
 .quiz-tip-calculation {
