@@ -623,9 +623,9 @@ h1 {
 }
 .quiz-tip-values {
   display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
+  grid-template-columns:repeat(var(--quiz-tip-columns,4),minmax(0,1fr));
   gap:var(--gap);
-  width:55%;
+  width:var(--quiz-tip-table-width,55%);
 }
 .quiz-tip-values > div {
   display:flex;
