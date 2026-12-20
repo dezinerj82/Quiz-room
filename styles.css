@@ -515,10 +515,8 @@ h1 {
 #quiz-content {
   flex: 1 1 auto;
   min-height: 0;
-  padding-inline:var(--card);
-  margin-inline:calc(-1 * var(--card));
-  padding-block:max(var(--design-marker-bleed),var(--design-highlight-vertical));
-  margin-block:calc(-1 * max(var(--design-marker-bleed),var(--design-highlight-vertical)));
+  padding:0;
+  margin:0;
   overflow-y: auto;
   scrollbar-width:none;
   overflow-x: hidden;
@@ -952,7 +950,13 @@ body:has(#privacy-page) {
 #score-dialog .score-tabs [data-form-tab][aria-pressed="true"] > .shared-focus-text:not([data-word-hover],[data-word-focus],[data-word-keyboard]) { --word-focus-colour:var(--marker); }
 #score-dialog .wallet-row > .wallet-actions { gap:var(--design-icon-gap); }
 #score-dialog [data-score-pin][aria-pressed="true"] { background:var(--button-outline); }
-#quiz-levels { padding:var(--card); margin:calc(-1 * var(--card)); }
+#quiz-levels { padding:0; margin:0; }
+/* Keep both scroll frames inside their panel. The zero-padding inner tables
+   reserve only the existing B1 paint clearance, using the largest highlighted
+   text size found inside these tables. B1 styling itself stays unchanged. */
+#quiz-levels > .record-date-group,#quiz-content > * {
+  margin-inline:calc(var(--design-marker-bleed) * tan(atan2(max(var(--normal),var(--small-heading),var(--design-tertiary-font)),var(--normal))));
+}
 #quiz-list .shared-focus-text:is([data-word-focus],[data-word-hover],[data-word-keyboard]),.wallet-dialog .shared-focus-text:is([data-word-focus],[data-word-hover],[data-word-keyboard]),:is(#quiz-list,.wallet-dialog) button:is([aria-pressed="true"],[aria-selected="true"]) > .shared-focus-text { --word-focus-colour:var(--list-focus-colour,var(--design-hover)); }
 #score-dialog button[data-shared-text]:is(:not(:disabled):is(:hover,:active,:focus-visible,[aria-selected="true"],[aria-pressed="true"],[aria-expanded="true"],.selected,:has(.shared-focus-text[data-word-focus]))) { opacity:1; background-color:var(--shared-control-background,transparent); box-shadow:none; }
 #quiz-list .record-date-group { display:flex; flex-direction:column; align-items:stretch; gap:0; min-width:0; min-height:0; padding:0; flex:none; }
