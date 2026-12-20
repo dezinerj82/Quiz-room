@@ -753,6 +753,8 @@ async function finishMathQuiz() {
   const session = activeQuiz;
   if (!session || session.completed || session.expired || quizSaving ||
       session.answers.some(answer => answer.dataset.checked !== "true")) return;
+  const owner = signedInUserId;
+  if (!owner) return;
 
   quizSaving = true;
   quizNextButton.hidden = true;
@@ -779,16 +781,17 @@ async function finishMathQuiz() {
   try {
     if(session.kind==="pm3-basics") await pm3FlushHistory(session.owner,true);
     const token = await freshScoreToken();
+    if (signedInUserId !== owner) return;
     await saveCompletedScore(token, session.finalScore);
-    if (activeQuiz !== session) return;
+    if (signedInUserId !== owner) return;
+    // A confirmed score belongs to the signed-in account, not the open quiz screen.
     homeScoresVersion += 1;
-    const owner = signedInUserId;
-    if (homeScoresCacheUserId !== owner || !Array.isArray(homeScoresCache)) {
-      await refreshHomeScores(token, owner);
-      if (activeQuiz !== session || signedInUserId !== owner) return;
+    const needsHistory = homeScoresCacheUserId !== owner || !Array.isArray(homeScoresCache);
+    if (needsHistory) {
+      homeScoresCache = [];
+      homeScoresCacheUserId = owner;
     }
-    if (homeScoresCacheUserId === signedInUserId && Array.isArray(homeScoresCache) &&
-        !homeScoresCache.some(record => record.attemptId === session.finalScore.attemptId)) {
+    if (!homeScoresCache.some(record => record.attemptId === session.finalScore.attemptId)) {
       homeScoresCache.push({
         attemptId: session.finalScore.attemptId,
         subject: session.finalScore.subject,
@@ -800,6 +803,18 @@ async function finishMathQuiz() {
       });
     }
     renderSubjectSummary();
+    if (needsHistory) {
+      // Recover earlier records without dropping the just-confirmed score.
+      getHomeScores(token).then(scores => {
+        if (signedInUserId !== owner || accessToken !== token ||
+            homeScoresCacheUserId !== owner || !Array.isArray(homeScoresCache)) return;
+        const merged = new Map(scores.map(record => [record.attemptId, record]));
+        homeScoresCache.forEach(record => merged.set(record.attemptId, record));
+        homeScoresCache = [...merged.values()];
+        renderSubjectSummary();
+      }).catch(() => {});
+    }
+    if (activeQuiz !== session) return;
     session.completed = true;
     setStageNavigationDisabled(false);
     quizFinishButton.hidden = true;
