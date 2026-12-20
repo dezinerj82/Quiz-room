@@ -16967,5 +16967,235 @@
       "example": "Exact quantity needed → count"
     },
     "requiresExact": true
+  },
+  {
+    "id": "PM3-EX-NB-001",
+    "topic": "Numbers",
+    "area": "reading-numbers",
+    "type": "choice",
+    "prompt": "How do you read 10,000?",
+    "answer": "Ten thousand",
+    "explanation": "10,000 is read as ten thousand.",
+    "tip": {
+      "title": "Reading Numbers",
+      "concept": "Read from the highest place value to the ones.",
+      "example": "Ten thousand",
+      "visual": [
+        "place",
+        [
+          "10,000"
+        ]
+      ]
+    },
+    "options": [
+      "Ten thousand",
+      "Nine thousand nine hundred and ninety-nine",
+      "Nine thousand nine hundred and ninety",
+      "Nine thousand"
+    ]
+  },
+  {
+    "id": "PM3-EX-NB-002",
+    "topic": "Numbers",
+    "area": "reading-numbers",
+    "type": "choice",
+    "prompt": "How do you read 9,999?",
+    "answer": "Nine thousand nine hundred and ninety-nine",
+    "explanation": "9,999 is read as nine thousand nine hundred and ninety-nine.",
+    "tip": {
+      "title": "Reading Numbers",
+      "concept": "Read from the highest place value to the ones.",
+      "example": "Nine thousand nine hundred and ninety-nine",
+      "visual": [
+        "place",
+        [
+          "9,999"
+        ]
+      ]
+    },
+    "options": [
+      "Nine thousand nine hundred and ninety-nine",
+      "Nine thousand nine hundred and ninety-eight",
+      "Nine thousand nine hundred and eighty-nine",
+      "Nine thousand"
+    ]
+  },
+  {
+    "id": "PM3-EX-NB-003",
+    "topic": "Numbers",
+    "area": "reading-numbers",
+    "type": "choice",
+    "prompt": "How do you read 9,990?",
+    "answer": "Nine thousand nine hundred and ninety",
+    "explanation": "9,990 is read as nine thousand nine hundred and ninety.",
+    "tip": {
+      "title": "Reading Numbers",
+      "concept": "Read from the highest place value to the ones.",
+      "example": "Nine thousand nine hundred and ninety",
+      "visual": [
+        "place",
+        [
+          "9,990"
+        ]
+      ]
+    },
+    "options": [
+      "Nine thousand nine hundred and ninety",
+      "Nine thousand nine hundred and eighty-nine",
+      "Nine thousand nine hundred and eighty",
+      "Nine thousand"
+    ]
+  },
+  {
+    "id": "PM3-EX-NB-004",
+    "topic": "Numbers",
+    "area": "reading-numbers",
+    "type": "choice",
+    "prompt": "How do you read 9,995?",
+    "answer": "Nine thousand nine hundred and ninety-five",
+    "explanation": "9,995 is read as nine thousand nine hundred and ninety-five.",
+    "tip": {
+      "title": "Reading Numbers",
+      "concept": "Read from the highest place value to the ones.",
+      "example": "Nine thousand nine hundred and ninety-five",
+      "visual": [
+        "place",
+        [
+          "9,995"
+        ]
+      ]
+    },
+    "options": [
+      "Nine thousand nine hundred and ninety-five",
+      "Nine thousand nine hundred and ninety-four",
+      "Nine thousand nine hundred and eighty-five",
+      "Nine thousand"
+    ]
+  },
+  {
+    "id": "PM3-EX-NB-005",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "prompt": "Write ten thousand in figures.",
+    "answer": "10000",
+    "explanation": "Ten thousand is written as 10,000.",
+    "tip": {
+      "title": "Writing Numbers",
+      "concept": "Write each digit in its place.",
+      "example": "10,000",
+      "visual": [
+        "place",
+        [
+          "10,000"
+        ]
+      ]
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-NB-006",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "prompt": "Write nine thousand nine hundred and ninety-eight in figures.",
+    "answer": "9998",
+    "explanation": "Nine thousand nine hundred and ninety-eight is written as 9,998.",
+    "tip": {
+      "title": "Writing Numbers",
+      "concept": "Write each digit in its place.",
+      "example": "9,998",
+      "visual": [
+        "place",
+        [
+          "9,998"
+        ]
+      ]
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-NB-007",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "prompt": "Write nine thousand nine hundred and nine in figures.",
+    "answer": "9909",
+    "explanation": "Nine thousand nine hundred and nine is written as 9,909.",
+    "tip": {
+      "title": "Writing Numbers",
+      "concept": "Write each digit in its place.",
+      "example": "9,909",
+      "visual": [
+        "place",
+        [
+          "9,909"
+        ]
+      ]
+    },
+    "answerMode": "number"
+  },
+  {
+    "id": "PM3-EX-NB-008",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "prompt": "Write 10,000 in words.",
+    "answer": "Ten thousand",
+    "explanation": "Read the value of each non-zero place in 10,000.",
+    "tip": {
+      "title": "Writing Numbers",
+      "concept": "Spell the number name from the highest place value.",
+      "example": "Ten thousand",
+      "visual": [
+        "place",
+        [
+          "10,000"
+        ]
+      ]
+    },
+    "answerMode": "words"
+  },
+  {
+    "id": "PM3-EX-NB-009",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "prompt": "Write 9,997 in words.",
+    "answer": "Nine thousand nine hundred and ninety-seven",
+    "explanation": "Read the value of each non-zero place in 9,997.",
+    "tip": {
+      "title": "Writing Numbers",
+      "concept": "Spell the number name from the highest place value.",
+      "example": "Nine thousand nine hundred and ninety-seven",
+      "visual": [
+        "place",
+        [
+          "9,997"
+        ]
+      ]
+    },
+    "answerMode": "words"
+  },
+  {
+    "id": "PM3-EX-NB-010",
+    "topic": "Numbers",
+    "area": "writing-numbers",
+    "type": "typing",
+    "prompt": "Write 9,900 in words.",
+    "answer": "Nine thousand nine hundred",
+    "explanation": "Read the value of each non-zero place in 9,900.",
+    "tip": {
+      "title": "Writing Numbers",
+      "concept": "Spell the number name from the highest place value.",
+      "example": "Nine thousand nine hundred",
+      "visual": [
+        "place",
+        [
+          "9,900"
+        ]
+      ]
+    },
+    "answerMode": "words"
   }
 ]
