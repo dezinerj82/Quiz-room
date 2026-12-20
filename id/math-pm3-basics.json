@@ -3621,7 +3621,7 @@
     "topic": "Fractions",
     "area": "equivalent-fractions",
     "type": "choice",
-    "prompt": "Which fraction is equal to 1/2?",
+    "prompt": "Which fraction is the same as 1/2?",
     "answer": "2/4",
     "explanation": "Look at the shaded parts. They cover the same amount.",
     "tip": {
@@ -3655,7 +3655,7 @@
     "topic": "Fractions",
     "area": "equivalent-fractions",
     "type": "choice",
-    "prompt": "Which fraction is equal to 1/2?",
+    "prompt": "Which fraction is the same as 1/2?",
     "answer": "3/6",
     "explanation": "Look at the shaded parts. They cover the same amount.",
     "tip": {
@@ -3690,7 +3690,7 @@
     "topic": "Fractions",
     "area": "equivalent-fractions",
     "type": "choice",
-    "prompt": "Which fraction is equal to 1/3?",
+    "prompt": "Which fraction is the same as 1/3?",
     "answer": "2/6",
     "explanation": "Look at the shaded parts. They cover the same amount.",
     "tip": {
@@ -3724,7 +3724,7 @@
     "topic": "Fractions",
     "area": "equivalent-fractions",
     "type": "choice",
-    "prompt": "Which fraction is equal to 2/3?",
+    "prompt": "Which fraction is the same as 2/3?",
     "answer": "6/9",
     "explanation": "Look at the shaded parts. They cover the same amount.",
     "tip": {
@@ -3759,7 +3759,7 @@
     "topic": "Fractions",
     "area": "equivalent-fractions",
     "type": "choice",
-    "prompt": "Which fraction is equal to 1/4?",
+    "prompt": "Which fraction is the same as 1/4?",
     "answer": "2/8",
     "explanation": "Look at the shaded parts. They cover the same amount.",
     "tip": {
@@ -3793,7 +3793,7 @@
     "topic": "Fractions",
     "area": "equivalent-fractions",
     "type": "choice",
-    "prompt": "Which fraction is equal to 3/4?",
+    "prompt": "Which fraction is the same as 3/4?",
     "answer": "6/8",
     "explanation": "Look at the shaded parts. They cover the same amount.",
     "tip": {
@@ -3828,7 +3828,7 @@
     "topic": "Fractions",
     "area": "equivalent-fractions",
     "type": "choice",
-    "prompt": "Which fraction is equal to 1/5?",
+    "prompt": "Which fraction is the same as 1/5?",
     "answer": "2/10",
     "explanation": "Look at the shaded parts. They cover the same amount.",
     "tip": {
@@ -3862,7 +3862,7 @@
     "topic": "Fractions",
     "area": "equivalent-fractions",
     "type": "choice",
-    "prompt": "Which fraction is equal to 2/5?",
+    "prompt": "Which fraction is the same as 2/5?",
     "answer": "4/10",
     "explanation": "Look at the shaded parts. They cover the same amount.",
     "tip": {
@@ -3897,7 +3897,7 @@
     "topic": "Fractions",
     "area": "equivalent-fractions",
     "type": "choice",
-    "prompt": "Which fraction is equal to 3/5?",
+    "prompt": "Which fraction is the same as 3/5?",
     "answer": "6/10",
     "explanation": "Look at the shaded parts. They cover the same amount.",
     "tip": {
@@ -3932,7 +3932,7 @@
     "topic": "Fractions",
     "area": "equivalent-fractions",
     "type": "choice",
-    "prompt": "Which fraction is equal to 1/3?",
+    "prompt": "Which fraction is the same as 1/3?",
     "answer": "3/9",
     "explanation": "Look at the shaded parts. They cover the same amount.",
     "tip": {
@@ -3967,12 +3967,12 @@
     "topic": "Fractions",
     "area": "simplest-form",
     "type": "choice",
-    "prompt": "Write 2/4 in its simplest form.",
+    "prompt": "Which fraction is the same as 2/4 but uses the smallest numbers?",
     "answer": "1/2",
     "explanation": "Divide 2 and 4 by 2 to get 1/2.",
     "tip": {
       "title": "Simplest Form",
-      "concept": "Divide the top and bottom numbers by the same number. Keep going until they cannot both be divided by a number greater than 1.",
+      "concept": "Divide the top and bottom numbers by the same number. Stop when the only number that divides both is 1.",
       "example": "2/4 = 1/2",
       "visual": [
         "fraction",
@@ -4002,12 +4002,12 @@
     "topic": "Fractions",
     "area": "simplest-form",
     "type": "choice",
-    "prompt": "Write 3/6 in its simplest form.",
+    "prompt": "Which fraction is the same as 3/6 but uses the smallest numbers?",
     "answer": "1/2",
     "explanation": "Divide 3 and 6 by 3 to get 1/2.",
     "tip": {
       "title": "Simplest Form",
-      "concept": "Divide the top and bottom numbers by the same number. Keep going until they cannot both be divided by a number greater than 1.",
+      "concept": "Divide the top and bottom numbers by the same number. Stop when the only number that divides both is 1.",
       "example": "3/6 = 1/2",
       "visual": [
         "fraction",
@@ -4037,12 +4037,12 @@
     "topic": "Fractions",
     "area": "simplest-form",
     "type": "choice",
-    "prompt": "Write 4/6 in its simplest form.",
+    "prompt": "Which fraction is the same as 4/6 but uses the smallest numbers?",
     "answer": "2/3",
     "explanation": "Divide 4 and 6 by 2 to get 2/3.",
     "tip": {
       "title": "Simplest Form",
-      "concept": "Divide the top and bottom numbers by the same number. Keep going until they cannot both be divided by a number greater than 1.",
+      "concept": "Divide the top and bottom numbers by the same number. Stop when the only number that divides both is 1.",
       "example": "4/6 = 2/3",
       "visual": [
         "fraction",
@@ -4072,12 +4072,12 @@
     "topic": "Fractions",
     "area": "simplest-form",
     "type": "choice",
-    "prompt": "Write 2/8 in its simplest form.",
+    "prompt": "Which fraction is the same as 2/8 but uses the smallest numbers?",
     "answer": "1/4",
     "explanation": "Divide 2 and 8 by 2 to get 1/4.",
     "tip": {
       "title": "Simplest Form",
-      "concept": "Divide the top and bottom numbers by the same number. Keep going until they cannot both be divided by a number greater than 1.",
+      "concept": "Divide the top and bottom numbers by the same number. Stop when the only number that divides both is 1.",
       "example": "2/8 = 1/4",
       "visual": [
         "fraction",
@@ -4107,12 +4107,12 @@
     "topic": "Fractions",
     "area": "simplest-form",
     "type": "choice",
-    "prompt": "Write 4/8 in its simplest form.",
+    "prompt": "Which fraction is the same as 4/8 but uses the smallest numbers?",
     "answer": "1/2",
     "explanation": "Divide 4 and 8 by 4 to get 1/2.",
     "tip": {
       "title": "Simplest Form",
-      "concept": "Divide the top and bottom numbers by the same number. Keep going until they cannot both be divided by a number greater than 1.",
+      "concept": "Divide the top and bottom numbers by the same number. Stop when the only number that divides both is 1.",
       "example": "4/8 = 1/2",
       "visual": [
         "fraction",
@@ -4142,12 +4142,12 @@
     "topic": "Fractions",
     "area": "simplest-form",
     "type": "choice",
-    "prompt": "Write 6/8 in its simplest form.",
+    "prompt": "Which fraction is the same as 6/8 but uses the smallest numbers?",
     "answer": "3/4",
     "explanation": "Divide 6 and 8 by 2 to get 3/4.",
     "tip": {
       "title": "Simplest Form",
-      "concept": "Divide the top and bottom numbers by the same number. Keep going until they cannot both be divided by a number greater than 1.",
+      "concept": "Divide the top and bottom numbers by the same number. Stop when the only number that divides both is 1.",
       "example": "6/8 = 3/4",
       "visual": [
         "fraction",
@@ -4177,12 +4177,12 @@
     "topic": "Fractions",
     "area": "simplest-form",
     "type": "choice",
-    "prompt": "Write 2/10 in its simplest form.",
+    "prompt": "Which fraction is the same as 2/10 but uses the smallest numbers?",
     "answer": "1/5",
     "explanation": "Divide 2 and 10 by 2 to get 1/5.",
     "tip": {
       "title": "Simplest Form",
-      "concept": "Divide the top and bottom numbers by the same number. Keep going until they cannot both be divided by a number greater than 1.",
+      "concept": "Divide the top and bottom numbers by the same number. Stop when the only number that divides both is 1.",
       "example": "2/10 = 1/5",
       "visual": [
         "fraction",
@@ -4212,12 +4212,12 @@
     "topic": "Fractions",
     "area": "simplest-form",
     "type": "choice",
-    "prompt": "Write 4/10 in its simplest form.",
+    "prompt": "Which fraction is the same as 4/10 but uses the smallest numbers?",
     "answer": "2/5",
     "explanation": "Divide 4 and 10 by 2 to get 2/5.",
     "tip": {
       "title": "Simplest Form",
-      "concept": "Divide the top and bottom numbers by the same number. Keep going until they cannot both be divided by a number greater than 1.",
+      "concept": "Divide the top and bottom numbers by the same number. Stop when the only number that divides both is 1.",
       "example": "4/10 = 2/5",
       "visual": [
         "fraction",
@@ -4247,12 +4247,12 @@
     "topic": "Fractions",
     "area": "simplest-form",
     "type": "choice",
-    "prompt": "Write 6/10 in its simplest form.",
+    "prompt": "Which fraction is the same as 6/10 but uses the smallest numbers?",
     "answer": "3/5",
     "explanation": "Divide 6 and 10 by 2 to get 3/5.",
     "tip": {
       "title": "Simplest Form",
-      "concept": "Divide the top and bottom numbers by the same number. Keep going until they cannot both be divided by a number greater than 1.",
+      "concept": "Divide the top and bottom numbers by the same number. Stop when the only number that divides both is 1.",
       "example": "6/10 = 3/5",
       "visual": [
         "fraction",
@@ -4282,12 +4282,12 @@
     "topic": "Fractions",
     "area": "simplest-form",
     "type": "choice",
-    "prompt": "Write 8/10 in its simplest form.",
+    "prompt": "Which fraction is the same as 8/10 but uses the smallest numbers?",
     "answer": "4/5",
     "explanation": "Divide 8 and 10 by 2 to get 4/5.",
     "tip": {
       "title": "Simplest Form",
-      "concept": "Divide the top and bottom numbers by the same number. Keep going until they cannot both be divided by a number greater than 1.",
+      "concept": "Divide the top and bottom numbers by the same number. Stop when the only number that divides both is 1.",
       "example": "8/10 = 4/5",
       "visual": [
         "fraction",
@@ -4369,12 +4369,12 @@
     "topic": "Fractions",
     "area": "mixed-numbers",
     "type": "choice",
-    "prompt": "Which improper fraction shows all the shaded parts?",
+    "prompt": "Which fraction shows all the coloured pieces together?",
     "answer": "5/3",
     "explanation": "There are 5 shaded pieces. Each piece is 1/3 of a whole.",
     "tip": {
-      "title": "Mixed Numbers",
-      "concept": "An improper fraction has a top number that is equal to or bigger than the bottom number.",
+      "title": "Improper Fractions",
+      "concept": "Count all the coloured pieces. The bottom number tells how many equal pieces make one whole. The top number tells how many pieces you have in total.",
       "example": "5 shaded pieces of size 1/3 = 5/3",
       "visual": [
         "fraction",
@@ -4485,12 +4485,12 @@
     "topic": "Fractions",
     "area": "mixed-numbers",
     "type": "choice",
-    "prompt": "Which improper fraction shows all the shaded parts?",
+    "prompt": "Which fraction shows all the coloured pieces together?",
     "answer": "8/5",
     "explanation": "There are 8 shaded pieces. Each piece is 1/5 of a whole.",
     "tip": {
-      "title": "Mixed Numbers",
-      "concept": "An improper fraction has a top number that is equal to or bigger than the bottom number.",
+      "title": "Improper Fractions",
+      "concept": "Count all the coloured pieces. The bottom number tells how many equal pieces make one whole. The top number tells how many pieces you have in total.",
       "example": "8 shaded pieces of size 1/5 = 8/5",
       "visual": [
         "fraction",
@@ -4601,12 +4601,12 @@
     "topic": "Fractions",
     "area": "mixed-numbers",
     "type": "choice",
-    "prompt": "Which improper fraction shows all the shaded parts?",
+    "prompt": "Which fraction shows all the coloured pieces together?",
     "answer": "7/2",
     "explanation": "There are 7 shaded pieces. Each piece is 1/2 of a whole.",
     "tip": {
-      "title": "Mixed Numbers",
-      "concept": "An improper fraction has a top number that is equal to or bigger than the bottom number.",
+      "title": "Improper Fractions",
+      "concept": "Count all the coloured pieces. The bottom number tells how many equal pieces make one whole. The top number tells how many pieces you have in total.",
       "example": "7 shaded pieces of size 1/2 = 7/2",
       "visual": [
         "fraction",
@@ -4727,12 +4727,12 @@
     "topic": "Fractions",
     "area": "mixed-numbers",
     "type": "choice",
-    "prompt": "Which improper fraction shows all the shaded parts?",
+    "prompt": "Which fraction shows all the coloured pieces together?",
     "answer": "11/5",
     "explanation": "There are 11 shaded pieces. Each piece is 1/5 of a whole.",
     "tip": {
-      "title": "Mixed Numbers",
-      "concept": "An improper fraction has a top number that is equal to or bigger than the bottom number.",
+      "title": "Improper Fractions",
+      "concept": "Count all the coloured pieces. The bottom number tells how many equal pieces make one whole. The top number tells how many pieces you have in total.",
       "example": "11 shaded pieces of size 1/5 = 11/5",
       "visual": [
         "fraction",
@@ -4843,12 +4843,12 @@
     "topic": "Fractions",
     "area": "mixed-numbers",
     "type": "choice",
-    "prompt": "Which improper fraction shows all the shaded parts?",
+    "prompt": "Which fraction shows all the coloured pieces together?",
     "answer": "11/4",
     "explanation": "There are 11 shaded pieces. Each piece is 1/4 of a whole.",
     "tip": {
-      "title": "Mixed Numbers",
-      "concept": "An improper fraction has a top number that is equal to or bigger than the bottom number.",
+      "title": "Improper Fractions",
+      "concept": "Count all the coloured pieces. The bottom number tells how many equal pieces make one whole. The top number tells how many pieces you have in total.",
       "example": "11 shaded pieces of size 1/4 = 11/4",
       "visual": [
         "fraction",
@@ -5316,7 +5316,7 @@
     "topic": "Fractions",
     "area": "percentages",
     "type": "choice",
-    "prompt": "Which percentage is equal to 4/100?",
+    "prompt": "Which percentage shows the same amount as 4/100?",
     "answer": "4%",
     "explanation": "4 out of 100 means 4 percent.",
     "tip": {
@@ -5340,7 +5340,7 @@
     "topic": "Fractions",
     "area": "percentages",
     "type": "choice",
-    "prompt": "Which percentage is equal to 25/100?",
+    "prompt": "Which percentage shows the same amount as 25/100?",
     "answer": "25%",
     "explanation": "25 out of 100 means 25 percent.",
     "tip": {
@@ -5364,7 +5364,7 @@
     "topic": "Fractions",
     "area": "percentages",
     "type": "choice",
-    "prompt": "Which percentage is equal to 50/100?",
+    "prompt": "Which percentage shows the same amount as 50/100?",
     "answer": "50%",
     "explanation": "50 out of 100 means 50 percent.",
     "tip": {
@@ -5388,7 +5388,7 @@
     "topic": "Fractions",
     "area": "percentages",
     "type": "choice",
-    "prompt": "Which percentage is equal to 75/100?",
+    "prompt": "Which percentage shows the same amount as 75/100?",
     "answer": "75%",
     "explanation": "75 out of 100 means 75 percent.",
     "tip": {
@@ -5412,7 +5412,7 @@
     "topic": "Fractions",
     "area": "percentages",
     "type": "choice",
-    "prompt": "Which percentage is equal to 90/100?",
+    "prompt": "Which percentage shows the same amount as 90/100?",
     "answer": "90%",
     "explanation": "90 out of 100 means 90 percent.",
     "tip": {
@@ -5436,7 +5436,7 @@
     "topic": "Fractions",
     "area": "percentages",
     "type": "choice",
-    "prompt": "Which percentage is equal to 99/100?",
+    "prompt": "Which percentage shows the same amount as 99/100?",
     "answer": "99%",
     "explanation": "99 out of 100 means 99 percent.",
     "tip": {
@@ -5460,19 +5460,19 @@
     "topic": "Money",
     "area": "foreign-currencies",
     "type": "choice",
-    "prompt": "Which currency is used in Malaysia?",
-    "answer": "Malaysian ringgit",
-    "explanation": "Malaysian ringgit is used in Malaysia.",
+    "prompt": "What is the money used in Malaysia called?",
+    "answer": "Ringgit",
+    "explanation": "Malaysia uses the Malaysian ringgit.",
     "tip": {
       "title": "Foreign Currencies",
-      "concept": "A currency is the money used in a country. Different countries use different money.",
+      "concept": "Currency is the money a country uses. Learn the name of the money used in each country.",
       "example": "Malaysia → Malaysian ringgit"
     },
     "options": [
-      "Malaysian ringgit",
-      "Singapore dollar",
-      "Thai baht",
-      "Brunei dollar"
+      "Ringgit",
+      "Dollar",
+      "Baht",
+      "Rupiah"
     ]
   },
   {
@@ -5480,19 +5480,19 @@
     "topic": "Money",
     "area": "foreign-currencies",
     "type": "choice",
-    "prompt": "Which currency is used in Singapore?",
-    "answer": "Singapore dollar",
-    "explanation": "Singapore dollar is used in Singapore.",
+    "prompt": "What is the money used in Singapore called?",
+    "answer": "Dollar",
+    "explanation": "The main unit of money in Singapore is the dollar. Its full name is the Singapore dollar.",
     "tip": {
       "title": "Foreign Currencies",
-      "concept": "A currency is the money used in a country. Different countries use different money.",
+      "concept": "Currency is the money a country uses. Learn the name of the money used in each country.",
       "example": "Singapore → Singapore dollar"
     },
     "options": [
-      "Singapore dollar",
-      "Indonesian rupiah",
-      "Philippine peso",
-      "Cambodian riel"
+      "Dollar",
+      "Rupiah",
+      "Peso",
+      "Riel"
     ]
   },
   {
@@ -5500,19 +5500,19 @@
     "topic": "Money",
     "area": "foreign-currencies",
     "type": "choice",
-    "prompt": "Which currency is used in Indonesia?",
-    "answer": "Indonesian rupiah",
-    "explanation": "Indonesian rupiah is used in Indonesia.",
+    "prompt": "What is the money used in Indonesia called?",
+    "answer": "Rupiah",
+    "explanation": "Indonesia uses the Indonesian rupiah.",
     "tip": {
       "title": "Foreign Currencies",
-      "concept": "A currency is the money used in a country. Different countries use different money.",
+      "concept": "Currency is the money a country uses. Learn the name of the money used in each country.",
       "example": "Indonesia → Indonesian rupiah"
     },
     "options": [
-      "Indonesian rupiah",
-      "Thai baht",
-      "Vietnamese dong",
-      "Lao kip"
+      "Rupiah",
+      "Baht",
+      "Dong",
+      "Kip"
     ]
   },
   {
@@ -5520,19 +5520,19 @@
     "topic": "Money",
     "area": "foreign-currencies",
     "type": "choice",
-    "prompt": "Which currency is used in Thailand?",
-    "answer": "Thai baht",
-    "explanation": "Thai baht is used in Thailand.",
+    "prompt": "What is the money used in Thailand called?",
+    "answer": "Baht",
+    "explanation": "Thailand uses the Thai baht.",
     "tip": {
       "title": "Foreign Currencies",
-      "concept": "A currency is the money used in a country. Different countries use different money.",
+      "concept": "Currency is the money a country uses. Learn the name of the money used in each country.",
       "example": "Thailand → Thai baht"
     },
     "options": [
-      "Thai baht",
-      "Philippine peso",
-      "Brunei dollar",
-      "Myanmar kyat"
+      "Baht",
+      "Peso",
+      "Dollar",
+      "Kyat"
     ]
   },
   {
@@ -5540,19 +5540,19 @@
     "topic": "Money",
     "area": "foreign-currencies",
     "type": "choice",
-    "prompt": "Which currency is used in the Philippines?",
-    "answer": "Philippine peso",
-    "explanation": "Philippine peso is used in the Philippines.",
+    "prompt": "What is the money used in the Philippines called?",
+    "answer": "Peso",
+    "explanation": "the Philippines uses the Philippine peso.",
     "tip": {
       "title": "Foreign Currencies",
-      "concept": "A currency is the money used in a country. Different countries use different money.",
+      "concept": "Currency is the money a country uses. Learn the name of the money used in each country.",
       "example": "Philippines → Philippine peso"
     },
     "options": [
-      "Philippine peso",
-      "Vietnamese dong",
-      "Cambodian riel",
-      "Malaysian ringgit"
+      "Peso",
+      "Dong",
+      "Riel",
+      "Ringgit"
     ]
   },
   {
@@ -5560,19 +5560,19 @@
     "topic": "Money",
     "area": "foreign-currencies",
     "type": "choice",
-    "prompt": "Which currency is used in Vietnam?",
-    "answer": "Vietnamese dong",
-    "explanation": "Vietnamese dong is used in Vietnam.",
+    "prompt": "What is the money used in Vietnam called?",
+    "answer": "Dong",
+    "explanation": "Vietnam uses the Vietnamese dong.",
     "tip": {
       "title": "Foreign Currencies",
-      "concept": "A currency is the money used in a country. Different countries use different money.",
+      "concept": "Currency is the money a country uses. Learn the name of the money used in each country.",
       "example": "Vietnam → Vietnamese dong"
     },
     "options": [
-      "Vietnamese dong",
-      "Brunei dollar",
-      "Lao kip",
-      "Singapore dollar"
+      "Dong",
+      "Dollar",
+      "Kip",
+      "Rupiah"
     ]
   },
   {
@@ -5580,19 +5580,19 @@
     "topic": "Money",
     "area": "foreign-currencies",
     "type": "choice",
-    "prompt": "Which currency is used in Brunei?",
-    "answer": "Brunei dollar",
-    "explanation": "Brunei dollar is used in Brunei.",
+    "prompt": "What is the money used in Brunei called?",
+    "answer": "Dollar",
+    "explanation": "The main unit of money in Brunei is the dollar. Its full name is the Brunei dollar.",
     "tip": {
       "title": "Foreign Currencies",
-      "concept": "A currency is the money used in a country. Different countries use different money.",
+      "concept": "Currency is the money a country uses. Learn the name of the money used in each country.",
       "example": "Brunei → Brunei dollar"
     },
     "options": [
-      "Brunei dollar",
-      "Cambodian riel",
-      "Myanmar kyat",
-      "Indonesian rupiah"
+      "Dollar",
+      "Riel",
+      "Kyat",
+      "Rupiah"
     ]
   },
   {
@@ -5600,19 +5600,19 @@
     "topic": "Money",
     "area": "foreign-currencies",
     "type": "choice",
-    "prompt": "Which currency is used in Cambodia?",
-    "answer": "Cambodian riel",
-    "explanation": "Cambodian riel is used in Cambodia.",
+    "prompt": "What is the money used in Cambodia called?",
+    "answer": "Riel",
+    "explanation": "Cambodia uses the Cambodian riel.",
     "tip": {
       "title": "Foreign Currencies",
-      "concept": "A currency is the money used in a country. Different countries use different money.",
+      "concept": "Currency is the money a country uses. Learn the name of the money used in each country.",
       "example": "Cambodia → Cambodian riel"
     },
     "options": [
-      "Cambodian riel",
-      "Lao kip",
-      "Malaysian ringgit",
-      "Thai baht"
+      "Riel",
+      "Kip",
+      "Ringgit",
+      "Baht"
     ]
   },
   {
@@ -5620,19 +5620,19 @@
     "topic": "Money",
     "area": "foreign-currencies",
     "type": "choice",
-    "prompt": "Which currency is used in Laos?",
-    "answer": "Lao kip",
-    "explanation": "Lao kip is used in Laos.",
+    "prompt": "What is the money used in Laos called?",
+    "answer": "Kip",
+    "explanation": "Laos uses the Lao kip.",
     "tip": {
       "title": "Foreign Currencies",
-      "concept": "A currency is the money used in a country. Different countries use different money.",
+      "concept": "Currency is the money a country uses. Learn the name of the money used in each country.",
       "example": "Laos → Lao kip"
     },
     "options": [
-      "Lao kip",
-      "Myanmar kyat",
-      "Singapore dollar",
-      "Philippine peso"
+      "Kip",
+      "Kyat",
+      "Dollar",
+      "Peso"
     ]
   },
   {
@@ -5640,19 +5640,19 @@
     "topic": "Money",
     "area": "foreign-currencies",
     "type": "choice",
-    "prompt": "Which currency is used in Myanmar?",
-    "answer": "Myanmar kyat",
-    "explanation": "Myanmar kyat is used in Myanmar.",
+    "prompt": "What is the money used in Myanmar called?",
+    "answer": "Kyat",
+    "explanation": "Myanmar uses the Myanmar kyat.",
     "tip": {
       "title": "Foreign Currencies",
-      "concept": "A currency is the money used in a country. Different countries use different money.",
+      "concept": "Currency is the money a country uses. Learn the name of the money used in each country.",
       "example": "Myanmar → Myanmar kyat"
     },
     "options": [
-      "Myanmar kyat",
-      "Malaysian ringgit",
-      "Indonesian rupiah",
-      "Vietnamese dong"
+      "Kyat",
+      "Ringgit",
+      "Rupiah",
+      "Dong"
     ]
   },
   {
@@ -5660,19 +5660,19 @@
     "topic": "Money",
     "area": "saving",
     "type": "choice",
-    "prompt": "You receive RM5 and want to buy a book next month. What helps you save?",
-    "answer": "Put some money aside for the book",
-    "explanation": "Set aside part of your RM5 now so you have money for the book later.",
+    "prompt": "You get RM5 today and want to buy a book next month. What should you do to save for it?",
+    "answer": "Keep some money for the book",
+    "explanation": "Keeping some of the RM5 now helps you buy the book next month.",
     "tip": {
       "title": "Saving",
-      "concept": "Saving means keeping some money to use later.",
-      "example": "Put some money aside for the book"
+      "concept": "Saving means putting some money aside instead of spending it all now.",
+      "example": "Keep part of RM5 for the book."
     },
     "options": [
-      "Put some money aside for the book",
-      "Spend all the money now",
-      "Throw the money away",
-      "Buy something you do not need"
+      "Keep some money for the book",
+      "Buy snacks with all the money",
+      "Buy a different book today",
+      "Spend the money on a toy"
     ]
   },
   {
@@ -5680,19 +5680,19 @@
     "topic": "Money",
     "area": "saving",
     "type": "choice",
-    "prompt": "You want a new pencil case but your old one works. What helps save money?",
-    "answer": "Keep using the old pencil case",
-    "explanation": "The old pencil case still works. You can keep the money instead of buying another one.",
+    "prompt": "You want a new pencil case, but your old one still works. What would help you save money?",
+    "answer": "Keep using your old pencil case",
+    "explanation": "Your old pencil case still works, so you can keep the money for later.",
     "tip": {
       "title": "Saving",
-      "concept": "Saving means keeping some money to use later.",
-      "example": "Keep using the old pencil case"
+      "concept": "You can save money by using things you already have.",
+      "example": "Keep using the pencil case you have."
     },
     "options": [
-      "Keep using the old pencil case",
-      "Buy several new cases",
-      "Spend all your savings",
-      "Buy a new case every day"
+      "Keep using your old pencil case",
+      "Buy a new pencil case now",
+      "Buy a second case for school",
+      "Use your savings to buy a case"
     ]
   },
   {
@@ -5720,19 +5720,19 @@
     "topic": "Money",
     "area": "saving",
     "type": "choice",
-    "prompt": "You have a small amount of pocket money left. What is one way to save it?",
+    "prompt": "You have some pocket money left over. How can you save it?",
     "answer": "Put it in your savings box",
-    "explanation": "Put the leftover money in a savings box to use later.",
+    "explanation": "Putting your leftover money in a savings box keeps it for later.",
     "tip": {
       "title": "Saving",
-      "concept": "Saving means keeping some money to use later.",
-      "example": "Put it in your savings box"
+      "concept": "Even small amounts can add up if you keep them.",
+      "example": "Save your leftover pocket money."
     },
     "options": [
       "Put it in your savings box",
-      "Buy something just to use it up",
-      "Give it away without asking",
-      "Leave it where it may get lost"
+      "Buy a snack with it",
+      "Spend it at the toy shop",
+      "Use it to buy a new pen today"
     ]
   },
   {
@@ -5740,19 +5740,19 @@
     "topic": "Money",
     "area": "saving",
     "type": "choice",
-    "prompt": "Why might you save a little each week?",
-    "answer": "To keep money for something you need later",
-    "explanation": "A little saved each week adds up.",
+    "prompt": "Why do you have to save a little each week?",
+    "answer": "To have money ready for something you need later",
+    "explanation": "A little saved each week adds up, so you can afford things you need later.",
     "tip": {
       "title": "Saving",
-      "concept": "Saving means keeping some money to use later.",
-      "example": "To keep money for something you need later"
+      "concept": "Saving a small amount regularly helps your savings add up over time.",
+      "example": "Save RM2 each week for 4 weeks = RM8."
     },
     "options": [
-      "To keep money for something you need later",
-      "To make money disappear",
-      "To spend everything today",
-      "To avoid keeping track"
+      "To have money ready for something you need later",
+      "To use up your pocket money before next week",
+      "To spend more money every week",
+      "To buy everything you want right away"
     ]
   },
   {
@@ -5760,19 +5760,19 @@
     "topic": "Money",
     "area": "saving",
     "type": "choice",
-    "prompt": "Which is a savings goal?",
-    "answer": "Putting aside money for a school bag",
-    "explanation": "A school bag is something you can save money for.",
+    "prompt": "Which of these shows that you are saving for something?",
+    "answer": "Putting money aside for a school bag",
+    "explanation": "A savings goal is something you plan to buy later by keeping money for it.",
     "tip": {
       "title": "Saving",
-      "concept": "Saving means keeping some money to use later.",
-      "example": "Putting aside money for a school bag"
+      "concept": "Set a goal and put a little money aside until you have enough.",
+      "example": "Save towards a school bag."
     },
     "options": [
-      "Putting aside money for a school bag",
-      "Buying a snack immediately",
-      "Spending every coin in the shop",
-      "Throwing away coins"
+      "Putting money aside for a school bag",
+      "Buying a snack with today's pocket money",
+      "Spending your coins at the shop",
+      "Buying a toy as soon as you get your money"
     ]
   },
   {
@@ -5800,19 +5800,19 @@
     "topic": "Money",
     "area": "saving",
     "type": "choice",
-    "prompt": "What can help you remember how much you have saved?",
-    "answer": "Keep a simple record of your savings",
-    "explanation": "Write down how much you save so you know how much you have.",
+    "prompt": "How can you keep track of how much money you have saved?",
+    "answer": "Write down how much you save",
+    "explanation": "Writing down the amounts you save helps you know how much money you have altogether.",
     "tip": {
       "title": "Saving",
-      "concept": "Saving means keeping some money to use later.",
-      "example": "Keep a simple record of your savings"
+      "concept": "A savings record helps you see how much money you have saved.",
+      "example": "RM3 saved + RM2 saved = RM5 saved."
     },
     "options": [
-      "Keep a simple record of your savings",
-      "Never count your money",
-      "Mix savings with discarded paper",
-      "Spend everything without checking"
+      "Write down how much you save",
+      "Write a list of the things you want",
+      "Keep the prices of toys in a notebook",
+      "Remember how much pocket money you get"
     ]
   },
   {
@@ -5820,19 +5820,19 @@
     "topic": "Money",
     "area": "saving",
     "type": "choice",
-    "prompt": "You planned to save for a book. A toy catches your eye. Which action follows your plan?",
+    "prompt": "You are saving for a book, but you see a toy you like. What should you do to stick to your plan?",
     "answer": "Keep your money for the book",
-    "explanation": "Keep the money for the book instead of spending it on the toy.",
+    "explanation": "Keeping the money for the book helps you reach your savings goal.",
     "tip": {
       "title": "Saving",
-      "concept": "Saving means keeping some money to use later.",
-      "example": "Keep your money for the book"
+      "concept": "A savings plan helps you decide what to keep your money for.",
+      "example": "Keep saving for the book."
     },
     "options": [
       "Keep your money for the book",
-      "Spend it all on the toy",
-      "Throw away your savings plan",
-      "Buy both even if you have no money"
+      "Use the money to buy the toy",
+      "Spend part of the money on sweets",
+      "Use your savings for something else"
     ]
   },
   {
@@ -5840,19 +5840,19 @@
     "topic": "Money",
     "area": "saving",
     "type": "choice",
-    "prompt": "Why is it useful to plan before spending?",
-    "answer": "So you can keep enough for important things",
-    "explanation": "Make sure you have enough money for the important things before spending.",
+    "prompt": "Why is it a good idea to plan before spending your money?",
+    "answer": "So you have enough for the things you need",
+    "explanation": "Planning helps you keep enough money for important things first.",
     "tip": {
       "title": "Saving",
-      "concept": "Saving means keeping some money to use later.",
-      "example": "So you can keep enough for important things"
+      "concept": "Think about what you need before spending money on things you want.",
+      "example": "Plan for food and school supplies first."
     },
     "options": [
-      "So you can keep enough for important things",
-      "So you must spend every ringgit",
-      "So you never have to check prices",
-      "So you can buy everything you see"
+      "So you have enough for the things you need",
+      "So you can spend all your pocket money at once",
+      "So you can buy things without checking the price",
+      "So you can buy the first thing you see"
     ]
   },
   {
@@ -5920,7 +5920,7 @@
     "topic": "Money",
     "area": "needs-and-wants",
     "type": "choice",
-    "prompt": "Which is usually a want rather than a basic need?",
+    "prompt": "Which is something you want, rather than something you need?",
     "answer": "A new toy robot",
     "explanation": "A new toy robot is something nice to have, not something we must have.",
     "tip": {
@@ -5940,7 +5940,7 @@
     "topic": "Money",
     "area": "needs-and-wants",
     "type": "choice",
-    "prompt": "Which is usually a want rather than a basic need?",
+    "prompt": "Which is something you want, rather than something you need?",
     "answer": "An extra decorative bag",
     "explanation": "An extra bag for decoration is something we can do without.",
     "tip": {
@@ -5960,7 +5960,7 @@
     "topic": "Money",
     "area": "needs-and-wants",
     "type": "choice",
-    "prompt": "You need a pencil for school and want an extra toy. Which is the school need?",
+    "prompt": "Your pencil broke, and you see a toy you like. Which one should you buy for school first?",
     "answer": "A pencil",
     "explanation": "You need a pencil for your schoolwork. The extra toy can wait.",
     "tip": {
@@ -5980,7 +5980,7 @@
     "topic": "Money",
     "area": "needs-and-wants",
     "type": "choice",
-    "prompt": "You already have a working ruler. Which purchase is a want?",
+    "prompt": "You already have a ruler that works. Which of these would be something you want, not something you need?",
     "answer": "A second ruler just because it looks pretty",
     "explanation": "Your ruler already works. You do not need another just because it looks pretty.",
     "tip": {
@@ -6001,18 +6001,18 @@
     "area": "needs-and-wants",
     "type": "choice",
     "prompt": "What is the difference between a need and a want?",
-    "answer": "A need is necessary; a want is something extra",
-    "explanation": "A need is something you must have. A want is something you would like.",
+    "answer": "A need is something you must have; a want is something you would like.",
+    "explanation": "A need is important for living or everyday life. A want is something you would like to have.",
     "tip": {
       "title": "Needs and Wants",
       "concept": "A need is something you must have. A want is something you would like to have.",
-      "example": "A need is necessary; a want is something extra"
+      "example": "Food is a need. A new toy is a want."
     },
     "options": [
-      "A need is necessary; a want is something extra",
-      "All wants are necessary",
-      "Needs are always toys",
-      "There is no difference"
+      "A need is something you must have; a want is something you would like.",
+      "A want is something you must have; a need is something extra.",
+      "Needs and wants are both things you must have.",
+      "Needs and wants are both things you can do without."
     ]
   },
   {
@@ -6021,15 +6021,15 @@
     "area": "needs-and-wants",
     "type": "choice",
     "prompt": "What should you buy first if you do not have much money?",
-    "answer": "Necessary food",
+    "answer": "Food for meals",
     "explanation": "Food comes before things we only want.",
     "tip": {
       "title": "Needs and Wants",
       "concept": "A need is something you must have. A want is something you would like to have.",
-      "example": "Necessary food"
+      "example": "Food for meals"
     },
     "options": [
-      "Necessary food",
+      "Food for meals",
       "An extra game",
       "A fancy sticker set",
       "A toy collection"
@@ -6040,7 +6040,7 @@
     "topic": "Money",
     "area": "needs-and-wants",
     "type": "choice",
-    "prompt": "Your shoes no longer fit and you also want a new toy. Which is the need?",
+    "prompt": "Your shoes no longer fit. You see a new toy you like. Which should you buy first?",
     "answer": "Shoes that fit",
     "explanation": "You need shoes that fit. The new toy can wait.",
     "tip": {
@@ -7364,7 +7364,7 @@
     "topic": "Time",
     "area": "timetables",
     "type": "choice",
-    "prompt": "What time is games on this timetable?",
+    "prompt": "What time do the games start?",
     "answer": "1:00 pm",
     "explanation": "Read the time beside games.",
     "tip": {
@@ -7805,7 +7805,7 @@
     "topic": "Time",
     "area": "seconds-and-time-units",
     "type": "typing",
-    "prompt": "120 seconds make how many minutes?",
+    "prompt": "How many minutes are in 120 seconds?",
     "answer": "2",
     "explanation": "2 groups of 60 seconds make 120 seconds.",
     "tip": {
@@ -7831,7 +7831,7 @@
     "topic": "Time",
     "area": "seconds-and-time-units",
     "type": "typing",
-    "prompt": "180 seconds make how many minutes?",
+    "prompt": "How many minutes are in 180 seconds?",
     "answer": "3",
     "explanation": "3 groups of 60 seconds make 180 seconds.",
     "tip": {
@@ -7858,7 +7858,7 @@
     "topic": "Time",
     "area": "seconds-and-time-units",
     "type": "typing",
-    "prompt": "300 seconds make how many minutes?",
+    "prompt": "How many minutes are in 300 seconds?",
     "answer": "5",
     "explanation": "5 groups of 60 seconds make 300 seconds.",
     "tip": {
@@ -7887,7 +7887,7 @@
     "topic": "Time",
     "area": "seconds-and-time-units",
     "type": "choice",
-    "prompt": "How can 70 seconds be written in minutes and seconds?",
+    "prompt": "How many minutes and seconds are in 70 seconds?",
     "answer": "1 minute 10 seconds",
     "explanation": "1 full minute is 60 seconds. There are 10 seconds left.",
     "tip": {
@@ -7918,7 +7918,7 @@
     "topic": "Time",
     "area": "seconds-and-time-units",
     "type": "choice",
-    "prompt": "How can 125 seconds be written in minutes and seconds?",
+    "prompt": "How many minutes and seconds are in 125 seconds?",
     "answer": "2 minutes 5 seconds",
     "explanation": "2 full minutes are 120 seconds. There are 5 seconds left.",
     "tip": {
@@ -7950,7 +7950,7 @@
     "topic": "Time",
     "area": "seconds-and-time-units",
     "type": "choice",
-    "prompt": "How can 190 seconds be written in minutes and seconds?",
+    "prompt": "How many minutes and seconds are in 190 seconds?",
     "answer": "3 minutes 10 seconds",
     "explanation": "3 full minutes are 180 seconds. There are 10 seconds left.",
     "tip": {
@@ -7983,7 +7983,7 @@
     "topic": "Measurement",
     "area": "kilometres",
     "type": "typing",
-    "prompt": "1 km is how many metres?",
+    "prompt": "How many metres are in 1 km?",
     "answer": "1000",
     "explanation": "1 km is 1,000 m. 1 km is 1,000 m.",
     "tip": {
@@ -7998,7 +7998,7 @@
     "topic": "Measurement",
     "area": "kilometres",
     "type": "typing",
-    "prompt": "2 km is how many metres?",
+    "prompt": "How many metres are in 2 km?",
     "answer": "2000",
     "explanation": "1 km is 1,000 m. 2 km is 2,000 m.",
     "tip": {
@@ -8024,7 +8024,7 @@
     "topic": "Measurement",
     "area": "kilometres",
     "type": "typing",
-    "prompt": "3 km is how many metres?",
+    "prompt": "How many metres are in 3 km?",
     "answer": "3000",
     "explanation": "1 km is 1,000 m. 3 km is 3,000 m.",
     "tip": {
@@ -8051,7 +8051,7 @@
     "topic": "Measurement",
     "area": "kilometres",
     "type": "typing",
-    "prompt": "5 km is how many metres?",
+    "prompt": "How many metres are in 5 km?",
     "answer": "5000",
     "explanation": "1 km is 1,000 m. 5 km is 5,000 m.",
     "tip": {
@@ -8080,7 +8080,7 @@
     "topic": "Measurement",
     "area": "kilometres",
     "type": "typing",
-    "prompt": "7 km is how many metres?",
+    "prompt": "How many metres are in 7 km?",
     "answer": "7000",
     "explanation": "1 km is 1,000 m. 7 km is 7,000 m.",
     "tip": {
@@ -8095,7 +8095,7 @@
     "topic": "Measurement",
     "area": "kilometres",
     "type": "typing",
-    "prompt": "1,000 m is how many kilometres?",
+    "prompt": "How many kilometres are in 1,000 m?",
     "answer": "1",
     "explanation": "1 km is 1,000 m. 1 km is 1,000 m.",
     "tip": {
@@ -8110,7 +8110,7 @@
     "topic": "Measurement",
     "area": "kilometres",
     "type": "typing",
-    "prompt": "2,000 m is how many kilometres?",
+    "prompt": "How many kilometres are in 2,000 m?",
     "answer": "2",
     "explanation": "1 km is 1,000 m. 2 km is 2,000 m.",
     "tip": {
@@ -8136,7 +8136,7 @@
     "topic": "Measurement",
     "area": "kilometres",
     "type": "typing",
-    "prompt": "4,000 m is how many kilometres?",
+    "prompt": "How many kilometres are in 4,000 m?",
     "answer": "4",
     "explanation": "1 km is 1,000 m. 4 km is 4,000 m.",
     "tip": {
@@ -8164,7 +8164,7 @@
     "topic": "Measurement",
     "area": "kilometres",
     "type": "typing",
-    "prompt": "6,000 m is how many kilometres?",
+    "prompt": "How many kilometres are in 6,000 m?",
     "answer": "6",
     "explanation": "1 km is 1,000 m. 6 km is 6,000 m.",
     "tip": {
@@ -8179,7 +8179,7 @@
     "topic": "Measurement",
     "area": "kilometres",
     "type": "typing",
-    "prompt": "9,000 m is how many kilometres?",
+    "prompt": "How many kilometres are in 9,000 m?",
     "answer": "9",
     "explanation": "1 km is 1,000 m. 9 km is 9,000 m.",
     "tip": {
@@ -8194,7 +8194,7 @@
     "topic": "Measurement",
     "area": "reading-scales",
     "type": "typing",
-    "prompt": "What length does the ruler show?",
+    "prompt": "How long is the line on the ruler, in centimetres?",
     "answer": "4",
     "explanation": "Each small step is 1 cm. Count 4 steps to get 4 cm.",
     "tip": {
@@ -8219,7 +8219,7 @@
     "topic": "Measurement",
     "area": "reading-scales",
     "type": "typing",
-    "prompt": "What length does the ruler show?",
+    "prompt": "How long is the line on the ruler, in centimetres?",
     "answer": "7",
     "explanation": "Each small step is 1 cm. Count 7 steps to get 7 cm.",
     "tip": {
@@ -8244,7 +8244,7 @@
     "topic": "Measurement",
     "area": "reading-scales",
     "type": "typing",
-    "prompt": "What length does the ruler show?",
+    "prompt": "How long is the line on the ruler, in centimetres?",
     "answer": "6",
     "explanation": "Each small step is 2 cm. Count 3 steps to get 6 cm.",
     "tip": {
@@ -8269,7 +8269,7 @@
     "topic": "Measurement",
     "area": "reading-scales",
     "type": "typing",
-    "prompt": "What length does the ruler show?",
+    "prompt": "How long is the line on the ruler, in centimetres?",
     "answer": "10",
     "explanation": "Each small step is 2 cm. Count 5 steps to get 10 cm.",
     "tip": {
@@ -8294,7 +8294,7 @@
     "topic": "Measurement",
     "area": "reading-scales",
     "type": "typing",
-    "prompt": "What weight does the scale show?",
+    "prompt": "What weight does the scale show, in grams?",
     "answer": "300",
     "explanation": "Each small step is 100 g. Count 3 steps to get 300 g.",
     "tip": {
@@ -8319,7 +8319,7 @@
     "topic": "Measurement",
     "area": "reading-scales",
     "type": "typing",
-    "prompt": "What weight does the scale show?",
+    "prompt": "What weight does the scale show, in grams?",
     "answer": "700",
     "explanation": "Each small step is 100 g. Count 7 steps to get 700 g.",
     "tip": {
@@ -8344,7 +8344,7 @@
     "topic": "Measurement",
     "area": "reading-scales",
     "type": "typing",
-    "prompt": "What weight does the scale show?",
+    "prompt": "What weight does the scale show, in grams?",
     "answer": "800",
     "explanation": "Each small step is 200 g. Count 4 steps to get 800 g.",
     "tip": {
@@ -8369,7 +8369,7 @@
     "topic": "Measurement",
     "area": "reading-scales",
     "type": "typing",
-    "prompt": "How much water is in the measuring jug?",
+    "prompt": "How much water is in the jug, in millilitres?",
     "answer": "400",
     "explanation": "Each small step is 100 mL. Count 4 steps to get 400 mL.",
     "tip": {
@@ -8394,7 +8394,7 @@
     "topic": "Measurement",
     "area": "reading-scales",
     "type": "typing",
-    "prompt": "How much water is in the measuring jug?",
+    "prompt": "How much water is in the jug, in millilitres?",
     "answer": "600",
     "explanation": "Each small step is 100 mL. Count 6 steps to get 600 mL.",
     "tip": {
@@ -8419,7 +8419,7 @@
     "topic": "Measurement",
     "area": "reading-scales",
     "type": "typing",
-    "prompt": "How much water is in the measuring jug?",
+    "prompt": "How much water is in the jug, in millilitres?",
     "answer": "350",
     "explanation": "Each small step is 50 mL. Count 7 steps to get 350 mL.",
     "tip": {
@@ -8444,7 +8444,7 @@
     "topic": "Measurement",
     "area": "unit-conversions",
     "type": "typing",
-    "prompt": "3 m is how many cm?",
+    "prompt": "How many cm are in 3 m?",
     "answer": "300",
     "explanation": "1 m is 100 cm. 3 m is 300 cm.",
     "tip": {
@@ -8471,7 +8471,7 @@
     "topic": "Measurement",
     "area": "unit-conversions",
     "type": "choice",
-    "prompt": "How can 450 cm be written in metres and centimetres?",
+    "prompt": "How many metres and centimetres are in 450 cm?",
     "answer": "4 m 50 cm",
     "explanation": "400 cm makes 4 m. There are 50 cm left.",
     "tip": {
@@ -8505,7 +8505,7 @@
     "topic": "Measurement",
     "area": "unit-conversions",
     "type": "typing",
-    "prompt": "6 kg is how many g?",
+    "prompt": "How many g are in 6 kg?",
     "answer": "6000",
     "explanation": "1 kg is 1,000 g. 6 kg is 6,000 g.",
     "tip": {
@@ -8520,7 +8520,7 @@
     "topic": "Measurement",
     "area": "unit-conversions",
     "type": "typing",
-    "prompt": "2 L is how many mL?",
+    "prompt": "How many mL are in 2 L?",
     "answer": "2000",
     "explanation": "1 L is 1,000 mL. 2 L is 2,000 mL.",
     "tip": {
@@ -8546,7 +8546,7 @@
     "topic": "Measurement",
     "area": "unit-conversions",
     "type": "typing",
-    "prompt": "5,000 g is how many kg?",
+    "prompt": "How many kg are in 5,000 g?",
     "answer": "5",
     "explanation": "1 kg is 1,000 g. 5 kg is 5,000 g.",
     "tip": {
@@ -8575,7 +8575,7 @@
     "topic": "Measurement",
     "area": "unit-conversions",
     "type": "typing",
-    "prompt": "4,000 mL is how many L?",
+    "prompt": "How many L are in 4,000 mL?",
     "answer": "4",
     "explanation": "1 L is 1,000 mL. 4 L is 4,000 mL.",
     "tip": {
@@ -8603,7 +8603,7 @@
     "topic": "Measurement",
     "area": "unit-conversions",
     "type": "typing",
-    "prompt": "8 m is how many cm?",
+    "prompt": "How many cm are in 8 m?",
     "answer": "800",
     "explanation": "1 m is 100 cm. 8 m is 800 cm.",
     "tip": {
@@ -8618,7 +8618,7 @@
     "topic": "Measurement",
     "area": "unit-conversions",
     "type": "typing",
-    "prompt": "7 kg is how many g?",
+    "prompt": "How many g are in 7 kg?",
     "answer": "7000",
     "explanation": "1 kg is 1,000 g. 7 kg is 7,000 g.",
     "tip": {
@@ -8633,7 +8633,7 @@
     "topic": "Measurement",
     "area": "unit-conversions",
     "type": "typing",
-    "prompt": "3 L is how many mL?",
+    "prompt": "How many mL are in 3 L?",
     "answer": "3000",
     "explanation": "1 L is 1,000 mL. 3 L is 3,000 mL.",
     "tip": {
@@ -8660,7 +8660,7 @@
     "topic": "Measurement",
     "area": "unit-conversions",
     "type": "typing",
-    "prompt": "900 cm is how many m?",
+    "prompt": "How many m are in 900 cm?",
     "answer": "9",
     "explanation": "1 m is 100 cm. 9 m is 900 cm.",
     "tip": {
@@ -9136,7 +9136,7 @@
       "Triangular prism",
       "Cube",
       "Cone",
-      "Sphere"
+      "Triangular pyramid"
     ]
   },
   {
@@ -10590,7 +10590,7 @@
     "topic": "Data",
     "area": "collecting-data",
     "type": "choice",
-    "prompt": "These are the survey answers: red, blue, red, green, blue, red. How many times was “red” chosen?",
+    "prompt": "Here are the survey answers: red, blue, red, green, blue, red. How many people chose red?",
     "answer": "3",
     "explanation": "Count each “red” once. It was chosen 3 times.",
     "tip": {
@@ -10624,13 +10624,13 @@
     "topic": "Data",
     "area": "collecting-data",
     "type": "choice",
-    "prompt": "These are the survey answers: cat, dog, cat, bird, dog, cat, dog. How many times was “dog” chosen?",
-    "answer": "3",
-    "explanation": "Count each “dog” once. It was chosen 3 times.",
+    "prompt": "Here are the survey answers: cat, dog, cat, bird, cat, cat, dog. How many people chose dog?",
+    "answer": "2",
+    "explanation": "Count each “dog” once. 2 people chose it.",
     "tip": {
       "title": "Collecting Data",
       "concept": "Collect answers and count how many of each answer there are.",
-      "example": "dog: 3",
+      "example": "dog: 2",
       "visual": [
         "pictograph",
         [
@@ -10639,8 +10639,8 @@
           "bird"
         ],
         [
-          3,
-          3,
+          4,
+          2,
           1
         ],
         1
@@ -10658,23 +10658,23 @@
     "topic": "Data",
     "area": "collecting-data",
     "type": "choice",
-    "prompt": "These are the survey answers: apple, pear, apple, orange, pear, pear. How many times was “pear” chosen?",
-    "answer": "3",
-    "explanation": "Count each “pear” once. It was chosen 3 times.",
+    "prompt": "Here are the survey answers: pear, pear, apple, pear, pear, orange. How many people chose pear?",
+    "answer": "4",
+    "explanation": "Count each “pear” once. 4 people chose it.",
     "tip": {
       "title": "Collecting Data",
       "concept": "Collect answers and count how many of each answer there are.",
-      "example": "pear: 3",
+      "example": "pear: 4",
       "visual": [
         "pictograph",
         [
-          "apple",
           "pear",
+          "apple",
           "orange"
         ],
         [
-          2,
-          3,
+          4,
+          1,
           1
         ],
         1
@@ -10692,13 +10692,13 @@
     "topic": "Data",
     "area": "collecting-data",
     "type": "choice",
-    "prompt": "These are the survey answers: car, bus, car, bike, car, bus. How many times was “car” chosen?",
-    "answer": "3",
-    "explanation": "Count each “car” once. It was chosen 3 times.",
+    "prompt": "Here are the survey answers: car, bus, bike, bike, car, bus. How many people chose car?",
+    "answer": "2",
+    "explanation": "Count each “car” once. 2 people chose it.",
     "tip": {
       "title": "Collecting Data",
       "concept": "Collect answers and count how many of each answer there are.",
-      "example": "car: 3",
+      "example": "car: 2",
       "visual": [
         "pictograph",
         [
@@ -10707,9 +10707,9 @@
           "bike"
         ],
         [
-          3,
           2,
-          1
+          2,
+          2
         ],
         1
       ]
@@ -10726,13 +10726,13 @@
     "topic": "Data",
     "area": "collecting-data",
     "type": "choice",
-    "prompt": "These are the survey answers: Art, Music, Art, Sport, Sport, Music, Art. How many times was “Art” chosen?",
-    "answer": "3",
-    "explanation": "Count each “Art” once. It was chosen 3 times.",
+    "prompt": "Here are the survey answers: Art, Music, Art, Art, Sport, Music, Art. How many people chose Art?",
+    "answer": "4",
+    "explanation": "Count each “Art” once. 4 people chose it.",
     "tip": {
       "title": "Collecting Data",
       "concept": "Collect answers and count how many of each answer there are.",
-      "example": "Art: 3",
+      "example": "Art: 4",
       "visual": [
         "pictograph",
         [
@@ -10741,9 +10741,9 @@
           "Sport"
         ],
         [
-          3,
+          4,
           2,
-          2
+          1
         ],
         1
       ]
@@ -10760,7 +10760,7 @@
     "topic": "Data",
     "area": "collecting-data",
     "type": "choice",
-    "prompt": "These are the survey answers: circle, square, triangle, circle, square, circle. How many times was “circle” chosen?",
+    "prompt": "Here are the survey answers: circle, square, triangle, circle, square, circle. How many people chose circle?",
     "answer": "3",
     "explanation": "Count each “circle” once. It was chosen 3 times.",
     "tip": {
@@ -10794,13 +10794,13 @@
     "topic": "Data",
     "area": "collecting-data",
     "type": "choice",
-    "prompt": "These are the survey answers: Monday, Tuesday, Tuesday, Friday, Monday, Tuesday. How many times was “Tuesday” chosen?",
-    "answer": "3",
-    "explanation": "Count each “Tuesday” once. It was chosen 3 times.",
+    "prompt": "Here are the survey answers: Monday, Tuesday, Friday, Friday, Monday, Tuesday. How many people chose Tuesday?",
+    "answer": "2",
+    "explanation": "Count each “Tuesday” once. 2 people chose it.",
     "tip": {
       "title": "Collecting Data",
       "concept": "Collect answers and count how many of each answer there are.",
-      "example": "Tuesday: 3",
+      "example": "Tuesday: 2",
       "visual": [
         "pictograph",
         [
@@ -10810,8 +10810,8 @@
         ],
         [
           2,
-          3,
-          1
+          2,
+          2
         ],
         1
       ]
@@ -10828,23 +10828,23 @@
     "topic": "Data",
     "area": "collecting-data",
     "type": "choice",
-    "prompt": "These are the survey answers: blue, yellow, yellow, green, yellow, blue. How many times was “yellow” chosen?",
-    "answer": "3",
-    "explanation": "Count each “yellow” once. It was chosen 3 times.",
+    "prompt": "Here are the survey answers: yellow, yellow, yellow, green, yellow, blue. How many people chose yellow?",
+    "answer": "4",
+    "explanation": "Count each “yellow” once. 4 people chose it.",
     "tip": {
       "title": "Collecting Data",
       "concept": "Collect answers and count how many of each answer there are.",
-      "example": "yellow: 3",
+      "example": "yellow: 4",
       "visual": [
         "pictograph",
         [
-          "blue",
           "yellow",
-          "green"
+          "green",
+          "blue"
         ],
         [
-          2,
-          3,
+          4,
+          1,
           1
         ],
         1
@@ -10862,7 +10862,7 @@
     "topic": "Data",
     "area": "collecting-data",
     "type": "choice",
-    "prompt": "These are the survey answers: pen, pencil, pen, ruler, pen, pencil. How many times was “pen” chosen?",
+    "prompt": "Here are the survey answers: pen, pencil, pen, ruler, pen, pencil. How many people chose pen?",
     "answer": "3",
     "explanation": "Count each “pen” once. It was chosen 3 times.",
     "tip": {
@@ -10896,13 +10896,13 @@
     "topic": "Data",
     "area": "collecting-data",
     "type": "choice",
-    "prompt": "These are the survey answers: rabbit, cat, rabbit, dog, rabbit, dog. How many times was “rabbit” chosen?",
-    "answer": "3",
-    "explanation": "Count each “rabbit” once. It was chosen 3 times.",
+    "prompt": "Here are the survey answers: rabbit, rabbit, cat, rabbit, rabbit, dog. How many people chose rabbit?",
+    "answer": "4",
+    "explanation": "Count each “rabbit” once. 4 people chose it.",
     "tip": {
       "title": "Collecting Data",
       "concept": "Collect answers and count how many of each answer there are.",
-      "example": "rabbit: 3",
+      "example": "rabbit: 4",
       "visual": [
         "pictograph",
         [
@@ -10911,9 +10911,9 @@
           "dog"
         ],
         [
-          3,
+          4,
           1,
-          2
+          1
         ],
         1
       ]
@@ -10930,7 +10930,7 @@
     "topic": "Data",
     "area": "pictographs",
     "type": "choice",
-    "prompt": "What number does the “Blue” row show?",
+    "prompt": "How many are in the Blue group?",
     "answer": "5",
     "explanation": "Each symbol stands for 1. Count the symbols in the correct row.",
     "tip": {
@@ -10967,7 +10967,7 @@
     "topic": "Data",
     "area": "pictographs",
     "type": "choice",
-    "prompt": "What number does the “Apples” row show?",
+    "prompt": "How many apples does the pictograph show?",
     "answer": "8",
     "explanation": "Each symbol stands for 2. Count the symbols in the correct row.",
     "tip": {
@@ -11004,7 +11004,7 @@
     "topic": "Data",
     "area": "pictographs",
     "type": "choice",
-    "prompt": "What number does the “Dogs” row show?",
+    "prompt": "How many dogs does the pictograph show?",
     "answer": "8",
     "explanation": "Each symbol stands for 2. Count the symbols in the correct row.",
     "tip": {
@@ -11041,7 +11041,7 @@
     "topic": "Data",
     "area": "pictographs",
     "type": "choice",
-    "prompt": "What number does the “Sport” row show?",
+    "prompt": "How many chose Sport?",
     "answer": "5",
     "explanation": "Each symbol stands for 1. Count the symbols in the correct row.",
     "tip": {
@@ -11078,7 +11078,7 @@
     "topic": "Data",
     "area": "pictographs",
     "type": "choice",
-    "prompt": "What number does the “Tuesday” row show?",
+    "prompt": "How many are shown for Tuesday?",
     "answer": "15",
     "explanation": "Each symbol stands for 5. Count the symbols in the correct row.",
     "tip": {
@@ -11115,7 +11115,7 @@
     "topic": "Data",
     "area": "pictographs",
     "type": "choice",
-    "prompt": "What number does the “Buses” row show?",
+    "prompt": "How many buses does the pictograph show?",
     "answer": "2",
     "explanation": "Each symbol stands for 2. Count the symbols in the correct row.",
     "tip": {
@@ -11152,7 +11152,7 @@
     "topic": "Data",
     "area": "pictographs",
     "type": "choice",
-    "prompt": "What number does the “Pages Mon” row show?",
+    "prompt": "How many pages were read on Monday?",
     "answer": "15",
     "explanation": "Each symbol stands for 5. Count the symbols in the correct row.",
     "tip": {
@@ -11171,9 +11171,9 @@
       "spec": [
         "pictograph",
         [
-          "Pages Mon",
-          "Pages Tue",
-          "Pages Wed"
+          "Monday",
+          "Tuesday",
+          "Wednesday"
         ],
         [
           3,
@@ -11189,7 +11189,7 @@
     "topic": "Data",
     "area": "pictographs",
     "type": "choice",
-    "prompt": "What number does the “Tulips” row show?",
+    "prompt": "How many tulips does the pictograph show?",
     "answer": "5",
     "explanation": "Each symbol stands for 1. Count the symbols in the correct row.",
     "tip": {
@@ -11226,7 +11226,7 @@
     "topic": "Data",
     "area": "pictographs",
     "type": "choice",
-    "prompt": "What number does the “Stickers C” row show?",
+    "prompt": "How many stickers are in Group C?",
     "answer": "10",
     "explanation": "Each symbol stands for 2. Count the symbols in the correct row.",
     "tip": {
@@ -11245,9 +11245,9 @@
       "spec": [
         "pictograph",
         [
-          "Stickers A",
-          "Stickers B",
-          "Stickers C"
+          "Group A",
+          "Group B",
+          "Group C"
         ],
         [
           4,
@@ -11263,7 +11263,7 @@
     "topic": "Data",
     "area": "pictographs",
     "type": "choice",
-    "prompt": "What number does the “Water” row show?",
+    "prompt": "How many chose Water?",
     "answer": "4",
     "explanation": "Each symbol stands for 1. Count the symbols in the correct row.",
     "tip": {
@@ -11300,7 +11300,7 @@
     "topic": "Data",
     "area": "pie-charts",
     "type": "choice",
-    "prompt": "Which group has the most in the pie chart?",
+    "prompt": "Which group has the biggest slice in the pie chart?",
     "answer": "Red",
     "explanation": "The Red slice is the biggest part of the pie chart.",
     "tip": {
@@ -11335,7 +11335,7 @@
     "topic": "Data",
     "area": "pie-charts",
     "type": "choice",
-    "prompt": "Which group has the most in the pie chart?",
+    "prompt": "Which group has the biggest slice in the pie chart?",
     "answer": "Sport",
     "explanation": "The Sport slice is the biggest part of the pie chart.",
     "tip": {
@@ -11370,7 +11370,7 @@
     "topic": "Data",
     "area": "pie-charts",
     "type": "choice",
-    "prompt": "Which group has the least in the pie chart?",
+    "prompt": "Which group has the smallest slice in the pie chart?",
     "answer": "Birds",
     "explanation": "The Birds slice is the smallest part of the pie chart.",
     "tip": {
@@ -11405,7 +11405,7 @@
     "topic": "Data",
     "area": "pie-charts",
     "type": "choice",
-    "prompt": "Which group has the most in the pie chart?",
+    "prompt": "Which group has the biggest slice in the pie chart?",
     "answer": "Pears",
     "explanation": "The Pears slice is the biggest part of the pie chart.",
     "tip": {
@@ -11440,7 +11440,7 @@
     "topic": "Data",
     "area": "pie-charts",
     "type": "choice",
-    "prompt": "Which group has the least in the pie chart?",
+    "prompt": "Which group has the smallest slice in the pie chart?",
     "answer": "Books",
     "explanation": "The Books slice is the smallest part of the pie chart.",
     "tip": {
@@ -11475,7 +11475,7 @@
     "topic": "Data",
     "area": "pie-charts",
     "type": "choice",
-    "prompt": "Which group has the most in the pie chart?",
+    "prompt": "Which group has the biggest slice in the pie chart?",
     "answer": "Car",
     "explanation": "The Car slice is the biggest part of the pie chart.",
     "tip": {
@@ -11510,7 +11510,7 @@
     "topic": "Data",
     "area": "pie-charts",
     "type": "choice",
-    "prompt": "Which group has the least in the pie chart?",
+    "prompt": "Which group has the smallest slice in the pie chart?",
     "answer": "Tea",
     "explanation": "The Tea slice is the smallest part of the pie chart.",
     "tip": {
@@ -11545,7 +11545,7 @@
     "topic": "Data",
     "area": "pie-charts",
     "type": "choice",
-    "prompt": "Which group has the most in the pie chart?",
+    "prompt": "Which group has the biggest slice in the pie chart?",
     "answer": "Wednesday",
     "explanation": "The Wednesday slice is the biggest part of the pie chart.",
     "tip": {
@@ -11580,7 +11580,7 @@
     "topic": "Data",
     "area": "pie-charts",
     "type": "choice",
-    "prompt": "Which group has the least in the pie chart?",
+    "prompt": "Which group has the smallest slice in the pie chart?",
     "answer": "Triangle",
     "explanation": "The Triangle slice is the smallest part of the pie chart.",
     "tip": {
@@ -11615,7 +11615,7 @@
     "topic": "Data",
     "area": "pie-charts",
     "type": "choice",
-    "prompt": "Which group has the most in the pie chart?",
+    "prompt": "Which group has the biggest slice in the pie chart?",
     "answer": "Yellow",
     "explanation": "The Yellow slice is the biggest part of the pie chart.",
     "tip": {
@@ -11650,7 +11650,7 @@
     "topic": "Data",
     "area": "interpreting-graphs",
     "type": "choice",
-    "prompt": "What number does the “Red” bar show?",
+    "prompt": "How many does the “Red” bar show?",
     "answer": "3",
     "explanation": "The bar for Red reaches 3.",
     "tip": {
@@ -11686,7 +11686,7 @@
     "topic": "Data",
     "area": "interpreting-graphs",
     "type": "choice",
-    "prompt": "What number does the “Dogs” bar show?",
+    "prompt": "How many does the “Dogs” bar show?",
     "answer": "6",
     "explanation": "The bar for Dogs reaches 6.",
     "tip": {
@@ -11722,7 +11722,7 @@
     "topic": "Data",
     "area": "interpreting-graphs",
     "type": "choice",
-    "prompt": "What number does the “Sport” bar show?",
+    "prompt": "How many does the “Sport” bar show?",
     "answer": "5",
     "explanation": "The bar for Sport reaches 5.",
     "tip": {
@@ -11757,13 +11757,13 @@
     "topic": "Data",
     "area": "interpreting-graphs",
     "type": "choice",
-    "prompt": "What number does the “Tue” bar show?",
+    "prompt": "How many are shown for Tuesday?",
     "answer": "7",
-    "explanation": "The bar for Tue reaches 7.",
+    "explanation": "The bar for Tuesday reaches 7.",
     "tip": {
       "title": "Interpreting Graphs",
       "concept": "A bar chart uses bars to show how many. Find the bar for the group you need.",
-      "example": "Tue → 7"
+      "example": "Tuesday → 7"
     },
     "options": [
       "7",
@@ -11776,9 +11776,9 @@
       "spec": [
         "bar-plot",
         [
-          "Mon",
-          "Tue",
-          "Wed"
+          "Monday",
+          "Tuesday",
+          "Wednesday"
         ],
         [
           2,
@@ -11793,7 +11793,7 @@
     "topic": "Data",
     "area": "interpreting-graphs",
     "type": "choice",
-    "prompt": "What number does the “Oranges” bar show?",
+    "prompt": "How many does the “Oranges” bar show?",
     "answer": "6",
     "explanation": "The bar for Oranges reaches 6.",
     "tip": {
@@ -11829,7 +11829,7 @@
     "topic": "Data",
     "area": "interpreting-graphs",
     "type": "choice",
-    "prompt": "What number does the “Ali” bar show?",
+    "prompt": "How many does the “Ali” bar show?",
     "answer": "8",
     "explanation": "The bar for Ali reaches 8.",
     "tip": {
@@ -11865,7 +11865,7 @@
     "topic": "Data",
     "area": "interpreting-graphs",
     "type": "choice",
-    "prompt": "What number does the “Buses” bar show?",
+    "prompt": "How many does the “Buses” bar show?",
     "answer": "2",
     "explanation": "The bar for Buses reaches 2.",
     "tip": {
@@ -11901,7 +11901,7 @@
     "topic": "Data",
     "area": "interpreting-graphs",
     "type": "choice",
-    "prompt": "What number does the “Green” bar show?",
+    "prompt": "How many does the “Green” bar show?",
     "answer": "5",
     "explanation": "The bar for Green reaches 5.",
     "tip": {
@@ -11937,7 +11937,7 @@
     "topic": "Data",
     "area": "interpreting-graphs",
     "type": "choice",
-    "prompt": "What number does the “Pencil” bar show?",
+    "prompt": "How many does the “Pencil” bar show?",
     "answer": "8",
     "explanation": "The bar for Pencil reaches 8.",
     "tip": {
@@ -11973,7 +11973,7 @@
     "topic": "Data",
     "area": "interpreting-graphs",
     "type": "choice",
-    "prompt": "What number does the “Water” bar show?",
+    "prompt": "How many does the “Water” bar show?",
     "answer": "6",
     "explanation": "The bar for Water reaches 6.",
     "tip": {

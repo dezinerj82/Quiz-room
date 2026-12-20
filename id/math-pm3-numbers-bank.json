@@ -1550,7 +1550,7 @@
     "area": "writing-numbers",
     "type": "typing",
     "answerMode": "number",
-    "prompt": "Write six thousand three hundred and eight in figures.",
+    "prompt": "Write six thousand three hundred and eight using digits.",
     "answer": "6308",
     "explanation": "There are no tens, so write zero in the tens place.",
     "tip": {
@@ -1571,7 +1571,7 @@
     "area": "writing-numbers",
     "type": "typing",
     "answerMode": "number",
-    "prompt": "Write five thousand and seventy in figures.",
+    "prompt": "Write five thousand and seventy using digits.",
     "answer": "5070",
     "explanation": "There are no hundreds and ones, so write zero in each of those places.",
     "tip": {
@@ -1592,7 +1592,7 @@
     "area": "writing-numbers",
     "type": "typing",
     "answerMode": "number",
-    "prompt": "Write nine thousand two hundred in figures.",
+    "prompt": "Write nine thousand two hundred using digits.",
     "answer": "9200",
     "explanation": "There are no tens and ones, so write zero in each of those places.",
     "tip": {
@@ -1613,7 +1613,7 @@
     "area": "writing-numbers",
     "type": "typing",
     "answerMode": "number",
-    "prompt": "Write one thousand and seven in figures.",
+    "prompt": "Write one thousand and seven using digits.",
     "answer": "1007",
     "explanation": "There are no hundreds and tens, so write zero in each of those places.",
     "tip": {
@@ -1634,7 +1634,7 @@
     "area": "writing-numbers",
     "type": "typing",
     "answerMode": "number",
-    "prompt": "Write seven thousand five hundred and eighty in figures.",
+    "prompt": "Write seven thousand five hundred and eighty using digits.",
     "answer": "7580",
     "explanation": "There are no ones, so write zero in the ones place.",
     "tip": {
@@ -1655,7 +1655,7 @@
     "area": "writing-numbers",
     "type": "typing",
     "answerMode": "number",
-    "prompt": "Write two thousand eight hundred and eighty-one in figures.",
+    "prompt": "Write two thousand eight hundred and eighty-one using digits.",
     "answer": "2881",
     "explanation": "Use 2 thousands, 8 hundreds, 8 tens and 1 one in that order.",
     "tip": {
@@ -1676,7 +1676,7 @@
     "area": "writing-numbers",
     "type": "typing",
     "answerMode": "number",
-    "prompt": "Write seven thousand two hundred and twenty in figures.",
+    "prompt": "Write seven thousand two hundred and twenty using digits.",
     "answer": "7220",
     "explanation": "There are no ones, so write zero in the ones place.",
     "tip": {
@@ -1697,7 +1697,7 @@
     "area": "writing-numbers",
     "type": "typing",
     "answerMode": "number",
-    "prompt": "Write four thousand two hundred and seventy in figures.",
+    "prompt": "Write four thousand two hundred and seventy using digits.",
     "answer": "4270",
     "explanation": "There are no ones, so write zero in the ones place.",
     "tip": {
@@ -1718,7 +1718,7 @@
     "area": "writing-numbers",
     "type": "typing",
     "answerMode": "number",
-    "prompt": "Write nine thousand six hundred and ten in figures.",
+    "prompt": "Write nine thousand six hundred and ten using digits.",
     "answer": "9610",
     "explanation": "There are no ones, so write zero in the ones place.",
     "tip": {
@@ -1739,7 +1739,7 @@
     "area": "writing-numbers",
     "type": "typing",
     "answerMode": "number",
-    "prompt": "Write one thousand six hundred and five in figures.",
+    "prompt": "Write one thousand six hundred and five using digits.",
     "answer": "1605",
     "explanation": "There are no tens, so write zero in the tens place.",
     "tip": {
@@ -1760,7 +1760,7 @@
     "area": "writing-numbers",
     "type": "typing",
     "answerMode": "number",
-    "prompt": "Write one thousand seven hundred and ninety-four in figures.",
+    "prompt": "Write one thousand seven hundred and ninety-four using digits.",
     "answer": "1794",
     "explanation": "Use 1 thousand, 7 hundreds, 9 tens and 4 ones in that order.",
     "tip": {
@@ -1781,7 +1781,7 @@
     "area": "writing-numbers",
     "type": "typing",
     "answerMode": "number",
-    "prompt": "Write nine thousand and forty in figures.",
+    "prompt": "Write nine thousand and forty using digits.",
     "answer": "9040",
     "explanation": "There are no hundreds and ones, so write zero in each of those places.",
     "tip": {
@@ -1802,7 +1802,7 @@
     "area": "writing-numbers",
     "type": "typing",
     "answerMode": "number",
-    "prompt": "Write two thousand and forty in figures.",
+    "prompt": "Write two thousand and forty using digits.",
     "answer": "2040",
     "explanation": "There are no hundreds and ones, so write zero in each of those places.",
     "tip": {
@@ -1823,7 +1823,7 @@
     "area": "writing-numbers",
     "type": "typing",
     "answerMode": "number",
-    "prompt": "Write eight thousand eight hundred and seventy-four in figures.",
+    "prompt": "Write eight thousand eight hundred and seventy-four using digits.",
     "answer": "8874",
     "explanation": "Use 8 thousands, 8 hundreds, 7 tens and 4 ones in that order.",
     "tip": {
@@ -1844,7 +1844,7 @@
     "area": "writing-numbers",
     "type": "typing",
     "answerMode": "number",
-    "prompt": "Write seven thousand seven hundred and forty-nine in figures.",
+    "prompt": "Write seven thousand seven hundred and forty-nine using digits.",
     "answer": "7749",
     "explanation": "Use 7 thousands, 7 hundreds, 4 tens and 9 ones in that order.",
     "tip": {
@@ -1865,7 +1865,7 @@
     "area": "writing-numbers",
     "type": "typing",
     "answerMode": "number",
-    "prompt": "Write nine thousand seven hundred and fifty-six in figures.",
+    "prompt": "Write nine thousand seven hundred and fifty-six using digits.",
     "answer": "9756",
     "explanation": "Use 9 thousands, 7 hundreds, 5 tens and 6 ones in that order.",
     "tip": {
@@ -1886,7 +1886,7 @@
     "area": "writing-numbers",
     "type": "typing",
     "answerMode": "number",
-    "prompt": "Write two thousand in figures.",
+    "prompt": "Write two thousand using digits.",
     "answer": "2000",
     "explanation": "There are no hundreds, tens and ones, so write zero in each of those places.",
     "tip": {
@@ -1907,7 +1907,7 @@
     "area": "writing-numbers",
     "type": "typing",
     "answerMode": "number",
-    "prompt": "Write eight thousand eight hundred and ten in figures.",
+    "prompt": "Write eight thousand eight hundred and ten using digits.",
     "answer": "8810",
     "explanation": "There are no ones, so write zero in the ones place.",
     "tip": {
@@ -1928,7 +1928,7 @@
     "area": "writing-numbers",
     "type": "typing",
     "answerMode": "number",
-    "prompt": "Write eight thousand and five in figures.",
+    "prompt": "Write eight thousand and five using digits.",
     "answer": "8005",
     "explanation": "There are no hundreds and tens, so write zero in each of those places.",
     "tip": {
@@ -1949,7 +1949,7 @@
     "area": "writing-numbers",
     "type": "typing",
     "answerMode": "number",
-    "prompt": "Write six thousand three hundred and twenty-seven in figures.",
+    "prompt": "Write six thousand three hundred and twenty-seven using digits.",
     "answer": "6327",
     "explanation": "Use 6 thousands, 3 hundreds, 2 tens and 7 ones in that order.",
     "tip": {
@@ -1970,7 +1970,7 @@
     "area": "writing-numbers",
     "type": "typing",
     "answerMode": "number",
-    "prompt": "Write four hundred and seventy-seven in figures.",
+    "prompt": "Write four hundred and seventy-seven using digits.",
     "answer": "477",
     "explanation": "Use 4 hundreds, 7 tens and 7 ones in that order.",
     "tip": {
@@ -1991,7 +1991,7 @@
     "area": "writing-numbers",
     "type": "typing",
     "answerMode": "number",
-    "prompt": "Write five thousand three hundred and four in figures.",
+    "prompt": "Write five thousand three hundred and four using digits.",
     "answer": "5304",
     "explanation": "There are no tens, so write zero in the tens place.",
     "tip": {
@@ -2012,7 +2012,7 @@
     "area": "writing-numbers",
     "type": "typing",
     "answerMode": "number",
-    "prompt": "Write one thousand in figures.",
+    "prompt": "Write one thousand using digits.",
     "answer": "1000",
     "explanation": "There are no hundreds, tens and ones, so write zero in each of those places.",
     "tip": {
@@ -2033,7 +2033,7 @@
     "area": "writing-numbers",
     "type": "typing",
     "answerMode": "number",
-    "prompt": "Write two thousand three hundred and fifty-seven in figures.",
+    "prompt": "Write two thousand three hundred and fifty-seven using digits.",
     "answer": "2357",
     "explanation": "Use 2 thousands, 3 hundreds, 5 tens and 7 ones in that order.",
     "tip": {
@@ -2054,7 +2054,7 @@
     "area": "writing-numbers",
     "type": "typing",
     "answerMode": "number",
-    "prompt": "Write nine hundred and twenty-two in figures.",
+    "prompt": "Write nine hundred and twenty-two using digits.",
     "answer": "922",
     "explanation": "Use 9 hundreds, 2 tens and 2 ones in that order.",
     "tip": {
@@ -3458,7 +3458,7 @@
     "area": "place-value",
     "skill": "zero-placeholder",
     "type": "choice",
-    "prompt": "Why is the hundreds digit zero in 6,031?",
+    "prompt": "What does the 0 mean in 6,031?",
     "answer": "There are no hundreds.",
     "options": [
       "There are no thousands.",
@@ -3485,7 +3485,7 @@
     "area": "place-value",
     "skill": "zero-placeholder",
     "type": "choice",
-    "prompt": "Why is the ones digit zero in 5,810?",
+    "prompt": "What does the 0 mean in 5,810?",
     "answer": "There are no ones.",
     "options": [
       "There are no thousands.",
@@ -3512,7 +3512,7 @@
     "area": "place-value",
     "skill": "zero-placeholder",
     "type": "choice",
-    "prompt": "Why is the hundreds digit zero in 9,074?",
+    "prompt": "What does the 0 mean in 9,074?",
     "answer": "There are no hundreds.",
     "options": [
       "There are no thousands.",
@@ -3539,7 +3539,7 @@
     "area": "place-value",
     "skill": "zero-placeholder",
     "type": "choice",
-    "prompt": "Why is the tens digit zero in 4,108?",
+    "prompt": "What does the 0 mean in 4,108?",
     "answer": "There are no tens.",
     "options": [
       "There are no thousands.",
@@ -3566,7 +3566,7 @@
     "area": "place-value",
     "skill": "zero-placeholder",
     "type": "choice",
-    "prompt": "Why is the tens digit zero in 1,207?",
+    "prompt": "What does the 0 mean in 1,207?",
     "answer": "There are no tens.",
     "options": [
       "There are no thousands.",
@@ -3969,7 +3969,7 @@
     "area": "place-value",
     "skill": "number-limit",
     "type": "choice",
-    "prompt": "What is the place value of 1 in 10,000?",
+    "prompt": "In 10,000, what place is the digit 1 in?",
     "answer": "Ten thousands",
     "options": [
       "Thousands",
@@ -4399,7 +4399,7 @@
     "area": "expanded-form",
     "skill": "compose-number",
     "type": "typing",
-    "prompt": "Write 8,000 + 200 + 30 + 1 in figures.",
+    "prompt": "Write 8,000 + 200 + 30 + 1 using digits.",
     "answer": "8231",
     "answerMode": "number",
     "expandedTerms": [
@@ -4427,7 +4427,7 @@
     "area": "expanded-form",
     "skill": "compose-number",
     "type": "typing",
-    "prompt": "Write 4,000 + 50 + 7 in figures.",
+    "prompt": "Write 4,000 + 50 + 7 using digits.",
     "answer": "4057",
     "answerMode": "number",
     "expandedTerms": [
@@ -4454,7 +4454,7 @@
     "area": "expanded-form",
     "skill": "compose-number",
     "type": "typing",
-    "prompt": "Write 6,000 + 900 + 3 in figures.",
+    "prompt": "Write 6,000 + 900 + 3 using digits.",
     "answer": "6903",
     "answerMode": "number",
     "expandedTerms": [
@@ -4481,7 +4481,7 @@
     "area": "expanded-form",
     "skill": "compose-number",
     "type": "typing",
-    "prompt": "Write 7,000 + 300 + 10 in figures.",
+    "prompt": "Write 7,000 + 300 + 10 using digits.",
     "answer": "7310",
     "answerMode": "number",
     "expandedTerms": [
@@ -4508,7 +4508,7 @@
     "area": "expanded-form",
     "skill": "compose-number",
     "type": "typing",
-    "prompt": "Write 9,000 + 100 + 80 + 2 in figures.",
+    "prompt": "Write 9,000 + 100 + 80 + 2 using digits.",
     "answer": "9182",
     "answerMode": "number",
     "expandedTerms": [
@@ -4536,7 +4536,7 @@
     "area": "expanded-form",
     "skill": "compose-number",
     "type": "typing",
-    "prompt": "Write 2,000 + 500 + 6 in figures.",
+    "prompt": "Write 2,000 + 500 + 6 using digits.",
     "answer": "2506",
     "answerMode": "number",
     "expandedTerms": [
@@ -4563,7 +4563,7 @@
     "area": "expanded-form",
     "skill": "compose-number",
     "type": "typing",
-    "prompt": "Write 800 + 7 + 5,000 + 20 in figures.",
+    "prompt": "Write 800 + 7 + 5,000 + 20 using digits.",
     "answer": "5827",
     "answerMode": "number",
     "expandedTerms": [
@@ -4591,7 +4591,7 @@
     "area": "expanded-form",
     "skill": "compose-number",
     "type": "typing",
-    "prompt": "Write 6,000 + 9 + 400 in figures.",
+    "prompt": "Write 6,000 + 9 + 400 using digits.",
     "answer": "6409",
     "answerMode": "number",
     "expandedTerms": [
@@ -4618,7 +4618,7 @@
     "area": "expanded-form",
     "skill": "compose-number",
     "type": "typing",
-    "prompt": "Write 700 + 3,000 + 5 + 80 in figures.",
+    "prompt": "Write 700 + 3,000 + 5 + 80 using digits.",
     "answer": "3785",
     "answerMode": "number",
     "expandedTerms": [
@@ -4646,7 +4646,7 @@
     "area": "expanded-form",
     "skill": "compose-number",
     "type": "typing",
-    "prompt": "Write 40 + 8 + 1,000 in figures.",
+    "prompt": "Write 40 + 8 + 1,000 using digits.",
     "answer": "1048",
     "answerMode": "number",
     "expandedTerms": [
@@ -4673,7 +4673,7 @@
     "area": "expanded-form",
     "skill": "compose-number",
     "type": "typing",
-    "prompt": "Write 6 + 9,000 + 10 in figures.",
+    "prompt": "Write 6 + 9,000 + 10 using digits.",
     "answer": "9016",
     "answerMode": "number",
     "expandedTerms": [
@@ -4700,7 +4700,7 @@
     "area": "expanded-form",
     "skill": "compose-number",
     "type": "typing",
-    "prompt": "Write 80 + 4 + 7,000 in figures.",
+    "prompt": "Write 80 + 4 + 7,000 using digits.",
     "answer": "7084",
     "answerMode": "number",
     "expandedTerms": [
@@ -4727,7 +4727,7 @@
     "area": "expanded-form",
     "skill": "compose-number",
     "type": "typing",
-    "prompt": "Write 4,000 + 600 + 20 + 5 in figures.",
+    "prompt": "Write 4,000 + 600 + 20 + 5 using digits.",
     "answer": "4625",
     "answerMode": "number",
     "expandedTerms": [
@@ -9832,7 +9832,7 @@
     "area": "odd-even",
     "skill": "pairs-and-leftover",
     "type": "choice",
-    "prompt": "Can 17 counters be arranged into pairs with none left over?",
+    "prompt": "Can you put all 17 counters into pairs with none left over?",
     "answer": "No, one is left over",
     "options": [
       "Yes, none are left over",
@@ -9882,7 +9882,7 @@
     "area": "odd-even",
     "skill": "pairs-and-leftover",
     "type": "choice",
-    "prompt": "Can 8 buttons be arranged into pairs with none left over?",
+    "prompt": "Can you put all 8 buttons into pairs with none left over?",
     "answer": "Yes, none are left over",
     "options": [
       "Yes, none are left over",
@@ -9908,7 +9908,7 @@
     "area": "odd-even",
     "skill": "pairs-and-leftover",
     "type": "choice",
-    "prompt": "Can 5 marbles be arranged into pairs with none left over?",
+    "prompt": "Can you put all 5 marbles into pairs with none left over?",
     "answer": "No, one is left over",
     "options": [
       "Yes, none are left over",
@@ -9946,7 +9946,7 @@
     "area": "odd-even",
     "skill": "pairs-and-leftover",
     "type": "choice",
-    "prompt": "Can 12 pencils be arranged into pairs with none left over?",
+    "prompt": "Can you put all 12 pencils into pairs with none left over?",
     "answer": "Yes, none are left over",
     "options": [
       "Yes, none are left over",
@@ -9972,7 +9972,7 @@
     "area": "odd-even",
     "skill": "pairs-and-leftover",
     "type": "choice",
-    "prompt": "Can 9 shells be arranged into pairs with none left over?",
+    "prompt": "Can you put all 9 shells into pairs with none left over?",
     "answer": "No, one is left over",
     "options": [
       "Yes, none are left over",
@@ -10014,7 +10014,7 @@
     "area": "odd-even",
     "skill": "pairs-and-leftover",
     "type": "choice",
-    "prompt": "Can 6 beads be arranged into pairs with none left over?",
+    "prompt": "Can you put all 6 beads into pairs with none left over?",
     "answer": "Yes, none are left over",
     "options": [
       "Yes, none are left over",
@@ -10040,7 +10040,7 @@
     "area": "odd-even",
     "skill": "pairs-and-leftover",
     "type": "choice",
-    "prompt": "Can 15 stickers be arranged into pairs with none left over?",
+    "prompt": "Can you put all 15 stickers into pairs with none left over?",
     "answer": "No, one is left over",
     "options": [
       "Yes, none are left over",
@@ -10088,7 +10088,7 @@
     "area": "odd-even",
     "skill": "pairs-and-leftover",
     "type": "choice",
-    "prompt": "Can 10 toy cars be arranged into pairs with none left over?",
+    "prompt": "Can you put all 10 toy cars into pairs with none left over?",
     "answer": "Yes, none are left over",
     "options": [
       "Yes, none are left over",
@@ -10114,7 +10114,7 @@
     "area": "odd-even",
     "skill": "pairs-and-leftover",
     "type": "choice",
-    "prompt": "Can 3 blocks be arranged into pairs with none left over?",
+    "prompt": "Can you put all 3 blocks into pairs with none left over?",
     "answer": "No, one is left over",
     "options": [
       "Yes, none are left over",
@@ -10150,7 +10150,7 @@
     "area": "odd-even",
     "skill": "pairs-and-leftover",
     "type": "choice",
-    "prompt": "Can 4 crayons be arranged into pairs with none left over?",
+    "prompt": "Can you put all 4 crayons into pairs with none left over?",
     "answer": "Yes, none are left over",
     "options": [
       "Yes, none are left over",
@@ -10176,7 +10176,7 @@
     "area": "odd-even",
     "skill": "pairs-and-leftover",
     "type": "choice",
-    "prompt": "Can 11 coins be arranged into pairs with none left over?",
+    "prompt": "Can you put all 11 coins into pairs with none left over?",
     "answer": "No, one is left over",
     "options": [
       "Yes, none are left over",
@@ -10220,7 +10220,7 @@
     "area": "odd-even",
     "skill": "pairs-and-leftover",
     "type": "choice",
-    "prompt": "Can 14 cards be arranged into pairs with none left over?",
+    "prompt": "Can you put all 14 cards into pairs with none left over?",
     "answer": "Yes, none are left over",
     "options": [
       "Yes, none are left over",
@@ -11671,7 +11671,7 @@
     "area": "number-patterns",
     "skill": "spot-pattern-error",
     "type": "choice",
-    "prompt": "Counting up by tens, which number is wrong? 2,010 → 2,020 → 2,035 → 2,040",
+    "prompt": "Count up by tens. Which number in the pattern is wrong? 2,010 → 2,020 → 2,035 → 2,040",
     "answer": "2,035",
     "explanation": "2,035 does not follow the rule. It should be 2,030.",
     "tip": {
@@ -11714,7 +11714,7 @@
     "area": "number-patterns",
     "skill": "spot-pattern-error",
     "type": "choice",
-    "prompt": "Counting up by 1, which number is wrong? 408 → 407 → 410 → 411",
+    "prompt": "Count up by 1. Which number in the pattern is wrong? 408 → 407 → 410 → 411",
     "answer": "407",
     "explanation": "407 does not follow the rule. It should be 409.",
     "tip": {
@@ -11757,7 +11757,7 @@
     "area": "number-patterns",
     "skill": "spot-pattern-error",
     "type": "choice",
-    "prompt": "Counting up by 2, which number is wrong? 1,204 → 1,206 → 1,207 → 1,210",
+    "prompt": "Count up by 2. Which number in the pattern is wrong? 1,204 → 1,206 → 1,207 → 1,210",
     "answer": "1,207",
     "explanation": "1,207 does not follow the rule. It should be 1,208.",
     "tip": {
@@ -11800,7 +11800,7 @@
     "area": "number-patterns",
     "skill": "spot-pattern-error",
     "type": "choice",
-    "prompt": "Counting up by 50, which number is wrong? 1,050 → 1,100 → 1,150 → 1,210",
+    "prompt": "Count up by 50. Which number in the pattern is wrong? 1,050 → 1,100 → 1,150 → 1,210",
     "answer": "1,210",
     "explanation": "1,210 does not follow the rule. It should be 1,200.",
     "tip": {
@@ -11843,7 +11843,7 @@
     "area": "number-patterns",
     "skill": "spot-pattern-error",
     "type": "choice",
-    "prompt": "Counting up by 100, which number is wrong? 3,500 → 3,650 → 3,700 → 3,800",
+    "prompt": "Count up by 100. Which number in the pattern is wrong? 3,500 → 3,650 → 3,700 → 3,800",
     "answer": "3,650",
     "explanation": "3,650 does not follow the rule. It should be 3,600.",
     "tip": {
@@ -11886,7 +11886,7 @@
     "area": "number-patterns",
     "skill": "spot-pattern-error",
     "type": "choice",
-    "prompt": "Counting up by 1,000, which number is wrong? 6,000 → 7,000 → 8,100 → 9,000",
+    "prompt": "Count up by 1,000. Which number in the pattern is wrong? 6,000 → 7,000 → 8,100 → 9,000",
     "answer": "8,100",
     "explanation": "8,100 does not follow the rule. It should be 8,000.",
     "tip": {
@@ -11929,7 +11929,7 @@
     "area": "number-patterns",
     "skill": "spot-pattern-error",
     "type": "choice",
-    "prompt": "Counting down by tens, which number is wrong? 3,950 → 3,935 → 3,930 → 3,920",
+    "prompt": "Count down by tens. Which number in the pattern is wrong? 3,950 → 3,935 → 3,930 → 3,920",
     "answer": "3,935",
     "explanation": "3,935 does not follow the rule. It should be 3,940.",
     "tip": {
@@ -11972,7 +11972,7 @@
     "area": "number-patterns",
     "skill": "spot-pattern-error",
     "type": "choice",
-    "prompt": "Counting down by 2, which number is wrong? 708 → 706 → 705 → 702",
+    "prompt": "Count down by 2. Which number in the pattern is wrong? 708 → 706 → 705 → 702",
     "answer": "705",
     "explanation": "705 does not follow the rule. It should be 704.",
     "tip": {
@@ -12015,7 +12015,7 @@
     "area": "number-patterns",
     "skill": "spot-pattern-error",
     "type": "choice",
-    "prompt": "Counting down by 5, which number is wrong? 1,605 → 1,600 → 1,595 → 1,592",
+    "prompt": "Count down by 5. Which number in the pattern is wrong? 1,605 → 1,600 → 1,595 → 1,592",
     "answer": "1,592",
     "explanation": "1,592 does not follow the rule. It should be 1,590.",
     "tip": {
@@ -12058,7 +12058,7 @@
     "area": "number-patterns",
     "skill": "spot-pattern-error",
     "type": "choice",
-    "prompt": "Counting down by 1,000, which number is wrong? 8,100 → 7,000 → 6,000 → 5,000",
+    "prompt": "Count down by 1,000. Which number in the pattern is wrong? 8,100 → 7,000 → 6,000 → 5,000",
     "answer": "8,100",
     "explanation": "8,100 does not follow the rule. It should be 8,000.",
     "tip": {
@@ -12101,7 +12101,7 @@
     "area": "number-patterns",
     "skill": "spot-pattern-error",
     "type": "choice",
-    "prompt": "Counting down by 100, which number is wrong? 10,000 → 9,900 → 9,850 → 9,700",
+    "prompt": "Count down by 100. Which number in the pattern is wrong? 10,000 → 9,900 → 9,850 → 9,700",
     "answer": "9,850",
     "explanation": "9,850 does not follow the rule. It should be 9,800.",
     "tip": {
@@ -12144,7 +12144,7 @@
     "area": "number-patterns",
     "skill": "spot-pattern-error",
     "type": "choice",
-    "prompt": "Counting down by 100, which number is wrong? 2,400 → 2,300 → 2,200 → 2,150",
+    "prompt": "Count down by 100. Which number in the pattern is wrong? 2,400 → 2,300 → 2,200 → 2,150",
     "answer": "2,150",
     "explanation": "2,150 does not follow the rule. It should be 2,100.",
     "tip": {
@@ -13272,7 +13272,7 @@
     "area": "rounding",
     "skill": "identify-rounding-tens",
     "type": "choice",
-    "prompt": "Which number rounds to 3,520 to the nearest ten?",
+    "prompt": "Which number becomes 3,520 when you round it to the nearest ten?",
     "answer": "3,515",
     "explanation": "3,515 is halfway between 3,510 and 3,520. Halfway rounds up to 3,520.",
     "tip": {
@@ -13315,7 +13315,7 @@
     "area": "rounding",
     "skill": "identify-rounding-tens",
     "type": "choice",
-    "prompt": "Which number rounds to 7,600 to the nearest ten?",
+    "prompt": "Which number becomes 7,600 when you round it to the nearest ten?",
     "answer": "7,599",
     "explanation": "7,599 is closer to 7,600. The ones digit is 9, so round up.",
     "tip": {
@@ -13358,7 +13358,7 @@
     "area": "rounding",
     "skill": "identify-rounding-tens",
     "type": "choice",
-    "prompt": "Which number rounds to 0 to the nearest ten?",
+    "prompt": "Which number becomes 0 when you round it to the nearest ten?",
     "answer": "2",
     "explanation": "2 is closer to 0. The ones digit is 2, so round down.",
     "tip": {
@@ -13401,7 +13401,7 @@
     "area": "rounding",
     "skill": "identify-rounding-tens",
     "type": "choice",
-    "prompt": "Which number rounds to 10,000 to the nearest ten?",
+    "prompt": "Which number becomes 10,000 when you round it to the nearest ten?",
     "answer": "9,996",
     "explanation": "9,996 is closer to 10,000. The ones digit is 6, so round up.",
     "tip": {
@@ -13444,7 +13444,7 @@
     "area": "rounding",
     "skill": "identify-rounding-tens",
     "type": "choice",
-    "prompt": "Which number rounds to 480 to the nearest ten?",
+    "prompt": "Which number becomes 480 when you round it to the nearest ten?",
     "answer": "484",
     "explanation": "484 is closer to 480. The ones digit is 4, so round down.",
     "tip": {
@@ -13487,7 +13487,7 @@
     "area": "rounding",
     "skill": "identify-rounding-hundreds",
     "type": "choice",
-    "prompt": "Which number rounds to 3,600 to the nearest hundred?",
+    "prompt": "Which number becomes 3,600 when you round it to the nearest hundred?",
     "answer": "3,560",
     "explanation": "3,560 is closer to 3,600. The tens digit is 6, so round up.",
     "tip": {
@@ -13528,7 +13528,7 @@
     "area": "rounding",
     "skill": "identify-rounding-hundreds",
     "type": "choice",
-    "prompt": "Which number rounds to 7,100 to the nearest hundred?",
+    "prompt": "Which number becomes 7,100 when you round it to the nearest hundred?",
     "answer": "7,149",
     "explanation": "7,149 is closer to 7,100. The tens digit is 4, so round down.",
     "tip": {
@@ -13571,7 +13571,7 @@
     "area": "rounding",
     "skill": "identify-rounding-hundreds",
     "type": "choice",
-    "prompt": "Which number rounds to 900 to the nearest hundred?",
+    "prompt": "Which number becomes 900 when you round it to the nearest hundred?",
     "answer": "850",
     "explanation": "850 is halfway between 800 and 900. Halfway rounds up to 900.",
     "tip": {
@@ -13614,7 +13614,7 @@
     "area": "rounding",
     "skill": "identify-rounding-hundreds",
     "type": "choice",
-    "prompt": "Which number rounds to 10,000 to the nearest hundred?",
+    "prompt": "Which number becomes 10,000 when you round it to the nearest hundred?",
     "answer": "9,962",
     "explanation": "9,962 is closer to 10,000. The tens digit is 6, so round up.",
     "tip": {
@@ -13657,7 +13657,7 @@
     "area": "rounding",
     "skill": "identify-rounding-hundreds",
     "type": "choice",
-    "prompt": "Which number rounds to 0 to the nearest hundred?",
+    "prompt": "Which number becomes 0 when you round it to the nearest hundred?",
     "answer": "28",
     "explanation": "28 is closer to 0. The tens digit is 2, so round down.",
     "tip": {
@@ -13700,7 +13700,7 @@
     "area": "rounding",
     "skill": "identify-rounding-thousands",
     "type": "choice",
-    "prompt": "Which number rounds to 3,000 to the nearest thousand?",
+    "prompt": "Which number becomes 3,000 when you round it to the nearest thousand?",
     "answer": "2,501",
     "explanation": "2,501 is closer to 3,000. The hundreds digit is 5, so round up.",
     "tip": {
@@ -13743,7 +13743,7 @@
     "area": "rounding",
     "skill": "identify-rounding-thousands",
     "type": "choice",
-    "prompt": "Which number rounds to 8,000 to the nearest thousand?",
+    "prompt": "Which number becomes 8,000 when you round it to the nearest thousand?",
     "answer": "8,499",
     "explanation": "8,499 is closer to 8,000. The hundreds digit is 4, so round down.",
     "tip": {
@@ -13786,7 +13786,7 @@
     "area": "rounding",
     "skill": "identify-rounding-thousands",
     "type": "choice",
-    "prompt": "Which number rounds to 10,000 to the nearest thousand?",
+    "prompt": "Which number becomes 10,000 when you round it to the nearest thousand?",
     "answer": "9,600",
     "explanation": "9,600 is closer to 10,000. The hundreds digit is 6, so round up.",
     "tip": {
@@ -13829,7 +13829,7 @@
     "area": "rounding",
     "skill": "identify-rounding-thousands",
     "type": "choice",
-    "prompt": "Which number rounds to 0 to the nearest thousand?",
+    "prompt": "Which number becomes 0 when you round it to the nearest thousand?",
     "answer": "499",
     "explanation": "499 is closer to 0. The hundreds digit is 4, so round down.",
     "tip": {
@@ -17142,7 +17142,7 @@
     "area": "estimating-quantities",
     "skill": "reasonable-estimate",
     "type": "choice",
-    "prompt": "A basket holds a little fewer than 50 counters. About how many counters could be in it?",
+    "prompt": "There are just under 50 counters in a basket. About how many could there be?",
     "answer": "40",
     "options": [
       "4",
@@ -17264,7 +17264,7 @@
     "area": "estimating-quantities",
     "skill": "reasonable-estimate",
     "type": "choice",
-    "prompt": "A school fair expects a few hundred visitors. About how many people might come?",
+    "prompt": "The school fair expects hundreds of visitors. Which number is a good estimate?",
     "answer": "600",
     "options": [
       "6",
@@ -17307,7 +17307,7 @@
     "area": "estimating-quantities",
     "skill": "reasonable-estimate",
     "type": "choice",
-    "prompt": "There are about 30 pupils in a class. Each pupil gets one pencil. About how many pencils are needed?",
+    "prompt": "There are about 15 pupils in each of two groups. Each pupil needs one pencil. About how many pencils are needed?",
     "answer": "30",
     "options": [
       "3",
@@ -17315,15 +17315,15 @@
       "300",
       "3,000"
     ],
-    "explanation": "Each pupil needs one pencil, so about 30 pencils are needed.",
+    "explanation": "15 + 15 is 30, so about 30 pencils are needed.",
     "tip": {
       "title": "Estimating",
       "concept": "An estimate is a close guess.",
-      "example": "About 30 pupils → About 30 pencils",
+      "example": "About 15 + 15 = 30 pencils",
       "visual": [
         "groups",
-        3,
-        10
+        2,
+        15
       ]
     },
     "candidateValues": [
@@ -17379,7 +17379,7 @@
     "area": "estimating-quantities",
     "skill": "reasonable-estimate",
     "type": "choice",
-    "prompt": "A little fewer than 100 pupils are going to an activity. About how many could be going?",
+    "prompt": "Just under 100 pupils are going to an activity. About how many could be going?",
     "answer": "90",
     "options": [
       "9",
@@ -17420,19 +17420,19 @@
     "area": "estimating-quantities",
     "skill": "estimate-or-exact",
     "type": "choice",
-    "prompt": "When is estimating useful?",
-    "answer": "Quickly finding about how many beads are in a jar",
+    "prompt": "When would you use an estimate?",
+    "answer": "Choosing a box for a large pile of beads",
     "options": [
-      "Quickly finding about how many beads are in a jar",
-      "Checking the exact number of pupils present",
-      "Giving exactly one pencil to each pupil",
-      "Writing an exact total on a receipt"
+      "Choosing a box for a large pile of beads",
+      "Checking attendance in class",
+      "Giving one pencil to every pupil",
+      "Adding up the total on a receipt"
     ],
-    "explanation": "You only need a close guess of how many beads there are.",
+    "explanation": "A close guess is enough when choosing a box for the beads.",
     "tip": {
       "title": "Estimates and Exact Counts",
       "concept": "An estimate tells us about how many. An exact count tells us exactly how many.",
-      "example": "About how many → estimate"
+      "example": "Choosing a box: a close guess is enough."
     },
     "requiresExact": false
   },
@@ -17442,19 +17442,19 @@
     "area": "estimating-quantities",
     "skill": "estimate-or-exact",
     "type": "choice",
-    "prompt": "Which task needs an exact count, not an estimate?",
-    "answer": "Counting the pupils present for the attendance register",
+    "prompt": "Which job needs an exact count?",
+    "answer": "Checking attendance in class",
     "options": [
-      "Counting the pupils present for the attendance register",
-      "Guessing about how many leaves are in a pile",
-      "Checking roughly how many stickers are left",
-      "Estimating the size of a crowd"
+      "Checking attendance in class",
+      "Choosing a bin for a pile of leaves",
+      "Choosing a bowl for a pile of beads",
+      "Deciding how much space a crowd needs"
     ],
-    "explanation": "The attendance list must show exactly how many pupils are in school.",
+    "explanation": "The attendance list needs the number of pupils who are present.",
     "tip": {
       "title": "Estimates and Exact Counts",
       "concept": "An estimate tells us about how many. An exact count tells us exactly how many.",
-      "example": "Exact number → count"
+      "example": "Attendance: count each pupil."
     },
     "requiresExact": true
   },
@@ -17464,19 +17464,19 @@
     "area": "estimating-quantities",
     "skill": "estimate-or-exact",
     "type": "choice",
-    "prompt": "Which task can be done by estimating?",
-    "answer": "Finding roughly how many marbles are in a large bowl",
+    "prompt": "Which job can you do by estimating?",
+    "answer": "Choosing a jar for a large pile of marbles",
     "options": [
-      "Finding roughly how many marbles are in a large bowl",
-      "Checking that exactly 20 books were returned",
-      "Preparing exactly 12 gift bags",
-      "Recording the exact number of votes"
+      "Choosing a jar for a large pile of marbles",
+      "Checking that 20 library books were returned",
+      "Giving one gift bag to each guest",
+      "Recording the votes in a class election"
     ],
-    "explanation": "A close guess is enough when we only need to know about how many.",
+    "explanation": "A close guess is enough to choose a jar for a pile of marbles.",
     "tip": {
       "title": "Estimates and Exact Counts",
       "concept": "An estimate tells us about how many. An exact count tells us exactly how many.",
-      "example": "About how many → estimate"
+      "example": "Choosing a jar: a close guess is enough."
     },
     "requiresExact": false
   },
@@ -17486,19 +17486,19 @@
     "area": "estimating-quantities",
     "skill": "estimate-or-exact",
     "type": "choice",
-    "prompt": "Which task needs an exact number?",
-    "answer": "Making sure every one of 24 pupils receives one worksheet",
+    "prompt": "Which job needs an exact number?",
+    "answer": "Making sure each pupil gets one worksheet",
     "options": [
-      "Making sure every one of 24 pupils receives one worksheet",
-      "Estimating roughly how many birds are in a flock",
-      "Guessing the approximate number of beads in a box",
-      "Finding around how many seats are in a large hall"
+      "Making sure each pupil gets one worksheet",
+      "Choosing a bowl for a pile of beads",
+      "Deciding where a crowd can stand",
+      "Choosing a box for a pile of pencils"
     ],
-    "explanation": "Every pupil needs a worksheet, so an exact count matters.",
+    "explanation": "Every pupil needs a worksheet, so count how many pupils there are.",
     "tip": {
       "title": "Estimates and Exact Counts",
       "concept": "An estimate tells us about how many. An exact count tells us exactly how many.",
-      "example": "Exact number → count"
+      "example": "One worksheet per pupil: count the pupils."
     },
     "requiresExact": true
   },
@@ -17508,19 +17508,19 @@
     "area": "estimating-quantities",
     "skill": "estimate-or-exact",
     "type": "choice",
-    "prompt": "When would you use an estimate rather than count every object?",
-    "answer": "When you want a quick idea of how many shells are in a bucket",
+    "prompt": "When is an estimate good enough?",
+    "answer": "Choosing a bucket for a pile of shells",
     "options": [
-      "When you want a quick idea of how many shells are in a bucket",
-      "When checking that a box contains exactly 50 counters",
-      "When counting how many pupils need a ticket",
-      "When recording the exact number of returned notebooks"
+      "Choosing a bucket for a pile of shells",
+      "Checking that a box has 50 counters",
+      "Giving a ticket to each pupil",
+      "Recording the number of returned notebooks"
     ],
-    "explanation": "An estimate gives a quick idea without counting every shell.",
+    "explanation": "When choosing a bucket, a close guess of the amount is enough.",
     "tip": {
       "title": "Estimates and Exact Counts",
       "concept": "An estimate tells us about how many. An exact count tells us exactly how many.",
-      "example": "About how many → estimate"
+      "example": "Choosing a bucket: a close guess is enough."
     },
     "requiresExact": false
   },
@@ -17530,19 +17530,19 @@
     "area": "estimating-quantities",
     "skill": "estimate-or-exact",
     "type": "choice",
-    "prompt": "Which number should be found by counting exactly?",
-    "answer": "The number of missing library books that must be recorded",
+    "prompt": "Which job needs an exact count?",
+    "answer": "Recording the number of missing library books",
     "options": [
-      "The number of missing library books that must be recorded",
-      "Roughly how many grains of rice are in a bowl",
-      "About how many dots are in a picture",
-      "Around how many people are in a park"
+      "Recording the number of missing library books",
+      "Choosing a bowl for a pile of rice",
+      "Choosing a box for a pile of counters",
+      "Deciding how much space a crowd needs"
     ],
-    "explanation": "The library needs to know exactly how many books are missing.",
+    "explanation": "The library must know how many books are missing.",
     "tip": {
       "title": "Estimates and Exact Counts",
       "concept": "An estimate tells us about how many. An exact count tells us exactly how many.",
-      "example": "Exact number → count"
+      "example": "Missing library books: count each one."
     },
     "requiresExact": true
   },
@@ -17552,19 +17552,19 @@
     "area": "estimating-quantities",
     "skill": "estimate-or-exact",
     "type": "choice",
-    "prompt": "Why might we estimate the number of people in a large crowd?",
-    "answer": "To get a quick idea of the number when an exact count is difficult",
+    "prompt": "Why would you estimate the number of people in a large crowd?",
+    "answer": "To decide how much space to allow",
     "options": [
-      "To get a quick idea of the number when an exact count is difficult",
-      "To make sure the estimate is always the exact number",
-      "To find the name of every person",
-      "To put the people in alphabetical order"
+      "To decide how much space to allow",
+      "To check that every ticket has been used",
+      "To match each person to a seat number",
+      "To record who has arrived"
     ],
-    "explanation": "An estimate can be useful even when it is not exact.",
+    "explanation": "A close guess helps you plan enough space when counting everyone is difficult.",
     "tip": {
       "title": "Estimates and Exact Counts",
       "concept": "An estimate tells us about how many. An exact count tells us exactly how many.",
-      "example": "About how many → estimate"
+      "example": "Planning space for a crowd: a close guess can help."
     },
     "requiresExact": false
   },
@@ -17574,17 +17574,17 @@
     "area": "estimating-quantities",
     "skill": "estimate-or-exact",
     "type": "choice",
-    "prompt": "A teacher needs exactly one name label for every pupil. Should the teacher estimate or count exactly?",
+    "prompt": "A teacher needs one name label for every pupil. Should the teacher estimate or count?",
     "answer": "Count exactly",
     "options": [
       "Estimate",
       "Count exactly"
     ],
-    "explanation": "Counting exactly makes sure that no pupil is missed.",
+    "explanation": "Counting the pupils makes sure there is a label for everyone.",
     "tip": {
       "title": "Estimates and Exact Counts",
       "concept": "An estimate tells us about how many. An exact count tells us exactly how many.",
-      "example": "Exact number → count"
+      "example": "One name label per pupil: count the pupils."
     },
     "requiresExact": true
   },
@@ -17697,7 +17697,7 @@
     "topic": "Numbers",
     "area": "writing-numbers",
     "type": "typing",
-    "prompt": "Write ten thousand in figures.",
+    "prompt": "Write ten thousand using digits.",
     "answer": "10000",
     "explanation": "Ten thousand is written as 10,000.",
     "tip": {
@@ -17718,7 +17718,7 @@
     "topic": "Numbers",
     "area": "writing-numbers",
     "type": "typing",
-    "prompt": "Write nine thousand nine hundred and ninety-eight in figures.",
+    "prompt": "Write nine thousand nine hundred and ninety-eight using digits.",
     "answer": "9998",
     "explanation": "Nine thousand nine hundred and ninety-eight is written as 9,998.",
     "tip": {
@@ -17739,7 +17739,7 @@
     "topic": "Numbers",
     "area": "writing-numbers",
     "type": "typing",
-    "prompt": "Write nine thousand nine hundred and nine in figures.",
+    "prompt": "Write nine thousand nine hundred and nine using digits.",
     "answer": "9909",
     "explanation": "Nine thousand nine hundred and nine is written as 9,909.",
     "tip": {
