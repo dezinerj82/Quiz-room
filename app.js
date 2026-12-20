@@ -194,15 +194,15 @@ const quizListTitle = document.getElementById("quiz-list-title");
 // Only show subjects and school levels that have quizzes available.
 const quizCatalog = [
   { level: "Equation", subject: "Math", name: "Times Tables", open: loadMathQuiz },
-  { level: "Primary 3", subject: "Math", name: "Numbers", open: () => loadPM3MathBasics("Numbers") },
-  { level: "Primary 3", subject: "Math", name: "Operations", open: () => loadPM3MathBasics("Operations") },
-  { level: "Primary 3", subject: "Math", name: "Fractions", open: () => loadPM3MathBasics("Fractions") },
-  { level: "Primary 3", subject: "Math", name: "Money", open: () => loadPM3MathBasics("Money") },
-  { level: "Primary 3", subject: "Math", name: "Time", open: () => loadPM3MathBasics("Time") },
-  { level: "Primary 3", subject: "Math", name: "Measurement", open: () => loadPM3MathBasics("Measurement") },
-  { level: "Primary 3", subject: "Math", name: "Shapes", open: () => loadPM3MathBasics("Shapes") },
-  { level: "Primary 3", subject: "Math", name: "Coordinates", open: () => loadPM3MathBasics("Coordinates") },
-  { level: "Primary 3", subject: "Math", name: "Data", open: () => loadPM3MathBasics("Data") }
+  { level: "Primary 3", subject: "Math", name: "Numbers", open: button => loadPM3MathBasics("Numbers", button) },
+  { level: "Primary 3", subject: "Math", name: "Operations", open: button => loadPM3MathBasics("Operations", button) },
+  { level: "Primary 3", subject: "Math", name: "Fractions", open: button => loadPM3MathBasics("Fractions", button) },
+  { level: "Primary 3", subject: "Math", name: "Money", open: button => loadPM3MathBasics("Money", button) },
+  { level: "Primary 3", subject: "Math", name: "Time", open: button => loadPM3MathBasics("Time", button) },
+  { level: "Primary 3", subject: "Math", name: "Measurement", open: button => loadPM3MathBasics("Measurement", button) },
+  { level: "Primary 3", subject: "Math", name: "Shapes", open: button => loadPM3MathBasics("Shapes", button) },
+  { level: "Primary 3", subject: "Math", name: "Coordinates", open: button => loadPM3MathBasics("Coordinates", button) },
+  { level: "Primary 3", subject: "Math", name: "Data", open: button => loadPM3MathBasics("Data", button) }
 ];
 const homeSubjects = ["Math", "English", "Malay", "Korean", "Science", "History", "Geography"];
 // Subject identity is independent of the number of saved results.
@@ -326,7 +326,7 @@ function renderQuizList() {
       button.addEventListener("click", () => {
         selectedQuizEntry = quiz;
         quizLevels.querySelectorAll("[aria-pressed]").forEach(row => row.setAttribute("aria-pressed", String(row === button)));
-        quiz.open();
+        quiz.open(button);
       });
       rows.append(button);
     }
@@ -348,6 +348,50 @@ const quizToolbarMiddle = document.getElementById("quiz-toolbar-middle");
 const quizToolbarActions = document.getElementById("quiz-toolbar-actions");
 const quizFinishButton = document.getElementById("quiz-finish");
 let quizRenderRun = 0;
+let quizLoadState = null;
+
+// Reuse the selected label's highlighter; advance only on completed work.
+function clearQuizLoadProgress(state = quizLoadState) {
+  if (!state || state !== quizLoadState) return;
+  clearTimeout(state.finishTimer);
+  state.button.removeAttribute("data-quiz-loading");
+  state.button.removeAttribute("aria-busy");
+  state.button.style.removeProperty("--quiz-load-progress");
+  quizLoadState = null;
+}
+
+function beginQuizLoadProgress(button, run) {
+  if (!button) return null;
+  const state = { button, run, progress: 0, finishTimer: null };
+  quizLoadState = state;
+  button.setAttribute("data-quiz-loading", "");
+  button.setAttribute("aria-busy", "true");
+  updateQuizLoadProgress(state, 5);
+  return state;
+}
+
+function updateQuizLoadProgress(state, progress) {
+  if (!state || state !== quizLoadState || state.run !== quizRenderRun) return;
+  state.progress = Math.max(state.progress, Math.min(100, progress));
+  state.button.style.setProperty("--quiz-load-progress", state.progress + "%");
+}
+
+function finishQuizLoadProgress(state, ready) {
+  if (!state || state !== quizLoadState) return;
+  if (!ready || state.run !== quizRenderRun) {
+    clearQuizLoadProgress(state);
+    return;
+  }
+  updateQuizLoadProgress(state, 100);
+  // Retain the completed paint just long enough for the existing .18s transition.
+  // The quiz is already available; this does not delay its rendering or clock.
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    clearQuizLoadProgress(state);
+  } else {
+    state.finishTimer = setTimeout(() => clearQuizLoadProgress(state), 180);
+  }
+}
+
 let activeQuiz = null;
 const QUIZ_SETTINGS = Object.freeze({warningMinutes:5,pauseDuringTip:true});
 const PM3_SETTINGS = Object.freeze({questionsPerAttempt:15,answerTimeMinutes:15});
@@ -397,6 +441,7 @@ function setStageNavigationDisabled(disabled) {
 }
 
 function resetQuizContent() {
+  clearQuizLoadProgress();
   matchingCleanup?.();
   matchingCleanup = null;
   stopQuizTimer();
@@ -1233,10 +1278,12 @@ function makeMathQuiz(questions) {
   startQuiz(questions, answers);
 }
 
-async function loadMathQuiz() {
+async function loadMathQuiz(button) {
   if (activeQuiz && !activeQuiz.completed) return;
   resetQuizContent();
   const currentRun = quizRenderRun;
+  const load = beginQuizLoadProgress(button, currentRun);
+  let ready = false;
 
   try {
     const response = await fetch("./id/math-times-tables.json", { cache: "no-store" });
@@ -1244,6 +1291,7 @@ async function loadMathQuiz() {
     const bank = await response.json();
     if (!Array.isArray(bank) || bank.length < 10) throw new Error("Missing questions.");
     if (currentRun !== quizRenderRun) return;
+    updateQuizLoadProgress(load, 50);
 
     const shuffled = [...bank];
     for (let index = shuffled.length - 1; index > 0; index--) {
@@ -1258,10 +1306,14 @@ async function loadMathQuiz() {
       return true;
     }).slice(0, 10);
     if (chosen.length !== 10) throw new Error("Missing distinct questions.");
+    updateQuizLoadProgress(load, 90);
     makeMathQuiz(chosen);
+    ready = true;
   } catch (error) {
     if (currentRun !== quizRenderRun) return;
     quizContent.textContent = "Math quiz could not load. Please try again.";
+  } finally {
+    finishQuizLoadProgress(load, ready);
   }
 }
 
@@ -1433,10 +1485,12 @@ function pm3RecordSubmittedAnswer(session,question,correct) {
   pm3WritePending(session.owner,records);
   pm3FlushHistory(session.owner).catch(()=>{});
 }
-async function pm3ReadHistory(owner) {
+async function pm3ReadHistory(owner, reportProgress = () => {}) {
   const token=await freshScoreToken();
+  reportProgress(30);
   await pm3FlushHistory(owner,true);
   if(owner!==signedInUserId)throw Error("Account changed.");
+  reportProgress(40);
   const activeToken=getSavedLogin()||token;
   const q="appProperties has { key='quizRoomHistory' and value='"+pm3HistoryTag+"' } and trashed = false";
   const files=[];let page="";
@@ -1444,6 +1498,7 @@ async function pm3ReadHistory(owner) {
     const r=await scoreDriveRequest(pm3DriveFiles+"?q="+encodeURIComponent(q)+"&fields="+encodeURIComponent("nextPageToken,files(id)")+"&pageSize=1000"+(page?"&pageToken="+encodeURIComponent(page):""),activeToken);
     files.push(...(r.files||[]));page=r.nextPageToken||"";
   }while(page);
+  reportProgress(45);
   const journals=new Map();
   const collect=record=>{
     if(record?.kind!==pm3HistoryTag||typeof record.attemptId!=="string"||!Array.isArray(record.answers))return;
@@ -1454,12 +1509,14 @@ async function pm3ReadHistory(owner) {
   for(let i=0;i<files.length;i+=8){
     const batch=await Promise.all(files.slice(i,i+8).map(f=>scoreDriveRequest(pm3DriveFiles+"/"+encodeURIComponent(f.id)+"?alt=media",activeToken)));
     batch.forEach(collect);
+    reportProgress(45 + 30 * Math.min(i + batch.length, files.length) / files.length);
   }
   Object.values(pm3Pending(owner)).forEach(collect);
   const stats=new Map();
   for(const events of journals.values())for(const [id,correct] of events){
     const value=stats.get(id)||{answered:0,wrong:0};value.answered++;if(correct===false)value.wrong++;stats.set(id,value);
   }
+  reportProgress(80);
   return stats;
 }
 
@@ -2495,10 +2552,12 @@ function renderPM3Question() {
   updateQuizProgress();
 }
 
-async function loadPM3MathBasics(topic) {
+async function loadPM3MathBasics(topic, button) {
   if (activeQuiz && !activeQuiz.completed) return;
   resetQuizContent();
   const run = quizRenderRun;
+  const load = beginQuizLoadProgress(button, run);
+  let ready = false;
   try {
     const owner=signedInUserId;
     const path=topic==="Numbers"?"./id/math-pm3-numbers-bank.json":"./id/math-pm3-basics.json";
@@ -2506,9 +2565,11 @@ async function loadPM3MathBasics(topic) {
     if(!response.ok)throw new Error("Questions could not load.");
     const bank=await response.json();
     if(!Array.isArray(bank)||bank.length<PM3_SETTINGS.questionsPerAttempt||bank.some(question=>!question.explanation))throw new Error("Questions or explanations are missing.");
-    const history=await pm3ReadHistory(owner);
+    updateQuizLoadProgress(load, 20);
+    const history=await pm3ReadHistory(owner, progress => updateQuizLoadProgress(load, progress));
     if(run!==quizRenderRun||owner!==signedInUserId)return;
     const questions=selectPM3TopicQuestions(bank,topic,history);
+    updateQuizLoadProgress(load, 90);
     quizToolbarName.textContent = topic;
     const answers = questions.map(() => {
       const state = document.createElement("input");
@@ -2521,9 +2582,12 @@ async function loadPM3MathBasics(topic) {
     activeQuiz.owner=owner;
     activeQuiz.history={attemptId:crypto.randomUUID(),topic,startedAt:activeQuiz.startedAt,answers:[]};
     renderPM3Question();
+    ready = true;
   } catch (error) {
     if (run !== quizRenderRun) return;
     quizContent.textContent = topic + " could not load. Please try again.";
+  } finally {
+    finishQuizLoadProgress(load, ready);
   }
 }
 

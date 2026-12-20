@@ -93,9 +93,7 @@ body:has(#loginCard:not([hidden])) { margin:0; min-height:100dvh; padding:var(--
 #login:disabled { cursor:default; opacity:.65; }
 #login:not(:disabled):is(:hover,:active,:focus-visible) { background:var(--button-outline); box-shadow:none; outline:1px solid transparent; }
 #login:focus-visible { outline:1px solid transparent; outline-offset:1px; }
-#login[data-saving-fill] { opacity:1; background-image:linear-gradient(var(--design-animation),var(--design-animation)); background-repeat:no-repeat; background-position:left center; }
-#login[data-saving-fill] { animation:none; background-size:var(--login-progress,0%) 100%; transition:background-size .18s linear; }
-@media(prefers-reduced-motion:reduce){#login[data-saving-fill]{transition:none;}}
+
 #loginCard[hidden],#site-frame[hidden] { display:none !important; }
 
 .brand {
@@ -232,6 +230,10 @@ h1 {
 .quiz-matching button:is(:not(:disabled):hover,:not(:disabled):focus-visible,[aria-pressed="true"]) > .shared-focus-text::before,
 .quiz-match-cell.drop-hover button > .shared-focus-text::before,
 :is(.wallet-header,.wallet-nav) button[data-rest-text-pill] > .shared-focus-text::before { content:""; position:absolute; inset-inline:calc(-1 * var(--design-marker-bleed)); top:50%; height:var(--design-marker-height); transform:translateY(-50%); z-index:-1; background:var(--word-focus-colour,var(--marker,var(--orange))); border-radius:9999px; }
+#login[data-saving-fill],#quiz-list button[data-quiz-loading] > .shared-focus-text::before { background-image:linear-gradient(var(--design-animation),var(--design-animation)); background-repeat:no-repeat; background-position:left center; animation:none; transition:background-size .18s linear; }
+#login[data-saving-fill] { opacity:1; background-size:var(--login-progress,0%) 100%; }
+#quiz-list button[data-quiz-loading] > .shared-focus-text::before { background-size:var(--quiz-load-progress,0%) 100%; }
+@media(prefers-reduced-motion:reduce){#login[data-saving-fill],#quiz-list button[data-quiz-loading] > .shared-focus-text::before{transition:none;}}
 :is(.wallet-header,.wallet-nav) button:not(:disabled):is(:hover,:active,:focus-visible,[aria-pressed="true"]) > .shared-focus-text { --word-focus-colour:var(--design-hover); }
 :is(.wallet-header,.wallet-nav) button:focus-visible { outline:1px solid transparent; outline-offset:1px; }
 :is(.wallet-header,.wallet-nav) button:disabled { cursor:default; }
