@@ -490,6 +490,15 @@ h1 {
   white-space:nowrap;
 }
 #quiz-count strong,#quiz-clock strong { font-weight:var(--design-heading-weight); }
+/* Fixed text frames: invisible examples reserve the approved display widths.
+   Marker placement and the existing gaps remain governed by the toolbar. */
+.quiz-metric-text {
+  display:inline-grid;
+  grid-template-columns:max-content;
+  padding:0;
+}
+.quiz-metric-text > span { grid-area:1 / 1; }
+.quiz-metric-reserve { visibility:hidden; }
 #quiz-toolbar-actions { flex:none; white-space:nowrap; justify-self:end; }
 
 /* Reserve the Next / Finish position without showing an unused button. */
