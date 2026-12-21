@@ -229,6 +229,7 @@ h1 {
 .quiz-choice-answers button:is(:not(:disabled):hover,:not(:disabled):focus-visible,[aria-pressed="true"],.is-right,.is-wrong) > .shared-focus-text::before,
 .quiz-matching button:is(:not(:disabled):hover,:not(:disabled):focus-visible,[aria-pressed="true"]) > .shared-focus-text::before,
 .quiz-match-cell.drop-hover button > .shared-focus-text::before,
+.quiz-question-submit > .shared-focus-text::before,
 :is(.wallet-header,.wallet-nav) button[data-rest-text-pill] > .shared-focus-text::before { content:""; position:absolute; inset-inline:calc(-1 * var(--design-marker-bleed)); top:50%; height:var(--design-marker-height); transform:translateY(-50%); z-index:-1; background:var(--word-focus-colour,var(--marker,var(--orange))); border-radius:9999px; }
 #login[data-saving-fill],#quiz-list button[data-quiz-loading] > .shared-focus-text::before { background-image:linear-gradient(var(--design-animation),var(--design-animation)); background-repeat:no-repeat; background-position:left center; animation:none; transition:background-size .18s linear; }
 #login[data-saving-fill] { opacity:1; background-size:var(--login-progress,0%) 100%; }
@@ -346,8 +347,6 @@ h1 {
   min-width:0;
   padding:0;
 }
-/* The existing B1 paint allowance is outside the text box, inside the tip frame. */
-.math-quiz-frame > h4 > .marker { margin-inline:var(--design-marker-bleed); }
 .math-quiz-scroll {
   display:flex;
   flex-direction:column;
@@ -552,7 +551,7 @@ h1 {
 .quiz-metric-reserve { visibility:hidden; }
 #quiz-toolbar-actions { grid-column:4; flex:none; white-space:nowrap; justify-self:end; }
 
-/* Reserve the Next / Finish position without showing an unused button. */
+/* Reserve the original Next position; Finish replaces Exit at the existing right edge. */
 #quiz-advance-slot {
   display: inline-grid;
   align-items: center;
@@ -561,6 +560,28 @@ h1 {
 
 #quiz-advance-slot > * {
   grid-area: 1 / 1;
+}
+#quiz-exit-slot {
+  display:inline-grid;
+  position:relative;
+  align-items:center;
+  justify-items:end;
+}
+#quiz-exit-slot > .quiz-exit-reserve,#quiz-exit-slot > #quiz-exit { grid-area:1 / 1; }
+.quiz-exit-reserve {
+  visibility:hidden;
+  white-space:nowrap;
+  font-size:var(--design-navigation-font);
+  font-weight:var(--design-navigation-weight);
+  line-height:1;
+  padding:var(--design-button-pad-y) var(--design-control-pad-x);
+}
+#quiz-exit-slot > #quiz-finish {
+  position:absolute;
+  inset-inline-end:0;
+  top:50%;
+  transform:translateY(-50%);
+  width:max-content;
 }
 
 .quiz-advance-reserve {
@@ -617,6 +638,26 @@ h1 {
   font-size:var(--small-text);
   color:var(--design-inactive-button-text);
 }
+.quiz-question-guide-row {
+  display:flex;
+  align-items:center;
+  gap:var(--compact-gap);
+  min-width:0;
+  padding:0;
+}
+.quiz-question-submit {
+  display:inline-flex;
+  flex:none;
+  font:inherit;
+  color:var(--teal);
+  border:0;
+  padding:0;
+  background:transparent;
+  --word-focus-colour:var(--orange);
+}
+.quiz-question-submit:not(:disabled):is(:hover,:active,:focus-visible) { --word-focus-colour:var(--design-hover); }
+.quiz-question-submit:disabled { color:var(--design-inactive-button-text); --word-focus-colour:var(--design-past); cursor:default; }
+.quiz-question-submit[hidden] { display:inline-flex; visibility:hidden; }
 .quiz-matching {
   display:grid;
   position:relative;

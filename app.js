@@ -462,6 +462,7 @@ function resetQuizContent() {
   quizFinishButton.disabled = false;
   quizFinishButton.textContent = "Finish";
   quizExitButton.disabled = false;
+  quizExitButton.hidden = false;
   hideEnglishTooltip();
   quizContent.classList.remove("math-basics-card");
   quizContent.removeAttribute("data-question-id");
@@ -477,43 +478,30 @@ function resetQuizContent() {
 }
 
 function updateQuizProgress() {
-  if (!activeQuiz) return;
-  const checked = activeQuiz.answers.filter(answer => answer.dataset.checked === "true").length;
-  const total = activeQuiz.answers.length;
-  const attempted = activeQuiz.answers.filter(answer => answer.dataset.checked === "true" || answer.dataset.draft !== undefined).length;
+  const session = activeQuiz;
+  if (!session) return;
+  const checked = session.answers.filter(answer => answer.dataset.checked === "true").length;
+  const total = session.answers.length;
+  const attempted = session.answers.filter(answer => answer.dataset.checked === "true" || answer.dataset.draft !== undefined).length;
   quizCount.querySelector("strong").textContent = attempted;
   quizCount.querySelector("[data-count-total]").textContent = " / " + total;
-  if (activeQuiz.kind === "pm3-basics") {
-    const current = activeQuiz.currentIndex;
-    const answered = activeQuiz.answers[current].dataset.checked === "true";
-    const questionType = activeQuiz.questions[current].type;
-    const checking = !answered && ["multiple-choice", "matching", "written-answer"].includes(questionType);
-    const nextLabel = checking && questionType !== "multiple-choice" ? "Check" : "Next";
-    if (quizNextButton.textContent !== nextLabel) {
-      const label = quizNextButton.querySelector(".shared-label-text");
-      if (label) label.textContent = nextLabel;
-      else quizNextButton.textContent = nextLabel;
-    }
-    const ready = checking && (questionType === "matching"
-      ? quizContent.querySelector(".quiz-matching")?.dataset.ready === "true"
-      : questionType === "written-answer"
-        ? !!quizContent.querySelector(".quiz-written-answer textarea")?.value.trim()
-        : !!quizContent.querySelector(".quiz-choice-answers button[aria-pressed='true']"));
-    const finished = checked === total;
-    quizNextButton.hidden = activeQuiz.completed || activeQuiz.expired || finished ||
-      !(answered || ready);
-    quizNextButton.disabled = !answered && !ready;
-    quizFinishButton.hidden = activeQuiz.completed || activeQuiz.expired || !finished;
-  } else {
-    const reviewing = activeQuiz.clockPaused && !activeQuiz.expired && !activeQuiz.completed;
-    if (quizNextButton.textContent !== "Next") {
-      const nextLabel = quizNextButton.querySelector(".shared-label-text");
-      if (nextLabel) nextLabel.textContent = "Next";
-      else quizNextButton.textContent = "Next";
-    }
-    quizNextButton.hidden = !reviewing || checked === total;
-    quizNextButton.disabled = !reviewing;
-    quizFinishButton.hidden = checked !== total || activeQuiz.expired || activeQuiz.completed;
+  const finished = checked === total;
+  const reviewing = session.kind === "pm3-basics" && session.answers[session.currentIndex]?.dataset.checked === "true";
+  quizNextButton.hidden = !reviewing || finished || session.completed || session.expired || quizSaving;
+  quizNextButton.disabled = quizNextButton.hidden;
+  const showFinish = (!session.expired && (finished || session.completed)) || !!session.finalScore;
+  quizFinishButton.hidden = !showFinish;
+  quizFinishButton.disabled = !showFinish || quizSaving;
+  quizExitButton.hidden = finished || session.completed || session.expired || !!session.finalScore;
+  quizExitButton.disabled = quizExitButton.hidden || quizSaving;
+  const submit = session.kind === "pm3-basics" && quizContent.querySelector(".quiz-question-submit");
+  if (submit) {
+    const type = session.questions[session.currentIndex].type;
+    const ready = type === "multiple-choice"
+      ? !!quizContent.querySelector(".quiz-choice-answers button[aria-pressed='true']")
+      : !!quizContent.querySelector(".quiz-written-answer textarea")?.value.trim();
+    submit.hidden = reviewing || session.completed || session.expired || quizSaving;
+    submit.disabled = submit.hidden || !ready;
   }
 }
 
@@ -529,6 +517,8 @@ function rememberPM3Draft(correct) {
 function submitTimedOutDrafts(session) {
   session.answers.forEach((answer,index) => {
     if (answer.dataset.checked === "true" || answer.dataset.draft === undefined) return;
+    if (session.kind === "pm3-basics" &&
+        ["sort", "matching", "multiple-choice", "written-answer"].includes(session.questions[index]?.type)) return;
     const draft = answer.dataset.draft;
     answer.dataset.checked = "true";
     answer.dataset.correct = draft;
@@ -607,6 +597,7 @@ function startQuiz(questions, answers, kind=null) {
   quizToolbarMiddle.style.removeProperty("display");
   quizToolbarActions.style.removeProperty("display");
   quizExitButton.disabled = false;
+  quizExitButton.hidden = false;
   quizFinishButton.disabled = false;
   quizFinishButton.textContent = "Finish";
   quizFinishButton.hidden = true;
@@ -864,7 +855,8 @@ async function finishMathQuiz() {
   if (quizTimeWarning) quizTimeWarning.hidden = true;
   quizFinishButton.hidden = false;
   quizFinishButton.disabled = true;
-  if (session.expired) quizExitButton.disabled = true;
+  quizExitButton.hidden = true;
+  quizExitButton.disabled = true;
   quizFinishButton.textContent = "Finish";
   quizFinishButton.title = "";
 
@@ -929,9 +921,10 @@ async function finishMathQuiz() {
       return;
     }
     setStageNavigationDisabled(false);
-    quizFinishButton.hidden = true;
-    quizFinishButton.disabled = true;
-    quizExitButton.disabled = false;
+    quizFinishButton.hidden = false;
+    quizFinishButton.disabled = false;
+    quizExitButton.hidden = true;
+    quizExitButton.disabled = true;
   } catch (error) {
     if (activeQuiz !== session) return;
     quizFinishButton.textContent = "Retry save";
@@ -1028,7 +1021,10 @@ function openHomePage() {
 }
 
 quizExitButton.addEventListener("click", showMathQuizList);
-quizFinishButton.addEventListener("click", finishMathQuiz);
+quizFinishButton.addEventListener("click", () => {
+  if (activeQuiz?.completed && !quizSaving) showMathQuizList();
+  else void finishMathQuiz();
+});
 
 function openQuizMenu() {
   selectedQuizEntry = null;
@@ -1294,8 +1290,14 @@ function makeMathQuiz(questions) {
 
       input.dataset.checked = "true";
       input.dataset.correct = String(correct);
-      pauseQuizClock();
-      if (activeQuiz.expired) return;
+      const current = answers.indexOf(input);
+      const next = [...answers.slice(current + 1), ...answers.slice(0, current)]
+        .find(answer => answer.dataset.checked !== "true");
+      if (!next) {
+        pauseQuizClock();
+        if (activeQuiz.expired) return;
+        answers.forEach(answer => { answer.readOnly = true; });
+      }
       updateQuizProgress();
       input.classList.remove("is-right", "is-wrong");
       input.classList.add(state);
@@ -1305,15 +1307,7 @@ function makeMathQuiz(questions) {
       revise(question);
       tip.setAttribute("aria-hidden", "false");
 
-      const current = answers.indexOf(input);
-      const next = [...answers.slice(current + 1), ...answers.slice(0, current)]
-        .find(answer => answer.dataset.checked !== "true");
-
-      if (activeQuiz.clockPaused) {
-        activeQuiz.nextEquationAnswer = next || null;
-        answers.forEach(answer => { answer.readOnly = true; });
-        input.blur();
-      } else if (next) {
+      if (next) {
         next.focus({ preventScroll: true });
         next.scrollIntoView({ block: "nearest" });
       } else {
@@ -1698,9 +1692,7 @@ function pm3ChoiceOptions(question, imageOptions) {
       if (!pm3CanAnswer()) return;
       if (multiple) {
         button.setAttribute("aria-pressed", String(button.getAttribute("aria-pressed") !== "true"));
-        const selected = [...choices.querySelectorAll('button[aria-pressed="true"]')].map(option => option.dataset.value);
-        const expected = new Set(question.answer.map(String));
-        rememberPM3Draft(selected.length ? selected.length === expected.size && selected.every(value => expected.has(value)) : undefined);
+        updateQuizProgress();
         return;
       }
       const correct = question.type === "true-false"
@@ -1834,7 +1826,7 @@ function pm3WrittenAnswer() {
   input.addEventListener("input", () => {
     input.style.height = "auto";
     input.style.height = input.scrollHeight + "px";
-    rememberPM3Draft(input.value.trim() ? null : undefined);
+    if (pm3CanAnswer()) updateQuizProgress();
   });
   const mark = document.createElement("span");
   mark.className = "quiz-written-review";
@@ -1878,7 +1870,6 @@ function pm3SortAnswer(question) {
     placed[index] = value;
     if (old >= 0) placed[old] = replaced;
     draw();
-    rememberPM3Draft(placed.some(item => item !== null) ? placed.every((item,i) => item === question.answer[i]) : undefined);
     if (placed.every(item => item !== null)) {
       const correct = placed.every((item, i) => item === question.answer[i]);
       targets.querySelectorAll("button").forEach((button, i) => {
@@ -1894,7 +1885,6 @@ function pm3SortAnswer(question) {
     if (!pm3CanAnswer()) return;
     placed[index] = null;
     draw();
-    rememberPM3Draft(placed.some(item => item !== null) ? false : undefined);
   }
 
   function enableDrag(button, value) {
@@ -2087,7 +2077,7 @@ function pm3MatchingAnswer(question) {
     leftCells.forEach(cell => cell.querySelector("button").setAttribute("aria-pressed","false"));
     area.dataset.ready = String(connections.size === pairs.length);
     draw();
-    rememberPM3Draft(connections.size ? connections.size === pairs.length && [...connections].every(([left,right]) => left === right) : undefined);
+    if (connections.size === pairs.length) area.checkAnswer();
   }
   function makeCell(side, index, row) {
     const cell = document.createElement("div");
@@ -2509,19 +2499,42 @@ function createQuizQuestionForm(question, prompt, answers) {
     tip.append(example);
   }
   const guides = {
-    "multiple-choice": "Select all the correct answers, then press Next.",
+    "multiple-choice": "Select all the correct answers, then click Submit.",
     "sort": "Click or drag each option into the correct position.",
-    "matching": "Click or drag each item to its matching answer, then press Check.",
+    "matching": "Click or drag each item to its matching answer.",
     "typing": "Type your answer and press Enter to check.",
     "fill-blanks": "Fill in the blanks, then press Enter to check.",
-    "written-answer": "Write your answer in your own words, then press Check."
+    "written-answer": "Write your answer in your own words, then click Submit."
   };
   if (guides[question.type]) {
     const questionPanel = document.createElement("div");
     questionPanel.className = "quiz-question-panel";
     const guide = document.createElement("div");
     guide.className = "quiz-question-guide";
-    addEnglishWordHints(guide, guides[question.type]);
+    const instruction = document.createElement("span");
+    addEnglishWordHints(instruction, guides[question.type]);
+    guide.append(instruction);
+    if (["multiple-choice", "written-answer"].includes(question.type)) {
+      guide.classList.add("quiz-question-guide-row");
+      const submit = document.createElement("button");
+      submit.type = "button";
+      submit.className = "quiz-question-submit";
+      submit.disabled = true;
+      submit.setAttribute("data-rest-text-pill", "");
+      const highlight = document.createElement("span");
+      highlight.className = "shared-focus-text";
+      const label = document.createElement("span");
+      label.className = "shared-label-text";
+      label.textContent = "Submit";
+      highlight.append(label);
+      submit.append(highlight);
+      submit.addEventListener("click", () => {
+        if (submit.disabled || !pm3CanAnswer()) return;
+        if (question.type === "multiple-choice") checkMultipleChoice(question);
+        else answers.checkAnswer();
+      });
+      guide.append(submit);
+    }
     questionPanel.append(prompt, guide);
     form.append(questionPanel, answers, tip);
   } else {
@@ -2663,7 +2676,7 @@ async function loadPM3MathBasics(topic, button) {
   }
 }
 
-// Multiple choice uses the existing Next/Finish slot: Check first, then advance.
+// Multiple choice is checked only by its local Submit button.
 function checkMultipleChoice(question) {
   if (!pm3CanAnswer()) return;
   const options = [...quizContent.querySelectorAll(".quiz-choice-answers button")];
@@ -2687,31 +2700,14 @@ function checkMultipleChoice(question) {
 
 quizNextButton.addEventListener("click", () => {
   const session = activeQuiz;
-  if (!session || session.completed || session.expired || quizSaving) return;
-  if (session.kind !== "pm3-basics") {
-    if (!session.clockPaused || session.answers.every(answer => answer.dataset.checked === "true")) return;
-    quizContent.querySelector(".quiz-tip-sheet")?.setAttribute("aria-hidden","true");
-    session.answers.forEach(answer => { answer.readOnly = false; });
-    resumeQuizClock();
-    if (session.expired) return;
-    updateQuizProgress();
-    session.nextEquationAnswer?.focus({preventScroll:true});
-    session.nextEquationAnswer?.scrollIntoView({block:"nearest"});
-    session.nextEquationAnswer = null;
-    return;
-  }
-  if (session.answers[session.currentIndex].dataset.checked !== "true") {
-    const question = session.questions[session.currentIndex];
-    if (question.type === "multiple-choice") checkMultipleChoice(question);
-    else if (question.type === "matching") quizContent.querySelector(".quiz-matching")?.checkAnswer();
-    else if (question.type === "written-answer") quizContent.querySelector(".quiz-written-answer")?.checkAnswer();
-    return;
-  }
-  if (session.currentIndex >= session.questions.length - 1) return;
+  if (!session || session.kind !== "pm3-basics" || session.completed || session.expired || quizSaving) return;
+  if (session.answers[session.currentIndex].dataset.checked !== "true" ||
+      session.currentIndex >= session.questions.length - 1) return;
   session.currentIndex += 1;
   renderPM3Question();
   resumeQuizClock();
 });
+
 ;(() => {
 "use strict";
 const mainPage=document.getElementById('main-page');
