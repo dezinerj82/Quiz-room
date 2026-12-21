@@ -1043,10 +1043,9 @@ body:has(#privacy-page) {
 #score-dialog .wallet-row > .wallet-actions { gap:var(--design-icon-gap); }
 #score-dialog [data-score-pin][aria-pressed="true"] { background:var(--button-outline); }
 #quiz-levels { padding:0; margin:0; }
-/* Keep both scroll frames inside their panel. The zero-padding inner tables
-   reserve only the existing B1 paint clearance, using the largest highlighted
-   text size found inside these tables. B1 styling itself stays unchanged. */
-#quiz-levels > .record-date-group,#quiz-content > *,#score-dialog .score-tabs,#score-dialog [data-popup-scroll-body] > .record-date-group {
+/* Keep B1 paint clearance for quiz content and score tables only; list groups
+   stretch to the locked list frame, with quiz-name bleed inside the B5/G1 spacing. */
+#quiz-content > *,#score-dialog .score-tabs,#score-dialog [data-popup-scroll-body] > .record-date-group {
   margin-inline:calc(var(--design-marker-bleed) * tan(atan2(max(var(--normal),var(--small-heading)),var(--normal))));
 }
 #quiz-list .shared-focus-text:is([data-word-focus],[data-word-hover],[data-word-keyboard]),.wallet-dialog .shared-focus-text:is([data-word-focus],[data-word-hover],[data-word-keyboard]),:is(#quiz-list,.wallet-dialog) button:is([aria-pressed="true"],[aria-selected="true"]) > .shared-focus-text { --word-focus-colour:var(--list-focus-colour,var(--design-hover)); }
