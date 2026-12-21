@@ -1087,7 +1087,7 @@ function showEnglishTooltip(word, x, y) {
     document.body.append(englishTooltip);
   }
   const design = getComputedStyle(document.getElementById("main-page"));
-  for (const key of ["--teal","--normal","--design-font","--design-regular-weight","--design-marker-bleed","--design-marker-height","--design-tertiary","--design-green-marker"]) {
+  for (const key of ["--teal","--normal","--design-font","--design-regular-weight","--design-marker-bleed","--design-marker-height","--design-hover","--design-green-marker"]) {
     const value = design.getPropertyValue(key).trim();
     if (value) englishTooltip.style.setProperty(key, value);
   }
@@ -1137,7 +1137,7 @@ function quizTypedAnswerMatches(entered, expected) {
   return expected != null && String(entered).trim() !== "" && normalize(entered) === normalize(expected);
 }
 
-const popupIcon=(name,size='var(--design-icon-size)',className='')=>'<svg viewBox="0 0 24 24" class="'+className+'" style="width:'+size+';height:'+size+';flex:none" fill="none" stroke="var(--design-icon)" stroke-width="var(--design-icon-stroke)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+({pin:'<path d="M9 3h6l-1 3v5l4 4H6l4-4V6L9 3ZM12 15v7"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>',right:'<path d="m9 6 6 6-6 6"/>',up:'<path d="m6 15 6-6 6 6"/>',down:'<path d="m6 9 6 6 6-6"/>'}[name]||'')+'</svg>';
+const popupIcon=(name,size='var(--design-icon-size)',className='')=>'<svg viewBox="0 0 24 24" class="'+className+'" style="width:'+size+';height:'+size+';flex:none" fill="none" stroke="var(--design-icon)" stroke-width="var(--design-card-border)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+({pin:'<path d="M9 3h6l-1 3v5l4 4H6l4-4V6L9 3ZM12 15v7"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>',right:'<path d="m9 6 6 6-6 6"/>',up:'<path d="m6 15 6-6 6 6"/>',down:'<path d="m6 9 6 6 6-6"/>'}[name]||'')+'</svg>';
 // Each scroll frame owns the existing fixed arrow row. Hidden arrows keep their slots.
 function createScrollControls(body) {
   const footer = document.createElement("div");
