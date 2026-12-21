@@ -299,7 +299,7 @@ function renderQuizList() {
     toggle.dataset.categoryToggle = level;
     toggle.setAttribute("aria-expanded", "true");
     const title = document.createElement("strong");
-    title.className = 'marker';
+    title.className = 'font-secondary-underline';
     title.textContent = level;
     const arrow = document.createElement("span");
     arrow.setAttribute("aria-hidden", "true");
@@ -810,7 +810,8 @@ function showMathQuizScore(score) {
   result.className = "math-quiz-score";
 
   const label = document.createElement("span");
-  label.className = "math-quiz-score-heading";
+  label.className = "math-quiz-score-heading marker";
+  label.dataset.subjectGroup = String(subjectGroup(score.subject || navigationSubject || "Math"));
   label.textContent = score.timedOut ? "Timed out" : "Quiz complete";
 
   const dots = document.createElement("div");
@@ -964,7 +965,10 @@ function renderSubjectSummary() {
     label.className = "marker";
     label.textContent = name || "-";
     const value = document.createElement("strong");
-    value.textContent = totals ? Math.round(100 * totals.score / totals.total) + "%" : "-";
+    const valueText = document.createElement("span");
+    valueText.className = "marker";
+    valueText.textContent = totals ? Math.round(100 * totals.score / totals.total) + "%" : "-";
+    value.append(valueText);
     card.append(label, value);
     return card;
   });
@@ -1318,7 +1322,9 @@ function makeMathQuiz(questions) {
 
   const instruction = document.createElement("div");
   instruction.className = "math-basics-question-text";
-  instruction.textContent = "Fill in the missing number.";
+  const instructionText = textPart("Fill in the missing number.");
+  instructionText.className = "font-secondary-underline";
+  instruction.append(instructionText);
   const questionPanel = document.createElement("div");
   questionPanel.className = "math-quiz-frame";
   const guide = document.createElement("div");
@@ -2601,7 +2607,10 @@ function renderPM3Question() {
   card.replaceChildren();
   let prompt = document.createElement("div");
   prompt.className = "math-basics-question-text";
-  addEnglishWordHints(prompt, question.prompt);
+  const promptText = document.createElement("span");
+  promptText.className = "font-secondary-underline";
+  addEnglishWordHints(promptText, question.prompt);
+  prompt.append(promptText);
   if(question.promptVisual){
     const picture=pm3PromptVisual(question.promptVisual);
     if(!picture)throw Error("Question picture is unavailable.");
@@ -2763,7 +2772,7 @@ function prepareSharedText(root){
    const label=document.createElement('span');label.className='shared-focus-text';label.textContent=node.textContent;node.replaceWith(label);
   }
   for(const label of button.querySelectorAll('.shared-focus-text:not(.nav-icon)')){
-   if(button.matches('[data-form-tab]'))label.classList.toggle('marker',!button.hasAttribute('data-score-subject')||button.getAttribute('aria-pressed')==='true');
+   if(button.matches('[data-form-tab]'))label.classList.toggle('marker',!button.hasAttribute('data-score-subject'));
    if(label.querySelector(':scope > .shared-label-text'))continue;
    if(label.childNodes.length!==1||!(label.firstChild.nodeType===Node.TEXT_NODE||label.firstElementChild?.matches('s')))continue;
    const text=document.createElement('span');text.className='shared-label-text';text.append(label.firstChild);label.append(text);
@@ -2807,10 +2816,11 @@ function renderScoreWindow(){
  const records=subjectScoreRecords(),names=scoreSubjects(records);
  if(!names.includes(scoreSubject))scoreSubject=names.includes(navigationSubject)?navigationSubject:names[0]||null;
  const tabs=win.querySelector('[data-score-tabs]'),body=win.querySelector('[data-popup-scroll-body]');
+ win.querySelector('h2').dataset.subjectGroup=String(subjectGroup(scoreSubject||navigationSubject));
  const top=body.scrollTop;
  tabs.innerHTML=names.map(subject=>{
   const active=subject===scoreSubject;
-  return '<button type="button" data-form-tab="'+esc(subject)+'" data-score-subject="'+esc(subject)+'" data-subject-group="'+subjectGroup(subject)+'" class="'+(active?'selected':'')+'" aria-pressed="'+active+'"><span class="shared-focus-text'+(active?' marker':'')+'"><span class="shared-label-text">'+esc(subject)+'</span></span></button>';
+  return '<button type="button" data-form-tab="'+esc(subject)+'" data-score-subject="'+esc(subject)+'" data-subject-group="'+subjectGroup(subject)+'" class="'+(active?'selected':'')+'" aria-pressed="'+active+'"><span class="shared-focus-text font-secondary-underline"><span class="shared-label-text">'+esc(subject)+'</span></span></button>';
  }).join('');
  const groups=groupedScoreRecords(scoreSubject,records);
  body.dataset.subjectGroup=String(subjectGroup(scoreSubject));
@@ -2835,7 +2845,7 @@ function openScoreWindow(){
  if(scoreWindow?.open){raiseWindow(scoreWindow);return;}
  scoreOwner=signedInUserId;scoreSubject=navigationSubject;scoreFolds.clear();
  const win=document.createElement('dialog');win.id='score-dialog';win.className='wallet-dialog';win.setAttribute('aria-label','Score');
- win.innerHTML='<div class="wallet-form"><div class="wallet-row"><h2>Score</h2><div class="wallet-actions">'+popupAction('pin','Pin window','data-score-pin aria-pressed="false"')+popupAction('close','Close','data-close hidden')+'</div></div><div class="wallet-actions score-tabs" data-score-tabs aria-label="Subjects"></div><div class="wallet-scroll" data-popup-scroll-body></div></div>';
+ win.innerHTML='<div class="wallet-form"><div class="wallet-row"><h2><span class="marker">Score</span></h2><div class="wallet-actions">'+popupAction('pin','Pin window','data-score-pin aria-pressed="false"')+popupAction('close','Close','data-close hidden')+'</div></div><div class="wallet-actions score-tabs" data-score-tabs aria-label="Subjects"></div><div class="wallet-scroll" data-popup-scroll-body></div></div>';
  const scroll = createScrollControls(win.querySelector('[data-popup-scroll-body]'));
  win.querySelector('.wallet-form').append(scroll.footer);
  mainPage.append(win);scoreWindow=win;
