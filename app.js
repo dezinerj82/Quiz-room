@@ -399,6 +399,7 @@ let quizTimerId = null;
 let quizDeadline = 0;
 let quizSaving = false;
 let matchingCleanup = null;
+let equationScrollCleanup = null;
 
 function stopQuizTimer() {
   if (quizTimerId !== null) {
@@ -441,6 +442,8 @@ function setStageNavigationDisabled(disabled) {
 }
 
 function resetQuizContent() {
+  equationScrollCleanup?.();
+  equationScrollCleanup = null;
   clearQuizLoadProgress();
   matchingCleanup?.();
   matchingCleanup = null;
@@ -810,6 +813,8 @@ async function saveCompletedScore(token, score) {
 }
 
 function showMathQuizScore(score) {
+  equationScrollCleanup?.();
+  equationScrollCleanup = null;
   const result = document.createElement("div");
   result.className = "math-quiz-score";
 
@@ -1099,7 +1104,7 @@ quizContent.addEventListener("pointermove", event => {
     event.clientX, event.clientY);
 });
 quizContent.addEventListener("pointerleave", hideEnglishTooltip);
-quizContent.addEventListener("scroll", hideEnglishTooltip);
+quizContent.addEventListener("scroll", hideEnglishTooltip, true);
 quizContent.addEventListener("focusin", event => {
   const word = event.target.closest?.(".foreign-word");
   if (!word) return;
@@ -1132,7 +1137,55 @@ function quizTypedAnswerMatches(entered, expected) {
   return expected != null && String(entered).trim() !== "" && normalize(entered) === normalize(expected);
 }
 
+const popupIcon=(name,size='var(--design-icon-size)',className='')=>'<svg viewBox="0 0 24 24" class="'+className+'" style="width:'+size+';height:'+size+';flex:none" fill="none" stroke="var(--design-icon)" stroke-width="var(--design-icon-stroke)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+({pin:'<path d="M9 3h6l-1 3v5l4 4H6l4-4V6L9 3ZM12 15v7"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>',right:'<path d="m9 6 6 6-6 6"/>',up:'<path d="m6 15 6-6 6 6"/>',down:'<path d="m6 9 6 6 6-6"/>'}[name]||'')+'</svg>';
+// Each scroll frame owns the existing fixed arrow row. Hidden arrows keep their slots.
+function createScrollControls(body) {
+  const footer = document.createElement("div");
+  footer.className = "scroll-buttons";
+  const buttons = [-1, 1].map(direction => {
+    const button = document.createElement("button");
+    const name = direction < 0 ? "up" : "down";
+    button.type = "button";
+    button.dataset.scroll = String(direction);
+    button.setAttribute("aria-label", direction < 0 ? "Scroll up" : "Scroll down");
+    button.setAttribute("data-scroll-unavailable", "");
+    button.innerHTML = popupIcon(name);
+    button.addEventListener("click", () => {
+      if (button.disabled || button.hasAttribute("data-scroll-unavailable")) return;
+      body.scrollBy({top: direction * 180, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+    });
+    footer.append(button);
+    return button;
+  });
+  const refresh = () => {
+    const max = Math.max(0, body.scrollHeight - body.clientHeight);
+    const top = Math.max(0, body.scrollTop);
+    buttons[0].toggleAttribute("data-scroll-unavailable", top <= 1 || max <= 1);
+    buttons[1].toggleAttribute("data-scroll-unavailable", max <= 1 || top >= max - 1);
+  };
+  const resize = new ResizeObserver(refresh);
+  resize.observe(body);
+  let observed = new Set();
+  const observeContent = () => {
+    const next = new Set(body.children);
+    for (const child of observed) if (!next.has(child)) resize.unobserve(child);
+    for (const child of next) if (!observed.has(child)) resize.observe(child);
+    observed = next;
+    refresh();
+  };
+  const changes = new MutationObserver(observeContent);
+  changes.observe(body, {childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["hidden", "aria-hidden", "class", "style"]});
+  body.addEventListener("scroll", refresh, {passive: true});
+  observeContent();
+  return {footer, refresh, disconnect() {
+    changes.disconnect();
+    resize.disconnect();
+    body.removeEventListener("scroll", refresh);
+  }};
+}
+
 function makeMathQuiz(questions) {
+  equationScrollCleanup?.();
   quizToolbarName.textContent = "Times Tables";
   const quiz = document.createElement("div");
   quiz.className = "math-quiz";
@@ -1142,7 +1195,7 @@ function makeMathQuiz(questions) {
   grid.className = "math-quiz-grid";
   const answers = [];
   const tip = document.createElement("section");
-  tip.className = "quiz-tip-sheet";
+  tip.className = "quiz-tip-sheet math-quiz-frame";
   tip.setAttribute("aria-label", "Tip sheet");
   tip.setAttribute("aria-hidden", "true");
   tip.setAttribute("aria-live", "polite");
@@ -1157,7 +1210,11 @@ function makeMathQuiz(questions) {
   const calculation = document.createElement("strong");
   calculation.className = "quiz-tip-sequence";
   const reason = document.createElement("div");
-  tip.append(heading, concept, groups, calculation, reason);
+  const tipBody = document.createElement("div");
+  tipBody.className = "wallet-scroll math-quiz-scroll";
+  tipBody.append(concept, groups, calculation, reason);
+  const tipScroll = createScrollControls(tipBody);
+  tip.append(heading, tipBody, tipScroll.footer);
   function revise(question) {
     const {a,b,blank} = question;
     addEnglishWordHints(concept, "Multiplication means adding equal groups. " + a + " × " + b + " means " + a + " groups of " + b + ".");
@@ -1174,6 +1231,8 @@ function makeMathQuiz(questions) {
     }
     calculation.textContent = Array(a).fill(b).join(" + ") + " = " + (a * b);
     addEnglishWordHints(reason, "So " + a + " × " + b + " = " + (a * b) + ". The missing number is " + (blank === "a" ? a : b) + ".");
+    tipBody.scrollTop = 0;
+    tipScroll.refresh();
   }
   revise(questions[0]);
   questions.forEach(question => {
@@ -1267,15 +1326,25 @@ function makeMathQuiz(questions) {
   instruction.className = "math-basics-question-text";
   instruction.textContent = "Fill in the missing number.";
   const questionPanel = document.createElement("div");
-  questionPanel.className = "quiz-question-panel";
+  questionPanel.className = "math-quiz-frame";
   const guide = document.createElement("div");
   guide.className = "quiz-question-guide";
   guide.textContent = "Type your answer and press Enter to check.";
-  questionPanel.append(instruction, guide);
-  quiz.append(questionPanel, grid, tip);
+  const questionBody = document.createElement("div");
+  questionBody.className = "wallet-scroll math-quiz-scroll";
+  questionBody.append(guide, grid);
+  const questionScroll = createScrollControls(questionBody);
+  questionPanel.append(instruction, questionBody, questionScroll.footer);
+  quiz.append(questionPanel, tip);
   quizContent.replaceChildren(quiz);
   quizContent.scrollTop = 0;
+  equationScrollCleanup = () => {
+    questionScroll.disconnect();
+    tipScroll.disconnect();
+  };
   startQuiz(questions, answers);
+  questionScroll.refresh();
+  tipScroll.refresh();
 }
 
 async function loadMathQuiz(button) {
@@ -2649,10 +2718,7 @@ const mainPage=document.getElementById('main-page');
 let windowLayer=100;
 const raiseWindow=win=>{win.style.zIndex=String(++windowLayer);};
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const popupIcon=(name,size='var(--design-icon-size)',className='')=>'<svg viewBox="0 0 24 24" class="'+className+'" style="width:'+size+';height:'+size+';flex:none" fill="none" stroke="var(--design-icon)" stroke-width="var(--design-icon-stroke)" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+({pin:'<path d="M9 3h6l-1 3v5l4 4H6l4-4V6L9 3ZM12 15v7"/>',close:'<path d="m6 6 12 12M18 6 6 18"/>',right:'<path d="m9 6 6 6-6 6"/>',up:'<path d="m6 15 6-6 6 6"/>',down:'<path d="m6 9 6 6 6-6"/>'}[name]||'')+'</svg>';
 const popupAction=(name,label,attrs='',type='button')=>'<button type="'+type+'" '+attrs+' data-popup-icon="'+name+'" aria-label="'+esc(label)+'" title="'+esc(label)+'">'+popupIcon(name)+'</button>';
-const triangle=dir=>popupIcon(dir);
-const arrows='<div class="scroll-buttons">'+[-1,1].map(n=>'<button type="button" data-scroll="'+n+'" aria-label="'+(n<0?'Scroll up':'Scroll down')+'">'+triangle(n<0?'up':'down')+'</button>').join('')+'</div>';
 function canStartPreviewDrag(win,e){
  if(e.button!==0)return false;
  const target=e.target,header=win.querySelector(':scope > .wallet-form > .wallet-row:first-child');
@@ -2716,8 +2782,8 @@ function prepareSharedText(root){
 const sharedTextObserver=new MutationObserver(records=>{const roots=new Set();for(const record of records){if(record.target.nodeType===1)roots.add(record.target);for(const node of record.addedNodes)if(node.nodeType===1)roots.add(node);}for(const root of roots)prepareSharedText(root);});
 sharedTextObserver.observe(mainPage,{childList:true,subtree:true});
 const quizListPanel=document.getElementById("quiz-list");
-quizListPanel.insertAdjacentHTML("beforeend",arrows);
-quizListPanel.addEventListener("click",e=>{const button=e.target.closest(".scroll-buttons button[data-scroll]");if(button)document.getElementById("quiz-levels").scrollBy({top:Number(button.dataset.scroll)*180,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});});
+const listScroll = createScrollControls(document.getElementById("quiz-levels"));
+quizListPanel.append(listScroll.footer);
 function wordTarget(target){let label=target.closest?.('.shared-focus-text');const button=target.closest?.(sharedTextSelector);if(!label&&button){const labels=[...button.querySelectorAll('.shared-focus-text')].filter(el=>el.getClientRects().length);if(labels.length===1)label=labels[0];}return label&&label.closest(sharedTextSelector)&&!label.closest('button:disabled,[data-saving-fill]')?label:null;}
 document.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.pointerType==='pen')wordHover=setWordTarget(wordHover,e.target.closest('.shared-focus-text')?wordTarget(e.target):null,'data-word-hover');});
 document.addEventListener('pointerout',e=>{if(wordHover&&(!e.relatedTarget||!wordHover.contains(e.relatedTarget)))wordHover=setWordTarget(wordHover,null,'data-word-hover');});
@@ -2773,13 +2839,14 @@ function openScoreWindow(){
  if(scoreWindow?.open){raiseWindow(scoreWindow);return;}
  scoreOwner=signedInUserId;scoreSubject=navigationSubject;scoreFolds.clear();
  const win=document.createElement('dialog');win.id='score-dialog';win.className='wallet-dialog';win.setAttribute('aria-label','Score');
- win.innerHTML='<div class="wallet-form"><div class="wallet-row"><h2>Score</h2><div class="wallet-actions">'+popupAction('pin','Pin window','data-score-pin aria-pressed="false"')+popupAction('close','Close','data-close hidden')+'</div></div><div class="wallet-actions score-tabs" data-score-tabs aria-label="Subjects"></div><div class="wallet-scroll" data-popup-scroll-body></div>'+arrows+'</div>';
+ win.innerHTML='<div class="wallet-form"><div class="wallet-row"><h2>Score</h2><div class="wallet-actions">'+popupAction('pin','Pin window','data-score-pin aria-pressed="false"')+popupAction('close','Close','data-close hidden')+'</div></div><div class="wallet-actions score-tabs" data-score-tabs aria-label="Subjects"></div><div class="wallet-scroll" data-popup-scroll-body></div></div>';
+ const scroll = createScrollControls(win.querySelector('[data-popup-scroll-body]'));
+ win.querySelector('.wallet-form').append(scroll.footer);
  mainPage.append(win);scoreWindow=win;
- win.addEventListener('close',()=>{if(scoreWindow===win){scoreWindow=null;scoreOwner=null;scoreButton.setAttribute('aria-expanded','false');}win.remove();},{once:true});
+ win.addEventListener('close',()=>{scroll.disconnect();if(scoreWindow===win){scoreWindow=null;scoreOwner=null;scoreButton.setAttribute('aria-expanded','false');}win.remove();},{once:true});
  win.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.hasAttribute('data-close')){win.close();return;}
-  if(b.dataset.scroll!==undefined){win.querySelector('[data-popup-scroll-body]').scrollBy({top:Number(b.dataset.scroll)*180,behavior:'smooth'});return;}
   if(b.hasAttribute('data-score-pin')){setScorePin(win,win.dataset.pinned!=='true');return;}
   if(b.hasAttribute('data-score-subject')){scoreSubject=b.dataset.scoreSubject;win.querySelector('[data-popup-scroll-body]').scrollTop=0;renderScoreWindow();return;}
   if(b.hasAttribute('data-score-level')){

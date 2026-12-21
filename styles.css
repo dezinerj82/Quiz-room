@@ -314,11 +314,15 @@ h1 {
 
 .wallet-nav { display:flex; align-items:center; gap:var(--gap); }
 
-/* Math quiz: instruction and equations share a scrolling bottom panel. */
+/* Equation pilot: two locked equal frames inside the existing quiz workspace. */
 .math-quiz {
-  display:flex;
-  flex-direction:column;
-  gap:var(--gap);
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-rows:minmax(0,1fr);
+  gap:var(--compact-gap);
+  height:100%;
+  min-height:0;
+  min-width:0;
   padding:0;
   font-family:var(--design-font);
   color:var(--teal);
@@ -326,6 +330,36 @@ h1 {
   font-weight:var(--design-regular-weight);
   line-height:var(--design-body-leading);
 }
+#quiz-content:has(> .math-quiz) { overflow:hidden; }
+.math-quiz > .math-quiz-frame {
+  display:grid;
+  grid-template-rows:calc(var(--subtitle) * var(--design-title-leading)) minmax(0,1fr) auto;
+  gap:var(--gap);
+  min-height:0;
+  min-width:0;
+  padding:0;
+  border:0;
+}
+.math-quiz-frame > :first-child {
+  display:flex;
+  align-items:center;
+  min-width:0;
+  padding:0;
+}
+/* The existing B1 paint allowance is outside the text box, inside the tip frame. */
+.math-quiz-frame > h4 > .marker { margin-inline:var(--design-marker-bleed); }
+.math-quiz-scroll {
+  display:flex;
+  flex-direction:column;
+  gap:var(--gap);
+  min-width:0;
+  min-height:0;
+  padding:0;
+  overflow-x:hidden;
+  overflow-y:auto;
+  overflow-wrap:anywhere;
+}
+.math-quiz-scroll > * { flex:none; min-width:0; }
 
 .math-quiz-title {
   display:inline-block;
@@ -403,7 +437,7 @@ h1 {
 
 .math-quiz-grid {
   display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-columns:minmax(0,1fr);
   gap:var(--gap);
 }
 .math-quiz-card {
@@ -413,12 +447,13 @@ h1 {
   justify-content:start;
   gap:var(--compact-gap);
   min-width:0;
-  min-height:calc(var(--design-icon-size) + 2 * var(--compact-gap));
+  min-height:0;
   padding:0;
 }
 .math-quiz-equation {
   display:grid;
   grid-template-columns:4em auto 4em auto 3.15em;
+  padding:0;
   align-items:center;
   gap:var(--compact-gap);
   text-align:center;
@@ -964,9 +999,9 @@ body:has(#privacy-page) {
 .wallet-dialog { font-family:var(--design-font); font-size:var(--normal); font-weight:var(--design-regular-weight); line-height:var(--design-body-leading); color:var(--teal); }
 #quiz-toolbar h3,#quiz-list h3,.wallet-dialog h2,.wallet-dialog h3,.wallet-dialog p { margin:0; }
 #quiz-toolbar > h3,#quiz-list > .wallet-row > h3,.wallet-dialog h2 { font-size:var(--subtitle); font-weight:var(--design-heading-weight); line-height:var(--design-title-leading); }
-:is(.wallet-dialog,#quiz-list .scroll-buttons) button { font:inherit; line-height:1; font-weight:var(--design-regular-weight); color:var(--button-color,inherit); border:0; border-radius:var(--button-radius,9999px); padding:var(--action-padding,var(--design-button-pad-y) var(--design-control-pad-x)); background:var(--button-bg,var(--orange)); cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:var(--gap); }
+:is(.wallet-dialog,#quiz-list .scroll-buttons,.math-quiz .scroll-buttons) button { font:inherit; line-height:1; font-weight:var(--design-regular-weight); color:var(--button-color,inherit); border:0; border-radius:var(--button-radius,9999px); padding:var(--action-padding,var(--design-button-pad-y) var(--design-control-pad-x)); background:var(--button-bg,var(--orange)); cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:var(--gap); }
 #score-dialog button[data-popup-icon] { background:transparent; padding:0; border-radius:var(--small-radius); flex:none; }
-#score-dialog button.wallet-arrow,:is(#quiz-list,.wallet-dialog) .scroll-buttons button { background:transparent; padding:var(--design-icon-padding); border-radius:var(--small-radius); flex:none; }
+#score-dialog button.wallet-arrow,:is(#quiz-list,.wallet-dialog,.math-quiz) .scroll-buttons button { background:transparent; padding:var(--design-icon-padding); border-radius:var(--small-radius); flex:none; }
 #score-dialog button:disabled { cursor:default; opacity:.65; }
 .wallet-dialog:not([open]) { display:none; }
 #score-dialog .score-tabs { flex:none; justify-content:flex-start; flex-wrap:wrap; border-bottom:var(--design-card-border) solid var(--design-field-border); }
@@ -991,7 +1026,8 @@ body:has(#privacy-page) {
 #quiz-list [data-category-toggle] > strong { --marker:var(--design-secondary); }
 .wallet-dialog .wallet-scroll { padding:0; margin:0; }
 .wallet-panel { display:flex; flex-direction:column; gap:var(--gap); overflow:clip; overflow-clip-margin:max(var(--design-marker-bleed),var(--design-highlight-vertical)); }
-.scroll-buttons { display:flex; justify-content:center; gap:var(--design-icon-gap); flex:none; margin-top:auto; }
+.scroll-buttons { display:flex; justify-content:center; gap:var(--design-icon-gap); flex:none; margin-top:auto; min-height:calc(var(--design-icon-size) + 2 * var(--design-icon-padding)); }
+.scroll-buttons button[data-scroll-unavailable] { visibility:hidden; }
 .wallet-dialog {  position:fixed; inset:0; z-index:100; border:var(--design-card-border,1px) solid var(--design-purple); border-radius:var(--radius); color:var(--teal); background:var(--white); width:min(var(--design-preview-min-width,400px),var(--popup-viewport-width,90vw)); min-width:0; max-width:var(--popup-viewport-width,90vw); height:min(var(--design-preview-max-height,500px),85dvh); max-height:min(var(--design-preview-max-height,500px),85dvh); padding:var(--card); font:inherit; box-shadow:0 var(--design-popup-shadow-y,calc(8 * var(--unit))) var(--design-popup-shadow-blur,calc(32 * var(--unit))) #194b5920; overflow:clip; overflow-clip-margin:max(var(--design-marker-bleed),var(--design-highlight-vertical)); }
 .wallet-dialog button.selected { background:var(--selected-bg,var(--button-outline)); box-shadow:var(--selected-shadow,none); color:var(--selected-color,inherit); }
 .wallet-dialog > .wallet-form > .wallet-row:first-child { flex-wrap:wrap; cursor:move; touch-action:none; z-index:2; background:var(--white); flex-shrink:0; user-select:none; }
