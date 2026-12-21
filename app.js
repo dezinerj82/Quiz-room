@@ -1658,7 +1658,7 @@ function pm3CommitAnswer(correct) {
     quizContent.append(createAnswerExplanation(session.questions[session.currentIndex].explanation));
   }
   quizContent.querySelectorAll("button, input").forEach(control => {
-    control.disabled = true;
+    if (control.dataset.scroll === undefined) control.disabled = true;
   });
   quizContent.querySelectorAll("textarea").forEach(field => { field.readOnly = true; });
   updateQuizProgress();
@@ -2160,7 +2160,7 @@ function pm3MatchingAnswer(question) {
   return area;
 }
 
-// Shared three-panel question form. Other answer types can opt into this layout.
+// Shared two-frame question form. Other answer types can opt into this layout.
 // Tip sheet rule for every subject: explain the concept in simple, child-friendly words,
 // show a short worked example or useful visual, then explain why the answer is correct.
 // Revision, not merely an answer key. Keep it concise, clear and specific to the question.
@@ -2206,7 +2206,7 @@ function quizTipVisual(spec, showGuides = false) {
   }
   if(kind==="table"){
     const table=document.createElement("div");table.className="quiz-tip-values";
-    table.style.setProperty("--quiz-tip-columns",String(a.length));if(a.length>5)table.style.setProperty("--quiz-tip-table-width","100%");
+    table.style.setProperty("--quiz-tip-columns",String(a.length));
     a.forEach((name,i)=>{const cell=document.createElement("div");cell.append(textPart(name));b.forEach(r=>{const item=document.createElement("strong");item.textContent=r[i]||"\u00a0";cell.append(item);});table.append(cell);});return table;
   }
   if(kind==="base-ten-blocks"){
@@ -2348,12 +2348,14 @@ function quizTipVisual(spec, showGuides = false) {
   } else return null;
   row.append(svg);return row;
 }
-function createQuizQuestionForm(question, prompt, answers) {
+function createQuizQuestionForm(question, prompt, answers, pictures = []) {
   const form = document.createElement("div");
-  form.className = "quiz-question-form";
+  form.className = "math-quiz quiz-question-form";
   form.dataset.subjectGroup = String(subjectGroup(navigationSubject || "Math"));
   const tip = document.createElement("section");
-  tip.className = "quiz-tip-sheet";
+  tip.className = "quiz-tip-sheet math-quiz-frame";
+  const tipBody = document.createElement("div");
+  tipBody.className = "wallet-scroll math-quiz-scroll";
   tip.setAttribute("aria-label", "Tip sheet");
   tip.setAttribute("aria-hidden", "true");
   tip.setAttribute("aria-live", "polite");
@@ -2380,17 +2382,18 @@ function createQuizQuestionForm(question, prompt, answers) {
     const example = document.createElement("strong");
     if (numbers) example.className = "quiz-tip-sequence";
     addEnglishWordHints(example, text);
-    tip.append(example);
+    tipBody.append(example);
   }
   title.textContent = revision?.title || (placeValue ? "Place Value" : additionExample ? "Addition" : numberOrderExample ? "Number Order" : shapeFacts ? shapeFacts.title : question.topic);
   heading.append(title);
   const explanation = document.createElement("div");
   addEnglishWordHints(explanation, question.explanation);
-  tip.append(heading);
+  const tipScroll = createScrollControls(tipBody);
+  tip.append(heading, tipBody, tipScroll.footer);
   if (revision?.concept) {
     const concept = document.createElement("div");
     addEnglishWordHints(concept, revision.concept);
-    tip.append(concept);
+    tipBody.append(concept);
   }
   if (placeValue) {
     const concept = document.createElement("div");
@@ -2407,8 +2410,8 @@ function createQuizQuestionForm(question, prompt, answers) {
       cell.append(name, digit);
       table.append(cell);
     });
-    if (!revision?.concept) tip.append(concept);
-    tip.append(table);
+    if (!revision?.concept) tipBody.append(concept);
+    tipBody.append(table);
     const equation = digits.map((digit, i) => (Number(digit) * 10 ** (3 - i)).toLocaleString("en-GB")).join(" + ") + " = " + question.answer;
     if (revision?.concept) {
       workedExample(equation);
@@ -2426,8 +2429,8 @@ function createQuizQuestionForm(question, prompt, answers) {
       part.textContent = value;
       calculation.append(part);
     }
-    if (!revision?.concept) tip.append(concept);
-    tip.append(calculation);
+    if (!revision?.concept) tipBody.append(concept);
+    tipBody.append(calculation);
     if (!revision?.concept) addEnglishWordHints(explanation, "The thousands, tens and ones remain unchanged.");
   }
   if (numberOrderExample && question.topic === "Numbers") {
@@ -2441,8 +2444,8 @@ function createQuizQuestionForm(question, prompt, answers) {
       if (index) sequence.append(textPart("<"));
       sequence.append(textPart(value));
     });
-    if (!revision?.concept) tip.append(concept);
-    tip.append(sequence);
+    if (!revision?.concept) tipBody.append(concept);
+    tipBody.append(sequence);
     if (!revision?.concept) addEnglishWordHints(explanation, "When the thousands are the same, compare the hundreds, then the tens and ones.");
   }
   if (shapeFacts) {
@@ -2490,18 +2493,18 @@ function createQuizQuestionForm(question, prompt, answers) {
       notes.append(line);
     }
     row.append(figure, notes);
-    if (!revision?.concept) tip.append(concept);
-    tip.append(row);
+    if (!revision?.concept) tipBody.append(concept);
+    tipBody.append(row);
     if (!revision?.concept && revisionShape === "triangle") addEnglishWordHints(explanation, question.type === "image-choice" ? "Look at the number of sides, not the size or direction of the shape." : "It is still a triangle even if we turn it around or change its size.");
   }
   const visual = quizTipVisual(revision?.visual, question.id.startsWith("PM3-EX-FR-"));
-  if (visual) tip.append(visual);
+  if (visual) tipBody.append(visual);
   if (revision?.example) workedExample(revision.example);
-  tip.append(explanation);
+  tipBody.append(explanation);
   if (question.type === "written-answer" && question.exampleAnswer) {
     const example = document.createElement("div");
     addEnglishWordHints(example, "Example answer: " + question.exampleAnswer);
-    tip.append(example);
+    tipBody.append(example);
   }
   const guides = {
     "multiple-choice": "Select all the correct answers, then click Submit.",
@@ -2511,9 +2514,14 @@ function createQuizQuestionForm(question, prompt, answers) {
     "fill-blanks": "Fill in the blanks, then press Enter to check.",
     "written-answer": "Write your answer in your own words, then click Submit."
   };
+  const questionFrame = document.createElement("div");
+  questionFrame.className = "math-quiz-frame";
+  const questionBody = document.createElement("div");
+  questionBody.className = "wallet-scroll math-quiz-scroll";
+  const questionPanel = document.createElement("div");
+  questionPanel.className = "quiz-question-panel";
+  questionPanel.append(...pictures);
   if (guides[question.type]) {
-    const questionPanel = document.createElement("div");
-    questionPanel.className = "quiz-question-panel";
     const guide = document.createElement("div");
     guide.className = "quiz-question-guide";
     const instruction = document.createElement("span");
@@ -2540,11 +2548,17 @@ function createQuizQuestionForm(question, prompt, answers) {
       });
       guide.append(submit);
     }
-    questionPanel.append(prompt, guide);
-    form.append(questionPanel, answers, tip);
-  } else {
-    form.append(prompt, answers, tip);
+    questionPanel.append(guide);
   }
+  if (pictures.length || guides[question.type]) questionBody.append(questionPanel);
+  questionBody.append(answers);
+  const questionScroll = createScrollControls(questionBody);
+  questionFrame.append(prompt, questionBody, questionScroll.footer);
+  form.append(questionFrame, tip);
+  equationScrollCleanup = () => {
+    questionScroll.disconnect();
+    tipScroll.disconnect();
+  };
   return form;
 }
 
@@ -2597,6 +2611,8 @@ function renderPM3Question() {
   const session = activeQuiz;
   if (!session || session.kind !== "pm3-basics") return;
   hideEnglishTooltip();
+  equationScrollCleanup?.();
+  equationScrollCleanup = null;
   matchingCleanup?.();
   matchingCleanup = null;
   const question = session.questions[session.currentIndex];
@@ -2604,7 +2620,8 @@ function renderPM3Question() {
   card.classList.add("math-basics-card");
   card.dataset.questionId = question.id;
   card.replaceChildren();
-  let prompt = document.createElement("div");
+  const prompt = document.createElement("div");
+  const pictures = [];
   prompt.className = "math-basics-question-text";
   const promptText = document.createElement("span");
   promptText.className = "font-secondary-underline";
@@ -2613,30 +2630,28 @@ function renderPM3Question() {
   if(question.promptVisual){
     const picture=pm3PromptVisual(question.promptVisual);
     if(!picture)throw Error("Question picture is unavailable.");
-    const row=document.createElement("div");row.className="math-basics-visual-row";row.append(prompt,picture);prompt=row;
+    pictures.push(picture);
   }
   if (question.type === "image-question") {
-    const row = document.createElement("div");
-    row.className = "math-basics-visual-row";
     const picture = document.createElement("div");
     picture.className = "math-basics-picture";
     picture.append(pm3Shape(question.image));
-    row.append(prompt, picture);
-    card.append(createQuizQuestionForm(question, row, pm3ChoiceOptions(question, false)));
+    pictures.push(picture);
+    card.append(createQuizQuestionForm(question, prompt, pm3ChoiceOptions(question, false), pictures));
   } else if (question.type === "image-choice") {
-    card.append(createQuizQuestionForm(question, prompt, pm3ChoiceOptions(question, true)));
+    card.append(createQuizQuestionForm(question, prompt, pm3ChoiceOptions(question, true), pictures));
   } else if (["choice", "multiple-choice", "true-false"].includes(question.type)) {
-    card.append(createQuizQuestionForm(question, prompt, pm3ChoiceOptions(question, false)));
+    card.append(createQuizQuestionForm(question, prompt, pm3ChoiceOptions(question, false), pictures));
   } else if (question.type === "typing") {
-    card.append(createQuizQuestionForm(question, prompt, pm3TypingAnswer(question)));
+    card.append(createQuizQuestionForm(question, prompt, pm3TypingAnswer(question), pictures));
   } else if (question.type === "sort") {
-    card.append(createQuizQuestionForm(question, prompt, pm3SortAnswer(question)));
+    card.append(createQuizQuestionForm(question, prompt, pm3SortAnswer(question), pictures));
   } else if (question.type === "matching") {
-    card.append(createQuizQuestionForm(question, prompt, pm3MatchingAnswer(question)));
+    card.append(createQuizQuestionForm(question, prompt, pm3MatchingAnswer(question), pictures));
   } else if (question.type === "fill-blanks") {
-    card.append(createQuizQuestionForm(question, prompt, pm3FillBlanksAnswer(question)));
+    card.append(createQuizQuestionForm(question, prompt, pm3FillBlanksAnswer(question), pictures));
   } else if (question.type === "written-answer") {
-    card.append(createQuizQuestionForm(question, prompt, pm3WrittenAnswer()));
+    card.append(createQuizQuestionForm(question, prompt, pm3WrittenAnswer(), pictures));
   } else {
     throw new Error("Unknown question style.");
   }

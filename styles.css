@@ -304,12 +304,13 @@ h1 {
 
 .wallet-nav { display:flex; align-items:center; gap:var(--gap); }
 
-/* Times Tables: locked 45:55 Question/Tipsheet frames inside the existing quiz workspace. */
+/* Shared locked 45:55 Question/Tipsheet frames; corresponding headers and footers share rows. */
 .math-quiz {
   display:grid;
   grid-template-columns:minmax(0,45fr) minmax(0,55fr);
-  grid-template-rows:minmax(0,1fr);
-  gap:var(--gap);
+  grid-template-rows:minmax(calc(var(--subtitle) * var(--design-title-leading)),max-content) minmax(0,1fr) auto;
+  column-gap:var(--gap);
+  row-gap:0;
   height:100%;
   min-height:0;
   min-width:0;
@@ -323,8 +324,9 @@ h1 {
 #quiz-content:has(> .math-quiz) { overflow:hidden; }
 .math-quiz > .math-quiz-frame {
   display:grid;
-  grid-template-rows:calc(var(--subtitle) * var(--design-title-leading)) minmax(0,1fr) auto;
-  gap:var(--gap);
+  grid-row:1 / span 3;
+  grid-template-rows:subgrid;
+  row-gap:0;
   min-height:0;
   min-width:0;
   padding:0;
@@ -335,7 +337,9 @@ h1 {
   align-items:center;
   min-width:0;
   padding:0;
+  overflow-wrap:anywhere;
 }
+.quiz-question-form .quiz-tip-sheet > h4 { align-items:flex-end; }
 .math-quiz-scroll {
   display:flex;
   flex-direction:column;
@@ -346,7 +350,11 @@ h1 {
   overflow-x:hidden;
   overflow-y:auto;
   overflow-wrap:anywhere;
+  /* Actual approved frame gaps: G4 after title or question, G1 before the footer. */
+  margin-block:var(--design-medium-gap) var(--gap);
 }
+.math-quiz-frame:first-child > .math-quiz-scroll { gap:var(--design-medium-gap); }
+.math-quiz-frame:first-child > .math-quiz-scroll:has(> :is(.quiz-question-guide,.quiz-question-panel)) { margin-block-start:var(--gap); }
 .math-quiz-scroll > * { flex:none; min-width:0; }
 
 .math-quiz-title {
@@ -599,18 +607,7 @@ h1 {
   gap:var(--gap);
 }
 
-/* Shared question, answer and revision layout. */
-.quiz-question-form {
-  display:flex;
-  flex-direction:column;
-  gap:var(--gap);
-  min-width:0;
-  font-family:var(--design-font);
-  color:var(--teal);
-  font-size:var(--normal);
-  font-weight:var(--design-regular-weight);
-  line-height:var(--design-body-leading);
-}
+/* Primary 3 questions use the shared .math-quiz frame and typography. */
 :is(.quiz-question-form,.math-quiz) .math-basics-question-text {
   flex:none;
   font-size:var(--small-heading);
@@ -653,7 +650,7 @@ h1 {
   grid-template-columns:25% 25%;
   grid-template-rows:repeat(var(--quiz-match-rows),minmax(80px,auto));
   justify-content:space-between;
-  width:58%;
+  width:100%;
   max-width:100%;
   flex:none;
 }
@@ -719,7 +716,7 @@ h1 {
   display:grid;
   grid-template-columns:repeat(var(--quiz-tip-columns,4),minmax(0,1fr));
   gap:var(--gap);
-  width:var(--quiz-tip-table-width,55%);
+  width:100%;
 }
 .quiz-tip-values > div {
   display:flex;
@@ -839,14 +836,6 @@ h1 {
 }
 .quiz-tip-calculation strong { font-weight:var(--design-tip-bold-weight); }
 
-.math-basics-visual-row {
-  display:flex;
-  flex-direction:column;
-  align-items:flex-start;
-  gap:var(--gap);
-  flex:none;
-  min-height:0;
-}
 .math-basics-picture {
   display:grid;
   place-items:start center;
@@ -870,6 +859,7 @@ h1 {
 .quiz-tip-figure {
   display:flex;
   align-items:center;
+  flex-wrap:wrap;
   gap:var(--gap);
 }
 .quiz-tip-figure svg {
@@ -883,6 +873,8 @@ h1 {
 .quiz-tip-figure-notes {
   display:flex;
   flex-direction:column;
+  flex:1 1 0;
+  min-width:0;
   gap:var(--gap);
 }
 .quiz-shape-corners { fill:var(--design-pink); }
@@ -890,7 +882,7 @@ h1 {
 
 .math-basics-image-options {
   display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
+  grid-template-columns:repeat(2,minmax(0,1fr));
   gap:var(--gap);
   flex:none;
   min-height:0;
@@ -928,11 +920,13 @@ h1 {
   display:grid;
   grid-template-columns:repeat(var(--quiz-sort-columns,4),minmax(0,7.6em));
   gap:var(--gap);
+  min-width:0;
   flex-wrap:nowrap;
 }
+.math-basics-sort > .math-basics-source-row { margin-inline-end:calc(var(--design-icon-size) + var(--gap)); }
 .math-basics-sort .math-basics-target-row {
-  display:flex;
-  flex-wrap:nowrap;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) var(--design-icon-size);
   gap:var(--gap);
 }
 .math-basics-sort button {
