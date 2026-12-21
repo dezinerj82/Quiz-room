@@ -304,10 +304,10 @@ h1 {
 
 .wallet-nav { display:flex; align-items:center; gap:var(--gap); }
 
-/* Equation pilot: two locked equal frames inside the existing quiz workspace. */
+/* Times Tables: locked 45:55 Question/Tipsheet frames inside the existing quiz workspace. */
 .math-quiz {
   display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-columns:minmax(0,45fr) minmax(0,55fr);
   grid-template-rows:minmax(0,1fr);
   gap:var(--gap);
   height:100%;
