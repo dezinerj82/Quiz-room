@@ -966,7 +966,6 @@ function renderSubjectSummary() {
     label.textContent = name || "-";
     const value = document.createElement("strong");
     const valueText = document.createElement("span");
-    valueText.className = "marker";
     valueText.textContent = totals ? Math.round(100 * totals.score / totals.total) + "%" : "-";
     value.append(valueText);
     card.append(label, value);
