@@ -1035,7 +1035,7 @@ body:has(#privacy-page) {
 #score-dialog .score-tabs [data-form-tab][aria-pressed="true"] > .shared-focus-text:not([data-word-hover],[data-word-focus],[data-word-keyboard]) { --word-focus-colour:var(--marker); }
 #score-dialog .wallet-row > .wallet-actions { gap:var(--design-icon-gap); }
 #score-dialog [data-score-pin][aria-pressed="true"] { background:var(--button-outline); }
-#quiz-levels { padding:0; margin:var(--design-medium-gap) 0 var(--gap); }
+#quiz-levels { padding:0; margin:var(--design-wide-gap) 0 var(--gap); }
 /* Keep B1 paint clearance for quiz content and score tables only; list groups
    stretch to the locked list frame, with quiz-name bleed inside the B5/G1 spacing. */
 #quiz-content > *,#score-dialog .score-tabs,#score-dialog [data-popup-scroll-body] > .record-date-group {
