@@ -2918,11 +2918,13 @@ function renderScoreWindow(){
  const records=subjectScoreRecords(),names=scoreSubjects(records);
  if(!names.includes(scoreSubject))scoreSubject=names.includes(navigationSubject)?navigationSubject:names[0]||null;
  const tabs=win.querySelector('[data-score-tabs]'),body=win.querySelector('[data-popup-scroll-body]');
- win.querySelector('h2').dataset.subjectGroup=String(subjectGroup(scoreSubject||navigationSubject));
+ const activeGroup=String(subjectGroup(scoreSubject||navigationSubject));
+ win.querySelector('h2').dataset.subjectGroup=activeGroup;
+ tabs.dataset.subjectGroup=activeGroup;
  const top=body.scrollTop;
  tabs.innerHTML=names.map(subject=>{
   const active=subject===scoreSubject;
-  return '<button type="button" data-form-tab="'+esc(subject)+'" data-score-subject="'+esc(subject)+'" data-subject-group="'+subjectGroup(subject)+'" class="'+(active?'selected':'')+'" aria-pressed="'+active+'"><span class="shared-focus-text font-secondary-underline"><span class="shared-label-text">'+esc(subject)+'</span></span></button>';
+  return '<button type="button" data-form-tab="'+esc(subject)+'" data-score-subject="'+esc(subject)+'" data-subject-group="'+subjectGroup(subject)+'" class="'+(active?'selected':'')+'" aria-pressed="'+active+'"><span class="shared-focus-text"><span class="shared-label-text">'+esc(subject)+'</span></span></button>';
  }).join('');
  const groups=groupedScoreRecords(scoreSubject,records);
  body.dataset.subjectGroup=String(subjectGroup(scoreSubject));
@@ -2930,8 +2932,8 @@ function renderScoreWindow(){
   const key=JSON.stringify([scoreSubject,level]),open=scoreFolds.get(key)??true;
   return '<section class="record-date-group"><button class="entry-row" type="button" data-category-toggle="'+esc(level)+'" data-score-level="'+esc(level)+'" aria-expanded="'+open+'"><strong>'+esc(level)+'</strong><span aria-hidden="true">'+popupIcon('right')+'</span></button><div role="table" aria-label="'+esc(level+' scores')+'" data-category-rows'+(open?'':' hidden')+'>'+rows.map(record=>{
    const date=scoreDate(String(record.date||'').slice(0,10))||'-',percent=Math.round(100*record.score/record.total)+'%';
-   const name=scoreQuizTitle(record)+(record.timedOut?' (Timed out)':'');
-   return '<div class="score-record" role="row"><span role="cell"><span class="cell-text"'+(record.timedOut?' data-timed-out':'')+' title="'+esc(name)+'">'+esc(name)+'</span></span><span role="cell" title="'+esc(date)+'">'+esc(date)+'</span><span role="cell">'+esc(percent)+'</span></div>';
+   const quizTitle=scoreQuizTitle(record),name=quizTitle+(record.timedOut?' (TO)':''),fullName=quizTitle+(record.timedOut?' (Timed out)':'');
+   return '<div class="score-record" role="row"><span role="cell"><span class="cell-text" title="'+esc(fullName)+'">'+esc(name)+'</span></span><span role="cell" title="'+esc(date)+'">'+esc(date)+'</span><span role="cell">'+esc(percent)+'</span></div>';
   }).join('')+'</div></section>';
  }).join(''):'<p>-</p>';
  body.scrollTop=top;

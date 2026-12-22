@@ -298,7 +298,6 @@ h1 {
 #quiz-clock::before { background:var(--design-hover); }
 #quiz-count::before { background:var(--accent,var(--design-green)); }
 #score-dialog .score-record .cell-text { min-width:0; overflow:clip; overflow-clip-margin:max(var(--design-marker-bleed),var(--design-highlight-vertical)); text-overflow:ellipsis; white-space:nowrap; }
-#score-dialog .score-record .cell-text[data-timed-out] { white-space:normal; overflow-wrap:anywhere; }
 #score-dialog .score-record > :last-child { text-align:right; }
 #quiz-list [hidden] { display:none!important; }
 
@@ -1029,8 +1028,8 @@ body:has(#privacy-page) {
 #score-dialog button.wallet-arrow,:is(#quiz-list,.wallet-dialog,.math-quiz) .scroll-buttons button { background:transparent; padding:var(--design-icon-padding); border-radius:var(--small-radius); flex:none; }
 #score-dialog button:disabled { cursor:default; opacity:.65; }
 .wallet-dialog:not([open]) { display:none; }
-#score-dialog .score-tabs { flex:none; justify-content:flex-start; flex-wrap:wrap; border-bottom:var(--design-card-border) solid var(--design-field-border); }
-#score-dialog .score-tabs [data-form-tab] { --button-bg:transparent; --button-color:var(--teal); --button-radius:0; --action-padding:0; --selected-bg:transparent; --selected-color:var(--teal); --selected-shadow:inset 0 calc(-1 * var(--design-underline-thickness)) var(--subject-colour,var(--design-blue)); font-size:var(--small-heading); font-weight:var(--design-navigation-weight); white-space:nowrap; flex:none; }
+#score-dialog .score-tabs { flex:none; justify-content:flex-start; flex-wrap:wrap; border-bottom:var(--design-card-border) solid transparent; background:linear-gradient(var(--subject-colour,var(--design-blue)),var(--subject-colour,var(--design-blue))) bottom / 100% var(--design-underline-thickness) no-repeat border-box; }
+#score-dialog .score-tabs [data-form-tab] { --button-bg:transparent; --button-color:var(--teal); --button-radius:0; --action-padding:0; --selected-bg:transparent; --selected-color:var(--teal); font-size:var(--small-heading); font-weight:var(--design-navigation-weight); white-space:nowrap; flex:none; }
 #score-dialog .score-tabs [data-form-tab][aria-pressed="true"] > .shared-focus-text:not([data-word-hover],[data-word-focus],[data-word-keyboard]) { --word-focus-colour:var(--marker); }
 #score-dialog .wallet-row > .wallet-actions { gap:var(--design-icon-gap); }
 #score-dialog [data-score-pin][aria-pressed="true"] { background:var(--button-outline); }
