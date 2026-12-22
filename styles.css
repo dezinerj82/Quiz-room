@@ -1060,5 +1060,5 @@ body:has(#privacy-page) {
 .wallet-dialog::backdrop { background:transparent; }
 .wallet-form { display:flex; flex-direction:column; gap:var(--gap); }
 .wallet-dialog > .wallet-form { min-width:0; min-height:0; height:100%; padding:0; margin:0; overflow:visible; }
-#main-page #quiz-list [data-category-rows] > .entry-row{font-size:var(--normal);font-weight:var(--design-navigation-weight);line-height:1;width:fit-content;max-width:100%;min-width:0;justify-self:start;text-align:left;padding:0;touch-action:manipulation}
+#main-page #quiz-list [data-category-rows] > .entry-row{font-size:var(--normal);line-height:1;width:fit-content;max-width:100%;min-width:0;justify-self:start;text-align:left;padding:0;touch-action:manipulation}
 #quiz-list .record-date-group > [data-category-rows]:not([hidden]){padding-top:var(--gap)}
