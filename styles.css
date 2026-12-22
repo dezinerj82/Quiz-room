@@ -243,7 +243,7 @@ h1 {
 .wallet-stat { display:flex; font-weight:var(--design-regular-weight); flex-direction:column; gap:var(--summary-card-gap,var(--gap)); grid-column:var(--summary-span,auto); background:var(--summary-card-bg,var(--white)); border:var(--summary-card-border,var(--design-card-border,1px) solid var(--accent)); border-right:var(--summary-card-divider,var(--design-card-border,1px) solid var(--accent)); border-radius:var(--summary-card-radius,var(--radius)); padding:var(--summary-card-padding,var(--card)); --stat-label-size:var(--normal); --stat-label-align:var(--summary-label-align,auto);     --stat-value-align:var(--summary-value-align,right); }
 .wallet-stat strong { font-size:var(--subtitle); font-weight:var(--design-navigation-weight); color:var(--summary-value-color,var(--subject-colour,var(--marker))); }
 #subject-summary { position:absolute; top:calc(var(--title) * var(--design-title-leading) + var(--gap)); left:0; width:100%; color:var(--teal); font-family:var(--design-font); font-size:var(--normal); line-height:var(--design-body-leading); }
-.wallet-stat > .marker { width:fit-content; font-size:var(--stat-label-size,inherit); font-weight:var(--design-regular-weight); align-self:var(--stat-label-align,auto); background:transparent; max-width:100%; white-space:nowrap; }
+.wallet-stat > .marker { width:fit-content; font-size:var(--stat-label-size,inherit); font-weight:var(--design-navigation-weight); align-self:var(--stat-label-align,auto); background:transparent; max-width:100%; white-space:nowrap; }
 .wallet-stat strong { text-align:var(--stat-value-align,right); }
 
 #navigation-stage {
