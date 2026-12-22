@@ -269,7 +269,7 @@ h1 {
 }
 #question-stage { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,4fr); }
 #quiz-list,#quiz-workspace { display:flex; flex-direction:column; min-width:0; min-height:0; }
-#quiz-list { gap:var(--gap); --list-focus-colour:var(--marker); font-family:var(--design-font); color:var(--teal); font-size:var(--normal); font-weight:var(--design-regular-weight,400); line-height:var(--design-body-leading); overflow:visible; }
+#quiz-list { gap:var(--design-icon-gap); --list-focus-colour:var(--marker); font-family:var(--design-font); color:var(--teal); font-size:var(--normal); font-weight:var(--design-regular-weight,400); line-height:var(--design-body-leading); overflow:visible; }
 .wallet-scroll { flex:1; min-height:0; overflow:auto; scrollbar-width:none; min-width:0; }
 .wallet-scroll::-webkit-scrollbar { display:none; }
 .entry-row { font:inherit; color:inherit; border:0; line-height:var(--design-body-leading); font-weight:var(--design-regular-weight,400); display:flex; align-items:center; justify-content:space-between; gap:var(--gap); padding:0; min-width:0; width:100%; text-align:left; background:none; border-radius:0; }
@@ -354,7 +354,6 @@ h1 {
   margin-block:var(--design-medium-gap) var(--gap);
 }
 .math-quiz-frame:first-child > .math-quiz-scroll { gap:var(--design-medium-gap); }
-.math-quiz-frame:first-child > .math-quiz-scroll:has(> :is(.quiz-question-guide,.quiz-question-panel)) { margin-block-start:var(--gap); }
 .math-quiz-scroll > * { flex:none; min-width:0; }
 
 .math-quiz-title {
@@ -1036,7 +1035,7 @@ body:has(#privacy-page) {
 #score-dialog .score-tabs [data-form-tab][aria-pressed="true"] > .shared-focus-text:not([data-word-hover],[data-word-focus],[data-word-keyboard]) { --word-focus-colour:var(--marker); }
 #score-dialog .wallet-row > .wallet-actions { gap:var(--design-icon-gap); }
 #score-dialog [data-score-pin][aria-pressed="true"] { background:var(--button-outline); }
-#quiz-levels { padding:0; margin:0; }
+#quiz-levels { padding:0; margin:var(--design-medium-gap) 0 var(--gap); }
 /* Keep B1 paint clearance for quiz content and score tables only; list groups
    stretch to the locked list frame, with quiz-name bleed inside the B5/G1 spacing. */
 #quiz-content > *,#score-dialog .score-tabs,#score-dialog [data-popup-scroll-body] > .record-date-group {
