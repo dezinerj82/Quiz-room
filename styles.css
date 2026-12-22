@@ -611,7 +611,7 @@ h1 {
   flex:none;
   font-size:var(--small-heading);
   font-weight:var(--design-navigation-weight);
-  line-height:var(--design-title-leading);
+  line-height:var(--design-note-leading);
 }
 
 .quiz-question-panel {
