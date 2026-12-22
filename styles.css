@@ -736,7 +736,6 @@ h1 {
   align-items:center;
   justify-content:start;
   gap:var(--gap);
-  min-height:calc(var(--design-icon-size) + var(--gap));
 }
 .quiz-choice-answers button,.math-basics-image-options button,.math-basics-sort button,.quiz-matching button {
   border:0;
