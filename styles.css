@@ -350,10 +350,10 @@ h1 {
   overflow-x:hidden;
   overflow-y:auto;
   overflow-wrap:anywhere;
-  /* Actual approved frame gaps: G4 after title or question, G1 before the footer. */
-  margin-block:var(--design-medium-gap) var(--gap);
+  /* Actual approved frame gaps: G2 after title or question, G1 before the footer. */
+  margin-block:var(--design-wide-gap) var(--gap);
 }
-.math-quiz-frame:first-child > .math-quiz-scroll { gap:var(--design-medium-gap); }
+.math-quiz-frame:first-child > .math-quiz-scroll { gap:var(--design-wide-gap); }
 .math-quiz-scroll > * { flex:none; min-width:0; }
 
 .math-quiz-title {
