@@ -447,7 +447,7 @@ h1 {
 }
 .math-quiz-equation {
   display:grid;
-  grid-template-columns:4em auto 4em auto 3.15em;
+  grid-template-columns:4em auto 4em auto 4.5em;
   padding:0;
   align-items:center;
   gap:var(--gap);

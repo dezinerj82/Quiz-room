@@ -1,0 +1,1802 @@
+[
+  {
+    "id": "MATH-EQ-SUB-001",
+    "a": 9,
+    "b": 3,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-002",
+    "a": 4,
+    "b": 3,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-003",
+    "a": 8,
+    "b": 2,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-004",
+    "a": 9,
+    "b": 5,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-005",
+    "a": 5,
+    "b": 3,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-006",
+    "a": 6,
+    "b": 6,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-007",
+    "a": 2,
+    "b": 1,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-008",
+    "a": 5,
+    "b": 2,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-009",
+    "a": 9,
+    "b": 1,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-010",
+    "a": 5,
+    "b": 1,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-011",
+    "a": 9,
+    "b": 4,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-012",
+    "a": 9,
+    "b": 7,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-013",
+    "a": 5,
+    "b": 4,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-014",
+    "a": 6,
+    "b": 1,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-015",
+    "a": 8,
+    "b": 5,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-016",
+    "a": 7,
+    "b": 6,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-017",
+    "a": 8,
+    "b": 3,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-018",
+    "a": 9,
+    "b": 9,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-019",
+    "a": 3,
+    "b": 1,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-020",
+    "a": 3,
+    "b": 2,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-021",
+    "a": 6,
+    "b": 3,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-022",
+    "a": 4,
+    "b": 1,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-023",
+    "a": 2,
+    "b": 2,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-024",
+    "a": 8,
+    "b": 6,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-025",
+    "a": 7,
+    "b": 1,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-026",
+    "a": 6,
+    "b": 5,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-027",
+    "a": 5,
+    "b": 5,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-028",
+    "a": 7,
+    "b": 3,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-029",
+    "a": 53,
+    "b": 8,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-030",
+    "a": 80,
+    "b": 5,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-031",
+    "a": 29,
+    "b": 5,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-032",
+    "a": 52,
+    "b": 3,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-033",
+    "a": 10,
+    "b": 8,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-034",
+    "a": 23,
+    "b": 7,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-035",
+    "a": 18,
+    "b": 8,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-036",
+    "a": 35,
+    "b": 5,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-037",
+    "a": 30,
+    "b": 3,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-038",
+    "a": 83,
+    "b": 8,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-039",
+    "a": 67,
+    "b": 4,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-040",
+    "a": 11,
+    "b": 4,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-041",
+    "a": 67,
+    "b": 3,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-042",
+    "a": 73,
+    "b": 7,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-043",
+    "a": 17,
+    "b": 2,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-044",
+    "a": 62,
+    "b": 7,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-045",
+    "a": 28,
+    "b": 8,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-046",
+    "a": 47,
+    "b": 2,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-047",
+    "a": 21,
+    "b": 1,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-048",
+    "a": 53,
+    "b": 5,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-049",
+    "a": 17,
+    "b": 3,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-050",
+    "a": 51,
+    "b": 4,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-051",
+    "a": 47,
+    "b": 7,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-052",
+    "a": 58,
+    "b": 7,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-053",
+    "a": 23,
+    "b": 4,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-054",
+    "a": 36,
+    "b": 1,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-055",
+    "a": 17,
+    "b": 6,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-056",
+    "a": 36,
+    "b": 8,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-057",
+    "a": 73,
+    "b": 59,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-058",
+    "a": 35,
+    "b": 21,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-059",
+    "a": 34,
+    "b": 31,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-060",
+    "a": 81,
+    "b": 30,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-061",
+    "a": 48,
+    "b": 14,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-062",
+    "a": 70,
+    "b": 70,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-063",
+    "a": 87,
+    "b": 75,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-064",
+    "a": 61,
+    "b": 25,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-065",
+    "a": 80,
+    "b": 71,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-066",
+    "a": 58,
+    "b": 12,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-067",
+    "a": 49,
+    "b": 49,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-068",
+    "a": 29,
+    "b": 25,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-069",
+    "a": 46,
+    "b": 23,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-070",
+    "a": 71,
+    "b": 34,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-071",
+    "a": 45,
+    "b": 13,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-072",
+    "a": 97,
+    "b": 25,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-073",
+    "a": 30,
+    "b": 17,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-074",
+    "a": 89,
+    "b": 77,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-075",
+    "a": 89,
+    "b": 39,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-076",
+    "a": 92,
+    "b": 67,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-077",
+    "a": 44,
+    "b": 41,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-078",
+    "a": 32,
+    "b": 26,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-079",
+    "a": 92,
+    "b": 24,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-080",
+    "a": 76,
+    "b": 14,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-081",
+    "a": 91,
+    "b": 55,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-082",
+    "a": 46,
+    "b": 33,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-083",
+    "a": 70,
+    "b": 47,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-084",
+    "a": 38,
+    "b": 18,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-085",
+    "a": 489,
+    "b": 1,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-086",
+    "a": 377,
+    "b": 1,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-087",
+    "a": 486,
+    "b": 8,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-088",
+    "a": 931,
+    "b": 7,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-089",
+    "a": 288,
+    "b": 3,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-090",
+    "a": 250,
+    "b": 9,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-091",
+    "a": 527,
+    "b": 7,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-092",
+    "a": 548,
+    "b": 8,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-093",
+    "a": 537,
+    "b": 3,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-094",
+    "a": 872,
+    "b": 7,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-095",
+    "a": 455,
+    "b": 5,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-096",
+    "a": 315,
+    "b": 6,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-097",
+    "a": 494,
+    "b": 3,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-098",
+    "a": 641,
+    "b": 3,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-099",
+    "a": 764,
+    "b": 9,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-100",
+    "a": 117,
+    "b": 5,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-101",
+    "a": 165,
+    "b": 2,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-102",
+    "a": 217,
+    "b": 4,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-103",
+    "a": 366,
+    "b": 3,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-104",
+    "a": 905,
+    "b": 2,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-105",
+    "a": 895,
+    "b": 7,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-106",
+    "a": 388,
+    "b": 9,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-107",
+    "a": 373,
+    "b": 9,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-108",
+    "a": 987,
+    "b": 4,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-109",
+    "a": 495,
+    "b": 2,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-110",
+    "a": 919,
+    "b": 7,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-111",
+    "a": 945,
+    "b": 9,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-112",
+    "a": 973,
+    "b": 9,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-113",
+    "a": 613,
+    "b": 78,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-114",
+    "a": 558,
+    "b": 52,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-115",
+    "a": 472,
+    "b": 60,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-116",
+    "a": 988,
+    "b": 38,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-117",
+    "a": 541,
+    "b": 53,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-118",
+    "a": 868,
+    "b": 22,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-119",
+    "a": 241,
+    "b": 68,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-120",
+    "a": 747,
+    "b": 61,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-121",
+    "a": 598,
+    "b": 28,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-122",
+    "a": 776,
+    "b": 93,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-123",
+    "a": 634,
+    "b": 25,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-124",
+    "a": 358,
+    "b": 93,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-125",
+    "a": 523,
+    "b": 88,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-126",
+    "a": 921,
+    "b": 39,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-127",
+    "a": 521,
+    "b": 74,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-128",
+    "a": 483,
+    "b": 29,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-129",
+    "a": 375,
+    "b": 11,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-130",
+    "a": 259,
+    "b": 91,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-131",
+    "a": 759,
+    "b": 32,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-132",
+    "a": 132,
+    "b": 83,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-133",
+    "a": 527,
+    "b": 11,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-134",
+    "a": 747,
+    "b": 25,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-135",
+    "a": 847,
+    "b": 50,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-136",
+    "a": 407,
+    "b": 60,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-137",
+    "a": 625,
+    "b": 24,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-138",
+    "a": 524,
+    "b": 91,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-139",
+    "a": 381,
+    "b": 55,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-140",
+    "a": 345,
+    "b": 56,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-141",
+    "a": 676,
+    "b": 511,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-142",
+    "a": 940,
+    "b": 432,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-143",
+    "a": 349,
+    "b": 340,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-144",
+    "a": 884,
+    "b": 653,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-145",
+    "a": 965,
+    "b": 315,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-146",
+    "a": 939,
+    "b": 486,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-147",
+    "a": 426,
+    "b": 188,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-148",
+    "a": 834,
+    "b": 659,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-149",
+    "a": 778,
+    "b": 708,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-150",
+    "a": 290,
+    "b": 277,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-151",
+    "a": 413,
+    "b": 336,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-152",
+    "a": 576,
+    "b": 546,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-153",
+    "a": 604,
+    "b": 245,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-154",
+    "a": 836,
+    "b": 834,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-155",
+    "a": 977,
+    "b": 514,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-156",
+    "a": 887,
+    "b": 614,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-157",
+    "a": 704,
+    "b": 633,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-158",
+    "a": 581,
+    "b": 316,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-159",
+    "a": 649,
+    "b": 517,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-160",
+    "a": 854,
+    "b": 644,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-161",
+    "a": 847,
+    "b": 399,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-162",
+    "a": 759,
+    "b": 756,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-163",
+    "a": 674,
+    "b": 627,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-164",
+    "a": 736,
+    "b": 699,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-165",
+    "a": 879,
+    "b": 876,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-166",
+    "a": 995,
+    "b": 331,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-167",
+    "a": 958,
+    "b": 841,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-168",
+    "a": 871,
+    "b": 420,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-169",
+    "a": 6030,
+    "b": 4,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-170",
+    "a": 7729,
+    "b": 4,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-171",
+    "a": 5162,
+    "b": 4,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-172",
+    "a": 1828,
+    "b": 3,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-173",
+    "a": 5216,
+    "b": 1,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-174",
+    "a": 5568,
+    "b": 6,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-175",
+    "a": 6261,
+    "b": 8,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-176",
+    "a": 6490,
+    "b": 9,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-177",
+    "a": 2652,
+    "b": 3,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-178",
+    "a": 9444,
+    "b": 3,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-179",
+    "a": 4863,
+    "b": 2,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-180",
+    "a": 1766,
+    "b": 2,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-181",
+    "a": 9273,
+    "b": 9,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-182",
+    "a": 9126,
+    "b": 1,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-183",
+    "a": 3399,
+    "b": 4,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-184",
+    "a": 3884,
+    "b": 1,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-185",
+    "a": 7073,
+    "b": 8,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-186",
+    "a": 9477,
+    "b": 1,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-187",
+    "a": 7951,
+    "b": 9,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-188",
+    "a": 1331,
+    "b": 3,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-189",
+    "a": 6449,
+    "b": 4,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-190",
+    "a": 2110,
+    "b": 3,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-191",
+    "a": 2234,
+    "b": 7,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-192",
+    "a": 3568,
+    "b": 8,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-193",
+    "a": 9044,
+    "b": 1,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-194",
+    "a": 6089,
+    "b": 2,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-195",
+    "a": 3077,
+    "b": 2,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-196",
+    "a": 2410,
+    "b": 4,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-197",
+    "a": 4479,
+    "b": 92,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-198",
+    "a": 5115,
+    "b": 54,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-199",
+    "a": 1013,
+    "b": 22,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-200",
+    "a": 1562,
+    "b": 44,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-201",
+    "a": 3211,
+    "b": 67,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-202",
+    "a": 4605,
+    "b": 71,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-203",
+    "a": 5921,
+    "b": 98,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-204",
+    "a": 2671,
+    "b": 78,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-205",
+    "a": 8474,
+    "b": 17,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-206",
+    "a": 9424,
+    "b": 54,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-207",
+    "a": 4795,
+    "b": 44,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-208",
+    "a": 2387,
+    "b": 75,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-209",
+    "a": 1611,
+    "b": 12,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-210",
+    "a": 2478,
+    "b": 94,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-211",
+    "a": 9430,
+    "b": 19,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-212",
+    "a": 2160,
+    "b": 29,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-213",
+    "a": 6140,
+    "b": 62,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-214",
+    "a": 4227,
+    "b": 12,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-215",
+    "a": 2432,
+    "b": 20,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-216",
+    "a": 7053,
+    "b": 53,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-217",
+    "a": 1988,
+    "b": 99,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-218",
+    "a": 1946,
+    "b": 82,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-219",
+    "a": 2763,
+    "b": 81,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-220",
+    "a": 6892,
+    "b": 30,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-221",
+    "a": 5281,
+    "b": 18,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-222",
+    "a": 4315,
+    "b": 12,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-223",
+    "a": 5809,
+    "b": 38,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-224",
+    "a": 1066,
+    "b": 71,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-225",
+    "a": 8619,
+    "b": 323,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-226",
+    "a": 7793,
+    "b": 449,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-227",
+    "a": 4844,
+    "b": 677,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-228",
+    "a": 6845,
+    "b": 353,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-229",
+    "a": 9762,
+    "b": 666,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-230",
+    "a": 9917,
+    "b": 738,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-231",
+    "a": 8151,
+    "b": 842,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-232",
+    "a": 9985,
+    "b": 586,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-233",
+    "a": 7805,
+    "b": 766,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-234",
+    "a": 9189,
+    "b": 150,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-235",
+    "a": 2142,
+    "b": 435,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-236",
+    "a": 8858,
+    "b": 639,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-237",
+    "a": 6217,
+    "b": 115,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-238",
+    "a": 2169,
+    "b": 847,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-239",
+    "a": 7388,
+    "b": 281,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-240",
+    "a": 1570,
+    "b": 941,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-241",
+    "a": 5741,
+    "b": 479,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-242",
+    "a": 1277,
+    "b": 454,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-243",
+    "a": 1568,
+    "b": 947,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-244",
+    "a": 4188,
+    "b": 109,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-245",
+    "a": 3665,
+    "b": 591,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-246",
+    "a": 7635,
+    "b": 989,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-247",
+    "a": 6161,
+    "b": 967,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-248",
+    "a": 7911,
+    "b": 545,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-249",
+    "a": 4023,
+    "b": 319,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-250",
+    "a": 2792,
+    "b": 258,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-251",
+    "a": 2603,
+    "b": 504,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-252",
+    "a": 9772,
+    "b": 225,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-253",
+    "a": 5133,
+    "b": 4529,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-254",
+    "a": 5768,
+    "b": 1610,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-255",
+    "a": 4146,
+    "b": 2725,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-256",
+    "a": 9374,
+    "b": 2524,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-257",
+    "a": 3306,
+    "b": 1865,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-258",
+    "a": 9935,
+    "b": 7200,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-259",
+    "a": 7064,
+    "b": 1665,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-260",
+    "a": 7927,
+    "b": 5111,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-261",
+    "a": 9951,
+    "b": 7784,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-262",
+    "a": 6650,
+    "b": 4438,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-263",
+    "a": 8751,
+    "b": 4574,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-264",
+    "a": 9952,
+    "b": 2856,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-265",
+    "a": 3651,
+    "b": 2112,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-266",
+    "a": 8690,
+    "b": 1233,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-267",
+    "a": 6485,
+    "b": 4291,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-268",
+    "a": 6561,
+    "b": 4150,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-269",
+    "a": 2449,
+    "b": 1536,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-270",
+    "a": 7314,
+    "b": 2044,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-271",
+    "a": 1931,
+    "b": 1865,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-272",
+    "a": 6912,
+    "b": 2894,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-273",
+    "a": 7414,
+    "b": 2472,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-274",
+    "a": 4337,
+    "b": 2687,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-275",
+    "a": 2476,
+    "b": 2076,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-276",
+    "a": 7630,
+    "b": 5062,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-277",
+    "a": 3606,
+    "b": 2697,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-278",
+    "a": 5218,
+    "b": 1510,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-279",
+    "a": 7287,
+    "b": 4049,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-280",
+    "a": 9582,
+    "b": 4135,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-281",
+    "a": 10000,
+    "b": 7,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-282",
+    "a": 10000,
+    "b": 6,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-283",
+    "a": 10000,
+    "b": 8,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-284",
+    "a": 10000,
+    "b": 4,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-285",
+    "a": 10000,
+    "b": 5,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-286",
+    "a": 10000,
+    "b": 10,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-287",
+    "a": 10000,
+    "b": 22,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-288",
+    "a": 10000,
+    "b": 40,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-289",
+    "a": 10000,
+    "b": 97,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-290",
+    "a": 10000,
+    "b": 47,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-291",
+    "a": 10000,
+    "b": 357,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-292",
+    "a": 10000,
+    "b": 208,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-293",
+    "a": 10000,
+    "b": 916,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-294",
+    "a": 10000,
+    "b": 432,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-295",
+    "a": 10000,
+    "b": 366,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-296",
+    "a": 10000,
+    "b": 5637,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-297",
+    "a": 10000,
+    "b": 2360,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-298",
+    "a": 10000,
+    "b": 7014,
+    "blank": "b"
+  },
+  {
+    "id": "MATH-EQ-SUB-299",
+    "a": 10000,
+    "b": 4450,
+    "blank": "a"
+  },
+  {
+    "id": "MATH-EQ-SUB-300",
+    "a": 10000,
+    "b": 1814,
+    "blank": "b"
+  }
+]

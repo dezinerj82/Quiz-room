@@ -192,17 +192,27 @@ const subjectNavigation = document.getElementById("subject-navigation");
 const quizLevels = document.getElementById("quiz-levels");
 const quizListTitle = document.getElementById("quiz-list-title");
 // Only show subjects and school levels that have quizzes available.
+// Identity is independent of the name shown in the quiz list and score list.
+const EQUATION_BANKS = Object.freeze({
+  add: {id:"math.equation.add",name:"Add",legacyNames:["Add"],file:"math-add.json",symbol:"+",title:"Addition",result:(a,b)=>a+b},
+  subtract: {id:"math.equation.subtract",name:"Subtract",legacyNames:["Subtract"],file:"math-subtract.json",symbol:"−",title:"Subtraction",result:(a,b)=>a-b},
+  multiply: {id:"math.equation.multiply",name:"Multiply",legacyNames:["Times Tables","Multiply"],file:"math-times-tables.json",symbol:"×",title:"Multiplication",result:(a,b)=>a*b},
+  divide: {id:"math.equation.divide",name:"Divide",legacyNames:["Divide"],file:"math-divide.json",symbol:"÷",title:"Division",result:(a,b)=>a/b}
+});
+const PRIMARY3_BANKS = [
+  {id:"math.primary3.numbers",name:"Numbers",topic:"Numbers",legacyNames:["Numbers"]},
+  {id:"math.primary3.operations",name:"Operations",topic:"Operations",legacyNames:["Operations"]},
+  {id:"math.primary3.fractions",name:"Fractions",topic:"Fractions",legacyNames:["Fractions"]},
+  {id:"math.primary3.money",name:"Money",topic:"Money",legacyNames:["Money"]},
+  {id:"math.primary3.time",name:"Time",topic:"Time",legacyNames:["Time"]},
+  {id:"math.primary3.measurement",name:"Measurement",topic:"Measurement",legacyNames:["Measurement"]},
+  {id:"math.primary3.shapes",name:"Shapes",topic:"Shapes",legacyNames:["Shapes"]},
+  {id:"math.primary3.coordinates",name:"Coordinates",topic:"Coordinates",legacyNames:["Coordinates"]},
+  {id:"math.primary3.data",name:"Data",topic:"Data",legacyNames:["Data"]}
+];
 const quizCatalog = [
-  { level: "Equation", subject: "Math", name: "Times Tables", open: loadMathQuiz },
-  { level: "Primary 3", subject: "Math", name: "Numbers", open: button => loadPM3MathBasics("Numbers", button) },
-  { level: "Primary 3", subject: "Math", name: "Operations", open: button => loadPM3MathBasics("Operations", button) },
-  { level: "Primary 3", subject: "Math", name: "Fractions", open: button => loadPM3MathBasics("Fractions", button) },
-  { level: "Primary 3", subject: "Math", name: "Money", open: button => loadPM3MathBasics("Money", button) },
-  { level: "Primary 3", subject: "Math", name: "Time", open: button => loadPM3MathBasics("Time", button) },
-  { level: "Primary 3", subject: "Math", name: "Measurement", open: button => loadPM3MathBasics("Measurement", button) },
-  { level: "Primary 3", subject: "Math", name: "Shapes", open: button => loadPM3MathBasics("Shapes", button) },
-  { level: "Primary 3", subject: "Math", name: "Coordinates", open: button => loadPM3MathBasics("Coordinates", button) },
-  { level: "Primary 3", subject: "Math", name: "Data", open: button => loadPM3MathBasics("Data", button) }
+  ...Object.entries(EQUATION_BANKS).map(([key,entry])=>({id:entry.id,level:"Equation",subject:"Math",name:entry.name,legacyNames:entry.legacyNames,open:button=>loadMathQuiz(key,button)})),
+  ...PRIMARY3_BANKS.map(entry=>({...entry,level:"Primary 3",subject:"Math",open:button=>loadPM3MathBasics(entry.topic,button)}))
 ];
 const homeSubjects = ["Math", "English", "Malay", "Korean", "Science", "History", "Geography"];
 // Subject identity is independent of the number of saved results.
@@ -214,12 +224,23 @@ function subjectGroup(subject) {
   const names = [...new Set([...homeSubjects, ...quizCatalog.map(q=>q.subject), ...(homeScoresCache||[]).map(r=>r.subject)])];
   return Math.max(0,names.indexOf(subject))%6+1;
 }
+function linkedScoreQuiz(record) {
+  const candidates=quizCatalog.filter(q=>q.subject===record.subject);
+  if(typeof record.quizId==="string"&&record.quizId)
+    return candidates.find(q=>q.id===record.quizId)||null;
+  // One-time compatibility bridge for historical records that have no stable quiz ID.
+  const matches=candidates.filter(q=>q.legacyNames.includes(record.quiz));
+  return matches.length===1?matches[0]:null;
+}
+function scoreQuizTitle(record) {
+  return linkedScoreQuiz(record)?.name||record.quiz;
+}
 function scoreLevel(record) {
-  if (record.subject==="Math" && record.quiz==="Times Tables" && (typeof record.level!=="string" || !record.level.trim() || record.level.trim()==="Basic")) return "Equation";
+  const linked=linkedScoreQuiz(record);
+  if (linked?.id==="math.equation.multiply" && (typeof record.level!=="string" || !record.level.trim() || record.level.trim()==="Basic")) return "Equation";
   if(typeof record.level==="string" && record.level.trim()) return record.level.trim();
   if (record.subject==="Math" && record.quiz==="Basic Knowledge") return "Primary 3";
-  const matches=[...new Set(quizCatalog.filter(q=>q.subject===record.subject && q.name===record.quiz).map(q=>q.level))];
-  return matches.length===1 ? matches[0] : "Other";
+  return linked?.level||"Other";
 }
 function compareQuizLevels(a,b) {
   return a===b?0:a==="Equation"?-1:b==="Equation"?1:a==="Other"?1:b==="Other"?-1:a.localeCompare(b,"en-GB",{numeric:true});
@@ -395,6 +416,7 @@ function finishQuizLoadProgress(state, ready) {
 let activeQuiz = null;
 const QUIZ_SETTINGS = Object.freeze({warningMinutes:5,pauseDuringTip:true});
 const PM3_SETTINGS = Object.freeze({questionsPerAttempt:15,answerTimeMinutes:15});
+const EQUATION_SETTINGS = Object.freeze({questionsPerAttempt:10,answerTimeMinutes:30,bankSize:300});
 let quizTimerId = null;
 let quizDeadline = 0;
 let quizSaving = false;
@@ -522,7 +544,7 @@ function submitTimedOutDrafts(session) {
     const draft = answer.dataset.draft;
     answer.dataset.checked = "true";
     answer.dataset.correct = draft;
-    if (session.kind === "pm3-basics") {
+    if (session.history) {
       pm3RecordSubmittedAnswer(session,session.questions[index],draft === "ungraded" ? null : draft === "true");
     }
   });
@@ -587,7 +609,7 @@ function startQuiz(questions, answers, kind=null) {
     kind,
     currentIndex:kind==="pm3-basics"?0:undefined,
     clockPaused:false,
-    remainingMs:(kind==="pm3-basics"?PM3_SETTINGS.answerTimeMinutes:30)*60*1000,
+    remainingMs:(kind==="pm3-basics"?PM3_SETTINGS.answerTimeMinutes:EQUATION_SETTINGS.answerTimeMinutes)*60*1000,
     completed: false,
     expired: false
   };
@@ -864,8 +886,9 @@ async function finishMathQuiz() {
   if (!session.finalScore) {
     session.finalScore = {
       subject: "Math",
-      quiz: session.quizName || "Times Tables",
-      level: scoreLevel({subject:"Math",quiz:session.quizName || "Times Tables"}),
+      quiz: session.quizName || "Multiply",
+      ...(session.quizId?{quizId:session.quizId}:{}),
+      level: scoreLevel({subject:"Math",quiz:session.quizName || "Multiply",quizId:session.quizId}),
       score: session.answers.filter(answer => answer.dataset.correct === "true").length,
       total: session.answers.filter((answer,index) => answer.dataset.correct !== "ungraded" &&
         session.questions[index].type !== "written-answer").length,
@@ -879,7 +902,7 @@ async function finishMathQuiz() {
   }
 
   try {
-    if(session.kind==="pm3-basics") await pm3FlushHistory(session.owner,true);
+    if(session.history) await pm3FlushHistory(session.owner,true);
     const token = await freshScoreToken();
     if (signedInUserId !== owner) return;
     await saveCompletedScore(token, session.finalScore);
@@ -896,6 +919,7 @@ async function finishMathQuiz() {
         attemptId: session.finalScore.attemptId,
         subject: session.finalScore.subject,
         quiz: session.finalScore.quiz,
+        ...(session.finalScore.quizId?{quizId:session.finalScore.quizId}:{}),
         level: session.finalScore.level,
         score: session.finalScore.score,
         total: session.finalScore.total,
@@ -1006,7 +1030,7 @@ async function getHomeScores(token) {
       if (typeof score.subject!=="string" || typeof score.quiz!=="string" ||
           !Number.isFinite(score.score) || !Number.isFinite(score.total) ||
           score.total<=0 || score.score<0 || score.score>score.total) return null;
-      return {attemptId:file.id,subject:score.subject,quiz:score.quiz,level:scoreLevel(score),score:score.score,total:score.total,
+      return {attemptId:file.id,subject:score.subject,quiz:score.quiz,...(typeof score.quizId==="string"?{quizId:score.quizId}:{}),level:scoreLevel(score),score:score.score,total:score.total,
         ...(score.timedOut===true ? {timedOut:true} : {}),
         date:score.completedAt||file.createdTime||""};
     }));
@@ -1183,9 +1207,10 @@ function createScrollControls(body) {
   }};
 }
 
-function makeMathQuiz(questions) {
+function makeMathQuiz(questions, key, owner) {
   equationScrollCleanup?.();
-  quizToolbarName.textContent = "Times Tables";
+  const operation = EQUATION_BANKS[key],entry=quizCatalog.find(q=>q.id===operation.id);
+  quizToolbarName.textContent = entry.name;
   const quiz = document.createElement("div");
   quiz.className = "math-quiz";
   quiz.dataset.subjectGroup = String(subjectGroup("Math"));
@@ -1201,7 +1226,7 @@ function makeMathQuiz(questions) {
   const heading = document.createElement("h4");
   const title = document.createElement("span");
   title.className = "marker";
-  title.textContent = "Multiplication";
+  title.textContent = operation.title;
   heading.append(title);
   const concept = document.createElement("div");
   const groups = document.createElement("div");
@@ -1216,20 +1241,30 @@ function makeMathQuiz(questions) {
   tip.append(heading, tipBody, tipScroll.footer);
   function revise(question) {
     const {a,b,blank} = question;
-    addEnglishWordHints(concept, "Multiplication means adding equal groups. " + a + " × " + b + " means " + a + " groups of " + b + ".");
+    const result = operation.result(a,b),missing = blank === "a" ? a : b;
+    // Preserve the original Times Tables small-group tip, avoiding thousands of dots for large equations.
     groups.replaceChildren();
-    for (let i = 0; i < a; i++) {
-      const group = document.createElement("div");
-      group.className = "quiz-tip-group";
-      const dots = document.createElement("div");
-      dots.className = "quiz-tip-dots";
-      dots.setAttribute("aria-hidden", "true");
-      for (let j = 0; j < b; j++) dots.append(document.createElement("span"));
-      group.append(dots, textPart(b));
-      groups.append(group);
+    groups.remove();
+    if (key === "multiply" && a <= 9 && b <= 9) {
+      addEnglishWordHints(concept, "Multiplication means adding equal groups. " + a + " × " + b + " means " + a + " groups of " + b + ".");
+      for (let i = 0; i < a; i++) {
+        const group = document.createElement("div");
+        group.className = "quiz-tip-group";
+        const dots = document.createElement("div");
+        dots.className = "quiz-tip-dots";
+        dots.setAttribute("aria-hidden", "true");
+        for (let j = 0; j < b; j++) dots.append(document.createElement("span"));
+        group.append(dots, textPart(b));
+        groups.append(group);
+      }
+      concept.after(groups);
+      calculation.textContent = Array(a).fill(b).join(" + ") + " = " + result;
+    } else {
+      const step = equationTipStep(key, question);
+      addEnglishWordHints(concept, step.explanation);
+      calculation.textContent = step.calculation;
     }
-    calculation.textContent = Array(a).fill(b).join(" + ") + " = " + (a * b);
-    addEnglishWordHints(reason, "So " + a + " × " + b + " = " + (a * b) + ". The missing number is " + (blank === "a" ? a : b) + ".");
+    addEnglishWordHints(reason, "So " + a + " " + operation.symbol + " " + b + " = " + result + ". The missing number is " + missing + ".");
     tipBody.scrollTop = 0;
     tipScroll.refresh();
   }
@@ -1248,14 +1283,14 @@ function makeMathQuiz(questions) {
     input.autocomplete = "off";
     input.spellcheck = false;
     input.autocapitalize = "off";
-    input.setAttribute("aria-label", "Missing number in multiplication equation");
+    input.setAttribute("aria-label", "Missing number in " + operation.title.toLowerCase() + " equation");
 
     equation.append(
       question.blank === "a" ? input : textPart(question.a),
-      textPart("×"),
+      textPart(operation.symbol),
       question.blank === "b" ? input : textPart(question.b),
       textPart("="),
-      textPart(question.a * question.b)
+      textPart(operation.result(question.a,question.b))
     );
 
     const mark = document.createElement("span");
@@ -1293,6 +1328,7 @@ function makeMathQuiz(questions) {
 
       input.dataset.checked = "true";
       input.dataset.correct = String(correct);
+      pm3RecordSubmittedAnswer(activeQuiz,question,correct);
       const current = answers.indexOf(input);
       const next = [...answers.slice(current + 1), ...answers.slice(0, current)]
         .find(answer => answer.dataset.checked !== "true");
@@ -1341,45 +1377,89 @@ function makeMathQuiz(questions) {
     questionScroll.disconnect();
     tipScroll.disconnect();
   };
-  startQuiz(questions, answers);
+  startQuiz(questions, answers, "equation");
+  activeQuiz.quizName=entry.name;
+  activeQuiz.quizId=entry.id;
+  activeQuiz.owner=owner;
+  activeQuiz.history={attemptId:crypto.randomUUID(),topic:entry.name,level:"Equation",startedAt:activeQuiz.startedAt,answers:[]};
   questionScroll.refresh();
   tipScroll.refresh();
 }
 
-async function loadMathQuiz(button) {
+// The same missing-operand form explains each answer using the opposite operation.
+function equationTipStep(key, {a,b,blank}) {
+  const result=EQUATION_BANKS[key].result(a,b), first=blank==="a";
+  if(key==="add") return {explanation:"To find the missing number, subtract the number you know from the total.",calculation:result+" − "+(first?b:a)+" = "+(first?a:b)};
+  if(key==="subtract") return first ? {
+    explanation:"Add the amount taken away to the amount left to find the starting number.",
+    calculation:result+" + "+b+" = "+a
+  } : {
+    explanation:"Subtract the amount left from the starting number to find how much was taken away.",
+    calculation:a+" − "+result+" = "+b
+  };
+  if(key==="multiply") return {explanation:"Divide the total by the number you know to find the missing factor.",calculation:result+" ÷ "+(first?b:a)+" = "+(first?a:b)};
+  if(key==="divide") return first ? {
+    explanation:"Multiply the number of groups by the amount in each group to find the starting number.",
+    calculation:b+" × "+result+" = "+a
+  } : {
+    explanation:"Divide the starting number by the result to find the missing divisor.",
+    calculation:a+" ÷ "+result+" = "+b
+  };
+  throw new Error("Unknown Equation operation.");
+}
+function validateEquationBank(bank,key) {
+  if(!Array.isArray(bank)||bank.length!==EQUATION_SETTINGS.bankSize||
+      new Set(bank.map(q=>q.id)).size!==bank.length)throw new Error("Missing distinct equations.");
+  const operation=EQUATION_BANKS[key];
+  if(!operation)throw new Error("Unknown Equation operation.");
+  if(bank.some(q=>typeof q.id!=="string"||!["a","b"].includes(q.blank)||
+      !Number.isSafeInteger(q.a)||!Number.isSafeInteger(q.b)||q.a<1||q.b<1||
+      q.a>(key==="subtract"||key==="divide"?10000:9999)||
+      q.b>(key==="add"||key==="subtract"?9999:1000)||
+      ((key==="multiply"||key==="divide")&&q.b>9&&![10,100,1000].includes(q.b))||
+      !Number.isSafeInteger(operation.result(q.a,q.b))||operation.result(q.a,q.b)<0))
+    throw new Error("Invalid equations.");
+}
+function selectEquationQuestions(bank,key,stats=new Map()) {
+  validateEquationBank(bank,key);
+  const chosen=[],usedPairs=new Set();
+  const ranked=shufflePM3(bank).sort((a,b)=>defaultQuestionPriority(a,b,stats));
+  // Preserve the original Times Tables rule of distinct operand pairs per attempt.
+  // A reversed pair is equivalent only in Add and Multiply.
+  for(const question of ranked){
+    const pair=(key==="add"||key==="multiply"?[question.a,question.b].sort((a,b)=>a-b):[question.a,question.b]).join("-");
+    if(usedPairs.has(pair))continue;
+    chosen.push(question);usedPairs.add(pair);
+    if(chosen.length===EQUATION_SETTINGS.questionsPerAttempt)break;
+  }
+  if(chosen.length!==EQUATION_SETTINGS.questionsPerAttempt)throw new Error("Missing distinct equations.");
+  return shufflePM3(chosen);
+}
+async function loadMathQuiz(key, button) {
   if (activeQuiz && !activeQuiz.completed) return;
   resetQuizContent();
   const currentRun = quizRenderRun;
   const load = beginQuizLoadProgress(button, currentRun);
   let ready = false;
-
+  const operation=EQUATION_BANKS[key],entry=quizCatalog.find(q=>q.id===operation?.id);
   try {
-    const response = await fetch("./id/math-times-tables.json", { cache: "no-store" });
-    if (!response.ok) throw new Error("Question IDs are unavailable.");
-    const bank = await response.json();
-    if (!Array.isArray(bank) || bank.length < 10) throw new Error("Missing questions.");
-    if (currentRun !== quizRenderRun) return;
-    updateQuizLoadProgress(load, 50);
-
-    const shuffled = [...bank];
-    for (let index = shuffled.length - 1; index > 0; index--) {
-      const pick = Math.floor(Math.random() * (index + 1));
-      [shuffled[index], shuffled[pick]] = [shuffled[pick], shuffled[index]];
-    }
-    const usedPairs = new Set();
-    const chosen = shuffled.filter(question => {
-      const pair = [question.a, question.b].sort((a, b) => a - b).join("-");
-      if (usedPairs.has(pair)) return false;
-      usedPairs.add(pair);
-      return true;
-    }).slice(0, 10);
-    if (chosen.length !== 10) throw new Error("Missing distinct questions.");
-    updateQuizLoadProgress(load, 90);
-    makeMathQuiz(chosen);
-    ready = true;
+    const owner=signedInUserId;
+    if(!owner||!operation||!entry)throw new Error("Equation bank unavailable.");
+    const response=await fetch("./id/"+operation.file,{cache:"no-store"});
+    if(!response.ok)throw new Error("Question IDs are unavailable.");
+    const bank=await response.json();
+    validateEquationBank(bank,key);
+    if(currentRun!==quizRenderRun||owner!==signedInUserId)return;
+    updateQuizLoadProgress(load,20);
+    const history=await pm3ReadHistory(owner,progress=>updateQuizLoadProgress(load,progress));
+    if(currentRun!==quizRenderRun||owner!==signedInUserId)return;
+    const chosen=selectEquationQuestions(bank,key,history);
+    updateQuizLoadProgress(load,90);
+    makeMathQuiz(chosen,key,owner);
+    ready=true;
   } catch (error) {
     if (currentRun !== quizRenderRun) return;
-    quizContent.textContent = "Math quiz could not load. Please try again.";
+    quizContent.textContent = (entry?.name||"Math quiz")+" could not load. Please try again.";
   } finally {
     finishQuizLoadProgress(load, ready);
   }
@@ -1404,6 +1484,12 @@ function shufflePM3(items) {
   return result;
 }
 
+// Shared Default Algorithm: unanswered first, least practised next, then higher
+// incorrect-answer frequency. Random ties come from the preceding shuffle.
+function defaultQuestionPriority(a,b,stats) {
+  const x=stats.get(a.id)||{answered:0,wrong:0},y=stats.get(b.id)||{answered:0,wrong:0};
+  return x.answered-y.answered||(y.answered?y.wrong/y.answered:0)-(x.answered?x.wrong/x.answered:0);
+}
 function selectPM3TopicQuestions(bank, topic, stats = new Map()) {
   const questions=bank.filter(q=>q.topic===topic);
   const limit=PM3_SETTINGS.questionsPerAttempt;
@@ -1416,14 +1502,13 @@ function selectPM3TopicQuestions(bank, topic, stats = new Map()) {
   }
   if(areas.size>limit)throw new Error("Too many knowledge areas for a balanced quiz.");
   const get=q=>stats.get(q.id)||{answered:0,wrong:0};
-  const wrong=q=>{const s=get(q);return s.answered?s.wrong/s.answered:0;};
   const selected=[],used=new Set(),byArea=new Map();
   const choose=key=>{
     const options=shufflePM3(areas.get(key).filter(q=>!used.has(q.id)));
     if(!options.length)return false;
     // Unanswered always comes first. After coverage, fewer submitted answers,
     // then the higher incorrect-answer frequency; random ties.
-    options.sort((a,b)=>get(a).answered-get(b).answered||wrong(b)-wrong(a));
+    options.sort((a,b)=>defaultQuestionPriority(a,b,stats));
     const q=options[0];selected.push(q);used.add(q.id);byArea.set(key,(byArea.get(key)||0)+1);return true;
   };
   for(const key of shufflePM3([...areas.keys()]))choose(key);
@@ -1487,7 +1572,7 @@ async function pm3HistoryFolder(token,owner) {
 }
 function pm3JournalBody(record) {
   return {schemaVersion:1,kind:pm3HistoryTag,attemptId:record.attemptId,topic:record.topic,
-    startedAt:record.startedAt,answers:record.answers.map(x=>({questionId:x.questionId,correct:x.correct}))};
+    ...(record.level==="Equation"?{level:"Equation"}:{}),startedAt:record.startedAt,answers:record.answers.map(x=>({questionId:x.questionId,correct:x.correct}))};
 }
 async function pm3SaveJournal(owner, token, attemptId) {
   let record=pm3Pending(owner)[attemptId];if(!record)return;
@@ -1510,7 +1595,7 @@ async function pm3SaveJournal(owner, token, attemptId) {
     if(error.status!==404)throw error;
     const folder=await pm3HistoryFolder(token,owner);
     const boundary="quiz_history_"+snapshot.attemptId.replace(/[^a-zA-Z0-9]/g,"");
-    const metadata={id:snapshot.driveId,name:"Primary 3 "+snapshot.topic+" "+snapshot.attemptId+".json",mimeType:"application/json",parents:[folder],appProperties:{quizRoomHistory:pm3HistoryTag}};
+    const metadata={id:snapshot.driveId,name:(snapshot.level==="Equation"?"Equation ":"Primary 3 ")+snapshot.topic+" "+snapshot.attemptId+".json",mimeType:"application/json",parents:[folder],appProperties:{quizRoomHistory:pm3HistoryTag}};
     const multipart=["--"+boundary,"Content-Type: application/json; charset=UTF-8","",JSON.stringify(metadata),"--"+boundary,"Content-Type: application/json; charset=UTF-8","",JSON.stringify(body),"--"+boundary+"--",""].join("\r\n");
     try{
       saved=await scoreDriveRequest(upload+"?uploadType=multipart&fields=id",token,{method:"POST",headers:{"Content-Type":"multipart/related; boundary="+boundary},body:multipart});
@@ -2677,8 +2762,10 @@ async function loadPM3MathBasics(topic, button) {
     const history=await pm3ReadHistory(owner, progress => updateQuizLoadProgress(load, progress));
     if(run!==quizRenderRun||owner!==signedInUserId)return;
     const questions=selectPM3TopicQuestions(bank,topic,history);
+    const entry=quizCatalog.find(q=>q.level==="Primary 3"&&q.topic===topic);
+    if(!entry)throw Error("Quiz catalog entry unavailable.");
     updateQuizLoadProgress(load, 90);
-    quizToolbarName.textContent = topic;
+    quizToolbarName.textContent = entry.name;
     const answers = questions.map(() => {
       const state = document.createElement("input");
       state.dataset.checked = "false";
@@ -2686,7 +2773,8 @@ async function loadPM3MathBasics(topic, button) {
       return state;
     });
     startQuiz(questions,answers,"pm3-basics");
-    activeQuiz.quizName=topic;
+    activeQuiz.quizName=entry.name;
+    activeQuiz.quizId=entry.id;
     activeQuiz.owner=owner;
     activeQuiz.history={attemptId:crypto.randomUUID(),topic,startedAt:activeQuiz.startedAt,answers:[]};
     renderPM3Question();
@@ -2842,7 +2930,7 @@ function renderScoreWindow(){
   const key=JSON.stringify([scoreSubject,level]),open=scoreFolds.get(key)??true;
   return '<section class="record-date-group"><button class="entry-row" type="button" data-category-toggle="'+esc(level)+'" data-score-level="'+esc(level)+'" aria-expanded="'+open+'"><strong>'+esc(level)+'</strong><span aria-hidden="true">'+popupIcon('right')+'</span></button><div role="table" aria-label="'+esc(level+' scores')+'" data-category-rows'+(open?'':' hidden')+'>'+rows.map(record=>{
    const date=scoreDate(String(record.date||'').slice(0,10))||'-',percent=Math.round(100*record.score/record.total)+'%';
-   const name=record.quiz+(record.timedOut?' (Timed out)':'');
+   const name=scoreQuizTitle(record)+(record.timedOut?' (Timed out)':'');
    return '<div class="score-record" role="row"><span role="cell"><span class="cell-text"'+(record.timedOut?' data-timed-out':'')+' title="'+esc(name)+'">'+esc(name)+'</span></span><span role="cell" title="'+esc(date)+'">'+esc(date)+'</span><span role="cell">'+esc(percent)+'</span></div>';
   }).join('')+'</div></section>';
  }).join(''):'<p>-</p>';
