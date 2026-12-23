@@ -1,0 +1,363 @@
+[
+  {
+    "id": "P3-ENG-VOCAB-001",
+    "subject": "English",
+    "topic": "Vocabulary",
+    "area": "word-meanings",
+    "type": "choice",
+    "prompt": "What does enormous mean?",
+    "intro": "Choose the correct meaning.",
+    "answer": "Very large",
+    "explanation": "So enormous means very large.",
+    "tip": {
+      "title": "Word meaning: enormous",
+      "concept": "Enormous means very, very big.",
+      "example": "An elephant is enormous compared with a mouse."
+    },
+    "options": [
+      "Very small",
+      "Very large",
+      "Very old",
+      "Very heavy"
+    ]
+  },
+  {
+    "id": "P3-ENG-VOCAB-002",
+    "subject": "English",
+    "topic": "Vocabulary",
+    "area": "synonyms",
+    "type": "multiple-choice",
+    "prompt": "Which words have a similar meaning to tiny?",
+    "intro": "Select all the correct answers, then click Submit.",
+    "answer": [
+      "Small",
+      "Little"
+    ],
+    "explanation": "For example, a tiny button is a little button.",
+    "tip": {
+      "title": "Synonyms",
+      "concept": "Synonyms are words that have the same or nearly the same meaning. Tiny means very small.",
+      "example": "Small and little have a similar meaning to tiny."
+    },
+    "options": [
+      "Small",
+      "Enormous",
+      "Little",
+      "Heavy"
+    ]
+  },
+  {
+    "id": "P3-ENG-VOCAB-003",
+    "subject": "English",
+    "topic": "Vocabulary",
+    "area": "multiple-meanings",
+    "type": "fill-blanks",
+    "prompt": "Use the same word in both sentences.",
+    "intro": "Fill in the blanks, then press Enter to check.",
+    "answer": [
+      "bark",
+      "bark"
+    ],
+    "explanation": "Read the whole sentence to work out the meaning.",
+    "tip": {
+      "title": "Words with more than one meaning",
+      "concept": "Some words have more than one meaning.",
+      "example": "A dog's bark is the sound it makes. A tree's bark is the outer covering of its trunk."
+    },
+    "sentence": "The dog's [[blank]] was loud. The tree had rough [[blank]].",
+    "answerComparison": {
+      "caseSensitive": false,
+      "punctuationSensitive": true
+    }
+  },
+  {
+    "id": "P3-ENG-VOCAB-004",
+    "subject": "English",
+    "topic": "Vocabulary",
+    "area": "antonyms",
+    "type": "matching",
+    "prompt": "Match each word with its opposite.",
+    "intro": "Click or drag each item to its matching answer.",
+    "answer": [
+      "Cowardly",
+      "Empty",
+      "Rough"
+    ],
+    "explanation": "Brave is the opposite of cowardly, full is the opposite of empty and smooth is the opposite of rough.",
+    "tip": {
+      "title": "Antonyms",
+      "concept": "Antonyms are words with opposite meanings.",
+      "example": "A full glass has water in it. An empty glass has none."
+    },
+    "pairs": [
+      {
+        "left": "Brave",
+        "right": "Cowardly"
+      },
+      {
+        "left": "Full",
+        "right": "Empty"
+      },
+      {
+        "left": "Smooth",
+        "right": "Rough"
+      }
+    ]
+  },
+  {
+    "id": "P3-ENG-VOCAB-005",
+    "subject": "English",
+    "topic": "Vocabulary",
+    "area": "strength-of-meaning",
+    "type": "sort",
+    "prompt": "Arrange these words from the least angry to the most angry.",
+    "intro": "Click or drag each option into the correct position.",
+    "answer": [
+      "Annoyed",
+      "Angry",
+      "Furious"
+    ],
+    "explanation": "Annoyed means a little upset or angry. Furious means very angry.",
+    "tip": {
+      "title": "Strength of meaning",
+      "concept": "Some words describe a stronger feeling than others.",
+      "example": "Annoyed → Angry → Furious"
+    },
+    "values": [
+      "Furious",
+      "Annoyed",
+      "Angry"
+    ]
+  },
+  {
+    "id": "P3-ENG-VOCAB-006",
+    "subject": "English",
+    "topic": "Vocabulary",
+    "area": "root-words-prefixes-suffixes",
+    "type": "true-false",
+    "prompt": "The prefix un- in unhappy means not.",
+    "intro": "Choose True or False.",
+    "answer": "True",
+    "explanation": "The prefix un- can mean not. Unhappy means not happy.",
+    "tip": {
+      "title": "Prefixes: un-",
+      "concept": "A prefix is a group of letters added to the beginning of a word.",
+      "example": "Kind → Unkind (not kind)"
+    },
+    "options": [
+      "True",
+      "False"
+    ]
+  },
+  {
+    "id": "P3-ENG-VOCAB-007",
+    "subject": "English",
+    "topic": "Vocabulary",
+    "area": "word-meanings",
+    "type": "typing",
+    "prompt": "What is a place where you can borrow books?",
+    "intro": "Type the word beginning with l and press Enter to check.",
+    "answer": "library",
+    "explanation": "A library lets us borrow books and return them later.",
+    "tip": {
+      "title": "Word meaning: library",
+      "concept": "A library is a place where people can read or borrow books.",
+      "example": "I borrowed a storybook from the library."
+    },
+    "answerComparison": {
+      "caseSensitive": false,
+      "punctuationSensitive": true
+    }
+  },
+  {
+    "id": "P3-ENG-VOCAB-008",
+    "subject": "English",
+    "topic": "Vocabulary",
+    "area": "words-in-context",
+    "type": "choice",
+    "prompt": "The glass was fragile, so Mia carried it carefully. What does fragile mean here?",
+    "intro": "Choose the correct meaning.",
+    "answer": "Easily broken",
+    "explanation": "Mia carried the glass carefully because it could break.",
+    "tip": {
+      "title": "Word meaning: fragile",
+      "concept": "Fragile means easily broken or damaged.",
+      "example": "A fragile glass cup needs to be handled carefully."
+    },
+    "options": [
+      "Very heavy",
+      "Easily broken",
+      "Very hot",
+      "Easy to bend"
+    ]
+  },
+  {
+    "id": "P3-ENG-VOCAB-009",
+    "subject": "English",
+    "topic": "Vocabulary",
+    "area": "root-words-prefixes-suffixes",
+    "type": "fill-blanks",
+    "prompt": "Add the prefix that means again.",
+    "intro": "Fill in the blank, then press Enter to check.",
+    "answer": [
+      "re"
+    ],
+    "explanation": "Adding re- to read makes reread, which means read again.",
+    "tip": {
+      "title": "Prefixes: re-",
+      "concept": "A prefix is added to the beginning of a word to change its meaning. Re- can mean again.",
+      "example": "Read → Reread"
+    },
+    "sentence": "[[blank]]read",
+    "answerComparison": {
+      "caseSensitive": false,
+      "punctuationSensitive": true
+    }
+  },
+  {
+    "id": "P3-ENG-VOCAB-010",
+    "subject": "English",
+    "topic": "Vocabulary",
+    "area": "synonyms",
+    "type": "matching",
+    "prompt": "Match the words with similar meanings.",
+    "intro": "Click or drag each item to its matching answer.",
+    "answer": [
+      "Fast",
+      "Glad",
+      "Silent"
+    ],
+    "explanation": "Quick and fast are similar. Happy and glad are similar. Quiet means making little noise. Silent means making no noise.",
+    "tip": {
+      "title": "Synonyms",
+      "concept": "Synonyms are words with the same or nearly the same meaning.",
+      "example": "A quick runner is a fast runner."
+    },
+    "pairs": [
+      {
+        "left": "Quick",
+        "right": "Fast"
+      },
+      {
+        "left": "Happy",
+        "right": "Glad"
+      },
+      {
+        "left": "Quiet",
+        "right": "Silent"
+      }
+    ]
+  },
+  {
+    "id": "P3-ENG-VOCAB-011",
+    "subject": "English",
+    "topic": "Vocabulary",
+    "area": "antonyms",
+    "type": "choice",
+    "prompt": "Which word is the opposite of ancient?",
+    "intro": "Choose one answer.",
+    "answer": "Modern",
+    "explanation": "Ancient and modern have opposite meanings in this context.",
+    "tip": {
+      "title": "Antonyms: ancient and modern",
+      "concept": "Ancient describes something from a very long time ago. Modern describes something from the present or recent times.",
+      "example": "An ancient temple and a modern building."
+    },
+    "options": [
+      "Old",
+      "Modern",
+      "Large",
+      "Famous"
+    ]
+  },
+  {
+    "id": "P3-ENG-VOCAB-012",
+    "subject": "English",
+    "topic": "Vocabulary",
+    "area": "words-in-context",
+    "type": "multiple-choice",
+    "prompt": "Dan was exhausted after the race. Which phrases have a similar meaning to exhausted here?",
+    "intro": "Select all the correct answers, then click Submit.",
+    "answer": [
+      "Very tired",
+      "Worn out"
+    ],
+    "explanation": "Dan had just run a race, so very tired and worn out fit the meaning here.",
+    "tip": {
+      "title": "Words in context: exhausted",
+      "concept": "A sentence can give us clues about the meaning of a word. Exhausted means very tired.",
+      "example": "After a long run, you might feel exhausted."
+    },
+    "options": [
+      "Very tired",
+      "Wide awake",
+      "Worn out",
+      "Ready to run"
+    ]
+  },
+  {
+    "id": "P3-ENG-VOCAB-013",
+    "subject": "English",
+    "topic": "Vocabulary",
+    "area": "word-meanings",
+    "type": "true-false",
+    "prompt": "A curious person never wants to learn about things.",
+    "intro": "Choose True or False.",
+    "answer": "False",
+    "explanation": "The statement is false because a curious person wants to find things out.",
+    "tip": {
+      "title": "Word meaning: curious",
+      "concept": "Curious means wanting to know or learn more about something.",
+      "example": "A curious child asks lots of questions."
+    },
+    "options": [
+      "True",
+      "False"
+    ]
+  },
+  {
+    "id": "P3-ENG-VOCAB-014",
+    "subject": "English",
+    "topic": "Vocabulary",
+    "area": "words-in-context",
+    "type": "fill-blanks",
+    "prompt": "Complete the six-letter word that means making no sound.",
+    "intro": "Fill in the blank with a word beginning with s, then press Enter to check.",
+    "answer": [
+      "silent"
+    ],
+    "explanation": "When the audience became silent, everyone stopped making noise.",
+    "tip": {
+      "title": "Word meaning: silent",
+      "concept": "Silent means making no sound.",
+      "example": "The room was silent. I could not hear a sound."
+    },
+    "sentence": "When the cinema lights went out, the audience became [[blank]].",
+    "answerComparison": {
+      "caseSensitive": false,
+      "punctuationSensitive": true
+    }
+  },
+  {
+    "id": "P3-ENG-VOCAB-015",
+    "subject": "English",
+    "topic": "Vocabulary",
+    "area": "figurative-language",
+    "type": "choice",
+    "prompt": "Before his school performance, Ben said, “I have butterflies in my stomach.” How was Ben most likely feeling?",
+    "intro": "Choose one answer.",
+    "answer": "Nervous",
+    "explanation": "Ben was about to perform, so he was most likely feeling nervous.",
+    "tip": {
+      "title": "Figurative language",
+      "concept": "Having butterflies in your stomach is a way to describe the fluttery feeling you may get when you are nervous or excited.",
+      "example": "I had butterflies in my stomach before going on stage."
+    },
+    "options": [
+      "Hungry",
+      "Sleepy",
+      "Nervous",
+      "Angry"
+    ]
+  }
+]
