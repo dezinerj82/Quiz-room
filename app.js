@@ -467,6 +467,7 @@ function resetQuizContent() {
   equationScrollCleanup?.();
   equationScrollCleanup = null;
   clearQuizLoadProgress();
+  clearScoreExitProgress(activeQuiz);
   matchingCleanup?.();
   matchingCleanup = null;
   stopQuizTimer();
@@ -511,7 +512,9 @@ function updateQuizProgress() {
   const reviewing = session.kind === "pm3-basics" && session.answers[session.currentIndex]?.dataset.checked === "true";
   quizNextButton.hidden = !reviewing || finished || session.completed || session.expired || quizSaving;
   quizNextButton.disabled = quizNextButton.hidden;
-  const showFinish = (!session.expired && (finished || session.completed)) || !!session.finalScore;
+  const showFinish = session.finalScore
+    ? !!session.scoreSaveFailed || (session.expired && quizSaving)
+    : !session.expired && finished;
   quizFinishButton.hidden = !showFinish;
   quizFinishButton.disabled = !showFinish || quizSaving;
   quizExitButton.hidden = finished || session.completed || session.expired || !!session.finalScore;
@@ -825,7 +828,61 @@ async function saveCompletedScore(token, score) {
   }
 }
 
-function showMathQuizScore(score) {
+// Use the shared highlighter fill, with real save milestones and no simulated success.
+function clearScoreExitProgress(session) {
+  const state = session?.scoreExitProgress;
+  if (!state) return;
+  clearInterval(state.timer);
+  clearTimeout(state.finishTimer);
+  state.button.removeAttribute("data-saving-fill");
+  state.button.removeAttribute("aria-busy");
+  state.button.style.removeProperty("--quiz-save-progress");
+  session.scoreExitProgress = null;
+}
+
+function advanceScoreExitProgress(session, value) {
+  const state = session.scoreExitProgress;
+  if (!state || activeQuiz !== session) return;
+  state.progress = Math.max(state.progress, value);
+  state.limit = value >= 100 ? 100 : value >= 55 ? 94 : value >= 25 ? 54 : 24;
+  state.button.style.setProperty("--quiz-save-progress", state.progress.toFixed(2) + "%");
+}
+
+function beginScoreExitProgress(session) {
+  if (!session.scoreExitButton) return;
+  clearScoreExitProgress(session);
+  const button = session.scoreExitButton;
+  button.disabled = true;
+  button.setAttribute("data-saving-fill", "");
+  button.setAttribute("aria-busy", "true");
+  const state = {button, progress:0, limit:24, timer:null, finishTimer:null};
+  session.scoreExitProgress = state;
+  advanceScoreExitProgress(session, 5);
+  state.timer = setInterval(() => {
+    if (activeQuiz !== session || session.scoreExitProgress !== state) {
+      clearInterval(state.timer);
+      return;
+    }
+    state.progress = Math.min(state.limit, state.progress + Math.max(.12, (state.limit - state.progress) * .09));
+    button.style.setProperty("--quiz-save-progress", state.progress.toFixed(2) + "%");
+  }, 100);
+}
+
+function finishScoreExitProgress(session) {
+  const state = session.scoreExitProgress;
+  if (!state || activeQuiz !== session) return;
+  clearInterval(state.timer);
+  advanceScoreExitProgress(session, 100);
+  state.button.removeAttribute("aria-busy");
+  state.button.disabled = false;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    clearScoreExitProgress(session);
+  } else {
+    state.finishTimer = setTimeout(() => clearScoreExitProgress(session), 180);
+  }
+}
+
+function showMathQuizScore(score, session) {
   equationScrollCleanup?.();
   equationScrollCleanup = null;
   const result = document.createElement("div");
@@ -855,6 +912,31 @@ function showMathQuizScore(score) {
     breakdown.textContent = score.score + " correct · " + (score.total - score.score) + " incorrect";
     result.append(dots, breakdown);
   }
+  // Timed-out attempts retain the existing automatic exit after confirmed save.
+  if (!score.timedOut) {
+    const actions = document.createElement("nav");
+    actions.className = "wallet-nav";
+    actions.dataset.subjectGroup = label.dataset.subjectGroup;
+    actions.setAttribute("aria-label", "Score actions");
+    const exit = document.createElement("button");
+    exit.type = "button";
+    exit.disabled = true;
+    exit.setAttribute("data-shared-text", "");
+    exit.setAttribute("data-rest-text-pill", "");
+    const highlight = document.createElement("span");
+    highlight.className = "shared-focus-text";
+    const text = document.createElement("span");
+    text.className = "shared-label-text";
+    text.textContent = "Exit";
+    highlight.append(text);
+    exit.append(highlight);
+    exit.addEventListener("click", () => {
+      if (activeQuiz === session && session.completed && !quizSaving) showMathQuizList();
+    });
+    actions.append(exit);
+    result.append(actions);
+    session.scoreExitButton = exit;
+  }
   quizContent.classList.remove("math-basics-card");
   quizContent.removeAttribute("data-question-id");
   quizContent.replaceChildren(result);
@@ -873,10 +955,11 @@ async function finishMathQuiz() {
   if (!owner) return;
 
   quizSaving = true;
+  session.scoreSaveFailed = false;
   quizNextButton.hidden = true;
   stopQuizTimer();
   if (quizTimeWarning) quizTimeWarning.hidden = true;
-  quizFinishButton.hidden = false;
+  quizFinishButton.hidden = !session.expired;
   quizFinishButton.disabled = true;
   quizExitButton.hidden = true;
   quizExitButton.disabled = true;
@@ -898,13 +981,16 @@ async function finishMathQuiz() {
       completedAt: new Date().toISOString()
     };
     session.answers.forEach(answer => { answer.readOnly = true; });
-    showMathQuizScore(session.finalScore);
+    showMathQuizScore(session.finalScore, session);
   }
 
+  beginScoreExitProgress(session);
   try {
     if(session.history) await pm3FlushHistory(session.owner,true);
+    advanceScoreExitProgress(session, 25);
     const token = await freshScoreToken();
     if (signedInUserId !== owner) return;
+    advanceScoreExitProgress(session, 55);
     await saveCompletedScore(token, session.finalScore);
     if (signedInUserId !== owner) return;
     // A confirmed score belongs to the signed-in account, not the open quiz screen.
@@ -946,17 +1032,20 @@ async function finishMathQuiz() {
       return;
     }
     setStageNavigationDisabled(false);
-    quizFinishButton.hidden = false;
-    quizFinishButton.disabled = false;
+    quizFinishButton.hidden = true;
+    quizFinishButton.disabled = true;
     quizExitButton.hidden = true;
     quizExitButton.disabled = true;
+    finishScoreExitProgress(session);
   } catch (error) {
     if (activeQuiz !== session) return;
+    session.scoreSaveFailed = true;
     quizFinishButton.textContent = "Reconnect";
     quizFinishButton.hidden = false;
     quizFinishButton.disabled = false;
     quizFinishButton.title = "Could not save to Google Drive. Please try again.";
   } finally {
+    if (!session.completed) clearScoreExitProgress(session);
     if (activeQuiz === session) quizSaving = false;
   }
 }
@@ -1048,10 +1137,7 @@ function openHomePage() {
 }
 
 quizExitButton.addEventListener("click", showMathQuizList);
-quizFinishButton.addEventListener("click", () => {
-  if (activeQuiz?.completed && !quizSaving) showMathQuizList();
-  else void finishMathQuiz();
-});
+quizFinishButton.addEventListener("click", () => void finishMathQuiz());
 
 function openQuizMenu() {
   selectedQuizEntry = null;
