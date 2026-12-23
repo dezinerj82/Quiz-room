@@ -416,7 +416,7 @@ function finishQuizLoadProgress(state, ready) {
 let activeQuiz = null;
 const QUIZ_SETTINGS = Object.freeze({warningMinutes:5,pauseDuringTip:true});
 const PM3_SETTINGS = Object.freeze({questionsPerAttempt:15,answerTimeMinutes:15});
-const EQUATION_SETTINGS = Object.freeze({questionsPerAttempt:10,answerTimeMinutes:30,bankSize:300});
+const EQUATION_SETTINGS = Object.freeze({questionsPerAttempt:10,answerTimeMinutes:30,bankSize:300,masteryVersion:1,foundationPassCount:5,laterPassCount:3});
 let quizTimerId = null;
 let quizDeadline = 0;
 let quizSaving = false;
@@ -1381,7 +1381,7 @@ function makeMathQuiz(questions, key, owner) {
   activeQuiz.quizName=entry.name;
   activeQuiz.quizId=entry.id;
   activeQuiz.owner=owner;
-  activeQuiz.history={attemptId:crypto.randomUUID(),topic:entry.name,level:"Equation",startedAt:activeQuiz.startedAt,answers:[]};
+  activeQuiz.history={attemptId:crypto.randomUUID(),topic:entry.name,level:"Equation",equationMasteryVersion:EQUATION_SETTINGS.masteryVersion,startedAt:activeQuiz.startedAt,answers:[]};
   questionScroll.refresh();
   tipScroll.refresh();
 }
@@ -1420,19 +1420,27 @@ function validateEquationBank(bank,key) {
       !Number.isSafeInteger(operation.result(q.a,q.b))||operation.result(q.a,q.b)<0))
     throw new Error("Invalid equations.");
 }
+// Ordinary digit levels use operands only; the approved special groups stay at the end.
+function equationPracticeLevel(question,key) {
+  if(((key==="subtract"||key==="divide")&&question.a===10000)||
+      ((key==="multiply"||key==="divide")&&[10,100,1000].includes(question.b)))return 5;
+  return Math.max(String(question.a).length,String(question.b).length);
+}
+function equationPassCount(question,key) {
+  return equationPracticeLevel(question,key)===1?EQUATION_SETTINGS.foundationPassCount:EQUATION_SETTINGS.laterPassCount;
+}
 function selectEquationQuestions(bank,key,stats=new Map()) {
   validateEquationBank(bank,key);
-  const chosen=[],usedPairs=new Set();
+  const limit=EQUATION_SETTINGS.questionsPerAttempt;
+  // Each stable question ID is independent. A completed streak remains passed,
+  // even if a later revision answer is wrong.
+  const passed=q=>(stats.get(q.id)?.bestCorrectStreak||0)>=equationPassCount(q,key);
   const ranked=shufflePM3(bank).sort((a,b)=>defaultQuestionPriority(a,b,stats));
-  // Preserve the original Times Tables rule of distinct operand pairs per attempt.
-  // A reversed pair is equivalent only in Add and Multiply.
-  for(const question of ranked){
-    const pair=(key==="add"||key==="multiply"?[question.a,question.b].sort((a,b)=>a-b):[question.a,question.b]).join("-");
-    if(usedPairs.has(pair))continue;
-    chosen.push(question);usedPairs.add(pair);
-    if(chosen.length===EQUATION_SETTINGS.questionsPerAttempt)break;
-  }
-  if(chosen.length!==EQUATION_SETTINGS.questionsPerAttempt)throw new Error("Missing distinct equations.");
+  const waiting=ranked.filter(q=>!passed(q)).sort((a,b)=>equationPracticeLevel(a,key)-equationPracticeLevel(b,key));
+  const chosen=waiting.slice(0,limit);
+  // Carry forward into the next level; only the final partially filled quiz
+  // uses already passed questions. When none remain, this is the Default Algorithm.
+  if(chosen.length<limit)chosen.push(...ranked.filter(passed).slice(0,limit-chosen.length));
   return shufflePM3(chosen);
 }
 async function loadMathQuiz(key, button) {
@@ -1451,7 +1459,7 @@ async function loadMathQuiz(key, button) {
     validateEquationBank(bank,key);
     if(currentRun!==quizRenderRun||owner!==signedInUserId)return;
     updateQuizLoadProgress(load,20);
-    const history=await pm3ReadHistory(owner,progress=>updateQuizLoadProgress(load,progress));
+    const history=await pm3ReadHistory(owner,progress=>updateQuizLoadProgress(load,progress),true);
     if(currentRun!==quizRenderRun||owner!==signedInUserId)return;
     const chosen=selectEquationQuestions(bank,key,history);
     updateQuizLoadProgress(load,90);
@@ -1572,7 +1580,7 @@ async function pm3HistoryFolder(token,owner) {
 }
 function pm3JournalBody(record) {
   return {schemaVersion:1,kind:pm3HistoryTag,attemptId:record.attemptId,topic:record.topic,
-    ...(record.level==="Equation"?{level:"Equation"}:{}),startedAt:record.startedAt,answers:record.answers.map(x=>({questionId:x.questionId,correct:x.correct}))};
+    ...(record.level==="Equation"?{level:"Equation",...(record.equationMasteryVersion===EQUATION_SETTINGS.masteryVersion?{equationMasteryVersion:record.equationMasteryVersion}:{})}:{}),startedAt:record.startedAt,answers:record.answers.map(x=>({questionId:x.questionId,correct:x.correct}))};
 }
 async function pm3SaveJournal(owner, token, attemptId) {
   let record=pm3Pending(owner)[attemptId];if(!record)return;
@@ -1638,7 +1646,7 @@ function pm3RecordSubmittedAnswer(session,question,correct) {
   pm3WritePending(session.owner,records);
   pm3FlushHistory(session.owner).catch(()=>{});
 }
-async function pm3ReadHistory(owner, reportProgress = () => {}) {
+async function pm3ReadHistory(owner, reportProgress = () => {}, equationMastery = false) {
   const token=await freshScoreToken();
   reportProgress(30);
   await pm3FlushHistory(owner,true);
@@ -1652,9 +1660,16 @@ async function pm3ReadHistory(owner, reportProgress = () => {}) {
     files.push(...(r.files||[]));page=r.nextPageToken||"";
   }while(page);
   reportProgress(45);
-  const journals=new Map();
+  const journals=new Map(),attemptStarts=new Map();
   const collect=record=>{
     if(record?.kind!==pm3HistoryTag||typeof record.attemptId!=="string"||!Array.isArray(record.answers))return;
+    // New Equation mastery starts at zero without deleting old trial journals.
+    if(equationMastery){
+      if(record.level!=="Equation"||record.equationMasteryVersion!==EQUATION_SETTINGS.masteryVersion)return;
+      const started=Date.parse(record.startedAt);
+      if(!Number.isFinite(started))throw new Error("Equation answer history has an invalid start time.");
+      attemptStarts.set(record.attemptId,started);
+    }
     const events=journals.get(record.attemptId)||new Map();
     for(const e of record.answers){if(typeof e.questionId==="string"&&(e.correct===true||e.correct===false||e.correct===null))events.set(e.questionId,e.correct);}
     journals.set(record.attemptId,events);
@@ -1666,8 +1681,20 @@ async function pm3ReadHistory(owner, reportProgress = () => {}) {
   }
   Object.values(pm3Pending(owner)).forEach(collect);
   const stats=new Map();
-  for(const events of journals.values())for(const [id,correct] of events){
-    const value=stats.get(id)||{answered:0,wrong:0};value.answered++;if(correct===false)value.wrong++;stats.set(id,value);
+  // The shared history remains unchanged for non-Equation quizzes.
+  // Equation streaks follow separate quizzes in chronological order, rather
+  // than Drive's arbitrary file order; duplicate attempt/ID entries count once.
+  const ordered=equationMastery
+    ?[...journals.entries()].sort(([a],[b])=>attemptStarts.get(a)-attemptStarts.get(b)||a.localeCompare(b)).map(([,events])=>events)
+    :journals.values();
+  for(const events of ordered)for(const [id,correct] of events){
+    if(equationMastery&&correct===null)continue;
+    const value=stats.get(id)||{answered:0,wrong:0};value.answered++;if(correct===false)value.wrong++;
+    if(equationMastery){
+      value.correctStreak=correct===true?(value.correctStreak||0)+1:0;
+      value.bestCorrectStreak=Math.max(value.bestCorrectStreak||0,value.correctStreak);
+    }
+    stats.set(id,value);
   }
   reportProgress(80);
   return stats;
