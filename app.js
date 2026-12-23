@@ -952,7 +952,7 @@ async function finishMathQuiz() {
     quizExitButton.disabled = true;
   } catch (error) {
     if (activeQuiz !== session) return;
-    quizFinishButton.textContent = "Retry save";
+    quizFinishButton.textContent = "Reconnect";
     quizFinishButton.hidden = false;
     quizFinishButton.disabled = false;
     quizFinishButton.title = "Could not save to Google Drive. Please try again.";
