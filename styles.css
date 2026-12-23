@@ -705,6 +705,17 @@ h1 {
 }
 .quiz-tip-sheet[aria-hidden="true"] { visibility:hidden; }
 .quiz-tip-sheet :is(strong,b) { font-weight:var(--design-tip-bold-weight); }
+/* Non-equation: one content box in the existing scroll area. Prose has continuous
+   P1 line spacing; G1 separates visual/table blocks without changing their layout. */
+.quiz-question-form .quiz-tip-content {
+  display:flex;
+  flex-direction:column;
+  gap:var(--gap);
+  min-width:0;
+  line-height:var(--design-body-leading);
+}
+.quiz-question-form .quiz-tip-content > * { min-width:0; }
+
 .quiz-tip-sheet h4 {
   margin:0;
   font-size:var(--small-heading);

@@ -2574,6 +2574,22 @@ function quizTipVisual(spec, showGuides = false) {
   } else return null;
   row.append(svg);return row;
 }
+// The shared non-equation tipsheet uses one continuous prose flow at P1.
+// Sentence boundaries keep punctuation and text intact; numeric decimals stay intact.
+function quizTipSentenceLines(value) {
+  const text = String(value ?? "");
+  const segmenter = typeof Intl.Segmenter === "function" ? new Intl.Segmenter("en-GB", {granularity:"sentence"}) : null;
+  return text.split(/\r?\n/).flatMap(paragraph => {
+    const chunks = segmenter ? [...segmenter.segment(paragraph)].map(part => part.segment.trim()).filter(Boolean) : [paragraph.trim()].filter(Boolean);
+    const lines = [];
+    for (const chunk of chunks) {
+      const last = lines[lines.length - 1];
+      if (last && /\b(?:Mr|Mrs|Ms|Miss|Dr|Prof|St)\.$/.test(last)) lines[lines.length - 1] += " " + chunk;
+      else lines.push(chunk);
+    }
+    return lines;
+  });
+}
 function createQuizQuestionForm(question, prompt, answers, pictures = []) {
   const form = document.createElement("div");
   form.className = "math-quiz quiz-question-form";
@@ -2582,6 +2598,29 @@ function createQuizQuestionForm(question, prompt, answers, pictures = []) {
   tip.className = "quiz-tip-sheet math-quiz-frame";
   const tipBody = document.createElement("div");
   tipBody.className = "wallet-scroll math-quiz-scroll";
+  const tipContent = document.createElement("div");
+  tipContent.className = "quiz-tip-content";
+  tipBody.append(tipContent);
+  let prose = null;
+  function appendProse(text, bold = false) {
+    const lines = quizTipSentenceLines(text);
+    if (!lines.length) return;
+    if (!prose) {
+      prose = document.createElement("div");
+      prose.className = "quiz-tip-prose";
+      tipContent.append(prose);
+    }
+    for (const line of lines) {
+      if (prose.childNodes.length) prose.append(document.createElement("br"));
+      const span = document.createElement(bold ? "strong" : "span");
+      addEnglishWordHints(span, line);
+      prose.append(span);
+    }
+  }
+  function appendVisual(visual) {
+    prose = null;
+    tipContent.append(visual);
+  }
   tip.setAttribute("aria-label", "Tip sheet");
   tip.setAttribute("aria-hidden", "true");
   tip.setAttribute("aria-live", "polite");
@@ -2604,26 +2643,15 @@ function createQuizQuestionForm(question, prompt, answers, pictures = []) {
   }[revisionShape] : null;
   const revision = question.tip;
   function workedExample(text) {
-    const numbers = question.topic === "Numbers";
-    const example = document.createElement("strong");
-    if (numbers) example.className = "quiz-tip-sequence";
-    addEnglishWordHints(example, text);
-    tipBody.append(example);
+    appendProse(text, true);
   }
   title.textContent = revision?.title || (placeValue ? "Place Value" : additionExample ? "Addition" : numberOrderExample ? "Number Order" : shapeFacts ? shapeFacts.title : question.topic);
   heading.append(title);
-  const explanation = document.createElement("div");
-  addEnglishWordHints(explanation, question.explanation);
+  let explanation = question.explanation;
   const tipScroll = createScrollControls(tipBody);
   tip.append(heading, tipBody, tipScroll.footer);
-  if (revision?.concept) {
-    const concept = document.createElement("div");
-    addEnglishWordHints(concept, revision.concept);
-    tipBody.append(concept);
-  }
+  if (revision?.concept) appendProse(revision.concept);
   if (placeValue) {
-    const concept = document.createElement("div");
-    addEnglishWordHints(concept, "Each digit has a value depending on its position.");
     const table = document.createElement("div");
     table.className = "quiz-tip-values";
     const digits = question.answer.replace(",", "").split("");
@@ -2636,18 +2664,16 @@ function createQuizQuestionForm(question, prompt, answers, pictures = []) {
       cell.append(name, digit);
       table.append(cell);
     });
-    if (!revision?.concept) tipBody.append(concept);
-    tipBody.append(table);
+    if (!revision?.concept) appendProse("Each digit has a value depending on its position.");
+    appendVisual(table);
     const equation = digits.map((digit, i) => (Number(digit) * 10 ** (3 - i)).toLocaleString("en-GB")).join(" + ") + " = " + question.answer;
     if (revision?.concept) {
       workedExample(equation);
-    } else explanation.textContent = equation;
+    } else explanation = equation;
   }
   if (additionExample && question.topic === "Numbers") {
     workedExample("2,400 + 300 = 2,700");
   } else if (additionExample) {
-    const concept = document.createElement("div");
-    addEnglishWordHints(concept, "Adding 300 means increasing the number by three hundreds.");
     const calculation = document.createElement("strong");
     calculation.className = "quiz-tip-calculation";
     for (const value of ["2,400", "+", "300", "=", "2,700"]) {
@@ -2655,28 +2681,24 @@ function createQuizQuestionForm(question, prompt, answers, pictures = []) {
       part.textContent = value;
       calculation.append(part);
     }
-    if (!revision?.concept) tipBody.append(concept);
-    tipBody.append(calculation);
-    if (!revision?.concept) addEnglishWordHints(explanation, "The thousands, tens and ones remain unchanged.");
+    if (!revision?.concept) appendProse("Adding 300 means increasing the number by three hundreds.");
+    appendVisual(calculation);
+    if (!revision?.concept) explanation = "The thousands, tens and ones remain unchanged.";
   }
   if (numberOrderExample && question.topic === "Numbers") {
     workedExample(question.answer.join(" < "));
   } else if (numberOrderExample) {
-    const concept = document.createElement("div");
-    addEnglishWordHints(concept, "Compare the digits from left to right, starting with the thousands.");
     const sequence = document.createElement("strong");
     sequence.className = "quiz-tip-sequence";
     question.answer.forEach((value, index) => {
       if (index) sequence.append(textPart("<"));
       sequence.append(textPart(value));
     });
-    if (!revision?.concept) tipBody.append(concept);
-    tipBody.append(sequence);
-    if (!revision?.concept) addEnglishWordHints(explanation, "When the thousands are the same, compare the hundreds, then the tens and ones.");
+    if (!revision?.concept) appendProse("Compare the digits from left to right, starting with the thousands.");
+    appendVisual(sequence);
+    if (!revision?.concept) explanation = "When the thousands are the same, compare the hundreds, then the tens and ones.";
   }
   if (shapeFacts) {
-    const concept = document.createElement("div");
-    addEnglishWordHints(concept, shapeFacts.concept);
     const row = document.createElement("div");
     row.className = "quiz-tip-figure";
     const figure = pm3Shape(revisionShape);
@@ -2719,18 +2741,16 @@ function createQuizQuestionForm(question, prompt, answers, pictures = []) {
       notes.append(line);
     }
     row.append(figure, notes);
-    if (!revision?.concept) tipBody.append(concept);
-    tipBody.append(row);
-    if (!revision?.concept && revisionShape === "triangle") addEnglishWordHints(explanation, question.type === "image-choice" ? "Look at the number of sides, not the size or direction of the shape." : "It is still a triangle even if we turn it around or change its size.");
+    if (!revision?.concept) appendProse(shapeFacts.concept);
+    appendVisual(row);
+    if (!revision?.concept && revisionShape === "triangle") explanation = question.type === "image-choice" ? "Look at the number of sides, not the size or direction of the shape." : "It is still a triangle even if we turn it around or change its size.";
   }
   const visual = quizTipVisual(revision?.visual, question.id.startsWith("PM3-EX-FR-"));
-  if (visual) tipBody.append(visual);
+  if (visual) appendVisual(visual);
   if (revision?.example) workedExample(revision.example);
-  tipBody.append(explanation);
+  appendProse(explanation);
   if (question.type === "written-answer" && question.exampleAnswer) {
-    const example = document.createElement("div");
-    addEnglishWordHints(example, "Example answer: " + question.exampleAnswer);
-    tipBody.append(example);
+    appendProse("Example answer: " + question.exampleAnswer);
   }
   const guides = {
     "multiple-choice": "Select all the correct answers, then click Submit.",
