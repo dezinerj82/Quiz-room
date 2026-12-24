@@ -2589,13 +2589,18 @@ function createQuizQuestionForm(question, prompt, answers, pictures = []) {
   // and leave ordinary text unwrapped by individual sentence elements.
   const prose = document.createElement("div");
   prose.className = "quiz-tip-prose";
-  function appendProse(text, bold = false) {
+  const workSample = document.createElement("strong");
+  workSample.className = "quiz-tip-work-sample";
+  function appendTipText(target, text) {
     const value = String(text ?? "").trim();
     if (!value) return;
-    if (prose.childNodes.length) prose.append(document.createTextNode("\n"));
-    const target = bold ? document.createElement("strong") : document.createDocumentFragment();
-    addEnglishWordHints(target, value);
-    prose.append(target);
+    if (target.childNodes.length) target.append(document.createTextNode("\n"));
+    const fragment = document.createDocumentFragment();
+    addEnglishWordHints(fragment, value);
+    target.append(fragment);
+  }
+  function appendProse(text) {
+    appendTipText(prose, text);
   }
   function appendVisual(visual) {
     tipContent.append(visual);
@@ -2621,24 +2626,14 @@ function createQuizQuestionForm(question, prompt, answers, pictures = []) {
     circle: {title:"Circles", sides:0, corners:0, concept:"A circle has one continuous curved edge. There are no straight sides or corners."}
   }[revisionShape] : null;
   const revision = question.tip;
-  const hasAnswerExample = typeof question.answer === "string" && !!question.answer.trim()
-    && revision?.example === question.answer;
   function workedExample(text) {
-    appendProse(text, true);
+    appendTipText(workSample, text);
   }
   title.textContent = revision?.title || (placeValue ? "Place Value" : additionExample ? "Addition" : numberOrderExample ? "Number Order" : shapeFacts ? shapeFacts.title : question.topic);
   heading.append(title);
   let explanation = question.explanation;
   const tipScroll = createScrollControls(tipBody);
   tip.append(heading, tipBody, tipScroll.footer);
-  // Only an existing example identical to the answer key has the standalone answer role.
-  // Other illustrative worked examples remain within the natural prose box.
-  if (hasAnswerExample) {
-    const answerFrame = document.createElement("strong");
-    answerFrame.className = "quiz-tip-answer";
-    addEnglishWordHints(answerFrame, question.answer);
-    tipContent.append(answerFrame);
-  }
   if (revision?.concept) appendProse(revision.concept);
   if (placeValue) {
     const table = document.createElement("div");
@@ -2736,12 +2731,14 @@ function createQuizQuestionForm(question, prompt, answers, pictures = []) {
   }
   const visual = quizTipVisual(revision?.visual, question.id.startsWith("PM3-EX-FR-"));
   if (visual) appendVisual(visual);
-  if (revision?.example && !hasAnswerExample) workedExample(revision.example);
+  if (revision?.example) workedExample(revision.example);
   appendProse(explanation);
   if (question.type === "written-answer" && question.exampleAnswer) {
     appendProse("Example answer: " + question.exampleAnswer);
   }
-  // Existing standalone answer (when applicable), structured visuals, then one prose box.
+  // Keep all formerly bold prose in one work-sample frame before any structured visuals.
+  // The sample and prose frames are optional; gaps only separate present elements.
+  if (workSample.childNodes.length) tipContent.prepend(workSample);
   if (prose.childNodes.length) tipContent.append(prose);
   const guides = {
     "multiple-choice": "Select all the correct answers, then click Submit.",
