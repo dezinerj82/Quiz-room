@@ -2574,22 +2574,6 @@ function quizTipVisual(spec, showGuides = false) {
   } else return null;
   row.append(svg);return row;
 }
-// The shared non-equation tipsheet uses one continuous prose flow at P1.
-// Sentence boundaries keep punctuation and text intact; numeric decimals stay intact.
-function quizTipSentenceLines(value) {
-  const text = String(value ?? "");
-  const segmenter = typeof Intl.Segmenter === "function" ? new Intl.Segmenter("en-GB", {granularity:"sentence"}) : null;
-  return text.split(/\r?\n/).flatMap(paragraph => {
-    const chunks = segmenter ? [...segmenter.segment(paragraph)].map(part => part.segment.trim()).filter(Boolean) : [paragraph.trim()].filter(Boolean);
-    const lines = [];
-    for (const chunk of chunks) {
-      const last = lines[lines.length - 1];
-      if (last && /\b(?:Mr|Mrs|Ms|Miss|Dr|Prof|St)\.$/.test(last)) lines[lines.length - 1] += " " + chunk;
-      else lines.push(chunk);
-    }
-    return lines;
-  });
-}
 function createQuizQuestionForm(question, prompt, answers, pictures = []) {
   const form = document.createElement("div");
   form.className = "math-quiz quiz-question-form";
@@ -2601,24 +2585,19 @@ function createQuizQuestionForm(question, prompt, answers, pictures = []) {
   const tipContent = document.createElement("div");
   tipContent.className = "quiz-tip-content";
   tipBody.append(tipContent);
-  let prose = null;
+  // One Word-like text box: preserve deliberate line breaks, allow natural wrapping,
+  // and leave ordinary text unwrapped by individual sentence elements.
+  const prose = document.createElement("div");
+  prose.className = "quiz-tip-prose";
   function appendProse(text, bold = false) {
-    const lines = quizTipSentenceLines(text);
-    if (!lines.length) return;
-    if (!prose) {
-      prose = document.createElement("div");
-      prose.className = "quiz-tip-prose";
-      tipContent.append(prose);
-    }
-    for (const line of lines) {
-      if (prose.childNodes.length) prose.append(document.createElement("br"));
-      const span = document.createElement(bold ? "strong" : "span");
-      addEnglishWordHints(span, line);
-      prose.append(span);
-    }
+    const value = String(text ?? "").trim();
+    if (!value) return;
+    if (prose.childNodes.length) prose.append(document.createTextNode("\n"));
+    const target = bold ? document.createElement("strong") : document.createDocumentFragment();
+    addEnglishWordHints(target, value);
+    prose.append(target);
   }
   function appendVisual(visual) {
-    prose = null;
     tipContent.append(visual);
   }
   tip.setAttribute("aria-label", "Tip sheet");
@@ -2752,6 +2731,8 @@ function createQuizQuestionForm(question, prompt, answers, pictures = []) {
   if (question.type === "written-answer" && question.exampleAnswer) {
     appendProse("Example answer: " + question.exampleAnswer);
   }
+  // The approved structured visuals come first, then the single prose box.
+  if (prose.childNodes.length) tipContent.append(prose);
   const guides = {
     "multiple-choice": "Select all the correct answers, then click Submit.",
     "sort": "Click or drag each option into the correct position.",

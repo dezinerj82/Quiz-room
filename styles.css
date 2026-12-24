@@ -704,8 +704,8 @@ h1 {
 }
 .quiz-tip-sheet[aria-hidden="true"] { visibility:hidden; }
 .quiz-tip-sheet :is(strong,b) { font-weight:var(--design-tip-bold-weight); }
-/* Non-equation: one content box in the existing scroll area. Prose has continuous
-   P1 line spacing; G1 separates visual/table blocks without changing their layout. */
+/* Non-equation: structured visuals first, then one naturally wrapped P1 text
+   box. G1 separates the blocks; there is no padding inside the text box. */
 .quiz-question-form .quiz-tip-content {
   display:flex;
   flex:1 0 auto; /* Fill the existing scroll area; allow tall content to scroll. */
@@ -715,6 +715,11 @@ h1 {
   line-height:var(--design-body-leading);
 }
 .quiz-question-form .quiz-tip-content > * { min-width:0; }
+.quiz-question-form .quiz-tip-prose {
+  margin:0;
+  padding:0;
+  white-space:pre-line;
+}
 
 .quiz-tip-sheet h4 {
   margin:0;
