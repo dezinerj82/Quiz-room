@@ -2621,6 +2621,8 @@ function createQuizQuestionForm(question, prompt, answers, pictures = []) {
     circle: {title:"Circles", sides:0, corners:0, concept:"A circle has one continuous curved edge. There are no straight sides or corners."}
   }[revisionShape] : null;
   const revision = question.tip;
+  const hasAnswerExample = typeof question.answer === "string" && !!question.answer.trim()
+    && revision?.example === question.answer;
   function workedExample(text) {
     appendProse(text, true);
   }
@@ -2629,6 +2631,14 @@ function createQuizQuestionForm(question, prompt, answers, pictures = []) {
   let explanation = question.explanation;
   const tipScroll = createScrollControls(tipBody);
   tip.append(heading, tipBody, tipScroll.footer);
+  // Only an existing example identical to the answer key has the standalone answer role.
+  // Other illustrative worked examples remain within the natural prose box.
+  if (hasAnswerExample) {
+    const answerFrame = document.createElement("strong");
+    answerFrame.className = "quiz-tip-answer";
+    addEnglishWordHints(answerFrame, question.answer);
+    tipContent.append(answerFrame);
+  }
   if (revision?.concept) appendProse(revision.concept);
   if (placeValue) {
     const table = document.createElement("div");
@@ -2726,12 +2736,12 @@ function createQuizQuestionForm(question, prompt, answers, pictures = []) {
   }
   const visual = quizTipVisual(revision?.visual, question.id.startsWith("PM3-EX-FR-"));
   if (visual) appendVisual(visual);
-  if (revision?.example) workedExample(revision.example);
+  if (revision?.example && !hasAnswerExample) workedExample(revision.example);
   appendProse(explanation);
   if (question.type === "written-answer" && question.exampleAnswer) {
     appendProse("Example answer: " + question.exampleAnswer);
   }
-  // The approved structured visuals come first, then the single prose box.
+  // Existing standalone answer (when applicable), structured visuals, then one prose box.
   if (prose.childNodes.length) tipContent.append(prose);
   const guides = {
     "multiple-choice": "Select all the correct answers, then click Submit.",

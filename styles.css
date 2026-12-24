@@ -704,8 +704,8 @@ h1 {
 }
 .quiz-tip-sheet[aria-hidden="true"] { visibility:hidden; }
 .quiz-tip-sheet :is(strong,b) { font-weight:var(--design-tip-bold-weight); }
-/* Non-equation: structured visuals first, then one naturally wrapped P1 text
-   box. G1 separates the blocks; there is no padding inside the text box. */
+/* Non-equation: standalone answer when applicable, structured visuals, then
+   one naturally wrapped P1 text box. Existing G1 separates these blocks. */
 .quiz-question-form .quiz-tip-content {
   display:flex;
   flex:1 0 auto; /* Fill the existing scroll area; allow tall content to scroll. */
@@ -715,10 +715,14 @@ h1 {
   line-height:var(--design-body-leading);
 }
 .quiz-question-form .quiz-tip-content > * { min-width:0; }
-.quiz-question-form .quiz-tip-prose {
+.quiz-question-form :is(.quiz-tip-prose,.quiz-tip-answer) {
   margin:0;
   padding:0;
   white-space:pre-line;
+}
+.quiz-question-form .quiz-tip-answer {
+  display:block;
+  width:100%;
 }
 
 .quiz-tip-sheet h4 {
