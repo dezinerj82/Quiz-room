@@ -1167,14 +1167,21 @@ function showQuizList() {
 /* Reusable English word explanations; add Malay/Korean entries here later. */
 const englishWordMeanings = new Map([["sen", "cent"]]);
 
+function quizInlineSymbol(value) {
+  const symbol = document.createElement("span");
+  symbol.className = value === "→" ? "quiz-inline-symbol quiz-inline-arrow" : "quiz-inline-symbol quiz-inline-blank";
+  symbol.textContent = value;
+  return symbol;
+}
 function addEnglishWordHints(element, text) {
   const phrase = String(text);
   const words = [...englishWordMeanings.keys()]
     .sort((a, b) => b.length - a.length);
   const pattern = new RegExp(
-    "(?<![\\p{L}\\p{N}])(" + words.join("|") + ")(?![\\p{L}\\p{N}])", "giu"
+    "((?<![\\p{L}\\p{N}])(?:" + words.join("|") + ")(?![\\p{L}\\p{N}])|→|_{3,})", "giu"
   );
   element.replaceChildren(...phrase.split(pattern).map(part => {
+    if (part==="→" || /^_{3,}$/.test(part)) return quizInlineSymbol(part);
     const meaning = englishWordMeanings.get(part.toLowerCase());
     if (!meaning) return document.createTextNode(part);
     const word = document.createElement("span");
@@ -1235,18 +1242,25 @@ quizContent.addEventListener("focusin", event => {
 });
 quizContent.addEventListener("focusout", hideEnglishTooltip);
 
-function createAnswerExplanation(text = "") {
-  const pill = document.createElement("div");
-  pill.className = "quiz-tip-sheet";
-  pill.style.maxWidth = "100%";
-  pill.setAttribute("role", "status");
-  addEnglishWordHints(pill, text);
-  return pill;
+function createAnswerExplanation(question) {
+  const shared = createSharedTipsheet(question.tip?.title || question.topic || "");
+  if(question.tip?.example) shared.workedExample(question.tip.example);
+  if(question.tip?.concept) shared.appendProse(question.tip.concept);
+  const visual = quizTipVisual(question.tip?.visual, question.id.startsWith("PM3-EX-FR-"));
+  if (visual) shared.appendVisual(visual);
+  shared.appendProse(question.explanation);
+  shared.finishContent();
+  shared.tip.setAttribute("aria-hidden", "false");
+  const cleanup = equationScrollCleanup;
+  equationScrollCleanup = () => { cleanup?.(); shared.tipScroll.disconnect(); };
+  return shared.tip;
 }
 
 function textPart(value) {
+  const text=String(value);
+  if(text==="→"||/^_{3,}$/.test(text)) return quizInlineSymbol(text);
   const item = document.createElement("span");
-  item.textContent = String(value);
+  item.textContent = text;
   return item;
 }
 
@@ -1332,35 +1346,16 @@ function makeMathQuiz(questions, key, owner) {
   const grid = document.createElement("div");
   grid.className = "math-quiz-grid";
   const answers = [];
-  const tip = document.createElement("section");
-  tip.className = "quiz-tip-sheet math-quiz-frame";
-  tip.setAttribute("aria-label", "Tip sheet");
-  tip.setAttribute("aria-hidden", "true");
-  tip.setAttribute("aria-live", "polite");
-  const heading = document.createElement("h4");
-  const title = document.createElement("span");
-  title.className = "marker";
-  title.textContent = operation.title;
-  heading.append(title);
-  const concept = document.createElement("div");
-  const groups = document.createElement("div");
-  groups.className = "quiz-tip-groups";
-  const calculation = document.createElement("strong");
-  calculation.className = "quiz-tip-sequence";
-  const reason = document.createElement("div");
-  const tipBody = document.createElement("div");
-  tipBody.className = "wallet-scroll math-quiz-scroll";
-  tipBody.append(concept, groups, calculation, reason);
-  const tipScroll = createScrollControls(tipBody);
-  tip.append(heading, tipBody, tipScroll.footer);
+  const {tip, tipBody, tipScroll, appendProse, appendVisual, workedExample, resetContent, finishContent} = createSharedTipsheet(operation.title);
   function revise(question) {
     const {a,b,blank} = question;
     const result = operation.result(a,b),missing = blank === "a" ? a : b;
+    resetContent();
     // Preserve the original Times Tables small-group tip, avoiding thousands of dots for large equations.
-    groups.replaceChildren();
-    groups.remove();
     if (key === "multiply" && a <= 9 && b <= 9) {
-      addEnglishWordHints(concept, "Multiplication means adding equal groups. " + a + " × " + b + " means " + a + " groups of " + b + ".");
+      appendProse("Multiplication means adding equal groups. " + a + " × " + b + " means " + a + " groups of " + b + ".");
+      const groups = document.createElement("div");
+      groups.className = "quiz-tip-groups";
       for (let i = 0; i < a; i++) {
         const group = document.createElement("div");
         group.className = "quiz-tip-group";
@@ -1371,14 +1366,15 @@ function makeMathQuiz(questions, key, owner) {
         group.append(dots, textPart(b));
         groups.append(group);
       }
-      concept.after(groups);
-      calculation.textContent = Array(a).fill(b).join(" + ") + " = " + result;
+      appendVisual(groups);
+      workedExample(Array(a).fill(b).join(" + ") + " = " + result);
     } else {
       const step = equationTipStep(key, question);
-      addEnglishWordHints(concept, step.explanation);
-      calculation.textContent = step.calculation;
+      appendProse(step.explanation);
+      workedExample(step.calculation);
     }
-    addEnglishWordHints(reason, "So " + a + " " + operation.symbol + " " + b + " = " + result + ". The missing number is " + missing + ".");
+    appendProse("So " + a + " " + operation.symbol + " " + b + " = " + result + ". The missing number is " + missing + ".");
+    finishContent();
     tipBody.scrollTop = 0;
     tipScroll.refresh();
   }
@@ -1881,7 +1877,7 @@ function pm3CommitAnswer(correct) {
   if (tipSheet) {
     tipSheet.setAttribute("aria-hidden", "false");
   } else {
-    quizContent.append(createAnswerExplanation(session.questions[session.currentIndex].explanation));
+    quizContent.append(createAnswerExplanation(session.questions[session.currentIndex]));
   }
   quizContent.querySelectorAll("button, input").forEach(control => {
     if (control.dataset.scroll === undefined) control.disabled = true;
@@ -2594,10 +2590,8 @@ function quizTipVisual(spec, showGuides = false) {
   } else return null;
   row.append(svg);return row;
 }
-function createQuizQuestionForm(question, prompt, answers, pictures = []) {
-  const form = document.createElement("div");
-  form.className = "math-quiz quiz-question-form";
-  form.dataset.subjectGroup = String(subjectGroup(activeQuiz?.subject || navigationSubject));
+// One tipsheet for every question style; only the left-hand quiz form varies.
+function createSharedTipsheet(titleText = "") {
   const tip = document.createElement("section");
   tip.className = "quiz-tip-sheet math-quiz-frame";
   const tipBody = document.createElement("div");
@@ -2631,6 +2625,29 @@ function createQuizQuestionForm(question, prompt, answers, pictures = []) {
   const heading = document.createElement("h4");
   const title = document.createElement("span");
   title.className = "marker";
+  title.textContent = titleText;
+  heading.append(title);
+  const tipScroll = createScrollControls(tipBody);
+  tip.append(heading, tipBody, tipScroll.footer);
+  function resetContent() {
+    tipContent.replaceChildren();
+    workSample.replaceChildren();
+    prose.replaceChildren();
+  }
+  function workedExample(text) {
+    appendTipText(workSample, text);
+  }
+  function finishContent() {
+    if (workSample.childNodes.length) tipContent.prepend(workSample);
+    if (prose.childNodes.length) tipContent.append(prose);
+  }
+  return {tip, title, tipBody, tipScroll, appendProse, appendVisual, workedExample, resetContent, finishContent};
+}
+function createQuizQuestionForm(question, prompt, answers, pictures = []) {
+  const form = document.createElement("div");
+  form.className = "math-quiz quiz-question-form";
+  form.dataset.subjectGroup = String(subjectGroup(activeQuiz?.subject || navigationSubject));
+  const {tip, title, tipScroll, appendProse, appendVisual, workedExample, finishContent} = createSharedTipsheet();
   const placeValue = /^Which number has \d+ thousands, \d+ hundreds and \d+ ones\?$/.test(question.prompt)
     && /^\d,\d{3}$/.test(question.answer);
   const additionExample = question.type === "typing" && question.prompt === "What is 300 more than 2,400?" && question.answer === "2700";
@@ -2646,14 +2663,8 @@ function createQuizQuestionForm(question, prompt, answers, pictures = []) {
     circle: {title:"Circles", sides:0, corners:0, concept:"A circle has one continuous curved edge. There are no straight sides or corners."}
   }[revisionShape] : null;
   const revision = question.tip;
-  function workedExample(text) {
-    appendTipText(workSample, text);
-  }
   title.textContent = revision?.title || (placeValue ? "Place Value" : additionExample ? "Addition" : numberOrderExample ? "Number Order" : shapeFacts ? shapeFacts.title : question.topic);
-  heading.append(title);
   let explanation = question.explanation;
-  const tipScroll = createScrollControls(tipBody);
-  tip.append(heading, tipBody, tipScroll.footer);
   if (revision?.concept) appendProse(revision.concept);
   if (placeValue) {
     const table = document.createElement("div");
@@ -2756,10 +2767,7 @@ function createQuizQuestionForm(question, prompt, answers, pictures = []) {
   if (question.type === "written-answer" && question.exampleAnswer) {
     appendProse("Example answer: " + question.exampleAnswer);
   }
-  // Keep all formerly bold prose in one work-sample frame before any structured visuals.
-  // The sample and prose frames are optional; gaps only separate present elements.
-  if (workSample.childNodes.length) tipContent.prepend(workSample);
-  if (prose.childNodes.length) tipContent.append(prose);
+  finishContent();
   const guides = {
     "multiple-choice": "Select all the correct answers, then click Submit.",
     "sort": "Click or drag each option into the correct position.",
@@ -2882,6 +2890,48 @@ function pm3PromptVisual(spec){
   }
   return element;
 }
+function quizPromptParts(question) {
+  const text = question.prompt;
+  // Only split independent stimuli, never numbers/words embedded in a question.
+  // New banks may supply explicit promptParts with roles for more complex stimuli.
+  if (Array.isArray(question.promptParts) && question.promptParts.length &&
+      question.promptParts.every(p=>p&&typeof p.text==="string"&&["question","sample"].includes(p.role))) {
+    return question.promptParts;
+  }
+  const match = /^(Complete the pattern:|What is the number pattern\?|Where does .+ fit in the order:|Find the missing number:|Count (?:up|down) by [^.]+\. Which number in the pattern is wrong\?) (.+)$/.exec(text);
+  if (match) return [{role:"question",text:match[1]},{role:"sample",text:match[2]}];
+  const comparison = /^(Complete) (.+_{3,}.+)$/.exec(text);
+  if (comparison) return [{role:"question",text:comparison[1]},{role:"sample",text:comparison[2]}];
+  const survey = /^(Here are the survey answers:) (.+?\.) (How many people chose .+\?)$/.exec(text);
+  if (survey) return [{role:"question",text:survey[1]},{role:"sample",text:survey[2]},{role:"question",text:survey[3]}];
+  // Existing context-vocabulary items explicitly identified by their original bank IDs.
+  if (["P3-ENG-VOCAB-008","P3-ENG-VOCAB-012","P3-ENG-VOCAB-015"].includes(question.id)) {
+    const context = /^(.+?[.!?][”"']?) ((?:What|Which|How) .+\?)$/.exec(text);
+    if (context) return [{role:"question",text:context[2]},{role:"sample",text:context[1]}];
+  }
+  return [{role:"question",text}];
+}
+function appendQuizPrompt(prompt, question) {
+  const parts=quizPromptParts(question);
+  if(parts.length===1&&parts[0].role==="question"){
+    const text=document.createElement("span");
+    text.className="font-secondary-underline";
+    addEnglishWordHints(text, parts[0].text);
+    prompt.append(text);
+    return;
+  }
+  const flow=document.createElement("span");
+  flow.className="quiz-prompt-flow";
+  parts.forEach((part,i)=>{
+    if(i)flow.append(document.createTextNode("\n"));
+    const text=document.createElement(part.role==="sample"?"strong":"span");
+    if(part.role==="sample")text.className="quiz-prompt-sample";
+    else text.className="font-secondary-underline";
+    addEnglishWordHints(text,part.text);
+    flow.append(text);
+  });
+  prompt.append(flow);
+}
 function renderPM3Question() {
   const session = activeQuiz;
   if (!session || session.kind !== "pm3-basics") return;
@@ -2898,10 +2948,7 @@ function renderPM3Question() {
   const prompt = document.createElement("div");
   const pictures = [];
   prompt.className = "math-basics-question-text";
-  const promptText = document.createElement("span");
-  promptText.className = "font-secondary-underline";
-  addEnglishWordHints(promptText, question.prompt);
-  prompt.append(promptText);
+  appendQuizPrompt(prompt, question);
   if(question.promptVisual){
     const picture=pm3PromptVisual(question.promptVisual);
     if(!picture)throw Error("Question picture is unavailable.");

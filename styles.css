@@ -304,8 +304,8 @@ h1 {
 
 .wallet-nav { display:flex; align-items:center; gap:var(--gap); }
 
-/* Shared locked 45:55 Question/Tipsheet frames; Equation shares rows and
-   non-equation tipsheet titles have their own text-height row. */
+/* Shared locked 45:55 Question/Tipsheet frames; every tipsheet title
+   has its own text-height row independent of the question. */
 .math-quiz {
   display:grid;
   grid-template-columns:minmax(0,45fr) minmax(0,55fr);
@@ -333,9 +333,9 @@ h1 {
   padding:0;
   border:0;
 }
-/* Non-equation: only the tipsheet leaves the shared header row. Its P1 title
-   sizes to its own text while the body and footer retain the full frame height. */
-.quiz-question-form > .quiz-tip-sheet {
+/* The shared P1 tipsheet title sizes to its own text while the body and
+   footer retain the full frame height. The question side is unchanged. */
+.math-quiz > .quiz-tip-sheet {
   grid-template-rows:auto minmax(0,1fr) auto;
 }
 .math-quiz-frame > :first-child {
@@ -619,6 +619,37 @@ h1 {
   line-height:var(--design-note-leading);
 }
 
+/* One question text box, with an intentional new line for a separate sample. */
+.quiz-prompt-flow {
+  min-width:0;
+  white-space:pre-line;
+}
+.quiz-prompt-sample { font-weight:var(--design-tip-bold-weight); }
+/* Keep the original symbol text accessible/copyable; draw the display inline. */
+.quiz-inline-symbol {
+  display:inline-block;
+  position:relative;
+  overflow:hidden;
+  text-indent:-999em;
+  white-space:nowrap;
+  height:.8em;
+  vertical-align:-.08em;
+}
+.quiz-inline-arrow { width:1em; }
+.quiz-inline-arrow::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:currentColor;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8h11m-4-4 4 4-4 4' fill='none' stroke='black' stroke-width='1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+.quiz-inline-blank { width:3em; }
+.quiz-inline-blank::after {
+  content:"";
+  position:absolute;
+  inset:auto 0 0;
+  border-bottom:var(--design-underline-thickness) solid var(--subject-colour,var(--design-blue));
+}
 .quiz-question-panel {
   display:flex;
   flex-direction:column;
@@ -710,9 +741,9 @@ h1 {
 }
 .quiz-tip-sheet[aria-hidden="true"] { visibility:hidden; }
 .quiz-tip-sheet :is(strong,b) { font-weight:var(--design-tip-bold-weight); }
-/* Non-equation: one bold work sample when present, structured visuals, then
-   one naturally wrapped P1 text box. Existing G1 separates these blocks. */
-.quiz-question-form .quiz-tip-content {
+/* All questions: one bold P1 work sample when present, structured visuals,
+   then one naturally wrapped P2 prose box. Existing G1 separates these blocks. */
+.quiz-tip-sheet .quiz-tip-content {
   display:flex;
   flex:1 0 auto; /* Fill the existing scroll area; allow tall content to scroll. */
   flex-direction:column;
@@ -720,16 +751,17 @@ h1 {
   min-width:0;
   line-height:var(--design-body-leading);
 }
-.quiz-question-form .quiz-tip-content > * { min-width:0; }
-.quiz-question-form :is(.quiz-tip-prose,.quiz-tip-work-sample) {
+.quiz-tip-sheet .quiz-tip-content > * { min-width:0; }
+.quiz-tip-sheet :is(.quiz-tip-prose,.quiz-tip-work-sample) {
   margin:0;
   padding:0;
   white-space:pre-line;
 }
-.quiz-question-form .quiz-tip-work-sample {
+.quiz-tip-sheet .quiz-tip-work-sample {
   display:block;
   width:100%;
 }
+.quiz-tip-sheet .quiz-tip-prose { line-height:var(--design-note-leading); }
 
 .quiz-tip-sheet h4 {
   margin:0;
@@ -976,16 +1008,15 @@ h1 {
 .quiz-tip-groups {
   display:flex;
   flex-wrap:wrap;
+  justify-content:center;
   gap:var(--gap);
 }
 .quiz-tip-group {
   display:flex;
   flex-direction:column;
   align-items:center;
-  gap:var(--gap);
+  gap:var(--compact-gap);
 }
-.quiz-question-form .quiz-tip-groups { justify-content:center; }
-.quiz-question-form .quiz-tip-group { gap:var(--compact-gap); }
 .quiz-tip-dots {
   display:grid;
   grid-template-columns:repeat(3,0.76em);
