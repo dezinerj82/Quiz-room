@@ -2411,7 +2411,21 @@ function quizTipVisual(spec, showGuides = false) {
   svg.append(g);
   const add=(tag,attrs,value)=>g.append(el(tag,attrs,value));
   // The SVG viewBox is scaled by the shared Normal font (8 internal units per label).
-  const label=(x,y,value,anchor="middle")=>add("text",{x,y,fill:ink,stroke:"none","font-size":8,"text-anchor":anchor},value);
+  const label=(x,y,value,anchor="middle")=>{
+    const node=el("text",{x,y,fill:ink,stroke:"none","font-size":8,"text-anchor":anchor},value);
+    g.append(node);
+    return node;
+  };
+  // Captions are not tick marks, axes or functional labels. Keep their existing
+  // positions unless the painted text needs more clearance from its graphic.
+  let nextCaption=0;
+  const caption=(x,y,value,edge,side="below",group="caption-"+nextCaption++)=>{
+    const node=label(x,y,value);
+    node.setAttribute("data-quiz-caption-group",group);
+    node.setAttribute("data-quiz-caption-edge",edge);
+    node.setAttribute("data-quiz-caption-side",side);
+    return node;
+  };
   const line=(x1,y1,x2,y2,stroke=accent,extra={})=>add("line",{x1,y1,x2,y2,stroke,"stroke-width":1,...extra});
   const rect=(x,y,width,height,fill=tint,extra={})=>add("rect",{x,y,width,height,fill,stroke:accent,"stroke-width":0.8,...extra});
   if(kind==="steps"){
@@ -2439,7 +2453,7 @@ function quizTipVisual(spec, showGuides = false) {
     const names=["Thousands","Hundreds","Tens","Ones"];
     a.forEach((p,i)=>{
       const x0=6+i*40;
-      label(x0+17,12,names[i]);
+      if(p.count)caption(x0+17,12,names[i],24,"above");else label(x0+17,12,names[i]);
       for(let j=0;j<p.count;j++){
         const x=x0+(j%3)*12,y=24+Math.floor(j/3)*17;
         if(p.unit===1000){
@@ -2460,7 +2474,11 @@ function quizTipVisual(spec, showGuides = false) {
     let x=(170-(cols*pitch+gap))/2;
     groups.forEach((g,i)=>{
       g.cells.forEach(cell=>{const cx=x+(cell%g.columns+.5)*pitch,cy=10+(Math.floor(cell/g.columns)+.5)*pitch;add("circle",{cx,cy,r:pitch*.33,fill:tint,stroke:accent,"stroke-width":.4});});
-      if(ref&&i===0)label(x+g.columns*pitch/2,15+g.rows*pitch,ref.label);
+      if(ref&&i===0){
+        const lastRow=Math.max(...g.cells.map(cell=>Math.floor(cell/g.columns)));
+        const bottom=10+(lastRow+.5)*pitch+pitch*.33+.2;
+        caption(x+g.columns*pitch/2,15+g.rows*pitch,ref.label,bottom);
+      }
       x+=g.columns*pitch+gap;
     });
   }else if(kind==="clock-face"){
@@ -2473,7 +2491,7 @@ function quizTipVisual(spec, showGuides = false) {
   }else if(kind==="grid-shaded"){
     const side=60,d=side/10,x=55,y=8;
     for(let j=0;j<100;j++)rect(x+j%10*d,y+Math.floor(j/10)*d,d,d,j<a?tint:"var(--paper)",{"stroke-width":.35,...(showGuides?{stroke:ink}:{})});
-    if(showGuides)label(x+side/2,y+side+12,"10 × 10");
+    if(showGuides)caption(x+side/2,y+side+12,"10 × 10",y+side+.4);
   }else if(kind==="measure-scale"){
     const unit=a,step=b,level=c,max=spec[4];
     if(unit==="mL"){
@@ -2549,19 +2567,21 @@ function quizTipVisual(spec, showGuides = false) {
   } else if(kind==="parts"){
     const total=a.reduce((sum,v)=>sum+v,0);let x=8;
     a.forEach((v,i)=>{const w=154*v/total;rect(x,40,w,23,i%2?tint:"var(--design-card,var(--paper))");label(x+w/2,54,v);x+=w;});
-    label(85,25,c);b.forEach((v,i)=>label(85,78+i*13,v));
+    caption(85,25,c,39.6,"above");b.forEach((v,i)=>caption(85,78+i*13,v,63.4,"below","parts-caption"));
   } else if(kind==="fraction"){
     const n=a.length,w=154/n;
     a.forEach(([num,den,name],i)=>{const x=8+i*w;const r=Math.min(25,w*.40),cx=x+w/2,cy=46;
       if(den<=10){add("circle",{cx,cy,r,fill:"var(--paper)",stroke:accent});if(num===den){add("circle",{cx,cy,r,fill:tint,stroke:accent});}else if(num>0){const t=2*Math.PI*num/den-Math.PI/2;add("path",{d:"M "+cx+" "+cy+" L "+cx+" "+(cy-r)+" A "+r+" "+r+" 0 "+(num/den>.5?1:0)+" 1 "+(cx+r*Math.cos(t))+" "+(cy+r*Math.sin(t))+" Z",fill:tint,stroke:accent});}for(let j=0;j<den;j++){const t=2*Math.PI*j/den-Math.PI/2;line(cx,cy,cx+r*Math.cos(t),cy+r*Math.sin(t),showGuides?ink:accent,showGuides?{"stroke-width":.8}:{});}}
       else {const side=Math.min(29,w*.76),d=side/10;for(let j=0;j<100;j++)rect(cx-side/2+j%10*d,cy-side/2+Math.floor(j/10)*d,d,d,j<num?tint:"var(--paper)",{"stroke-width":.25,...(showGuides?{stroke:ink}:{})});}
-      label(cx,82,name);if(den<=10)label(cx,95,num+" / "+den);
+      const bottom=den<=10?cy+r+.5:cy+Math.min(29,w*.76)/2+.125;
+      caption(cx,82,name,bottom,"below","fraction-"+i);
+      if(den<=10)caption(cx,95,num+" / "+den,bottom,"below","fraction-"+i);
     });
   } else if(kind==="line"){
     const min=a[0],max=a[a.length-1];line(12,55,158,55);a.forEach((v,i)=>{const x=12+(v-min)/(max-min)*146;line(x,49,x,61);label(x,i%2?39:76,b[i]);if(i===1)add("circle",{cx:x,cy:55,r:3,fill:tint,stroke:accent});});
   } else if(kind==="clock"){
     const w=164/a.length,r=Math.min(25,w*.38);
-    a.forEach(([h,m,name],i)=>{const cx=3+w*(i+.5),cy=45;add("circle",{cx,cy,r,fill:"var(--paper)",stroke:accent});for(let j=0;j<12;j++){const t=j*Math.PI/6;line(cx+(r-3)*Math.sin(t),cy-(r-3)*Math.cos(t),cx+r*Math.sin(t),cy-r*Math.cos(t));}for(const [v,len] of [[(h%12+m/60)/12,r*.52],[m/60,r*.82]]){const t=v*2*Math.PI;line(cx,cy,cx+len*Math.sin(t),cy-len*Math.cos(t),ink,{"stroke-width":1.6,"stroke-linecap":"round"});}label(cx,cy-r-3,"12");label(cx,cy+r+13,name);});
+    a.forEach(([h,m,name],i)=>{const cx=3+w*(i+.5),cy=45;add("circle",{cx,cy,r,fill:"var(--paper)",stroke:accent});for(let j=0;j<12;j++){const t=j*Math.PI/6;line(cx+(r-3)*Math.sin(t),cy-(r-3)*Math.cos(t),cx+r*Math.sin(t),cy-r*Math.cos(t));}for(const [v,len] of [[(h%12+m/60)/12,r*.52],[m/60,r*.82]]){const t=v*2*Math.PI;line(cx,cy,cx+len*Math.sin(t),cy-len*Math.cos(t),ink,{"stroke-width":1.6,"stroke-linecap":"round"});}label(cx,cy-r-3,"12");caption(cx,cy+r+13,name,cy+r+.5);});
   } else if(kind==="ruler"){
     rect(8,42,150,20,"var(--paper)");for(let i=0;i<=a;i++){const x=8+150*i/a;line(x,42,x,i%5===0?52:48);if(i%5===0)label(x,74,i);}line(8,31,158,31,ink,{"stroke-width":5,"stroke-linecap":"round"});label(83,20,"15 cm");
   } else if(kind==="points"){
@@ -2811,6 +2831,26 @@ function fitQuizTipDiagrams(card) {
     const viewX = x - (viewWidth - width) / 2;
     const fit = () => {
       if (!svg.isConnected) return;
+      const captionGap = parseFloat(getComputedStyle(svg).getPropertyValue("--compact-gap"));
+      if (captionGap >= 0) {
+        const groups = new Map();
+        for (const node of svg.querySelectorAll("[data-quiz-caption-group]")) {
+          const key = node.getAttribute("data-quiz-caption-group");
+          if (!groups.has(key)) groups.set(key, []);
+          groups.get(key).push(node);
+        }
+        for (const nodes of groups.values()) {
+          const edge = Number(nodes[0].getAttribute("data-quiz-caption-edge"));
+          const side = nodes[0].getAttribute("data-quiz-caption-side");
+          const boxes = nodes.map(node=>node.getBBox());
+          const delta = side==="above"
+            ? Math.min(0, edge-captionGap/scale-Math.max(...boxes.map(box=>box.y+box.height)))
+            : Math.max(0, edge+captionGap/scale-Math.min(...boxes.map(box=>box.y)));
+          if (Number.isFinite(delta) && delta) for (const node of nodes) {
+            node.setAttribute("y", Number(node.getAttribute("y"))+delta);
+          }
+        }
+      }
       let top = Infinity;
       let bottom = -Infinity;
       for (const part of svg.querySelectorAll("path,rect,circle,ellipse,line,polyline,polygon,text")) {

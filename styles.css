@@ -304,7 +304,8 @@ h1 {
 
 .wallet-nav { display:flex; align-items:center; gap:var(--gap); }
 
-/* Shared locked 45:55 Question/Tipsheet frames; corresponding headers and footers share rows. */
+/* Shared locked 45:55 Question/Tipsheet frames; Equation shares rows and
+   non-equation tipsheet titles have their own text-height row. */
 .math-quiz {
   display:grid;
   grid-template-columns:minmax(0,45fr) minmax(0,55fr);
@@ -331,6 +332,11 @@ h1 {
   min-width:0;
   padding:0;
   border:0;
+}
+/* Non-equation: only the tipsheet leaves the shared header row. Its P1 title
+   sizes to its own text while the body and footer retain the full frame height. */
+.quiz-question-form > .quiz-tip-sheet {
+  grid-template-rows:auto minmax(0,1fr) auto;
 }
 .math-quiz-frame > :first-child {
   display:flex;
@@ -857,6 +863,7 @@ h1 {
 .math-basics-picture {
   display:grid;
   place-items:start center;
+  align-self:center;
   flex:none;
   width:160px;
   max-width:100%;
@@ -877,8 +884,9 @@ h1 {
 .quiz-tip-figure {
   display:flex;
   align-items:center;
+  justify-content:center;
   flex-wrap:wrap;
-  gap:var(--gap);
+  gap:var(--compact-gap);
 }
 .quiz-tip-figure svg {
   display:block;
@@ -976,6 +984,8 @@ h1 {
   align-items:center;
   gap:var(--gap);
 }
+.quiz-question-form .quiz-tip-groups { justify-content:center; }
+.quiz-question-form .quiz-tip-group { gap:var(--compact-gap); }
 .quiz-tip-dots {
   display:grid;
   grid-template-columns:repeat(3,0.76em);
