@@ -483,10 +483,25 @@ h1 {
 input.math-quiz-answer:is(.is-right,[aria-invalid="false"]) {
   color:var(--design-balance-warning);
   border-color:var(--design-balance-warning);
+  --equation-answer-paint:var(--design-complete);
 }
 input.math-quiz-answer:is(.is-wrong,[aria-invalid="true"]) {
   color:var(--design-error);
   border-color:var(--design-error);
+  --equation-answer-paint:var(--design-pending);
+}
+/* Equation-only B1 width exception: paint inside the existing checked answer input,
+   full field width, with unchanged marker height, rounded ends and T2 underline. */
+.math-quiz-equation > input.math-quiz-answer:is(.is-right,.is-wrong) {
+  --equation-paint-radius:calc(var(--design-marker-height) / 2);
+  background-image:
+    radial-gradient(circle at right center,var(--equation-answer-paint) 0 calc(var(--equation-paint-radius) - .5px),transparent var(--equation-paint-radius)),
+    linear-gradient(var(--equation-answer-paint),var(--equation-answer-paint)),
+    radial-gradient(circle at left center,var(--equation-answer-paint) 0 calc(var(--equation-paint-radius) - .5px),transparent var(--equation-paint-radius));
+  background-position:left center,center,right center;
+  background-size:var(--equation-paint-radius) var(--design-marker-height),calc(100% - var(--design-marker-height) + 1px) var(--design-marker-height),var(--equation-paint-radius) var(--design-marker-height);
+  background-repeat:no-repeat;
+  background-origin:padding-box;
 }
 /* Accessible feedback only; no visible status icon, frame or reserved gap. */
 .quiz-answer-status {
