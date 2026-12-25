@@ -863,6 +863,11 @@ input.math-quiz-answer:is(.is-wrong,[aria-invalid="true"]) {
   width:100%;
   text-align:left;
 }
+.quiz-fill-sentences {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:var(--gap);
+}
 .quiz-fill-sentence {
   display:flex;
   flex-wrap:wrap;

@@ -64,7 +64,7 @@
       "concept": "Some words have more than one meaning.",
       "example": "A dog's bark is the sound it makes. A tree's bark is the outer covering of its trunk."
     },
-    "sentence": "The dog's [[blank]] was loud. The tree had rough [[blank]].",
+    "sentence": "The dog's [[blank]] was loud.\nThe tree had rough [[blank]].",
     "answerComparison": {
       "caseSensitive": false,
       "punctuationSensitive": true

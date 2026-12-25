@@ -1972,67 +1972,76 @@ function pm3TypingAnswer(question) {
 }
 
 // Fill-in-blanks: sentence contains [[blank]] for each entry in answer.
+// Explicit newlines separate sentences; never infer breaks from punctuation.
 // Each answer entry is a string or an array of accepted alternatives.
 function pm3FillBlanksAnswer(question) {
-  const parts = String(question.sentence || "").split("[[blank]]");
+  const lines = String(question.sentence || "").split(/\r?\n/).map(line => line.split("[[blank]]"));
+  const blankCount = lines.reduce((count, parts) => count + parts.length - 1, 0);
   const expected = question.answer;
-  if (!Array.isArray(expected) || !expected.length || parts.length !== expected.length + 1) {
+  if (!Array.isArray(expected) || !expected.length || blankCount !== expected.length) {
     throw new Error("Fill-in-the-blanks sentence and answers do not match.");
   }
-  const sentence = document.createElement("div");
-  sentence.className = "quiz-fill-sentence";
+  const frame = document.createElement("div");
+  const multipleLines = lines.length > 1;
+  frame.className = multipleLines ? "quiz-fill-sentences" : "quiz-fill-sentence";
   const fields = [];
   const mark = quizAnswerStatus();
-  parts.forEach((part, index) => {
-    if (part) {
-      const text = document.createElement("span");
-      addEnglishWordHints(text, part);
-      sentence.append(text);
-    }
-    if (index >= expected.length) return;
-    const alternatives = Array.isArray(expected[index]) ? expected[index] : [expected[index]];
-    const length = Math.max(...alternatives.map(value => String(value).length));
-    const field = document.createElement("span");
-    field.className = "quiz-fill-field";
-    field.style.setProperty("--quiz-blank-width", Math.max(4, Math.min(24, length + 2)) + "ch");
-    const input = document.createElement("input");
-    input.type = "text";
-    input.className = "math-quiz-answer";
-    input.inputMode = "text";
-    input.autocomplete = "off";
-    input.spellcheck = false;
-    input.autocapitalize = "off";
-    input.setAttribute("aria-label", "Blank " + (index + 1));
-    fields.push(input);
-    input.addEventListener("input", () => {
-      const attempted = fields.some(field => field.value.trim());
-      const correct = fields.every((field,i) => field.value.trim() &&
-        (Array.isArray(expected[i]) ? expected[i] : [expected[i]]).some(value => quizQuestionAnswerMatches(question,field.value,value)));
-      rememberPM3Draft(attempted ? correct : undefined);
-    });
-    input.addEventListener("keydown", event => {
-      if (event.key !== "Enter" || event.isComposing) return;
-      event.preventDefault();
-      if (!pm3CanAnswer()) return;
-      const empty = fields.find(field => !field.value.trim());
-      if (empty) { empty.focus(); return; }
-      let correct = true;
-      fields.forEach((field, i) => {
-        const accepted = Array.isArray(expected[i]) ? expected[i] : [expected[i]];
-        const matched = accepted.some(value => quizQuestionAnswerMatches(question,field.value,value));
-        correct = correct && matched;
-        field.setAttribute("aria-invalid", String(!matched));
-        field.parentElement.dataset.checkedAnswerText = field.value;
+  lines.forEach(parts => {
+    const sentence = multipleLines ? document.createElement("div") : frame;
+    if (multipleLines) sentence.className = "quiz-fill-sentence";
+    parts.forEach((part, partIndex) => {
+      if (part) {
+        const text = document.createElement("span");
+        addEnglishWordHints(text, part);
+        sentence.append(text);
+      }
+      if (partIndex >= parts.length - 1) return;
+      const index = fields.length;
+      const alternatives = Array.isArray(expected[index]) ? expected[index] : [expected[index]];
+      const length = Math.max(...alternatives.map(value => String(value).length));
+      const field = document.createElement("span");
+      field.className = "quiz-fill-field";
+      field.style.setProperty("--quiz-blank-width", Math.max(4, Math.min(24, length + 2)) + "ch");
+      const input = document.createElement("input");
+      input.type = "text";
+      input.className = "math-quiz-answer";
+      input.inputMode = "text";
+      input.autocomplete = "off";
+      input.spellcheck = false;
+      input.autocapitalize = "off";
+      input.setAttribute("aria-label", "Blank " + (index + 1));
+      fields.push(input);
+      input.addEventListener("input", () => {
+        const attempted = fields.some(field => field.value.trim());
+        const correct = fields.every((field,i) => field.value.trim() &&
+          (Array.isArray(expected[i]) ? expected[i] : [expected[i]]).some(value => quizQuestionAnswerMatches(question,field.value,value)));
+        rememberPM3Draft(attempted ? correct : undefined);
       });
-      setQuizAnswerStatus(mark, correct);
-      input.blur();
-      pm3CommitAnswer(correct);
+      input.addEventListener("keydown", event => {
+        if (event.key !== "Enter" || event.isComposing) return;
+        event.preventDefault();
+        if (!pm3CanAnswer()) return;
+        const empty = fields.find(field => !field.value.trim());
+        if (empty) { empty.focus(); return; }
+        let correct = true;
+        fields.forEach((field, i) => {
+          const accepted = Array.isArray(expected[i]) ? expected[i] : [expected[i]];
+          const matched = accepted.some(value => quizQuestionAnswerMatches(question,field.value,value));
+          correct = correct && matched;
+          field.setAttribute("aria-invalid", String(!matched));
+          field.parentElement.dataset.checkedAnswerText = field.value;
+        });
+        setQuizAnswerStatus(mark, correct);
+        input.blur();
+        pm3CommitAnswer(correct);
+      });
+      field.append(input);
+      sentence.append(field);
     });
-    field.append(input);
-    sentence.append(field);
+    if (multipleLines) frame.append(sentence);
   });
-  sentence.append(mark);
-  return sentence;
+  frame.append(mark);
+  return frame;
 }
 
 // Written answers are ungraded self-review. No keywords, exact-match test or automatic grade.
