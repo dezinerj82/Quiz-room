@@ -842,7 +842,6 @@ h1 {
   align-items:center;
   justify-content:start;
   gap:var(--gap);
-  min-height:calc(var(--design-icon-size) + 2 * var(--gap));
 }
 
 .math-basics-input {
@@ -855,7 +854,6 @@ h1 {
   align-items:center;
   gap:var(--gap);
   font-size:var(--normal);
-  min-height:calc(var(--design-icon-size) + 2 * var(--gap));
 }
 .quiz-written-answer {
   display:grid;
