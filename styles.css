@@ -831,6 +831,14 @@ input.math-quiz-answer:is(.is-wrong,[aria-invalid="true"]) {
 .quiz-choice-answers button:not(:disabled):is(:hover,:focus-visible) > .shared-focus-text,.math-basics-sort button:not(:disabled):is(:hover,:focus-visible,.math-basics-drag-over,.math-basics-dragging) > .shared-focus-text,.quiz-matching button:is(:not(:disabled):hover,:not(:disabled):focus-visible,[aria-pressed="true"]) > .shared-focus-text,.quiz-match-cell.drop-hover button > .shared-focus-text { --word-focus-colour:var(--design-hover); }
 .quiz-choice-answers button.is-right > .shared-focus-text,.math-basics-sort button.math-basics-slot.is-right > .shared-focus-text { --word-focus-colour:var(--design-complete); color:var(--design-balance-warning); }
 .quiz-choice-answers button.is-wrong > .shared-focus-text,.math-basics-sort button.math-basics-slot.is-wrong > .shared-focus-text { --word-focus-colour:var(--design-pending); color:var(--design-error); }
+/* B1 + L1 checked-answer default for textual choice labels only. The existing
+   sort/input underlines, image fill/outline and matching lines stay unchanged. */
+.quiz-choice-answers button:is(.is-right,.is-wrong) > .shared-focus-text > .shared-label-text {
+  text-decoration-line:underline;
+  text-decoration-color:currentColor;
+  text-decoration-thickness:var(--design-underline-thickness);
+  text-underline-offset:var(--design-underline-offset);
+}
 
 #main-page .math-basics-card button:disabled {
   cursor: default;
@@ -894,6 +902,50 @@ input.math-quiz-answer:is(.is-wrong,[aria-invalid="true"]) {
   grid-template-columns:minmax(0,var(--quiz-blank-width,4ch));
   align-items:center;
   max-width:100%;
+}
+/* Non-equation typed B1: the measured text is invisible, excluded from the
+   accessibility name, and used only to size the rounded paint behind the input.
+   The existing row/blank hosts the paint; no new layout box or input width. */
+:is(.math-basics-input-row,.quiz-fill-field)[data-checked-answer-text] {
+  position:relative;
+  isolation:isolate;
+}
+:is(.math-basics-input-row,.quiz-fill-field):has(> input.math-quiz-answer:is(.is-right,[aria-invalid="false"])) {
+  --checked-answer-paint:var(--design-complete);
+}
+:is(.math-basics-input-row,.quiz-fill-field):has(> input.math-quiz-answer:is(.is-wrong,[aria-invalid="true"])) {
+  --checked-answer-paint:var(--design-pending);
+}
+:is(.math-basics-input-row,.quiz-fill-field)[data-checked-answer-text]::after {
+  content:attr(data-checked-answer-text) / "";
+  position:absolute;
+  z-index:-1;
+  top:calc(50% - var(--design-underline-thickness) / 2);
+  transform:translateY(-50%);
+  inline-size:max-content;
+  box-sizing:content-box;
+  height:var(--design-marker-height);
+  padding:0 var(--design-marker-bleed);
+  overflow:hidden;
+  white-space:pre;
+  font:inherit;
+  line-height:1;
+  color:transparent;
+  -webkit-text-fill-color:transparent;
+  background:var(--checked-answer-paint,transparent);
+  border-radius:9999px;
+  pointer-events:none;
+  user-select:none;
+  forced-color-adjust:none;
+}
+.math-basics-input-row[data-checked-answer-text]::after {
+  left:calc(var(--design-calendar-bar-width) + var(--gap) - var(--design-marker-bleed));
+  max-inline-size:min(var(--quiz-answer-width,12.2em),calc(100% - var(--design-calendar-bar-width) - var(--gap)));
+}
+.quiz-fill-field[data-checked-answer-text]::after {
+  left:50%;
+  transform:translate(-50%,-50%);
+  max-inline-size:100%;
 }
 .quiz-tip-calculation {
   display:grid;

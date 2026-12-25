@@ -1962,6 +1962,7 @@ function pm3TypingAnswer(question) {
     if(!pm3CanAnswer()||!entered)return;
     const correct=grade(entered);
     input.classList.add(correct ? "is-right" : "is-wrong");
+    row.dataset.checkedAnswerText = input.value;
     setQuizAnswerStatus(mark, correct);
     pm3CommitAnswer(correct);
     input.blur();
@@ -2021,6 +2022,7 @@ function pm3FillBlanksAnswer(question) {
         const matched = accepted.some(value => quizQuestionAnswerMatches(question,field.value,value));
         correct = correct && matched;
         field.setAttribute("aria-invalid", String(!matched));
+        field.parentElement.dataset.checkedAnswerText = field.value;
       });
       setQuizAnswerStatus(mark, correct);
       input.blur();
