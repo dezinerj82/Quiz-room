@@ -685,7 +685,9 @@ h1 {
   display:grid;
   position:relative;
   grid-template-columns:25% 25%;
-  grid-template-rows:repeat(var(--quiz-match-rows),minmax(80px,auto));
+  grid-template-rows:repeat(var(--quiz-match-rows),auto);
+  row-gap:var(--gap);
+  --quiz-match-anchor-size:10px;
   justify-content:space-between;
   width:100%;
   max-width:100%;
@@ -700,18 +702,21 @@ h1 {
 }
 .quiz-match-cell.left { grid-column:1; }
 .quiz-match-cell.right { grid-column:2; }
-.quiz-match-cell button { text-align:center; width:100%; overflow-wrap:anywhere; }
+.quiz-matching .quiz-match-cell button { text-align:center; width:100%; overflow-wrap:anywhere; }
 .quiz-match-cell button svg { display:block; width:59px; height:59px; margin:auto; }
 .quiz-match-cell button:is(:hover,:focus-visible,[aria-pressed="true"]):not(:disabled) svg > :first-child { fill:var(--design-hover); }
 .quiz-match-anchor {
   position:absolute;
   top:50%;
-  width:0;
-  height:0;
+  transform:translateY(-50%);
+  width:var(--quiz-match-anchor-size);
+  height:var(--quiz-match-anchor-size);
+  border-radius:50%;
+  background:currentColor;
   pointer-events:none;
 }
-.quiz-match-cell.left .quiz-match-anchor { right:0; }
-.quiz-match-cell.right .quiz-match-anchor { left:0; }
+.quiz-match-cell.left .quiz-match-anchor { right:calc(0px - var(--quiz-match-anchor-size)); }
+.quiz-match-cell.right .quiz-match-anchor { left:calc(0px - var(--quiz-match-anchor-size)); }
 .quiz-match-lines {
   position:absolute;
   inset:0;
@@ -726,10 +731,10 @@ h1 {
   stroke-width:var(--design-card-border);
   stroke-linecap:round;
 }
-.quiz-match-line.pending,.quiz-match-arrow.pending { color:var(--design-blue); }
-.quiz-match-line.correct,.quiz-match-arrow.correct { color:var(--design-balance-warning); }
-.quiz-match-line.incorrect,.quiz-match-arrow.incorrect { color:var(--design-error); }
-.quiz-match-line.incorrect { stroke-dasharray:5 4; }
+.quiz-match-anchor,.quiz-match-line.pending,.quiz-match-arrow.pending { color:var(--subject-colour,var(--marker)); }
+.quiz-match-anchor.correct,.quiz-match-line.correct,.quiz-match-arrow.correct,.quiz-match-line.solution,.quiz-match-arrow.solution { color:var(--design-balance-warning); }
+.quiz-match-anchor.incorrect,.quiz-match-line.incorrect,.quiz-match-arrow.incorrect { color:var(--design-error); }
+.quiz-match-line.solution { stroke-dasharray:1 4; }
 .quiz-match-arrow { fill:currentColor; }
 .quiz-tip-sheet {
   font-size:var(--normal);

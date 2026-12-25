@@ -2245,20 +2245,21 @@ function pm3MatchingAnswer(question) {
   svg.setAttribute("aria-hidden", "true");
   const defs = document.createElementNS(ns, "defs");
   const group = document.createElementNS(ns, "g");
-  for (const state of ["pending", "correct", "incorrect"]) {
+  const markers = [];
+  for (const state of ["pending", "correct", "incorrect", "solution"]) {
     const marker = document.createElementNS(ns, "marker");
     marker.setAttribute("id", "quiz-match-arrow-" + state);
     marker.setAttribute("viewBox", "0 0 10 10");
-    marker.setAttribute("refX", "9");
+    marker.setAttribute("refX", "10");
     marker.setAttribute("refY", "5");
-    marker.setAttribute("markerWidth", "5");
-    marker.setAttribute("markerHeight", "5");
+    marker.setAttribute("markerUnits", "userSpaceOnUse");
     marker.setAttribute("orient", "auto");
     const arrow = document.createElementNS(ns, "path");
     arrow.setAttribute("d", "M0 0 L10 5 L0 10 Z");
     arrow.setAttribute("class", "quiz-match-arrow " + state);
     marker.append(arrow);
     defs.append(marker);
+    markers.push(marker);
   }
   svg.append(defs, group);
   const connections = new Map();
@@ -2272,20 +2273,38 @@ function pm3MatchingAnswer(question) {
     function point(cell) {
       const rect = cell.querySelector(".quiz-match-anchor").getBoundingClientRect();
       return [(rect.left + rect.width / 2 - bounds.left) * width / bounds.width,
-        (rect.top + rect.height / 2 - bounds.top) * height / bounds.height];
+        (rect.top + rect.height / 2 - bounds.top) * height / bounds.height,
+        rect.width / 2 * width / bounds.width];
+    }
+    // Use the same measured 10px dot size for the arrowhead; stop at each
+    // dot's edge so the arrow points to the dot without covering it.
+    const arrowSize = point(leftCells[0])[2] * 2;
+    for (const marker of markers) {
+      marker.setAttribute("markerWidth", String(arrowSize));
+      marker.setAttribute("markerHeight", String(arrowSize));
     }
     function connectLine(left, right, state) {
-      const [x,y] = point(leftCells[left]), [u,v] = point(rightCells[right]);
+      const [x,y,a] = point(leftCells[left]), [u,v,b] = point(rightCells[right]);
+      const dx = u - x, dy = v - y, length = Math.hypot(dx, dy);
+      if (length <= a + b) return;
+      const ux = dx / length, uy = dy / length;
       const line = document.createElementNS(ns, "path");
-      line.setAttribute("d", "M" + x + " " + y + " L" + u + " " + v);
+      line.setAttribute("d", "M" + (x + ux * a) + " " + (y + uy * a) + " L" + (u - ux * b) + " " + (v - uy * b));
       line.setAttribute("class", "quiz-match-line " + state);
       line.setAttribute("marker-end", "url(#quiz-match-arrow-" + state + ")");
       group.append(line);
     }
     group.replaceChildren();
     if (submitted) {
-      for (const [left,right] of connections) if (left !== right) connectLine(left,right,"incorrect");
-      for (let i=0; i<pairs.length; i++) connectLine(i,i,"correct");
+      // A dotted correction only for an incorrect source. Draw it first
+      // so the child's actual submitted connections remain clear on top.
+      for (const [left,right] of connections) if (left !== right) connectLine(left,left,"solution");
+      for (const [left,right] of connections) {
+        const state = left === right ? "correct" : "incorrect";
+        leftCells[left].querySelector(".quiz-match-anchor").className = "quiz-match-anchor " + state;
+        rightCells[right].querySelector(".quiz-match-anchor").className = "quiz-match-anchor " + state;
+        connectLine(left,right,state);
+      }
     } else {
       for (const [left,right] of connections) connectLine(left,right,"pending");
     }
