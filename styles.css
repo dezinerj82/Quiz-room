@@ -355,10 +355,12 @@ h1 {
   overflow-x:hidden;
   overflow-y:auto;
   overflow-wrap:anywhere;
-  /* Actual approved frame gaps: G2 after title or question, G1 before the footer. */
+  /* G2 after title or question except a question intro directly below it; G1 before the footer. */
   margin-block:var(--design-wide-gap) var(--gap);
 }
 .math-quiz-frame:first-child > .math-quiz-scroll { gap:var(--design-wide-gap); }
+/* G1 only when the question intro is the first item below the question. */
+.math-quiz-frame:first-child > .math-quiz-scroll:has(> .quiz-question-guide:first-child, > .quiz-question-panel:first-child > .quiz-question-guide:first-child) { margin-block-start:var(--gap); }
 .math-quiz-scroll > * { flex:none; min-width:0; }
 
 .math-quiz-title {
