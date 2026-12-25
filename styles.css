@@ -444,7 +444,7 @@ h1 {
 }
 .math-quiz-card {
   display:grid;
-  grid-template-columns:var(--design-calendar-bar-width) max-content var(--design-icon-size);
+  grid-template-columns:var(--design-calendar-bar-width) max-content;
   align-items:center;
   justify-content:start;
   gap:var(--gap);
@@ -479,26 +479,26 @@ h1 {
 .math-quiz-answer:focus {
   border-color:var(--design-focus);
 }
-.math-quiz-mark {
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  width:var(--design-icon-size);
-  height:var(--design-icon-size);
-  line-height:1;
+/* Existing C5/C4 answer colours on the typed text and T2 underline. */
+input.math-quiz-answer:is(.is-right,[aria-invalid="false"]) {
+  color:var(--design-balance-warning);
+  border-color:var(--design-balance-warning);
 }
-.math-quiz-mark svg {
-  display:block;
-  width:100%;
-  height:100%;
-  fill:none;
-  stroke:currentColor;
-  stroke-width:var(--design-card-border);
-  stroke-linecap:round;
-  stroke-linejoin:round;
+input.math-quiz-answer:is(.is-wrong,[aria-invalid="true"]) {
+  color:var(--design-error);
+  border-color:var(--design-error);
 }
-.math-quiz-mark.is-right { color:var(--design-balance-warning,#26b15e); }
-.math-quiz-mark.is-wrong { color:var(--design-error); }
+/* Accessible feedback only; no visible status icon, frame or reserved gap. */
+.quiz-answer-status {
+  position:absolute;
+  width:1px;
+  height:1px;
+  padding:0;
+  overflow:hidden;
+  clip-path:inset(50%);
+  white-space:nowrap;
+  pointer-events:none;
+}
 
 /* Quiz toolbar: one invisible grid, shared heading, B1 actions and PP gaps. */
 #quiz-toolbar:not([hidden]) {
@@ -797,7 +797,7 @@ h1 {
 }
 :is(.quiz-choice-answers,.math-basics-image-options) .math-basics-option-line {
   display:grid;
-  grid-template-columns:var(--design-calendar-bar-width) minmax(0,max-content) var(--design-icon-size);
+  grid-template-columns:var(--design-calendar-bar-width) minmax(0,max-content);
   align-items:center;
   justify-content:start;
   gap:var(--gap);
@@ -835,15 +835,9 @@ h1 {
   gap: 0;
 }
 
-.math-quiz-mark.math-basics-mark {
-  position:static;
-  transform:none;
-  flex:none;
-}
-
 .math-basics-input-row {
   display:grid;
-  grid-template-columns:var(--design-calendar-bar-width) minmax(0,var(--quiz-answer-width,12.2em)) var(--design-icon-size);
+  grid-template-columns:var(--design-calendar-bar-width) minmax(0,var(--quiz-answer-width,12.2em));
   align-items:center;
   justify-content:start;
   gap:var(--gap);
@@ -951,7 +945,7 @@ h1 {
   min-height:0;
 }
 .math-basics-image-options .math-basics-option-line {
-  grid-template-columns:var(--design-calendar-bar-width) minmax(0,120px) var(--design-icon-size);
+  grid-template-columns:var(--design-calendar-bar-width) minmax(0,120px);
 }
 .math-basics-image-options button {
   display:grid;
@@ -986,11 +980,9 @@ h1 {
   min-width:0;
   flex-wrap:nowrap;
 }
-.math-basics-sort > .math-basics-source-row { margin-inline-end:calc(var(--design-icon-size) + var(--gap)); }
 .math-basics-sort .math-basics-target-row {
   display:grid;
-  grid-template-columns:minmax(0,1fr) var(--design-icon-size);
-  gap:var(--gap);
+  grid-template-columns:minmax(0,1fr);
 }
 .math-basics-sort button {
   min-height:calc(var(--design-icon-size) + var(--gap));

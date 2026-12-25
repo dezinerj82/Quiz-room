@@ -1403,9 +1403,7 @@ function makeMathQuiz(questions, key, owner) {
       textPart(operation.result(question.a,question.b))
     );
 
-    const mark = document.createElement("span");
-    mark.className = "math-quiz-mark";
-    mark.setAttribute("role", "status");
+    const mark = quizAnswerStatus();
     card.append(equation, mark);
     grid.append(card);
     answers.push(input);
@@ -1416,7 +1414,6 @@ function makeMathQuiz(questions, key, owner) {
       input.dataset.checked = "false";
       input.dataset.correct = "false";
       input.classList.remove("is-right", "is-wrong");
-      mark.className = "math-quiz-mark";
       mark.textContent = "";
       mark.removeAttribute("aria-label");
       const entered = input.value.trim();
@@ -1450,9 +1447,7 @@ function makeMathQuiz(questions, key, owner) {
       updateQuizProgress();
       input.classList.remove("is-right", "is-wrong");
       input.classList.add(state);
-      mark.className = "math-quiz-mark " + state;
-      mark.innerHTML = correct ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
-      mark.setAttribute("aria-label", correct ? "Correct" : "Incorrect");
+      setQuizAnswerStatus(mark, correct);
       revise(question);
       tip.setAttribute("aria-hidden", "false");
 
@@ -1844,16 +1839,16 @@ function pm3Shape(shape) {
   return svg;
 }
 
-function pm3AnswerMark() {
-  const mark = document.createElement("span");
-  mark.className = "math-quiz-mark math-basics-mark";
-  mark.setAttribute("role", "status");
-  return mark;
+function quizAnswerStatus() {
+  const status = document.createElement("span");
+  status.className = "quiz-answer-status";
+  status.setAttribute("role", "status");
+  return status;
 }
 
-function pm3SetMark(mark, correct) {
-  mark.classList.add(correct ? "is-right" : "is-wrong");
-  mark.setAttribute("aria-label", correct ? "Correct" : "Incorrect");
+function setQuizAnswerStatus(status, correct, label = correct ? "Correct" : "Incorrect") {
+  status.setAttribute("aria-label", label);
+  status.textContent = label;
 }
 
 function pm3CanAnswer() {
@@ -1897,7 +1892,7 @@ function pm3ChoiceOptions(question, imageOptions) {
     button.type = "button";
     button.dataset.value = value;
     if (multiple) button.setAttribute("aria-pressed", "false");
-    const mark = pm3AnswerMark();
+    const mark = quizAnswerStatus();
     if (imageOptions) {
       button.append(pm3Shape(value));
       button.setAttribute("aria-label", "Picture option");
@@ -1926,8 +1921,7 @@ function pm3ChoiceOptions(question, imageOptions) {
         ? value.toLowerCase() === String(question.answer).trim().toLowerCase()
         : value === question.answer;
       button.classList.add(correct ? "is-right" : "is-wrong");
-      pm3SetMark(mark, correct);
-      mark.innerHTML = correct ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
+      setQuizAnswerStatus(mark, correct);
       pm3CommitAnswer(correct);
     });
     const line = document.createElement("div");
@@ -1954,7 +1948,7 @@ function pm3TypingAnswer(question) {
   input.autocapitalize="off";
   if(words)row.style.setProperty("--quiz-answer-width","36em");
   input.setAttribute("aria-label", "Type your answer and press Enter");
-  const mark = pm3AnswerMark();
+  const mark = quizAnswerStatus();
   const grade = entered => words ? pm3NormalizeWords(entered) === pm3NormalizeWords(question.answer) :
     quizQuestionAnswerMatches(question,entered,question.answer);
   input.addEventListener("input", () => {
@@ -1968,8 +1962,7 @@ function pm3TypingAnswer(question) {
     if(!pm3CanAnswer()||!entered)return;
     const correct=grade(entered);
     input.classList.add(correct ? "is-right" : "is-wrong");
-    pm3SetMark(mark, correct);
-    mark.innerHTML = correct ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
+    setQuizAnswerStatus(mark, correct);
     pm3CommitAnswer(correct);
     input.blur();
   });
@@ -1988,7 +1981,7 @@ function pm3FillBlanksAnswer(question) {
   const sentence = document.createElement("div");
   sentence.className = "quiz-fill-sentence";
   const fields = [];
-  const mark = pm3AnswerMark();
+  const mark = quizAnswerStatus();
   parts.forEach((part, index) => {
     if (part) {
       const text = document.createElement("span");
@@ -2029,8 +2022,7 @@ function pm3FillBlanksAnswer(question) {
         correct = correct && matched;
         field.setAttribute("aria-invalid", String(!matched));
       });
-      pm3SetMark(mark, correct);
-      mark.innerHTML = correct ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
+      setQuizAnswerStatus(mark, correct);
       input.blur();
       pm3CommitAnswer(correct);
     });
@@ -2078,7 +2070,7 @@ function pm3SortAnswer(question) {
   targetRow.className = "math-basics-target-row";
   const targets = document.createElement("div");
   targets.className = "math-basics-source-row";
-  const mark = pm3AnswerMark();
+  const mark = quizAnswerStatus();
   targetRow.append(targets, mark);
   region.append(source, targetRow);
   const order = shufflePM3(question.values);
@@ -2102,8 +2094,7 @@ function pm3SortAnswer(question) {
       targets.querySelectorAll("button").forEach((button, i) => {
         button.classList.add(placed[i] === question.answer[i] ? "is-right" : "is-wrong");
       });
-      pm3SetMark(mark, correct);
-      mark.innerHTML = correct ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
+      setQuizAnswerStatus(mark, correct);
       pm3CommitAnswer(correct);
     }
   }
@@ -3054,10 +3045,8 @@ function checkMultipleChoice(question) {
     if (!chosen && !required) continue;
     const matched = chosen === required;
     button.classList.add(matched ? "is-right" : "is-wrong");
-    const mark = button.parentElement.querySelector(".math-basics-mark");
-    pm3SetMark(mark, matched);
-    mark.innerHTML = matched ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>';
-    mark.setAttribute("aria-label", matched ? "Correct selection" : chosen ? "Incorrect selection" : "Missed correct answer");
+    const mark = button.parentElement.querySelector(".quiz-answer-status");
+    setQuizAnswerStatus(mark, matched, matched ? "Correct selection" : chosen ? "Incorrect selection" : "Missed correct answer");
   }
   pm3CommitAnswer(correct);
 }
