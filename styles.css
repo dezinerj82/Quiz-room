@@ -27,7 +27,7 @@
   --design-highlight-vertical: 0px; /* B2 Vertical extension */
   --design-marker-height: calc(1em + 2 * var(--design-highlight-vertical));
   --design-button-pad-y: 2px;
-  --design-underline-thickness:2px; /* L1 Underline */
+  --design-underline-thickness:2px; /* L1 Underline and navigation arrow stroke */
   --design-underline-offset: 0.3em; /* B3 Underline offset / diagram dot gap */
   --design-login-pad-y: 18px;
   --design-medium-gap: 18px; /* G4 Medium gap */
@@ -150,7 +150,7 @@ h1 {
   --design-marker-bleed:0.38em;
   --design-control-pad-x: .18em;
   --design-past: #ededed;
-  --design-card-border:1px; /* L2 Card outline and icon stroke */
+  --design-card-border:1px; /* L2 Card outline and other icon stroke */
   --design-group-6-border:#a79bca;
   --design-group-6-highlight:#e2deed;
   --design-green:#70b9aa;
@@ -283,7 +283,10 @@ h1 {
 .record-date-group > .entry-row[data-category-toggle] > strong { text-align:left; font-weight:var(--design-navigation-weight); font-size:var(--small-heading); white-space:nowrap; }
 .record-date-group:not(#quiz-list .record-date-group) > [data-category-rows]:not([hidden]) { margin-top:var(--gap); }
 [data-category-rows]:not(#quiz-list [data-category-rows]) > .entry-row:not(:last-child) { margin-bottom:var(--gap); }
-[data-category-toggle] svg { display:block; width:var(--design-icon-size); height:var(--design-icon-size); stroke:var(--design-blue); stroke-width:var(--design-card-border); fill:none; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+[data-category-toggle] svg { display:block; width:var(--design-icon-size); height:var(--design-icon-size); stroke:var(--design-blue); fill:none; stroke-linecap:round; stroke-linejoin:round; flex:none; }
+/* Navigation arrows use the same L1 thickness as an underline. Keep the
+   16px icon frame and prevent the 24-unit viewBox scaling the line weight. */
+:is([data-category-toggle],.scroll-buttons) svg path { stroke-width:var(--design-underline-thickness); vector-effect:non-scaling-stroke; }
 [data-category-toggle][aria-expanded="true"] svg { transform:rotate(90deg); }
 #quiz-list button:disabled { cursor:default; }
 #score-dialog .record-date-group > .entry-row[data-category-toggle] { justify-content:space-between; width:100%; padding:0; border-radius:0; background:transparent; }
@@ -692,10 +695,9 @@ input.math-quiz-answer:is(.is-wrong,[aria-invalid="true"]) {
   border:0;
   padding:0;
   background:transparent;
-  --word-focus-colour:var(--marker,var(--orange));
+  --word-focus-colour:var(--marker);
 }
-.quiz-question-submit:not(:disabled):is(:hover,:active,:focus-visible) { --word-focus-colour:var(--design-hover); }
-.quiz-question-submit:disabled { color:var(--design-inactive-button-text); --word-focus-colour:var(--design-past); cursor:default; }
+.quiz-question-submit:disabled { cursor:default; }
 .quiz-question-submit[hidden] { display:inline-flex; visibility:hidden; }
 .quiz-matching {
   display:grid;
