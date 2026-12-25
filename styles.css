@@ -479,19 +479,20 @@ h1 {
 .math-quiz-answer:focus {
   border-color:var(--design-focus);
 }
-/* Existing C5/C4 answer colours on the typed text and T2 underline. */
+/* Checked answers: C5/C4 text and B1 paint only. Hide the existing input
+   underline without removing its border thickness or changing field geometry. */
 input.math-quiz-answer:is(.is-right,[aria-invalid="false"]) {
   color:var(--design-balance-warning);
-  border-color:var(--design-balance-warning);
+  border-color:transparent;
   --equation-answer-paint:var(--design-complete);
 }
 input.math-quiz-answer:is(.is-wrong,[aria-invalid="true"]) {
   color:var(--design-error);
-  border-color:var(--design-error);
+  border-color:transparent;
   --equation-answer-paint:var(--design-pending);
 }
 /* Equation-only B1 width exception: paint inside the existing checked answer input,
-   full field width, with unchanged marker height, rounded ends and T2 underline. */
+   full field width, with unchanged marker height, rounded ends and input geometry. */
 .math-quiz-equation > input.math-quiz-answer:is(.is-right,.is-wrong) {
   --equation-paint-radius:calc(var(--design-marker-height) / 2);
   background-image:
@@ -831,14 +832,6 @@ input.math-quiz-answer:is(.is-wrong,[aria-invalid="true"]) {
 .quiz-choice-answers button:not(:disabled):is(:hover,:focus-visible) > .shared-focus-text,.math-basics-sort button:not(:disabled):is(:hover,:focus-visible,.math-basics-drag-over,.math-basics-dragging) > .shared-focus-text,.quiz-matching button:is(:not(:disabled):hover,:not(:disabled):focus-visible,[aria-pressed="true"]) > .shared-focus-text,.quiz-match-cell.drop-hover button > .shared-focus-text { --word-focus-colour:var(--design-hover); }
 .quiz-choice-answers button.is-right > .shared-focus-text,.math-basics-sort button.math-basics-slot.is-right > .shared-focus-text { --word-focus-colour:var(--design-complete); color:var(--design-balance-warning); }
 .quiz-choice-answers button.is-wrong > .shared-focus-text,.math-basics-sort button.math-basics-slot.is-wrong > .shared-focus-text { --word-focus-colour:var(--design-pending); color:var(--design-error); }
-/* B1 + L1 checked-answer default for textual choice labels only. The existing
-   sort/input underlines, image fill/outline and matching lines stay unchanged. */
-.quiz-choice-answers button:is(.is-right,.is-wrong) > .shared-focus-text > .shared-label-text {
-  text-decoration-line:underline;
-  text-decoration-color:currentColor;
-  text-decoration-thickness:var(--design-underline-thickness);
-  text-underline-offset:var(--design-underline-offset);
-}
 
 #main-page .math-basics-card button:disabled {
   cursor: default;
@@ -1059,8 +1052,7 @@ input.math-quiz-answer:is(.is-wrong,[aria-invalid="true"]) {
 .math-basics-sort button.math-basics-slot {
   border-bottom:var(--design-t2-bottom,var(--design-underline-thickness) solid var(--design-blue));
 }
-.math-basics-sort button.math-basics-slot.is-right { border-color:var(--design-balance-warning); }
-.math-basics-sort button.math-basics-slot.is-wrong { border-color:var(--design-error); }
+.math-basics-sort button.math-basics-slot:is(.is-right,.is-wrong) { border-color:transparent; }
 .quiz-tip-sequence {
   display:flex;
   flex-wrap:wrap;
