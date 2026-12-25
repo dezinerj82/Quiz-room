@@ -691,7 +691,7 @@ input.math-quiz-answer:is(.is-wrong,[aria-invalid="true"]) {
   border:0;
   padding:0;
   background:transparent;
-  --word-focus-colour:var(--orange);
+  --word-focus-colour:var(--marker,var(--orange));
 }
 .quiz-question-submit:not(:disabled):is(:hover,:active,:focus-visible) { --word-focus-colour:var(--design-hover); }
 .quiz-question-submit:disabled { color:var(--design-inactive-button-text); --word-focus-colour:var(--design-past); cursor:default; }
