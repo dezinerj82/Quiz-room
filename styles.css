@@ -313,7 +313,7 @@ h1 {
   display:grid;
   grid-template-columns:minmax(0,45fr) minmax(0,55fr);
   grid-template-rows:minmax(calc(var(--subtitle) * var(--design-title-leading)),max-content) minmax(0,1fr) auto;
-  column-gap:var(--gap);
+  column-gap:var(--design-wide-gap);
   row-gap:0;
   height:100%;
   min-height:0;
