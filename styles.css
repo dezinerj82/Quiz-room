@@ -1002,8 +1002,8 @@ svg.quiz-correction-underline {
 
 .math-basics-picture {
   display:grid;
-  place-items:start center;
-  align-self:center;
+  place-items:start;
+  align-self:flex-start;
   flex:none;
   width:160px;
   max-width:100%;
@@ -1028,6 +1028,7 @@ svg.quiz-correction-underline {
   flex-wrap:wrap;
   gap:var(--compact-gap);
 }
+.quiz-question-panel > .quiz-tip-figure { justify-content:flex-start; }
 .quiz-tip-figure svg {
   display:block;
   font-size:var(--normal);

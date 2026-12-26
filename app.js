@@ -2926,7 +2926,22 @@ function createQuizQuestionForm(question, prompt, answers, pictures = []) {
 
 // Fit each tip diagram to its painted height while preserving its Normal-linked scale.
 function fitQuizTipDiagrams(card) {
+  // Only standalone question pictures move to the left; option and tipsheet SVGs stay as before.
+  for (const svg of card.querySelectorAll(".quiz-question-panel > .math-basics-picture > svg")) {
+    const {y, width, height} = svg.viewBox.baseVal;
+    let left = Infinity;
+    for (const part of svg.querySelectorAll("path,rect,circle,ellipse,line,polyline,polygon,text")) {
+      const paint = getComputedStyle(part);
+      const stroke = paint.stroke === "none" ? 0 : (parseFloat(paint.strokeWidth) || 0) / 2;
+      left = Math.min(left, part.getBBox().x - stroke);
+    }
+    if (Number.isFinite(left)) {
+      svg.setAttribute("viewBox", [left, y, width, height].join(" "));
+      svg.setAttribute("preserveAspectRatio", "xMinYMid meet");
+    }
+  }
   for (const svg of card.querySelectorAll(".quiz-tip-figure svg")) {
+    const questionPicture = !!svg.closest(".quiz-question-panel > .quiz-tip-figure");
     const {x, y, width, height} = svg.viewBox.baseVal;
     const style = getComputedStyle(svg);
     const pixelWidth = parseFloat(style.width);
@@ -2960,16 +2975,18 @@ function fitQuizTipDiagrams(card) {
       }
       let top = Infinity;
       let bottom = -Infinity;
+      let left = Infinity;
       for (const part of svg.querySelectorAll("path,rect,circle,ellipse,line,polyline,polygon,text")) {
         const box = part.getBBox();
         const paint = getComputedStyle(part);
         const stroke = paint.stroke === "none" ? 0 : (parseFloat(paint.strokeWidth) || 0) / 2;
         top = Math.min(top, box.y - stroke);
         bottom = Math.max(bottom, box.y + box.height + stroke);
+        if (questionPicture) left = Math.min(left, box.x - stroke);
       }
       const viewHeight = bottom - top;
       if (!Number.isFinite(viewHeight) || viewHeight <= 0) return;
-      svg.setAttribute("viewBox", [viewX, top, viewWidth, viewHeight].join(" "));
+      svg.setAttribute("viewBox", [questionPicture && Number.isFinite(left) ? left : viewX, top, viewWidth, viewHeight].join(" "));
       svg.style.setProperty("--quiz-tip-figure-height", (viewHeight * scale / fontSize) + "em");
     };
     fit();
