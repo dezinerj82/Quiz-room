@@ -1242,9 +1242,37 @@ quizContent.addEventListener("focusin", event => {
 });
 quizContent.addEventListener("focusout", hideEnglishTooltip);
 
+// This is a tipsheet presentation check, never an answer-grading rule.
+function quizTipIsAnswerOnly(question, example) {
+  const types = ["choice", "multiple-choice", "true-false", "image-question", "image-choice", "typing", "fill-blanks", "sort", "matching"];
+  if (!types.includes(question.type) || typeof example !== "string" || !example.trim() || question.answer == null) return false;
+  const normalize = value => {
+    const text = String(value).normalize("NFC").trim().replace(/\s+/g, " ");
+    const numeric = /^[+-]?\d{1,3}(?:,\d{3})+(?:\.\d+)?$/.test(text) ? text.replace(/,/g, "") : text;
+    return question.answerComparison?.caseSensitive === false || question.type === "true-false"
+      ? numeric.toLocaleLowerCase("en-GB") : numeric;
+  };
+  const groups = (Array.isArray(question.answer) ? question.answer : [question.answer])
+    .map(answer => (Array.isArray(answer) ? answer : [answer]).map(normalize));
+  const text = normalize(example);
+  if (groups.length === 1) return groups[0].includes(text);
+  // Only a literal list of the answers is redundant. Keep equations, comparison
+  // sequences, arrows, explanatory sentences, worked examples and diagrams.
+  const parts = example.trim().split(/,\s+|;\s+|\s+and\s+|\n+/).map(normalize);
+  if (parts.length !== groups.length) return false;
+  if (question.type !== "multiple-choice") return groups.every((group, index) => group.includes(parts[index]));
+  const remaining = [...parts];
+  return groups.every(group => {
+    const index = remaining.findIndex(part => group.includes(part));
+    if (index === -1) return false;
+    remaining.splice(index, 1);
+    return true;
+  });
+}
+
 function createAnswerExplanation(question) {
   const shared = createSharedTipsheet(question.tip?.title || question.topic || "");
-  if(question.tip?.example) shared.workedExample(question.tip.example);
+  if (question.tip?.example && !quizTipIsAnswerOnly(question, question.tip.example)) shared.workedExample(question.tip.example);
   if(question.tip?.concept) shared.appendProse(question.tip.concept);
   const visual = quizTipVisual(question.tip?.visual, question.id.startsWith("PM3-EX-FR-"));
   if (visual) shared.appendVisual(visual);
@@ -1881,6 +1909,37 @@ function pm3CommitAnswer(correct) {
   updateQuizProgress();
 }
 
+// Correct-answer guidance is separate from the learner's submitted status.
+function quizCorrectAnswerUnderline(host) {
+  const ns = "http://www.w3.org/2000/svg";
+  host.classList.add("quiz-correction-anchor");
+  const svg = document.createElementNS(ns, "svg");
+  svg.classList.add("quiz-correction-underline");
+  svg.setAttribute("aria-hidden", "true");
+  const line = document.createElementNS(ns, "line");
+  line.setAttribute("class", "quiz-correction-line");
+  line.setAttribute("x1", "0");
+  line.setAttribute("y1", "50%");
+  line.setAttribute("x2", "100%");
+  line.setAttribute("y2", "50%");
+  svg.append(line);
+  host.append(svg);
+}
+function quizCorrectAnswerText(value) {
+  const label = document.createElement("span");
+  label.className = "quiz-correction-text";
+  label.textContent = String(value);
+  label.setAttribute("role", "note");
+  label.setAttribute("aria-label", "Correct answer: " + String(value));
+  quizCorrectAnswerUnderline(label);
+  return label;
+}
+function quizCorrectChoice(button) {
+  quizCorrectAnswerUnderline(button.querySelector(".shared-focus-text") || button);
+  const status = button.parentElement.querySelector(".quiz-answer-status");
+  setQuizAnswerStatus(status, true, "Correct answer (not selected)");
+}
+
 function pm3ChoiceOptions(question, imageOptions) {
   const choices = document.createElement("div");
   const multiple = question.type === "multiple-choice";
@@ -1917,11 +1976,17 @@ function pm3ChoiceOptions(question, imageOptions) {
         updateQuizProgress();
         return;
       }
-      const correct = question.type === "true-false"
-        ? value.toLowerCase() === String(question.answer).trim().toLowerCase()
-        : value === question.answer;
+      const isCorrect = option => question.type === "true-false"
+        ? String(option).toLowerCase() === String(question.answer).trim().toLowerCase()
+        : option === question.answer;
+      const correct = isCorrect(value);
       button.classList.add(correct ? "is-right" : "is-wrong");
       setQuizAnswerStatus(mark, correct);
+      if (!correct) {
+        for (const option of choices.querySelectorAll("button")) {
+          if (option !== button && isCorrect(option.dataset.value)) quizCorrectChoice(option);
+        }
+      }
       pm3CommitAnswer(correct);
     });
     const line = document.createElement("div");
@@ -1936,6 +2001,8 @@ function pm3NormalizeWords(value){
   return String(value).normalize("NFC").toLowerCase().trim().replace(/[\-‐‑]/g," ").replace(/\s+/g," ");
 }
 function pm3TypingAnswer(question) {
+  const frame = document.createElement("div");
+  frame.className = "quiz-typed-answer";
   const row = document.createElement("div");
   row.className = "math-basics-input-row";
   const input = document.createElement("input");
@@ -1946,7 +2013,7 @@ function pm3TypingAnswer(question) {
   input.autocomplete="off";
   input.spellcheck=false;
   input.autocapitalize="off";
-  if(words)row.style.setProperty("--quiz-answer-width","36em");
+  if(words)frame.style.setProperty("--quiz-answer-width","36em");
   input.setAttribute("aria-label", "Type your answer and press Enter");
   const mark = quizAnswerStatus();
   const grade = entered => words ? pm3NormalizeWords(entered) === pm3NormalizeWords(question.answer) :
@@ -1964,11 +2031,13 @@ function pm3TypingAnswer(question) {
     input.classList.add(correct ? "is-right" : "is-wrong");
     row.dataset.checkedAnswerText = input.value;
     setQuizAnswerStatus(mark, correct);
+    if (!correct) frame.append(quizCorrectAnswerText(question.answer));
     pm3CommitAnswer(correct);
     input.blur();
   });
   row.append(input, mark);
-  return row;
+  frame.append(row);
+  return frame;
 }
 
 // Fill-in-blanks: sentence contains [[blank]] for each entry in answer.
@@ -1999,9 +2068,11 @@ function pm3FillBlanksAnswer(question) {
       const index = fields.length;
       const alternatives = Array.isArray(expected[index]) ? expected[index] : [expected[index]];
       const length = Math.max(...alternatives.map(value => String(value).length));
+      const stack = document.createElement("span");
+      stack.className = "quiz-fill-stack";
+      stack.style.setProperty("--quiz-blank-width", Math.max(4, Math.min(24, length + 2)) + "ch");
       const field = document.createElement("span");
       field.className = "quiz-fill-field";
-      field.style.setProperty("--quiz-blank-width", Math.max(4, Math.min(24, length + 2)) + "ch");
       const input = document.createElement("input");
       input.type = "text";
       input.className = "math-quiz-answer";
@@ -2030,13 +2101,15 @@ function pm3FillBlanksAnswer(question) {
           correct = correct && matched;
           field.setAttribute("aria-invalid", String(!matched));
           field.parentElement.dataset.checkedAnswerText = field.value;
+          if (!matched) field.parentElement.parentElement.append(quizCorrectAnswerText(accepted[0]));
         });
         setQuizAnswerStatus(mark, correct);
         input.blur();
         pm3CommitAnswer(correct);
       });
       field.append(input);
-      sentence.append(field);
+      stack.append(field);
+      sentence.append(stack);
     });
     if (multipleLines) frame.append(sentence);
   });
@@ -2103,7 +2176,9 @@ function pm3SortAnswer(question) {
     if (placed.every(item => item !== null)) {
       const correct = placed.every((item, i) => item === question.answer[i]);
       targets.querySelectorAll("button").forEach((button, i) => {
-        button.classList.add(placed[i] === question.answer[i] ? "is-right" : "is-wrong");
+        const matched = placed[i] === question.answer[i];
+        button.classList.add(matched ? "is-right" : "is-wrong");
+        if (!matched) button.parentElement.append(quizCorrectAnswerText(question.answer[i]));
       });
       setQuizAnswerStatus(mark, correct);
       pm3CommitAnswer(correct);
@@ -2219,7 +2294,10 @@ function pm3SortAnswer(question) {
         const dropped = event.dataTransfer.getData("text/plain");
         place(dropped, index);
       });
-      targets.append(button);
+      const slot = document.createElement("div");
+      slot.className = "quiz-sort-slot";
+      slot.append(button);
+      targets.append(slot);
     });
   }
   source.addEventListener("dragover", event => event.preventDefault());
@@ -2783,7 +2861,7 @@ function createQuizQuestionForm(question, prompt, answers, pictures = []) {
   }
   const visual = quizTipVisual(revision?.visual, question.id.startsWith("PM3-EX-FR-"));
   if (visual) appendVisual(visual);
-  if (revision?.example) workedExample(revision.example);
+  if (revision?.example && !quizTipIsAnswerOnly(question, revision.example)) workedExample(revision.example);
   appendProse(explanation);
   if (question.type === "written-answer" && question.exampleAnswer) {
     appendProse("Example answer: " + question.exampleAnswer);
@@ -3053,11 +3131,13 @@ function checkMultipleChoice(question) {
     const chosen = button.getAttribute("aria-pressed") === "true";
     const required = expected.has(button.dataset.value);
     if (chosen !== required) correct = false;
-    if (!chosen && !required) continue;
-    const matched = chosen === required;
-    button.classList.add(matched ? "is-right" : "is-wrong");
-    const mark = button.parentElement.querySelector(".quiz-answer-status");
-    setQuizAnswerStatus(mark, matched, matched ? "Correct selection" : chosen ? "Incorrect selection" : "Missed correct answer");
+    if (chosen) {
+      button.classList.add(required ? "is-right" : "is-wrong");
+      const mark = button.parentElement.querySelector(".quiz-answer-status");
+      setQuizAnswerStatus(mark, required, required ? "Correct selection" : "Incorrect selection");
+    } else if (required) {
+      quizCorrectChoice(button);
+    }
   }
   pm3CommitAnswer(correct);
 }

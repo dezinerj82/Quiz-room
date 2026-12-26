@@ -743,17 +743,56 @@ input.math-quiz-answer:is(.is-wrong,[aria-invalid="true"]) {
   overflow:visible;
   pointer-events:none;
 }
-.quiz-match-line {
+.quiz-match-line,.quiz-correction-line {
   fill:none;
   stroke:currentColor;
   stroke-width:var(--design-card-border);
   stroke-linecap:round;
 }
 .quiz-match-anchor,.quiz-match-line.pending,.quiz-match-arrow.pending { color:var(--subject-colour,var(--marker)); }
-.quiz-match-anchor.correct,.quiz-match-line.correct,.quiz-match-arrow.correct,.quiz-match-line.solution,.quiz-match-arrow.solution { color:var(--design-balance-warning); }
+.quiz-match-anchor.correct,.quiz-match-line.correct,.quiz-match-arrow.correct,.quiz-match-line.solution,.quiz-match-arrow.solution,.quiz-correction-line { color:var(--design-balance-warning); }
 .quiz-match-anchor.incorrect,.quiz-match-line.incorrect,.quiz-match-arrow.incorrect { color:var(--design-error); }
-.quiz-match-line.solution { stroke-dasharray:1 4; }
+.quiz-match-line.solution,.quiz-correction-line { stroke-dasharray:1 4; }
 .quiz-match-arrow { fill:currentColor; }
+/* Solution guidance reuses Matching's L2/C5 dashed stroke. Absolute paint
+   does not change existing text, image, answer frame or gap dimensions. */
+.quiz-correction-anchor { position:relative; }
+svg.quiz-correction-underline {
+  display:block;
+  position:absolute;
+  inset-inline:0;
+  bottom:calc(-1 * var(--design-underline-offset));
+  width:100%;
+  height:var(--design-card-border);
+  overflow:visible;
+  pointer-events:none;
+}
+.quiz-correction-text {
+  display:inline-block;
+  width:fit-content;
+  min-width:0;
+  max-width:100%;
+  color:var(--teal);
+  font:inherit;
+  overflow-wrap:anywhere;
+}
+.quiz-typed-answer,.quiz-sort-slot {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:var(--gap);
+  min-width:0;
+}
+.quiz-typed-answer > .quiz-correction-text {
+  justify-self:start;
+  margin-inline-start:calc(var(--design-calendar-bar-width) + var(--gap));
+  max-width:min(var(--quiz-answer-width,12.2em),calc(100% - var(--design-calendar-bar-width) - var(--gap)));
+}
+.quiz-sort-slot > .quiz-correction-text,.quiz-fill-stack > .quiz-correction-text {
+  justify-self:center;
+  text-align:center;
+}
+.math-basics-sort .math-basics-target-row .math-basics-source-row:has(.quiz-correction-text) { align-items:start; }
+
 .quiz-tip-sheet {
   font-size:var(--normal);
   line-height:var(--design-body-leading);
@@ -897,12 +936,15 @@ input.math-quiz-answer:is(.is-wrong,[aria-invalid="true"]) {
   font-size:var(--small-text);
   color:var(--design-inactive-button-text);
 }
-.quiz-fill-field {
+.quiz-fill-field,.quiz-fill-stack {
   display:inline-grid;
   grid-template-columns:minmax(0,var(--quiz-blank-width,4ch));
   align-items:center;
   max-width:100%;
+  min-width:0;
 }
+.quiz-fill-stack { gap:var(--gap); }
+.quiz-fill-sentence:has(.quiz-correction-text) { align-items:baseline; }
 /* Non-equation typed B1: the measured text is invisible, excluded from the
    accessibility name, and used only to size the rounded paint behind the input.
    The existing row/blank hosts the paint; no new layout box or input width. */
@@ -973,7 +1015,7 @@ input.math-quiz-answer:is(.is-wrong,[aria-invalid="true"]) {
   width:100%;
   height:100%;
 }
-.math-basics-picture svg > :first-child,.quiz-tip-figure svg > :first-child,.math-basics-image-options button svg > :first-child,.quiz-matching button svg > :first-child {
+.math-basics-picture svg > :first-child,.quiz-tip-figure svg > :first-child,.math-basics-image-options button > svg:not(.quiz-correction-underline) > :first-child,.quiz-matching button svg > :first-child {
   fill:var(--subject-colour,var(--marker));
   stroke:var(--accent);
   stroke-width:var(--design-card-border);
@@ -1018,19 +1060,19 @@ input.math-quiz-answer:is(.is-wrong,[aria-invalid="true"]) {
   display:grid;
   place-items:center;
 }
-.math-basics-image-options button svg {
+.math-basics-image-options button > svg:not(.quiz-correction-underline) {
   display:block;
   width:100%;
   height:110px;
 }
-.math-basics-image-options button:not(:disabled):is(:hover,:focus-visible) svg > :first-child {
+.math-basics-image-options button:not(:disabled):is(:hover,:focus-visible) > svg:not(.quiz-correction-underline) > :first-child {
   fill:var(--design-hover);
 }
-.math-basics-image-options button.is-right svg > :first-child {
+.math-basics-image-options button.is-right > svg:not(.quiz-correction-underline) > :first-child {
   fill:var(--design-complete);
   stroke:var(--design-balance-warning);
 }
-.math-basics-image-options button.is-wrong svg > :first-child {
+.math-basics-image-options button.is-wrong > svg:not(.quiz-correction-underline) > :first-child {
   fill:var(--design-pending);
   stroke:var(--design-error);
 }
