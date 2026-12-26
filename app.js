@@ -2882,6 +2882,7 @@ function createQuizQuestionForm(question, prompt, answers, pictures = []) {
   const questionPanel = document.createElement("div");
   questionPanel.className = "quiz-question-panel";
   questionPanel.append(...pictures);
+  let multipleChoiceSubmit = null;
   const guideText=typeof question.intro==="string"&&question.intro.trim()?question.intro:guides[question.type];
   if (guideText) {
     const guide = document.createElement("div");
@@ -2890,7 +2891,7 @@ function createQuizQuestionForm(question, prompt, answers, pictures = []) {
     addEnglishWordHints(instruction, guideText);
     guide.append(instruction);
     if (["multiple-choice", "written-answer"].includes(question.type)) {
-      guide.classList.add("quiz-question-guide-row");
+      if (question.type === "written-answer") guide.classList.add("quiz-question-guide-row");
       const submit = document.createElement("button");
       submit.type = "button";
       submit.className = "quiz-question-submit";
@@ -2908,12 +2909,20 @@ function createQuizQuestionForm(question, prompt, answers, pictures = []) {
         if (question.type === "multiple-choice") checkMultipleChoice(question);
         else answers.checkAnswer();
       });
-      guide.append(submit);
+      if (question.type === "multiple-choice") multipleChoiceSubmit = submit;
+      else guide.append(submit);
     }
     questionPanel.append(guide);
   }
   if (pictures.length || guideText) questionBody.append(questionPanel);
-  questionBody.append(answers);
+  if (multipleChoiceSubmit) {
+    // Keep the existing G2 between the instruction and answers; use G1 below
+    // the options without making Submit itself a selectable answer.
+    const answerPanel = document.createElement("div");
+    answerPanel.className = "quiz-question-panel";
+    answerPanel.append(answers, multipleChoiceSubmit);
+    questionBody.append(answerPanel);
+  } else questionBody.append(answers);
   const questionScroll = createScrollControls(questionBody);
   questionFrame.append(prompt, questionBody, questionScroll.footer);
   form.append(questionFrame, tip);
@@ -2926,18 +2935,30 @@ function createQuizQuestionForm(question, prompt, answers, pictures = []) {
 
 // Fit each tip diagram to its painted height while preserving its Normal-linked scale.
 function fitQuizTipDiagrams(card) {
-  // Only standalone question pictures move to the left; option and tipsheet SVGs stay as before.
+  // Fit the standalone picture box to its existing painted image, not the
+  // image to a new box. Keep the box left-aligned and its picture centred.
+  // Image-choice and matching SVGs deliberately retain their equal-sized boxes.
   for (const svg of card.querySelectorAll(".quiz-question-panel > .math-basics-picture > svg")) {
-    const {y, width, height} = svg.viewBox.baseVal;
-    let left = Infinity;
+    const {width, height} = svg.viewBox.baseVal;
+    const style = getComputedStyle(svg);
+    const scale = Math.min(parseFloat(style.width) / width, parseFloat(style.height) / height);
+    if (!(scale > 0)) continue;
+    let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;
     for (const part of svg.querySelectorAll("path,rect,circle,ellipse,line,polyline,polygon,text")) {
+      const box = part.getBBox();
       const paint = getComputedStyle(part);
       const stroke = paint.stroke === "none" ? 0 : (parseFloat(paint.strokeWidth) || 0) / 2;
-      left = Math.min(left, part.getBBox().x - stroke);
+      left = Math.min(left, box.x - stroke);
+      top = Math.min(top, box.y - stroke);
+      right = Math.max(right, box.x + box.width + stroke);
+      bottom = Math.max(bottom, box.y + box.height + stroke);
     }
-    if (Number.isFinite(left)) {
-      svg.setAttribute("viewBox", [left, y, width, height].join(" "));
-      svg.setAttribute("preserveAspectRatio", "xMinYMid meet");
+    const viewWidth = right - left, viewHeight = bottom - top;
+    if (Number.isFinite(viewWidth) && viewWidth > 0 && Number.isFinite(viewHeight) && viewHeight > 0) {
+      svg.setAttribute("viewBox", [left, top, viewWidth, viewHeight].join(" "));
+      svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+      svg.parentElement.style.setProperty("--quiz-question-picture-width", (viewWidth * scale) + "px");
+      svg.parentElement.style.setProperty("--quiz-question-picture-height", "auto");
     }
   }
   for (const svg of card.querySelectorAll(".quiz-tip-figure svg")) {
@@ -2975,18 +2996,28 @@ function fitQuizTipDiagrams(card) {
       }
       let top = Infinity;
       let bottom = -Infinity;
-      let left = Infinity;
+      let left = Infinity, right = -Infinity;
       for (const part of svg.querySelectorAll("path,rect,circle,ellipse,line,polyline,polygon,text")) {
         const box = part.getBBox();
         const paint = getComputedStyle(part);
         const stroke = paint.stroke === "none" ? 0 : (parseFloat(paint.strokeWidth) || 0) / 2;
         top = Math.min(top, box.y - stroke);
         bottom = Math.max(bottom, box.y + box.height + stroke);
-        if (questionPicture) left = Math.min(left, box.x - stroke);
+        if (questionPicture) {
+          left = Math.min(left, box.x - stroke);
+          right = Math.max(right, box.x + box.width + stroke);
+        }
       }
       const viewHeight = bottom - top;
       if (!Number.isFinite(viewHeight) || viewHeight <= 0) return;
-      svg.setAttribute("viewBox", [questionPicture && Number.isFinite(left) ? left : viewX, top, viewWidth, viewHeight].join(" "));
+      const fittedWidth = right - left;
+      if (questionPicture && Number.isFinite(fittedWidth) && fittedWidth > 0) {
+        svg.setAttribute("viewBox", [left, top, fittedWidth, viewHeight].join(" "));
+        svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+        svg.style.setProperty("--quiz-question-figure-width", (fittedWidth * scale / fontSize) + "em");
+      } else {
+        svg.setAttribute("viewBox", [viewX, top, viewWidth, viewHeight].join(" "));
+      }
       svg.style.setProperty("--quiz-tip-figure-height", (viewHeight * scale / fontSize) + "em");
     };
     fit();

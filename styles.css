@@ -697,6 +697,13 @@ input.math-quiz-answer:is(.is-wrong,[aria-invalid="true"]) {
   background:transparent;
   --word-focus-colour:var(--marker);
 }
+/* The local Multiple Choice Submit is a content-fit button below the
+   options; its B1 bleed is kept inside the left-aligned button box. */
+.quiz-question-panel > .quiz-question-submit {
+  align-self:flex-start;
+  font-size:var(--small-text);
+  padding-inline:var(--design-marker-bleed);
+}
 .quiz-question-submit:disabled { cursor:default; }
 .quiz-question-submit[hidden] { display:inline-flex; visibility:hidden; }
 .quiz-matching {
@@ -1002,18 +1009,18 @@ svg.quiz-correction-underline {
 
 .math-basics-picture {
   display:grid;
-  place-items:start;
+  place-items:center;
   align-self:flex-start;
   flex:none;
-  width:160px;
+  width:var(--quiz-question-picture-width,160px);
   max-width:100%;
-  height:110px;
+  height:var(--quiz-question-picture-height,110px);
   padding:0;
 }
 .math-basics-picture svg {
   display:block;
   width:100%;
-  height:100%;
+  height:var(--quiz-question-picture-height,100%);
 }
 .math-basics-picture svg > :first-child,.quiz-tip-figure svg > :first-child,.math-basics-image-options button > svg:not(.quiz-correction-underline) > :first-child,.quiz-matching button svg > :first-child {
   fill:var(--subject-colour,var(--marker));
@@ -1028,12 +1035,15 @@ svg.quiz-correction-underline {
   flex-wrap:wrap;
   gap:var(--compact-gap);
 }
-.quiz-question-panel > .quiz-tip-figure { justify-content:flex-start; }
+.quiz-question-panel > .quiz-tip-figure {
+  align-self:flex-start;
+  justify-content:center;
+}
 .quiz-tip-figure svg {
   display:block;
   font-size:var(--normal);
   /* The 170 × 120 viewBox uses 8-unit labels, so the rendered text follows Normal. */
-  width:21.25em;
+  width:var(--quiz-question-figure-width,21.25em);
   height:var(--quiz-tip-figure-height,15em);
   flex:none;
 }
