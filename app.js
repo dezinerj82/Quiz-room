@@ -2704,16 +2704,16 @@ function createSharedTipsheet(titleText = "") {
   prose.className = "quiz-tip-prose";
   const workSample = document.createElement("strong");
   workSample.className = "quiz-tip-work-sample";
-  function appendTipText(target, text) {
+  function appendTipText(target, text, separator = "\n") {
     const value = String(text ?? "").trim();
     if (!value) return;
-    if (target.childNodes.length) target.append(document.createTextNode("\n"));
+    if (target.childNodes.length) target.append(document.createTextNode(separator));
     const fragment = document.createDocumentFragment();
     addEnglishWordHints(fragment, value);
     target.append(fragment);
   }
-  function appendProse(text) {
-    appendTipText(prose, text);
+  function appendProse(text, separator = " ") {
+    appendTipText(prose, text, separator);
   }
   function appendVisual(visual) {
     tipContent.append(visual);
@@ -2864,7 +2864,7 @@ function createQuizQuestionForm(question, prompt, answers, pictures = []) {
   if (revision?.example && !quizTipIsAnswerOnly(question, revision.example)) workedExample(revision.example);
   appendProse(explanation);
   if (question.type === "written-answer" && question.exampleAnswer) {
-    appendProse("Example answer: " + question.exampleAnswer);
+    appendProse("Example answer: " + question.exampleAnswer, "\n");
   }
   finishContent();
   const guides = {
