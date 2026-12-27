@@ -8221,6 +8221,7 @@
     "type": "typing",
     "prompt": "How long is the line on the ruler, in centimetres?",
     "answer": "7",
+    "answerUnit": "cm",
     "explanation": "Each small step is 1 cm. Count 7 steps to get 7 cm.",
     "tip": {
       "title": "Reading Scales",

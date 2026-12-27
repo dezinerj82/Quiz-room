@@ -906,6 +906,11 @@ svg.quiz-correction-underline {
   justify-content:start;
   gap:var(--gap);
 }
+/* Extra column only when this question explicitly supplies a fixed unit. */
+.math-basics-input-row:has(> .quiz-answer-unit) {
+  grid-auto-flow:column;
+  grid-auto-columns:max-content;
+}
 
 .math-basics-input {
   width:100%;

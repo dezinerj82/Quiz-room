@@ -2036,6 +2036,15 @@ function pm3TypingAnswer(question) {
     input.blur();
   });
   row.append(input, mark);
+  // A fixed unit is supplied explicitly by this question, never inferred.
+  if(typeof question.answerUnit === "string" && question.answerUnit.trim()) {
+    const unit = document.createElement("span");
+    unit.className = "quiz-answer-unit";
+    unit.id = "quiz-answer-unit";
+    unit.textContent = question.answerUnit;
+    input.setAttribute("aria-describedby", unit.id);
+    row.append(unit);
+  }
   frame.append(row);
   return frame;
 }
