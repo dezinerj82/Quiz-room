@@ -1901,6 +1901,7 @@ function pm3CommitAnswer(correct) {
     tipSheet.setAttribute("aria-hidden", "false");
   } else {
     quizContent.append(createAnswerExplanation(session.questions[session.currentIndex]));
+    fitQuizTipDiagrams(quizContent);
   }
   quizContent.querySelectorAll("button, input").forEach(control => {
     if (control.dataset.scroll === undefined) control.disabled = true;
@@ -2942,7 +2943,7 @@ function createQuizQuestionForm(question, prompt, answers, pictures = []) {
   return form;
 }
 
-// Fit each tip diagram to its painted height while preserving its Normal-linked scale.
+// Fit each quiz/tipsheet diagram to its painted bounds while preserving its Normal-linked scale.
 function fitQuizTipDiagrams(card) {
   // Fit the standalone picture box to its existing painted image, not the
   // image to a new box. Keep the box left-aligned and its picture centred.
@@ -2971,7 +2972,6 @@ function fitQuizTipDiagrams(card) {
     }
   }
   for (const svg of card.querySelectorAll(".quiz-tip-figure svg")) {
-    const questionPicture = !!svg.closest(".quiz-question-panel > .quiz-tip-figure");
     const {x, y, width, height} = svg.viewBox.baseVal;
     const style = getComputedStyle(svg);
     const pixelWidth = parseFloat(style.width);
@@ -3012,18 +3012,16 @@ function fitQuizTipDiagrams(card) {
         const stroke = paint.stroke === "none" ? 0 : (parseFloat(paint.strokeWidth) || 0) / 2;
         top = Math.min(top, box.y - stroke);
         bottom = Math.max(bottom, box.y + box.height + stroke);
-        if (questionPicture) {
-          left = Math.min(left, box.x - stroke);
-          right = Math.max(right, box.x + box.width + stroke);
-        }
+        left = Math.min(left, box.x - stroke);
+        right = Math.max(right, box.x + box.width + stroke);
       }
       const viewHeight = bottom - top;
       if (!Number.isFinite(viewHeight) || viewHeight <= 0) return;
       const fittedWidth = right - left;
-      if (questionPicture && Number.isFinite(fittedWidth) && fittedWidth > 0) {
+      if (Number.isFinite(fittedWidth) && fittedWidth > 0) {
         svg.setAttribute("viewBox", [left, top, fittedWidth, viewHeight].join(" "));
         svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
-        svg.style.setProperty("--quiz-question-figure-width", (fittedWidth * scale / fontSize) + "em");
+        svg.style.setProperty("--quiz-figure-width", (fittedWidth * scale / fontSize) + "em");
       } else {
         svg.setAttribute("viewBox", [viewX, top, viewWidth, viewHeight].join(" "));
       }

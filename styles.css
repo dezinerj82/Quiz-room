@@ -1040,15 +1040,17 @@ svg.quiz-correction-underline {
   flex-wrap:wrap;
   gap:var(--compact-gap);
 }
-.quiz-question-panel > .quiz-tip-figure {
+/* Standalone figures in either box fit their painted contents. A figure with
+   adjacent notes keeps the existing full-width row and internal G3 gap. */
+.quiz-tip-figure:not(:has(> .quiz-tip-figure-notes)) {
   align-self:flex-start;
-  justify-content:center;
+  max-width:100%;
 }
 .quiz-tip-figure svg {
   display:block;
   font-size:var(--normal);
   /* The 170 × 120 viewBox uses 8-unit labels, so the rendered text follows Normal. */
-  width:var(--quiz-question-figure-width,21.25em);
+  width:var(--quiz-figure-width,21.25em);
   height:var(--quiz-tip-figure-height,15em);
   flex:none;
 }
@@ -1130,6 +1132,8 @@ svg.quiz-correction-underline {
   display:flex;
   flex-wrap:wrap;
   justify-content:center;
+  align-self:flex-start;
+  max-width:100%;
   gap:var(--gap);
 }
 .quiz-tip-group {
