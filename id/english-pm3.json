@@ -7,7 +7,7 @@
     "type": "choice",
     "prompt": "What does enormous mean?",
     "answer": "Very large",
-    "explanation": "Enormous means very big. We use it to describe something much larger than usual.",
+    "explanation": "Enormous is a stronger word than big. It describes something much larger than usual.",
     "tip": {
       "title": "Word meaning: enormous",
       "concept": "Imagine standing beside an elephant and looking up at how tall and wide it is. The elephant is enormous compared with you."
@@ -33,7 +33,7 @@
     "explanation": "Words with the same or nearly the same meaning are called synonyms. They help us describe things without using the same word over and over.",
     "tip": {
       "title": "Synonyms",
-      "concept": "If a story describes a tiny ladybird crawling on a leaf, we know the ladybird is very small. Another writer describes a ladybird of the same size as little."
+      "concept": "Imagine a writer describes a ladybird crawling on a leaf as tiny. Another writer describes a ladybird of the same size as little. Both writers help us picture a very small ladybird."
     },
     "options": [
       "Small",
@@ -76,7 +76,7 @@
       "Empty",
       "Rough"
     ],
-    "explanation": "Wide and narrow have opposite meanings. We call words like these antonyms. Other examples of antonyms are quiet and noisy, and heavy and light.",
+    "explanation": "Wide and narrow have opposite meanings. We call words like these antonyms. We use them to describe the difference between things, such as a noisy classroom and a quiet library.",
     "tip": {
       "title": "Antonyms",
       "concept": "Imagine two paths through a park. One is wide, with enough room for several people to walk side by side. The other is narrow, with only enough room for one person."
@@ -130,7 +130,7 @@
     "explanation": "For example, unfair means not fair. Knowing the meaning of a prefix helps us work out the meaning of a new word.",
     "tip": {
       "title": "Prefixes: un-",
-      "concept": "A prefix is a group of letters added to the beginning of a word to change its meaning. The prefix un- means not."
+      "concept": "A prefix is a group of letters added to the beginning of a word to change its meaning. In unhappy, the prefix un- means not."
     },
     "options": [
       "True",
@@ -145,7 +145,7 @@
     "type": "typing",
     "prompt": "What do we call a place where we borrow books? The word begins with l.",
     "answer": "library",
-    "explanation": "We call this place a library. Borrowing means you return the book so someone else can enjoy it.",
+    "explanation": "Borrowing a book means taking it home for a while and returning it by the day it is due, so someone else can read it.",
     "tip": {
       "title": "Word meaning: library",
       "concept": "Imagine a room filled with books where you are welcome to sit and read. If you find a book you like, you can borrow it to take home."
@@ -163,7 +163,7 @@
     "type": "choice",
     "prompt": "Mia was carrying a fragile glass vase, so she held it carefully. What does fragile mean?",
     "answer": "Easily broken",
-    "explanation": "In a story, the things a character does often help us work out the meaning of an unfamiliar word. Mia’s careful handling gives us a clue about the vase.",
+    "explanation": "The things a character does often help us understand a new word in a story. Mia holds the vase carefully because she does not want to break it.",
     "tip": {
       "title": "Word meaning: fragile",
       "concept": "Fragile describes something that breaks or gets damaged easily. Think of an eggshell, which cracks if we press too hard on it."
@@ -208,7 +208,7 @@
       "Glad",
       "Silent"
     ],
-    "explanation": "Words with the same or nearly the same meaning are called synonyms. Some are only similar, not exactly the same. Quiet means making little noise, while silent means making no noise.",
+    "explanation": "Words with the same or nearly the same meaning are called synonyms. Some synonyms describe slightly different amounts of something. Quiet describes very little noise, while silent means there is no sound at all.",
     "tip": {
       "title": "Synonyms",
       "concept": "Imagine that your friend describes a flower as beautiful and you describe it as pretty. You use different words to describe much the same thing."
@@ -259,7 +259,7 @@
       "Very tired",
       "Worn out"
     ],
-    "explanation": "Exhausted means very tired or worn out. In a sentence, the events around a word often give us a clue to its meaning.",
+    "explanation": "The things that happen around a word in a story help us work out its meaning. Think about how your body feels after a long race or a busy afternoon.",
     "tip": {
       "title": "Words in context: exhausted",
       "concept": "Imagine spending the whole afternoon helping to move boxes and tidy a room. By the end of the day, you feel too tired to do anything else. That feeling is called exhaustion."
@@ -279,7 +279,7 @@
     "type": "true-false",
     "prompt": "A curious person never wants to learn about things. Is this true or false?",
     "answer": "False",
-    "explanation": "A curious person wants to know or learn more about something. Curiosity helps us discover new things.",
+    "explanation": "Ella is curious because she wants to find out more about the insect. Being curious helps us learn new things.",
     "tip": {
       "title": "Word meaning: curious",
       "concept": "Ella finds an unusual insect in her garden. She wonders what it is, where it lives and what it eats. She looks for a book to find out more."
@@ -299,7 +299,7 @@
     "answer": [
       "silent"
     ],
-    "explanation": "Silent means there is no sound at all. Quiet is different because there is still a little sound.",
+    "explanation": "Silent means there is no sound at all, while quiet describes very little sound. In a quiet room, you hear a whisper. In a silent room, you hear nothing.",
     "tip": {
       "title": "Word meaning: silent",
       "concept": "Imagine sitting in a room with no talking, music or footsteps. It is completely silent."
@@ -318,10 +318,10 @@
     "type": "choice",
     "prompt": "Ben is taking part in a school performance today. When it is his turn to go on stage, he says, “I have butterflies in my stomach.” How does Ben feel?",
     "answer": "Nervous",
-    "explanation": "For example, a swimmer feels nervous while waiting for the starting whistle. The expression helps us picture that fluttery feeling.",
+    "explanation": "Imagine a swimmer waiting for the starting whistle at a race. The swimmer is nervous, just as Ben is waiting to go on stage. This expression helps us picture that fluttery feeling.",
     "tip": {
       "title": "Figurative language",
-      "concept": "Sometimes, when we are worried or excited about something, we feel a funny flutter in our tummy. We say we have butterflies in our stomach. There are no real butterflies inside us!"
+      "concept": "Sometimes, when we feel nervous or excited, we have a funny flutter in our tummy. We describe that feeling by saying we have butterflies in our stomach. There are no real butterflies inside us!"
     },
     "options": [
       "Hungry",
