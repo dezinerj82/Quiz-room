@@ -320,95 +320,89 @@
       "Empty",
       "Rough"
     ],
-    "explanation": "Wide and narrow have opposite meanings. We call words like these antonyms. We use them to describe the difference between things, such as a noisy classroom and a quiet library. Think of a box filled with toys and one with nothing inside. Full and empty are opposites. Smooth glass and rough sandpaper feel different, while a brave character faces fear and a cowardly character avoids it.",
+    "explanation": "Full and empty have opposite meanings. We call words like these antonyms.",
     "tip": {
       "title": "Antonyms",
-      "concept": "Imagine two paths through a park. One is wide, with enough room for several people to walk side by side. The other is narrow, with only enough room for one person.",
+      "concept": "A box filled to the top with toys is full. When you take all the toys out, the box is empty.",
       "visual": [
         "word-diagram",
-        "A wide path has enough room for three people beside each other. A narrow path has room for one.",
+        "Two identical toy boxes: one full of toys, the other empty.",
         [
           [
             "rect",
-            10,
-            10,
-            72,
-            72,
+            6,
+            29,
+            68,
+            54,
             "paper"
           ],
           [
             "rect",
-            114,
-            10,
-            32,
-            72,
+            96,
+            29,
+            68,
+            54,
             "paper"
           ],
           [
-            "circle",
-            23,
-            43,
-            7,
+            "rect",
+            9,
+            32,
+            22,
+            22,
             "tint"
           ],
           [
             "circle",
-            46,
-            43,
-            7,
-            "tint"
-          ],
-          [
-            "circle",
-            69,
-            43,
-            7,
-            "tint"
-          ],
-          [
-            "circle",
-            130,
-            43,
-            7,
-            "tint"
-          ],
-          [
-            "line",
+            42,
+            42,
             10,
+            "tint"
+          ],
+          [
+            "rect",
+            55,
+            34,
+            16,
+            16,
+            "tint"
+          ],
+          [
+            "rect",
+            9,
+            57,
+            22,
             23,
-            82,
-            23
+            "tint"
           ],
           [
-            "path",
-            "M 15 19 L 10 23 L 15 27 M 77 19 L 82 23 L 77 27",
-            "none"
+            "rect",
+            34,
+            55,
+            15,
+            25,
+            "tint"
           ],
           [
-            "line",
-            114,
-            23,
-            146,
-            23
-          ],
-          [
-            "path",
-            "M 119 19 L 114 23 L 119 27 M 141 19 L 146 23 L 141 27",
-            "none"
+            "circle",
+            61,
+            67,
+            10,
+            "tint"
           ],
           [
             "caption",
-            46,
-            99,
-            "Wide",
-            82
+            40,
+            100,
+            "Full",
+            83
           ],
           [
             "caption",
             130,
-            99,
-            "Narrow",
-            82
+            100,
+            "Empty",
+            83
           ]
         ]
       ]
@@ -677,10 +671,10 @@
       "Glad",
       "Silent"
     ],
-    "explanation": "Words with the same or nearly the same meaning are called synonyms. Some synonyms describe slightly different amounts of something. Quiet describes very little noise, while silent means there is no sound at all. Quick and fast both describe something that happens in a short time. Happy and glad both describe how you feel when something good happens.",
+    "explanation": "Words with the same or nearly the same meaning are called synonyms. Some synonyms have a small difference in meaning. A quiet room has very little sound, while a silent room has no sound at all.",
     "tip": {
       "title": "Synonyms",
-      "concept": "Imagine that your friend describes a flower as beautiful and you describe it as pretty. You use different words to describe much the same thing."
+      "concept": "A rabbit runs across the garden. Mia says it is quick, while Ben says it is fast. They use different words, but they mean the same thing."
     },
     "pairs": [
       {
@@ -811,7 +805,7 @@
     "explanation": "After running a race, Dan has used a lot of his energy. We describe that very tired feeling as being exhausted or worn out. The events around the word help us understand it.",
     "tip": {
       "title": "Words in context: exhausted",
-      "concept": "Imagine spending the whole afternoon helping to move boxes and tidy a room. By the end of the day, you feel too tired to do anything else. That feeling is called exhaustion.",
+      "concept": "Imagine spending the whole afternoon carrying boxes and tidying a room. By the time you finish, you are exhausted — too tired to do anything else.",
       "visual": [
         "word-diagram",
         "A simple energy meter compares feeling energetic before helping and exhausted after helping.",
