@@ -6,7 +6,6 @@
     "area": "word-meanings",
     "type": "choice",
     "prompt": "What does enormous mean?",
-    "intro": "Choose the correct meaning.",
     "answer": "Very large",
     "explanation": "Enormous means very big. We use it to describe something much larger than usual.",
     "tip": {
@@ -26,8 +25,7 @@
     "topic": "Vocabulary",
     "area": "synonyms",
     "type": "multiple-choice",
-    "prompt": "Which words have a similar meaning to tiny?",
-    "intro": "Select all the correct answers, then click Submit.",
+    "prompt": "Choose all the words with a similar meaning to tiny.",
     "answer": [
       "Small",
       "Little"
@@ -50,8 +48,7 @@
     "topic": "Vocabulary",
     "area": "multiple-meanings",
     "type": "fill-blanks",
-    "prompt": "Use the same word in both sentences.",
-    "intro": "Fill in the blanks, then press Enter to check.",
+    "prompt": "Fill in both blanks with the same word.",
     "answer": [
       "bark",
       "bark"
@@ -74,7 +71,6 @@
     "area": "antonyms",
     "type": "matching",
     "prompt": "Match each word with its opposite.",
-    "intro": "Click or drag each item to its matching answer.",
     "answer": [
       "Cowardly",
       "Empty",
@@ -107,7 +103,6 @@
     "area": "strength-of-meaning",
     "type": "sort",
     "prompt": "Put these words in order from least angry to most angry.",
-    "intro": "Click or drag each option into the correct position.",
     "answer": [
       "Annoyed",
       "Angry",
@@ -131,12 +126,11 @@
     "area": "root-words-prefixes-suffixes",
     "type": "true-false",
     "prompt": "The prefix un- in unhappy means not. Is this true or false?",
-    "intro": "Choose True or False.",
     "answer": "True",
-    "explanation": "For example, when someone is unkind, they are not kind. Knowing what a prefix means helps us work out the meaning of a new word.",
+    "explanation": "For example, unfair means not fair. Knowing the meaning of a prefix helps us work out the meaning of a new word.",
     "tip": {
       "title": "Prefixes: un-",
-      "concept": "A prefix is a group of letters added to the beginning of a word to change its meaning. In words such as unkind and unfair, un- means not."
+      "concept": "A prefix is a group of letters added to the beginning of a word to change its meaning. The prefix un- means not."
     },
     "options": [
       "True",
@@ -149,8 +143,7 @@
     "topic": "Vocabulary",
     "area": "word-meanings",
     "type": "typing",
-    "prompt": "What do we call a place where we can borrow books? The word begins with l.",
-    "intro": "Type your answer and press Enter to check.",
+    "prompt": "What do we call a place where we borrow books? The word begins with l.",
     "answer": "library",
     "explanation": "We call this place a library. Borrowing means you return the book so someone else can enjoy it.",
     "tip": {
@@ -169,7 +162,6 @@
     "area": "words-in-context",
     "type": "choice",
     "prompt": "Mia was carrying a fragile glass vase, so she held it carefully. What does fragile mean?",
-    "intro": "Choose the correct meaning.",
     "answer": "Easily broken",
     "explanation": "In a story, the things a character does often help us work out the meaning of an unfamiliar word. Mia’s careful handling gives us a clue about the vase.",
     "tip": {
@@ -190,7 +182,6 @@
     "area": "root-words-prefixes-suffixes",
     "type": "fill-blanks",
     "prompt": "Add a prefix to the word ‘read’ to make it mean ‘read again’.",
-    "intro": "Fill in the blank, then press Enter to check.",
     "answer": [
       "re"
     ],
@@ -212,7 +203,6 @@
     "area": "synonyms",
     "type": "matching",
     "prompt": "Match the words with similar meanings.",
-    "intro": "Click or drag each item to its matching answer.",
     "answer": [
       "Fast",
       "Glad",
@@ -245,7 +235,6 @@
     "area": "antonyms",
     "type": "choice",
     "prompt": "Which word is the opposite of ancient?",
-    "intro": "Choose one answer.",
     "answer": "Modern",
     "explanation": "Words with opposite meanings are called antonyms. Other examples are empty and full, and early and late.",
     "tip": {
@@ -265,8 +254,7 @@
     "topic": "Vocabulary",
     "area": "words-in-context",
     "type": "multiple-choice",
-    "prompt": "Dan was exhausted after the race. Which phrases have a similar meaning to exhausted?",
-    "intro": "Select all the correct answers, then click Submit.",
+    "prompt": "Dan was exhausted after the race. Which phrases have a similar meaning to exhausted? Choose all that fit.",
     "answer": [
       "Very tired",
       "Worn out"
@@ -290,7 +278,6 @@
     "area": "word-meanings",
     "type": "true-false",
     "prompt": "A curious person never wants to learn about things. Is this true or false?",
-    "intro": "Choose True or False.",
     "answer": "False",
     "explanation": "A curious person wants to know or learn more about something. Curiosity helps us discover new things.",
     "tip": {
@@ -308,15 +295,14 @@
     "topic": "Vocabulary",
     "area": "words-in-context",
     "type": "fill-blanks",
-    "prompt": "Fill in the blank with a six-letter word that begins with s and means making no sound.",
-    "intro": "Fill in the blank, then press Enter to check.",
+    "prompt": "Fill in the blank with a six-letter word beginning with s that means making no sound.",
     "answer": [
       "silent"
     ],
-    "explanation": "Silent means making no sound. It is different from quiet, which means making very little noise.",
+    "explanation": "Silent means there is no sound at all. Quiet is different because there is still a little sound.",
     "tip": {
       "title": "Word meaning: silent",
-      "concept": "Imagine sitting in a room with no talking, music or footsteps. You cannot hear a sound at all."
+      "concept": "Imagine sitting in a room with no talking, music or footsteps. It is completely silent."
     },
     "sentence": "When the cinema lights went out, the audience became [[blank]].",
     "answerComparison": {
@@ -331,7 +317,6 @@
     "area": "figurative-language",
     "type": "choice",
     "prompt": "Ben is taking part in a school performance today. When it is his turn to go on stage, he says, “I have butterflies in my stomach.” How does Ben feel?",
-    "intro": "Choose one answer.",
     "answer": "Nervous",
     "explanation": "For example, a swimmer feels nervous while waiting for the starting whistle. The expression helps us picture that fluttery feeling.",
     "tip": {

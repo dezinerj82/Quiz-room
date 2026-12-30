@@ -363,7 +363,6 @@ h1 {
 }
 .math-quiz-frame:first-child > .math-quiz-scroll { gap:var(--design-wide-gap); }
 /* G1 only when the question intro is the first item below the question. */
-.math-quiz-frame:first-child > .math-quiz-scroll:has(> .quiz-question-guide:first-child, > .quiz-question-panel:first-child > .quiz-question-guide:first-child) { margin-block-start:var(--gap); }
 .math-quiz-scroll > * { flex:none; min-width:0; }
 
 .math-quiz-title {
@@ -675,17 +674,6 @@ input.math-quiz-answer:is(.is-wrong,[aria-invalid="true"]) {
   display:flex;
   flex-direction:column;
   gap:var(--gap);
-}
-.quiz-question-guide {
-  font-size:var(--small-text);
-  color:var(--design-inactive-button-text);
-}
-.quiz-question-guide-row {
-  display:flex;
-  align-items:center;
-  gap:var(--gap);
-  min-width:0;
-  padding:0;
 }
 .quiz-question-submit {
   display:inline-flex;
@@ -1223,7 +1211,7 @@ body:has(#privacy-page) {
 #quiz-levels { padding:0; margin:var(--design-wide-gap) 0 var(--gap); }
 /* Keep B1 paint clearance for quiz content and score tables only; list groups
    stretch to the locked list frame, with quiz-name bleed inside the B5/G1 spacing. */
-#quiz-content > *,#score-dialog .score-tabs,#score-dialog [data-popup-scroll-body] > .record-date-group {
+#quiz-content > :not(.math-quiz),#score-dialog .score-tabs,#score-dialog [data-popup-scroll-body] > .record-date-group {
   margin-inline:calc(var(--design-marker-bleed) * tan(atan2(max(var(--normal),var(--small-heading)),var(--normal))));
 }
 #quiz-list .shared-focus-text:is([data-word-focus],[data-word-hover],[data-word-keyboard]),.wallet-dialog .shared-focus-text:is([data-word-focus],[data-word-hover],[data-word-keyboard]),:is(#quiz-list,.wallet-dialog) button:is([aria-pressed="true"],[aria-selected="true"]) > .shared-focus-text { --word-focus-colour:var(--list-focus-colour,var(--design-hover)); }

@@ -1490,17 +1490,14 @@ function makeMathQuiz(questions, key, owner) {
 
   const instruction = document.createElement("div");
   instruction.className = "math-basics-question-text";
-  const instructionText = textPart("Fill in the missing number.");
+  const instructionText = textPart("Fill in each missing number and press Enter.");
   instructionText.className = "font-secondary-underline";
   instruction.append(instructionText);
   const questionPanel = document.createElement("div");
   questionPanel.className = "math-quiz-frame";
-  const guide = document.createElement("div");
-  guide.className = "quiz-question-guide";
-  guide.textContent = "Type your answer and press Enter to check.";
   const questionBody = document.createElement("div");
   questionBody.className = "wallet-scroll math-quiz-scroll";
-  questionBody.append(guide, grid);
+  questionBody.append(grid);
   const questionScroll = createScrollControls(questionBody);
   questionPanel.append(instruction, questionBody, questionScroll.footer);
   quiz.append(questionPanel, tip);
@@ -2572,6 +2569,19 @@ function quizTipVisual(spec, showGuides = false) {
         }else rect(x+3,y+4,5,5,tint,{"stroke-width":.6});
       }
     });
+  }else if(kind==="parity-pairs"){
+    svg.setAttribute("aria-label","Even: four circles in two pairs. Odd: five circles in two pairs and one circle left over.");
+    [false,true].forEach((odd,i)=>{
+      const x=4+i*85;
+      label(x+38,13,odd?"Odd: 5":"Even: 4");
+      for(let pair=0;pair<2;pair++){
+        const left=x+5+pair*34;
+        rect(left,22,30,18,"none",{rx:8});
+        [8,22].forEach(offset=>add("circle",{cx:left+offset,cy:31,r:4,fill:tint,stroke:accent,"stroke-width":.5}));
+      }
+      if(odd)add("circle",{cx:x+38,cy:51,r:4,fill:tint,stroke:accent,"stroke-width":.5});
+      label(x+38,65,odd?"One left over":"None left over");
+    });
   }else if(kind==="estimate-counters"){
     const target=a.target,ref=a.reference,groups=ref?[ref,target]:[target];
     const cols=groups.reduce((n,g)=>n+g.columns,0);
@@ -2722,7 +2732,7 @@ function createSharedTipsheet(titleText = "") {
     addEnglishWordHints(fragment, value);
     target.append(fragment);
   }
-  function appendProse(text, separator = " ") {
+  function appendProse(text, separator = "\n\n") {
     appendTipText(prose, text, separator);
   }
   function appendVisual(visual) {
@@ -2760,7 +2770,7 @@ function createQuizQuestionForm(question, prompt, answers, pictures = []) {
   const placeValue = /^Which number has \d+ thousands, \d+ hundreds and \d+ ones\?$/.test(question.prompt)
     && /^\d,\d{3}$/.test(question.answer);
   const additionExample = question.type === "typing" && question.prompt === "What is 300 more than 2,400?" && question.answer === "2700";
-  const numberOrderExample = question.type === "sort" && question.prompt === "Order the numbers from smallest to biggest."
+  const numberOrderExample = question.type === "sort" && question.prompt === "Put the numbers in order from smallest to biggest."
     && question.answer.every(value => /^\d[\d,]*$/.test(value));
   const revisionShape = question.type === "image-question" ? question.image : question.type === "image-choice" ? question.answer : null;
   const shapeFacts = revisionShape ? {
@@ -2877,60 +2887,38 @@ function createQuizQuestionForm(question, prompt, answers, pictures = []) {
     appendProse("Example answer: " + question.exampleAnswer, "\n");
   }
   finishContent();
-  const guides = {
-    "multiple-choice": "Select all the correct answers, then click Submit.",
-    "sort": "Click or drag each option into the correct position.",
-    "matching": "Click or drag each item to its matching answer.",
-    "typing": "Type your answer and press Enter to check.",
-    "fill-blanks": "Fill in the blanks, then press Enter to check.",
-    "written-answer": "Write your answer in your own words, then click Submit."
-  };
   const questionFrame = document.createElement("div");
   questionFrame.className = "math-quiz-frame";
   const questionBody = document.createElement("div");
   questionBody.className = "wallet-scroll math-quiz-scroll";
-  const questionPanel = document.createElement("div");
-  questionPanel.className = "quiz-question-panel";
-  questionPanel.append(...pictures);
-  let multipleChoiceSubmit = null;
-  const guideText=typeof question.intro==="string"&&question.intro.trim()?question.intro:guides[question.type];
-  if (guideText) {
-    const guide = document.createElement("div");
-    guide.className = "quiz-question-guide";
-    const instruction = document.createElement("span");
-    addEnglishWordHints(instruction, guideText);
-    guide.append(instruction);
-    if (["multiple-choice", "written-answer"].includes(question.type)) {
-      if (question.type === "written-answer") guide.classList.add("quiz-question-guide-row");
-      const submit = document.createElement("button");
-      submit.type = "button";
-      submit.className = "quiz-question-submit";
-      submit.disabled = true;
-      submit.setAttribute("data-rest-text-pill", "");
-      const highlight = document.createElement("span");
-      highlight.className = "shared-focus-text";
-      const label = document.createElement("span");
-      label.className = "shared-label-text";
-      label.textContent = "Submit";
-      highlight.append(label);
-      submit.append(highlight);
-      submit.addEventListener("click", () => {
-        if (submit.disabled || !pm3CanAnswer()) return;
-        if (question.type === "multiple-choice") checkMultipleChoice(question);
-        else answers.checkAnswer();
-      });
-      if (question.type === "multiple-choice") multipleChoiceSubmit = submit;
-      else guide.append(submit);
-    }
-    questionPanel.append(guide);
+  if (pictures.length) {
+    const questionPanel = document.createElement("div");
+    questionPanel.className = "quiz-question-panel";
+    questionPanel.append(...pictures);
+    questionBody.append(questionPanel);
   }
-  if (pictures.length || guideText) questionBody.append(questionPanel);
-  if (multipleChoiceSubmit) {
-    // Keep the existing G2 between the instruction and answers; use G1 below
-    // the options without making Submit itself a selectable answer.
+  if (["multiple-choice", "written-answer"].includes(question.type)) {
+    const submit = document.createElement("button");
+    submit.type = "button";
+    submit.className = "quiz-question-submit";
+    submit.disabled = true;
+    submit.setAttribute("data-rest-text-pill", "");
+    const highlight = document.createElement("span");
+    highlight.className = "shared-focus-text";
+    const label = document.createElement("span");
+    label.className = "shared-label-text";
+    label.textContent = "Submit";
+    highlight.append(label);
+    submit.append(highlight);
+    submit.addEventListener("click", () => {
+      if (submit.disabled || !pm3CanAnswer()) return;
+      if (question.type === "multiple-choice") checkMultipleChoice(question);
+      else answers.checkAnswer();
+    });
+    // Submit remains below the answer options, without a separate introduction.
     const answerPanel = document.createElement("div");
     answerPanel.className = "quiz-question-panel";
-    answerPanel.append(answers, multipleChoiceSubmit);
+    answerPanel.append(answers, submit);
     questionBody.append(answerPanel);
   } else questionBody.append(answers);
   const questionScroll = createScrollControls(questionBody);
@@ -3060,7 +3048,7 @@ function quizPromptParts(question) {
   if (survey) return [{role:"question",text:survey[1]},{role:"sample",text:survey[2]},{role:"question",text:survey[3]}];
   // Existing context-vocabulary items explicitly identified by their original bank IDs.
   if (["P3-ENG-VOCAB-008","P3-ENG-VOCAB-012","P3-ENG-VOCAB-015"].includes(question.id)) {
-    const context = /^(.+?[.!?][”"']?) ((?:What|Which|How) .+\?)$/.exec(text);
+    const context = /^(.+?[.!?][”"']?) ((?:What|Which|How) .+\?(?: Choose all that fit\.)?)$/.exec(text);
     if (context) return [{role:"question",text:context[2]},{role:"sample",text:context[1]}];
   }
   return [{role:"question",text}];
