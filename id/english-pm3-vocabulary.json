@@ -8,11 +8,10 @@
     "prompt": "What does enormous mean?",
     "intro": "Choose the correct meaning.",
     "answer": "Very large",
-    "explanation": "So enormous means very large.",
+    "explanation": "Enormous means very big. We use it to describe something much larger than usual.",
     "tip": {
       "title": "Word meaning: enormous",
-      "concept": "Enormous means very, very big.",
-      "example": "An elephant is enormous compared with a mouse."
+      "concept": "Imagine standing beside an elephant and looking up at how tall and wide it is. The elephant is enormous compared with you."
     },
     "options": [
       "Very small",
@@ -33,11 +32,10 @@
       "Small",
       "Little"
     ],
-    "explanation": "For example, a tiny button is a little button.",
+    "explanation": "Words with the same or nearly the same meaning are called synonyms. They help us describe things without using the same word over and over.",
     "tip": {
       "title": "Synonyms",
-      "concept": "Synonyms are words that have the same or nearly the same meaning. Tiny means very small.",
-      "example": "Small and little have a similar meaning to tiny."
+      "concept": "If a story describes a tiny ladybird crawling on a leaf, we know the ladybird is very small. Another writer describes a ladybird of the same size as little."
     },
     "options": [
       "Small",
@@ -58,11 +56,10 @@
       "bark",
       "bark"
     ],
-    "explanation": "Read the whole sentence to work out the meaning.",
+    "explanation": "The words around a word help us understand which meaning the writer has in mind. In the two sentences, one meaning is a sound a dog makes and the other is the covering of a tree trunk.",
     "tip": {
       "title": "Words with more than one meaning",
-      "concept": "Some words have more than one meaning.",
-      "example": "A dog's bark is the sound it makes. A tree's bark is the outer covering of its trunk."
+      "concept": "Some words have more than one meaning. Imagine reading a book about bats. In a story about animals, a bat is an animal that flies. In a story about cricket, a bat is the piece of equipment used to hit the ball."
     },
     "sentence": "The dog's [[blank]] was loud.\nThe tree had rough [[blank]].",
     "answerComparison": {
@@ -83,11 +80,10 @@
       "Empty",
       "Rough"
     ],
-    "explanation": "Brave is the opposite of cowardly, full is the opposite of empty and smooth is the opposite of rough.",
+    "explanation": "Wide and narrow have opposite meanings. We call words like these antonyms. Other examples of antonyms are quiet and noisy, and heavy and light.",
     "tip": {
       "title": "Antonyms",
-      "concept": "Antonyms are words with opposite meanings.",
-      "example": "A full glass has water in it. An empty glass has none."
+      "concept": "Imagine two paths through a park. One is wide, with enough room for several people to walk side by side. The other is narrow, with only enough room for one person."
     },
     "pairs": [
       {
@@ -110,18 +106,17 @@
     "topic": "Vocabulary",
     "area": "strength-of-meaning",
     "type": "sort",
-    "prompt": "Arrange these words from the least angry to the most angry.",
+    "prompt": "Put these words in order from least angry to most angry.",
     "intro": "Click or drag each option into the correct position.",
     "answer": [
       "Annoyed",
       "Angry",
       "Furious"
     ],
-    "explanation": "Annoyed means a little upset or angry. Furious means very angry.",
+    "explanation": "Although all three words describe anger, they tell us how strong Oliver’s feelings are. When we read a story, these words help us understand how a character feels.",
     "tip": {
       "title": "Strength of meaning",
-      "concept": "Some words describe a stronger feeling than others.",
-      "example": "Annoyed → Angry → Furious"
+      "concept": "Oliver is building a tower with his blocks. He feels annoyed when the blocks keep slipping. He gets angry when his brother knocks the tower down on purpose. After spending a long time building it again, his brother knocks it down once more. Oliver is now furious."
     },
     "values": [
       "Furious",
@@ -135,14 +130,13 @@
     "topic": "Vocabulary",
     "area": "root-words-prefixes-suffixes",
     "type": "true-false",
-    "prompt": "The prefix un- in unhappy means not.",
+    "prompt": "The prefix un- in unhappy means not. Is this true or false?",
     "intro": "Choose True or False.",
     "answer": "True",
-    "explanation": "The prefix un- can mean not. Unhappy means not happy.",
+    "explanation": "For example, when someone is unkind, they are not kind. Knowing what a prefix means helps us work out the meaning of a new word.",
     "tip": {
       "title": "Prefixes: un-",
-      "concept": "A prefix is a group of letters added to the beginning of a word.",
-      "example": "Kind → Unkind (not kind)"
+      "concept": "A prefix is a group of letters added to the beginning of a word to change its meaning. In words such as unkind and unfair, un- means not."
     },
     "options": [
       "True",
@@ -155,14 +149,13 @@
     "topic": "Vocabulary",
     "area": "word-meanings",
     "type": "typing",
-    "prompt": "What is a place where you can borrow books?",
-    "intro": "Type the word beginning with l and press Enter to check.",
+    "prompt": "What do we call a place where we can borrow books? The word begins with l.",
+    "intro": "Type your answer and press Enter to check.",
     "answer": "library",
-    "explanation": "A library lets us borrow books and return them later.",
+    "explanation": "We call this place a library. Borrowing means you return the book so someone else can enjoy it.",
     "tip": {
       "title": "Word meaning: library",
-      "concept": "A library is a place where people can read or borrow books.",
-      "example": "I borrowed a storybook from the library."
+      "concept": "Imagine a room filled with books where you are welcome to sit and read. If you find a book you like, you can borrow it to take home."
     },
     "answerComparison": {
       "caseSensitive": false,
@@ -175,14 +168,13 @@
     "topic": "Vocabulary",
     "area": "words-in-context",
     "type": "choice",
-    "prompt": "The glass was fragile, so Mia carried it carefully. What does fragile mean here?",
+    "prompt": "Mia was carrying a fragile glass vase, so she held it carefully. What does fragile mean?",
     "intro": "Choose the correct meaning.",
     "answer": "Easily broken",
-    "explanation": "Mia carried the glass carefully because it could break.",
+    "explanation": "In a story, the things a character does often help us work out the meaning of an unfamiliar word. Mia’s careful handling gives us a clue about the vase.",
     "tip": {
       "title": "Word meaning: fragile",
-      "concept": "Fragile means easily broken or damaged.",
-      "example": "A fragile glass cup needs to be handled carefully."
+      "concept": "Fragile describes something that breaks or gets damaged easily. Think of an eggshell, which cracks if we press too hard on it."
     },
     "options": [
       "Very heavy",
@@ -197,16 +189,15 @@
     "topic": "Vocabulary",
     "area": "root-words-prefixes-suffixes",
     "type": "fill-blanks",
-    "prompt": "Add the prefix that means again.",
+    "prompt": "Add a prefix to the word ‘read’ to make it mean ‘read again’.",
     "intro": "Fill in the blank, then press Enter to check.",
     "answer": [
       "re"
     ],
-    "explanation": "Adding re- to read makes reread, which means read again.",
+    "explanation": "For example, repaint means to paint again. Knowing the meaning of re- helps us understand new words that begin with this prefix.",
     "tip": {
       "title": "Prefixes: re-",
-      "concept": "A prefix is added to the beginning of a word to change its meaning. Re- can mean again.",
-      "example": "Read → Reread"
+      "concept": "A prefix is a group of letters added to the beginning of a word to change its meaning. Here, the prefix re- means again."
     },
     "sentence": "[[blank]]read",
     "answerComparison": {
@@ -227,11 +218,10 @@
       "Glad",
       "Silent"
     ],
-    "explanation": "Quick and fast are similar. Happy and glad are similar. Quiet means making little noise. Silent means making no noise.",
+    "explanation": "Words with the same or nearly the same meaning are called synonyms. Some are only similar, not exactly the same. Quiet means making little noise, while silent means making no noise.",
     "tip": {
       "title": "Synonyms",
-      "concept": "Synonyms are words with the same or nearly the same meaning.",
-      "example": "A quick runner is a fast runner."
+      "concept": "Imagine that your friend describes a flower as beautiful and you describe it as pretty. You use different words to describe much the same thing."
     },
     "pairs": [
       {
@@ -257,11 +247,10 @@
     "prompt": "Which word is the opposite of ancient?",
     "intro": "Choose one answer.",
     "answer": "Modern",
-    "explanation": "Ancient and modern have opposite meanings in this context.",
+    "explanation": "Words with opposite meanings are called antonyms. Other examples are empty and full, and early and late.",
     "tip": {
       "title": "Antonyms: ancient and modern",
-      "concept": "Ancient describes something from a very long time ago. Modern describes something from the present or recent times.",
-      "example": "An ancient temple and a modern building."
+      "concept": "Imagine two pots in a museum. One was made thousands of years ago, while the other was made this year. We describe the old pot as ancient and the new one as modern."
     },
     "options": [
       "Old",
@@ -276,17 +265,16 @@
     "topic": "Vocabulary",
     "area": "words-in-context",
     "type": "multiple-choice",
-    "prompt": "Dan was exhausted after the race. Which phrases have a similar meaning to exhausted here?",
+    "prompt": "Dan was exhausted after the race. Which phrases have a similar meaning to exhausted?",
     "intro": "Select all the correct answers, then click Submit.",
     "answer": [
       "Very tired",
       "Worn out"
     ],
-    "explanation": "Dan had just run a race, so very tired and worn out fit the meaning here.",
+    "explanation": "Exhausted means very tired or worn out. In a sentence, the events around a word often give us a clue to its meaning.",
     "tip": {
       "title": "Words in context: exhausted",
-      "concept": "A sentence can give us clues about the meaning of a word. Exhausted means very tired.",
-      "example": "After a long run, you might feel exhausted."
+      "concept": "Imagine spending the whole afternoon helping to move boxes and tidy a room. By the end of the day, you feel too tired to do anything else. That feeling is called exhaustion."
     },
     "options": [
       "Very tired",
@@ -301,14 +289,13 @@
     "topic": "Vocabulary",
     "area": "word-meanings",
     "type": "true-false",
-    "prompt": "A curious person never wants to learn about things.",
+    "prompt": "A curious person never wants to learn about things. Is this true or false?",
     "intro": "Choose True or False.",
     "answer": "False",
-    "explanation": "The statement is false because a curious person wants to find things out.",
+    "explanation": "A curious person wants to know or learn more about something. Curiosity helps us discover new things.",
     "tip": {
       "title": "Word meaning: curious",
-      "concept": "Curious means wanting to know or learn more about something.",
-      "example": "A curious child asks lots of questions."
+      "concept": "Ella finds an unusual insect in her garden. She wonders what it is, where it lives and what it eats. She looks for a book to find out more."
     },
     "options": [
       "True",
@@ -321,16 +308,15 @@
     "topic": "Vocabulary",
     "area": "words-in-context",
     "type": "fill-blanks",
-    "prompt": "Complete the six-letter word that means making no sound.",
-    "intro": "Fill in the blank with a word beginning with s, then press Enter to check.",
+    "prompt": "Fill in the blank with a six-letter word that begins with s and means making no sound.",
+    "intro": "Fill in the blank, then press Enter to check.",
     "answer": [
       "silent"
     ],
-    "explanation": "When the audience became silent, everyone stopped making noise.",
+    "explanation": "Silent means making no sound. It is different from quiet, which means making very little noise.",
     "tip": {
       "title": "Word meaning: silent",
-      "concept": "Silent means making no sound.",
-      "example": "The room was silent. I could not hear a sound."
+      "concept": "Imagine sitting in a room with no talking, music or footsteps. You cannot hear a sound at all."
     },
     "sentence": "When the cinema lights went out, the audience became [[blank]].",
     "answerComparison": {
@@ -344,14 +330,13 @@
     "topic": "Vocabulary",
     "area": "figurative-language",
     "type": "choice",
-    "prompt": "Before his school performance, Ben said, “I have butterflies in my stomach.” How was Ben most likely feeling?",
+    "prompt": "Ben is taking part in a school performance today. When it is his turn to go on stage, he says, “I have butterflies in my stomach.” How does Ben feel?",
     "intro": "Choose one answer.",
     "answer": "Nervous",
-    "explanation": "Ben was about to perform, so he was most likely feeling nervous.",
+    "explanation": "For example, a swimmer feels nervous while waiting for the starting whistle. The expression helps us picture that fluttery feeling.",
     "tip": {
       "title": "Figurative language",
-      "concept": "Having butterflies in your stomach is a way to describe the fluttery feeling you may get when you are nervous or excited.",
-      "example": "I had butterflies in my stomach before going on stage."
+      "concept": "Sometimes, when we are worried or excited about something, we feel a funny flutter in our tummy. We say we have butterflies in our stomach. There are no real butterflies inside us!"
     },
     "options": [
       "Hungry",
