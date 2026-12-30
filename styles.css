@@ -336,8 +336,8 @@ h1 {
   padding:0;
   border:0;
 }
-/* The shared P1 tipsheet title sizes to its own text while the body and
-   footer retain the full frame height. The question side is unchanged. */
+/* The tipsheet title retains P1 and centres in one F3 32px row,
+   independent of the question wrapping. The question side is unchanged. */
 .math-quiz > .quiz-tip-sheet {
   grid-template-rows:auto minmax(0,1fr) auto;
 }
@@ -826,6 +826,8 @@ svg.quiz-correction-underline {
   margin:0;
   font-size:var(--small-heading);
   font-weight:var(--design-navigation-weight);
+  min-height:calc(2 * var(--small-heading));
+  line-height:var(--design-body-leading);
   --marker:var(--design-hover);
 }
 .quiz-tip-values {

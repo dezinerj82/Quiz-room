@@ -2743,7 +2743,7 @@ function createSharedTipsheet(titleText = "") {
   tip.setAttribute("aria-live", "polite");
   const heading = document.createElement("h4");
   const title = document.createElement("span");
-  title.className = "marker";
+  title.className = "marker font-secondary-underline";
   title.textContent = titleText;
   heading.append(title);
   const tipScroll = createScrollControls(tipBody);
