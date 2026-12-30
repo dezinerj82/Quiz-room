@@ -3893,7 +3893,7 @@
     "area": "expanded-form",
     "skill": "expand-number",
     "type": "fill-blanks",
-    "prompt": "Fill in the missing numbers to complete the equation.",
+    "prompt": "Fill in the place values for 5,406, from largest to smallest.",
     "answer": [
       [
         "5000",
@@ -3922,7 +3922,7 @@
     "area": "expanded-form",
     "skill": "expand-number",
     "type": "fill-blanks",
-    "prompt": "Fill in the missing numbers to complete the equation.",
+    "prompt": "Fill in the place values for 7,283, from largest to smallest.",
     "answer": [
       [
         "7000",
@@ -3952,7 +3952,7 @@
     "area": "expanded-form",
     "skill": "expand-number",
     "type": "fill-blanks",
-    "prompt": "Fill in the missing numbers to complete the equation.",
+    "prompt": "Fill in the place values for 3,056, from largest to smallest.",
     "answer": [
       [
         "3000",
@@ -3981,7 +3981,7 @@
     "area": "expanded-form",
     "skill": "expand-number",
     "type": "fill-blanks",
-    "prompt": "Fill in the missing numbers to complete the equation.",
+    "prompt": "Fill in the place values for 9,024, from largest to smallest.",
     "answer": [
       [
         "9000",
@@ -4010,7 +4010,7 @@
     "area": "expanded-form",
     "skill": "expand-number",
     "type": "fill-blanks",
-    "prompt": "Fill in the missing numbers to complete the equation.",
+    "prompt": "Fill in the place values for 6,810, from largest to smallest.",
     "answer": [
       [
         "6000",
@@ -4039,7 +4039,7 @@
     "area": "expanded-form",
     "skill": "expand-number",
     "type": "fill-blanks",
-    "prompt": "Fill in the missing numbers to complete the equation.",
+    "prompt": "Fill in the place values for 4,932, from largest to smallest.",
     "answer": [
       [
         "4000",
@@ -4069,7 +4069,7 @@
     "area": "expanded-form",
     "skill": "expand-number",
     "type": "fill-blanks",
-    "prompt": "Fill in the missing numbers to complete the equation.",
+    "prompt": "Fill in the place values for 8,705, from largest to smallest.",
     "answer": [
       [
         "8000",
@@ -4098,7 +4098,7 @@
     "area": "expanded-form",
     "skill": "expand-number",
     "type": "fill-blanks",
-    "prompt": "Fill in the missing numbers to complete the equation.",
+    "prompt": "Fill in the place values for 2,068, from largest to smallest.",
     "answer": [
       [
         "2000",
@@ -4127,7 +4127,7 @@
     "area": "expanded-form",
     "skill": "expand-number",
     "type": "fill-blanks",
-    "prompt": "Fill in the missing numbers to complete the equation.",
+    "prompt": "Fill in the place values for 7,340, from largest to smallest.",
     "answer": [
       [
         "7000",
@@ -4156,7 +4156,7 @@
     "area": "expanded-form",
     "skill": "expand-number",
     "type": "fill-blanks",
-    "prompt": "Fill in the missing numbers to complete the equation.",
+    "prompt": "Fill in the place values for 8,012, from largest to smallest.",
     "answer": [
       [
         "8000",
@@ -4185,7 +4185,7 @@
     "area": "expanded-form",
     "skill": "expand-number",
     "type": "fill-blanks",
-    "prompt": "Fill in the missing numbers to complete the equation.",
+    "prompt": "Fill in the place values for 6,504, from largest to smallest.",
     "answer": [
       [
         "6000",
@@ -4214,7 +4214,7 @@
     "area": "expanded-form",
     "skill": "expand-number",
     "type": "fill-blanks",
-    "prompt": "Fill in the missing numbers to complete the equation.",
+    "prompt": "Fill in the place values for 1,873, from largest to smallest.",
     "answer": [
       [
         "1000",
@@ -4244,7 +4244,7 @@
     "area": "expanded-form",
     "skill": "expand-number",
     "type": "fill-blanks",
-    "prompt": "Fill in the missing numbers to complete the equation.",
+    "prompt": "Fill in the place values for 9,941, from largest to smallest.",
     "answer": [
       [
         "9000",
@@ -4630,7 +4630,7 @@
     "area": "expanded-form",
     "skill": "missing-value",
     "type": "fill-blanks",
-    "prompt": "Fill in the missing number to complete the equation.",
+    "prompt": "Fill in the missing place value for 6,052.",
     "answer": [
       "50"
     ],
@@ -4655,7 +4655,7 @@
     "area": "expanded-form",
     "skill": "missing-value",
     "type": "fill-blanks",
-    "prompt": "Fill in the missing number to complete the equation.",
+    "prompt": "Fill in the missing place value for 4,369.",
     "answer": [
       "300"
     ],
@@ -4680,7 +4680,7 @@
     "area": "expanded-form",
     "skill": "missing-value",
     "type": "fill-blanks",
-    "prompt": "Fill in the missing number to complete the equation.",
+    "prompt": "Fill in the missing place value for 9,047.",
     "answer": [
       [
         "9000",
@@ -4708,7 +4708,7 @@
     "area": "expanded-form",
     "skill": "missing-value",
     "type": "fill-blanks",
-    "prompt": "Fill in the missing number to complete the equation.",
+    "prompt": "Fill in the missing place value for 3,815.",
     "answer": [
       "5"
     ],
@@ -4733,7 +4733,7 @@
     "area": "expanded-form",
     "skill": "missing-value",
     "type": "fill-blanks",
-    "prompt": "Fill in the missing number to complete the equation.",
+    "prompt": "Fill in the missing place value for 7,028.",
     "answer": [
       "20"
     ],
@@ -4758,7 +4758,7 @@
     "area": "expanded-form",
     "skill": "missing-value",
     "type": "fill-blanks",
-    "prompt": "Fill in the missing number to complete the equation.",
+    "prompt": "Fill in the missing place value for 5,680.",
     "answer": [
       "0"
     ],
@@ -4783,7 +4783,7 @@
     "area": "expanded-form",
     "skill": "missing-value",
     "type": "fill-blanks",
-    "prompt": "Fill in the missing number to complete the equation.",
+    "prompt": "Fill in the missing place value for 4,902.",
     "answer": [
       "900"
     ],
@@ -4808,7 +4808,7 @@
     "area": "expanded-form",
     "skill": "missing-value",
     "type": "fill-blanks",
-    "prompt": "Fill in the missing number to complete the equation.",
+    "prompt": "Fill in the missing place value for 8,204.",
     "answer": [
       "0"
     ],
@@ -4833,7 +4833,7 @@
     "area": "expanded-form",
     "skill": "missing-value",
     "type": "fill-blanks",
-    "prompt": "Fill in the missing number to complete the equation.",
+    "prompt": "Fill in the missing place value for 3,176.",
     "answer": [
       [
         "3000",
@@ -4861,7 +4861,7 @@
     "area": "expanded-form",
     "skill": "missing-value",
     "type": "fill-blanks",
-    "prompt": "Fill in the missing number to complete the equation.",
+    "prompt": "Fill in the missing place value for 7,524.",
     "answer": [
       "500"
     ],
@@ -4886,7 +4886,7 @@
     "area": "expanded-form",
     "skill": "missing-value",
     "type": "fill-blanks",
-    "prompt": "Fill in the missing number to complete the equation.",
+    "prompt": "Fill in the missing place value for 1,603.",
     "answer": [
       "3"
     ],
@@ -4911,7 +4911,7 @@
     "area": "expanded-form",
     "skill": "missing-value",
     "type": "fill-blanks",
-    "prompt": "Fill in the missing number to complete the equation.",
+    "prompt": "Fill in the missing place value for 2,840.",
     "answer": [
       "0"
     ],
@@ -16907,14 +16907,14 @@
     "skill": "reasonable-estimate",
     "type": "choice",
     "prompt": "A classroom has about five tables with six pupils sitting at each table. About how many pupils are in the classroom?",
-    "answer": "30",
+    "answer": "36",
     "options": [
-      "3",
-      "30",
-      "300",
-      "3,000"
+      "8",
+      "36",
+      "146",
+      "285"
     ],
-    "explanation": "Five groups of six pupils make thirty pupils. We do not need to know the exact number at every table to estimate the size of the class.",
+    "explanation": "About five tables with six pupils gives an estimate of 30 pupils. If there were six tables, there would be 36 pupils. Of the choices, 36 is the number closest to our estimate.",
     "tip": {
       "title": "Estimating",
       "concept": "An estimate is an amount close to the actual number. It is useful when counting every item would take too long, or when we only need roughly how many there are.",
@@ -16925,12 +16925,12 @@
       ]
     },
     "candidateValues": [
-      3,
-      30,
-      300,
-      3000
+      8,
+      36,
+      146,
+      285
     ],
-    "estimatedAnswer": 30
+    "estimatedAnswer": 36
   },
   {
     "id": "PM3-NUM-ES-026",
@@ -16939,14 +16939,14 @@
     "skill": "reasonable-estimate",
     "type": "choice",
     "prompt": "A school bus has about ten rows of seats. There is room for about four pupils in each row. About how many pupils could travel on the bus?",
-    "answer": "40",
+    "answer": "38",
     "options": [
-      "4",
-      "40",
-      "400",
-      "4,000"
+      "6",
+      "38",
+      "127",
+      "463"
     ],
-    "explanation": "Ten groups of about four make roughly forty. The rows of seats give us a useful way to estimate how many pupils the bus can hold.",
+    "explanation": "About ten rows of four seats give us roughly 40 seats. We are estimating the space on the bus, not counting the seats one by one. 38 is closest to 40.",
     "tip": {
       "title": "Estimating",
       "concept": "An estimate is an amount close to the actual number. It is useful when counting every item would take too long, or when we only need roughly how many there are.",
@@ -16957,12 +16957,12 @@
       ]
     },
     "candidateValues": [
-      4,
-      40,
-      400,
-      4000
+      6,
+      38,
+      127,
+      463
     ],
-    "estimatedAnswer": 40
+    "estimatedAnswer": 38
   },
   {
     "id": "PM3-NUM-ES-027",
@@ -16971,14 +16971,14 @@
     "skill": "reasonable-estimate",
     "type": "choice",
     "prompt": "Mia has a full pencil case. It holds about twice as many pencils as a small box of five pencils. About how many pencils are in her pencil case?",
-    "answer": "10",
+    "answer": "11",
     "options": [
-      "1",
-      "10",
-      "100",
-      "1,000"
+      "2",
+      "11",
+      "37",
+      "108"
     ],
-    "explanation": "Two groups of about five make about ten. Comparing the pencil case with a smaller group helps us estimate without counting each pencil.",
+    "explanation": "Twice as many as five gives us about ten pencils. Among these choices, 11 is closest to ten.",
     "tip": {
       "title": "Estimating",
       "concept": "An estimate is an amount close to the actual number. It is useful when counting every item would take too long, or when we only need roughly how many there are.",
@@ -16989,12 +16989,12 @@
       ]
     },
     "candidateValues": [
-      1,
-      10,
-      100,
-      1000
+      2,
+      11,
+      37,
+      108
     ],
-    "estimatedAnswer": 10
+    "estimatedAnswer": 11
   },
   {
     "id": "PM3-NUM-ES-028",
@@ -17003,14 +17003,14 @@
     "skill": "reasonable-estimate",
     "type": "choice",
     "prompt": "Mia reads about 10 pages of her picture book every evening. She finishes it on the third evening. About how many pages are in the book?",
-    "answer": "30",
+    "answer": "28",
     "options": [
-      "3",
-      "30",
-      "300",
-      "3,000"
+      "4",
+      "28",
+      "157",
+      "432"
     ],
-    "explanation": "Reading about ten pages each evening for three evenings gives roughly thirty pages. The number of pages she reads each evening helps us estimate the length of the book.",
+    "explanation": "Three evenings of reading about ten pages each gives us around 30 pages. The actual total can be a little higher or lower. 28 is the closest choice.",
     "tip": {
       "title": "Estimating",
       "concept": "An estimate is an amount close to the actual number. It is useful when counting every item would take too long, or when we only need roughly how many there are.",
@@ -17021,12 +17021,12 @@
       ]
     },
     "candidateValues": [
-      3,
-      30,
-      300,
-      3000
+      4,
+      28,
+      157,
+      432
     ],
-    "estimatedAnswer": 30
+    "estimatedAnswer": 28
   },
   {
     "id": "PM3-NUM-ES-029",
@@ -17035,14 +17035,14 @@
     "skill": "reasonable-estimate",
     "type": "choice",
     "prompt": "A small pouch holds about four handfuls of marbles. There are about five marbles in each handful. About how many marbles are in the pouch?",
-    "answer": "20",
+    "answer": "19",
     "options": [
-      "2",
-      "20",
-      "200",
-      "2,000"
+      "3",
+      "19",
+      "64",
+      "227"
     ],
-    "explanation": "Four groups of about five give roughly twenty marbles. We use a handful as a small group to estimate the total.",
+    "explanation": "A handful is a small group. Four groups of about five marbles give us roughly 20 marbles. 19 is the closest choice, just one less than 20.",
     "tip": {
       "title": "Estimating",
       "concept": "An estimate is an amount close to the actual number. It is useful when counting every item would take too long, or when we only need roughly how many there are.",
@@ -17053,12 +17053,12 @@
       ]
     },
     "candidateValues": [
-      2,
-      20,
-      200,
-      2000
+      3,
+      19,
+      64,
+      227
     ],
-    "estimatedAnswer": 20
+    "estimatedAnswer": 19
   },
   {
     "id": "PM3-NUM-ES-030",
@@ -17067,14 +17067,14 @@
     "skill": "reasonable-estimate",
     "type": "choice",
     "prompt": "There are about 10 classes at assembly. Each has about 30 pupils. About how many pupils are there in all?",
-    "answer": "300",
+    "answer": "292",
     "options": [
-      "3",
-      "30",
-      "300",
-      "3,000"
+      "19",
+      "128",
+      "292",
+      "1,482"
     ],
-    "explanation": "Each class has about 30 pupils. Ten groups of 30 give us an idea of the size of the whole assembly.",
+    "explanation": "We can think of each class as a group of about 30 pupils. Ten such groups give about 300 pupils. There may be a few more or fewer pupils in each class. 292 is only eight away from 300, so it is the closest choice.",
     "tip": {
       "title": "Estimating",
       "concept": "An estimate is an amount close to the actual number. It is useful when counting every item would take too long, or when we only need roughly how many there are.",
@@ -17095,12 +17095,12 @@
       ]
     },
     "candidateValues": [
-      3,
-      30,
-      300,
-      3000
+      19,
+      128,
+      292,
+      1482
     ],
-    "estimatedAnswer": 300
+    "estimatedAnswer": 292
   },
   {
     "id": "PM3-NUM-ES-031",
@@ -17109,14 +17109,14 @@
     "skill": "reasonable-estimate",
     "type": "choice",
     "prompt": "A bookcase has about 10 shelves. Each holds about 30 books. About how many books are there?",
-    "answer": "300",
+    "answer": "312",
     "options": [
-      "3",
-      "30",
-      "300",
-      "3,000"
+      "25",
+      "117",
+      "312",
+      "1,642"
     ],
-    "explanation": "Each shelf holds about 30 books. Ten shelves of about the same size make the total roughly ten times that number.",
+    "explanation": "About ten shelves with around 30 books on each gives about 300 books. The question gives rough numbers rather than exact counts, so the real total does not have to be exactly 300. 312 is the closest choice.",
     "tip": {
       "title": "Estimating",
       "concept": "An estimate is an amount close to the actual number. It is useful when counting every item would take too long, or when we only need roughly how many there are.",
@@ -17137,12 +17137,12 @@
       ]
     },
     "candidateValues": [
-      3,
-      30,
-      300,
-      3000
+      25,
+      117,
+      312,
+      1642
     ],
-    "estimatedAnswer": 300
+    "estimatedAnswer": 312
   },
   {
     "id": "PM3-NUM-ES-032",
@@ -17151,14 +17151,14 @@
     "skill": "reasonable-estimate",
     "type": "choice",
     "prompt": "There are 5 nearly full bags. Each can hold 100 beads. About how many beads are there?",
-    "answer": "500",
+    "answer": "489",
     "options": [
-      "5",
-      "50",
-      "500",
-      "5,000"
+      "15",
+      "143",
+      "489",
+      "1,782"
     ],
-    "explanation": "Each bag is nearly full, so its count is close to 100. Five such bags hold close to five hundred beads.",
+    "explanation": "Each bag is nearly full, so its count is close to 100. Five full bags would contain 500 beads. The bags are not quite full, so choose a number close to but below 500. Of the choices, 489 fits.",
     "tip": {
       "title": "Estimating",
       "concept": "An estimate is an amount close to the actual number. It is useful when counting every item would take too long, or when we only need roughly how many there are.",
@@ -17178,12 +17178,12 @@
       ]
     },
     "candidateValues": [
-      5,
-      50,
-      500,
-      5000
+      15,
+      143,
+      489,
+      1782
     ],
-    "estimatedAnswer": 500
+    "estimatedAnswer": 489
   },
   {
     "id": "PM3-NUM-ES-033",
@@ -17192,14 +17192,14 @@
     "skill": "reasonable-estimate",
     "type": "choice",
     "prompt": "A hall has 4 rows of chairs, with about 10 chairs in each row. About how many chairs are there?",
-    "answer": "40",
+    "answer": "38",
     "options": [
-      "4",
-      "40",
-      "400",
-      "4,000"
+      "7",
+      "38",
+      "124",
+      "496"
     ],
-    "explanation": "Imagine looking across each of the four rows. Each row holds about ten chairs, so four groups give us an estimate for the entire hall.",
+    "explanation": "We can estimate the total by thinking of four rows with about ten chairs in each. That gives about 40 chairs. 38 is closest to 40, even though we have not counted the chairs.",
     "tip": {
       "title": "Estimating",
       "concept": "An estimate is an amount close to the actual number. It is useful when counting every item would take too long, or when we only need roughly how many there are.",
@@ -17210,12 +17210,12 @@
       ]
     },
     "candidateValues": [
-      4,
-      40,
-      400,
-      4000
+      7,
+      38,
+      124,
+      496
     ],
-    "estimatedAnswer": 40
+    "estimatedAnswer": 38
   },
   {
     "id": "PM3-NUM-ES-034",
@@ -17226,12 +17226,12 @@
     "prompt": "A box holds a little more than 100 buttons. About how many buttons could be in it?",
     "answer": "120",
     "options": [
-      "12",
+      "87",
       "120",
-      "1,200",
-      "10,000"
+      "247",
+      "1,020"
     ],
-    "explanation": "A little more than 100 means the number is close to 100, but bigger. 120 is only twenty more than a hundred, while 1,200 and 10,000 are much bigger.",
+    "explanation": "A little more than 100 means the number is close to 100, but bigger. 87 is below 100, and 247 and 1,020 are much bigger. 120 is twenty more than a hundred, so it fits best.",
     "tip": {
       "title": "Estimating",
       "concept": "An estimate is an amount close to the actual number. It is useful when counting every item would take too long, or when we only need roughly how many there are.",
@@ -17249,10 +17249,10 @@
       ]
     },
     "candidateValues": [
-      12,
+      87,
       120,
-      1200,
-      10000
+      247,
+      1020
     ],
     "estimatedAnswer": 120
   },
@@ -17263,14 +17263,14 @@
     "skill": "reasonable-estimate",
     "type": "choice",
     "prompt": "There are 3 nearly full rolls of stickers. Each can hold 1,000. About how many stickers are there?",
-    "answer": "3,000",
+    "answer": "2,975",
     "options": [
-      "30",
-      "300",
-      "3,000",
-      "10,000"
+      "27",
+      "384",
+      "2,975",
+      "6,921"
     ],
-    "explanation": "A nearly full roll holds close to 1,000 stickers. Three rolls hold close to three thousand altogether.",
+    "explanation": "A full roll holds 1,000 stickers, so three full rolls hold 3,000. The rolls are nearly full, which means the actual number is a little smaller than 3,000. 2,975 is the closest choice that fits.",
     "tip": {
       "title": "Estimating",
       "concept": "An estimate is an amount close to the actual number. It is useful when counting every item would take too long, or when we only need roughly how many there are.",
@@ -17288,12 +17288,12 @@
       ]
     },
     "candidateValues": [
-      30,
-      300,
-      3000,
-      10000
+      27,
+      384,
+      2975,
+      6921
     ],
-    "estimatedAnswer": 3000
+    "estimatedAnswer": 2975
   },
   {
     "id": "PM3-NUM-ES-036",
@@ -17302,38 +17302,38 @@
     "skill": "reasonable-estimate",
     "type": "choice",
     "prompt": "There are just under 50 beads in a basket. About how many beads could there be?",
-    "answer": "40",
+    "answer": "47",
     "options": [
-      "4",
-      "40",
-      "400",
-      "4,000"
+      "18",
+      "47",
+      "52",
+      "197"
     ],
-    "explanation": "Just under 50 means the number is close to 50, but smaller. Forty is ten fewer than fifty, while four is far too small.",
+    "explanation": "Just under 50 means the number is close to fifty, but smaller. 52 is close but is more than 50. 47 is only three below 50, so it fits best.",
     "tip": {
       "title": "Estimating",
       "concept": "An estimate is an amount close to the actual number. It is useful when counting every item would take too long, or when we only need roughly how many there are.",
       "visual": [
         "line",
         [
-          30,
           40,
+          47,
           50
         ],
         [
-          "30",
           "40",
+          "47",
           "50"
         ]
       ]
     },
     "candidateValues": [
-      4,
-      40,
-      400,
-      4000
+      18,
+      47,
+      52,
+      197
     ],
-    "estimatedAnswer": 40
+    "estimatedAnswer": 47
   },
   {
     "id": "PM3-NUM-ES-037",
@@ -17384,12 +17384,12 @@
     "prompt": "There are a little more than 1,000 cans. About how many cans could there be?",
     "answer": "1,100",
     "options": [
-      "110",
+      "987",
       "1,100",
-      "5,500",
-      "10,000"
+      "2,064",
+      "9,280"
     ],
-    "explanation": "A little more than 1,000 means an amount close to 1,000 but bigger. Compare how far the choices are from 1,000.",
+    "explanation": "A little more than 1,000 means a number close to 1,000 but bigger. 987 is close but smaller. 1,100 is only one hundred more, whereas the other numbers above 1,000 are much further away.",
     "tip": {
       "title": "Estimating",
       "concept": "An estimate is an amount close to the actual number. It is useful when counting every item would take too long, or when we only need roughly how many there are.",
@@ -17407,10 +17407,10 @@
       ]
     },
     "candidateValues": [
-      110,
+      987,
       1100,
-      5500,
-      10000
+      2064,
+      9280
     ],
     "estimatedAnswer": 1100
   },
@@ -17421,14 +17421,14 @@
     "skill": "reasonable-estimate",
     "type": "choice",
     "prompt": "The school fair expects hundreds of visitors. Which number is a good estimate?",
-    "answer": "600",
+    "answer": "583",
     "options": [
-      "6",
-      "60",
-      "600",
-      "6,000"
+      "8",
+      "74",
+      "583",
+      "6,520"
     ],
-    "explanation": "Hundreds means groups of 100. The number 600 is six hundreds, which is a sensible estimate for the school fair.",
+    "explanation": "Hundreds are groups of a hundred. 583 has five hundreds, eight tens and three ones. The other choices are in the ones, tens or thousands.",
     "tip": {
       "title": "Estimating",
       "concept": "An estimate is an amount close to the actual number. It is useful when counting every item would take too long, or when we only need roughly how many there are.",
@@ -17440,21 +17440,21 @@
           100,
           100,
           100,
-          100
+          83
         ],
         [
-          "Each group is 100"
+          "Five groups of 100 and 83 more"
         ],
-        "About 600"
+        "583"
       ]
     },
     "candidateValues": [
-      6,
-      60,
-      600,
-      6000
+      8,
+      74,
+      583,
+      6520
     ],
-    "estimatedAnswer": 600
+    "estimatedAnswer": 583
   },
   {
     "id": "PM3-NUM-ES-040",
@@ -17463,14 +17463,14 @@
     "skill": "reasonable-estimate",
     "type": "choice",
     "prompt": "There are about 15 pupils in each of two groups. Each pupil needs one pencil. About how many pencils are needed?",
-    "answer": "30",
+    "answer": "32",
     "options": [
-      "3",
-      "30",
-      "300",
-      "3,000"
+      "4",
+      "14",
+      "32",
+      "258"
     ],
-    "explanation": "Two groups of about 15 pupils make about 30 pupils altogether. That is enough information to plan roughly how many pencils to prepare.",
+    "explanation": "Two groups of about 15 pupils give us an estimate of 30 pupils. Each needs a pencil, so 32 is the closest choice and gives a couple of spare pencils if there are slightly more than 30 pupils.",
     "tip": {
       "title": "Estimating",
       "concept": "An estimate is an amount close to the actual number. It is useful when counting every item would take too long, or when we only need roughly how many there are.",
@@ -17481,12 +17481,12 @@
       ]
     },
     "candidateValues": [
-      3,
-      30,
-      300,
-      3000
+      4,
+      14,
+      32,
+      258
     ],
-    "estimatedAnswer": 30
+    "estimatedAnswer": 32
   },
   {
     "id": "PM3-NUM-ES-041",
@@ -17495,14 +17495,14 @@
     "skill": "reasonable-estimate",
     "type": "choice",
     "prompt": "There are 2 large boxes of beads. Each holds about 500. About how many beads are there altogether?",
-    "answer": "1,000",
+    "answer": "989",
     "options": [
-      "10",
-      "100",
-      "1,000",
-      "10,000"
+      "13",
+      "258",
+      "989",
+      "12,456"
     ],
-    "explanation": "Each of the two boxes holds about 500 beads. Two groups of five hundred make roughly one thousand.",
+    "explanation": "We have two boxes, each holding about 500 beads. That gives us an estimate of 1,000 beads, but the real total does not have to be exactly 1,000. 989 is just eleven away from 1,000, so it is the closest choice.",
     "tip": {
       "title": "Estimating",
       "concept": "An estimate is an amount close to the actual number. It is useful when counting every item would take too long, or when we only need roughly how many there are.",
@@ -17519,12 +17519,12 @@
       ]
     },
     "candidateValues": [
-      10,
-      100,
-      1000,
-      10000
+      13,
+      258,
+      989,
+      12456
     ],
-    "estimatedAnswer": 1000
+    "estimatedAnswer": 989
   },
   {
     "id": "PM3-NUM-ES-042",
@@ -17533,38 +17533,38 @@
     "skill": "reasonable-estimate",
     "type": "choice",
     "prompt": "Just under 100 pupils are going to an activity. About how many could be going?",
-    "answer": "90",
+    "answer": "96",
     "options": [
-      "9",
-      "90",
-      "900",
-      "9,000"
+      "17",
+      "58",
+      "96",
+      "104"
     ],
-    "explanation": "Just under 100 means a number close to 100 but a little smaller. Of the choices, 90 is the one that fits.",
+    "explanation": "Just under 100 means a number close to 100, but below it. 104 is close but it is more than 100. 96 is only four below 100, so it fits best.",
     "tip": {
       "title": "Estimating",
       "concept": "An estimate is an amount close to the actual number. It is useful when counting every item would take too long, or when we only need roughly how many there are.",
       "visual": [
         "line",
         [
-          80,
           90,
+          96,
           100
         ],
         [
-          "80",
           "90",
+          "96",
           "100"
         ]
       ]
     },
     "candidateValues": [
-      9,
-      90,
-      900,
-      9000
+      17,
+      58,
+      96,
+      104
     ],
-    "estimatedAnswer": 90
+    "estimatedAnswer": 96
   },
   {
     "id": "PM3-NUM-ES-043",
@@ -17619,7 +17619,7 @@
     "options": [
       "Choosing a jar for a large pile of marbles",
       "Checking that 20 library books were returned",
-      "Giving one gift bag to each guest",
+      "Recording the number of guests who arrived",
       "Recording the votes in a class election"
     ],
     "explanation": "A jar needs to be large enough for the marbles, but we do not need to know the exact count to choose it. A close guess helps us choose a jar quickly.",
@@ -17636,14 +17636,14 @@
     "skill": "estimate-or-exact",
     "type": "choice",
     "prompt": "Which job needs an exact number?",
-    "answer": "Making sure each pupil gets one worksheet",
+    "answer": "Printing one worksheet for each pupil with none left over",
     "options": [
-      "Making sure each pupil gets one worksheet",
+      "Printing one worksheet for each pupil with none left over",
       "Choosing a bowl for a pile of beads",
       "Deciding where a crowd can stand",
       "Choosing a box for a pile of pencils"
     ],
-    "explanation": "Every pupil needs one worksheet. Knowing the exact number of pupils means no one is left without a sheet.",
+    "explanation": "The teacher wants one worksheet for every pupil, with no sheets left over. Counting the pupils tells the teacher how many worksheets to print.",
     "tip": {
       "title": "Estimates and Exact Counts",
       "concept": "An estimate is useful when a rough idea is enough. When missing even one item would cause a problem, we need an exact count."
@@ -19240,13 +19240,13 @@
     "id": "PM3-MB-051",
     "topic": "Measurement",
     "type": "choice",
-    "prompt": "Which unit is best for measuring a pencil?",
+    "prompt": "Which unit is best for measuring the length of a pencil?",
     "answer": "cm",
     "options": [
       "km",
       "cm",
       "kg",
-      "L"
+      "m"
     ],
     "explanation": "A pencil fits on a ruler marked in centimetres. Measuring it in kilometres would mean using a unit much bigger than the pencil.",
     "tip": {
@@ -19262,13 +19262,13 @@
     "id": "PM3-MB-052",
     "topic": "Measurement",
     "type": "choice",
-    "prompt": "Which unit is best for measuring a watermelon’s weight?",
+    "prompt": "Which unit is best for weighing a watermelon?",
     "answer": "kg",
     "options": [
       "kg",
       "mL",
       "cm",
-      "km"
+      "g"
     ],
     "explanation": "A pencil is light enough to measure in grams, but objects such as a watermelon or a filled school bag are usually measured in kilograms.",
     "tip": {
@@ -19293,7 +19293,7 @@
     "id": "PM3-MB-053",
     "topic": "Measurement",
     "type": "choice",
-    "prompt": "Which container holds the most water?",
+    "prompt": "Which amount of water is the largest?",
     "answer": "2 L",
     "options": [
       "200 mL",
@@ -19735,7 +19735,7 @@
     "id": "PM3-MB-071",
     "topic": "Coordinates",
     "type": "choice",
-    "prompt": "On a grid, which number tells us how far right to move?",
+    "prompt": "In a pair of coordinates, which number tells us how far right to move from the origin?",
     "answer": "First number",
     "options": [
       "First number",
@@ -19851,7 +19851,7 @@
     "id": "PM3-MB-075",
     "topic": "Coordinates",
     "type": "typing",
-    "prompt": "A point is at (4, 3). What is its first coordinate?",
+    "prompt": "A point is at (4, 3). How many steps right is the point from the origin?",
     "answer": "4",
     "explanation": "On this grid, the first number records the steps across from the origin, not the steps up. This is why the order of the two numbers matters.",
     "tip": {
@@ -19874,7 +19874,7 @@
     "id": "PM3-MB-076",
     "topic": "Coordinates",
     "type": "typing",
-    "prompt": "A point is at (2, 6). What is its second coordinate?",
+    "prompt": "A point is at (2, 6). How many steps up is the point from the origin?",
     "answer": "6",
     "explanation": "The second number tells us how far up to move. Together, both numbers help us find the exact point.",
     "tip": {
@@ -22009,7 +22009,7 @@
     "type": "choice",
     "prompt": "What mixed number do the shaded parts show?",
     "answer": "1 1/2",
-    "explanation": "The example shows one full pizza and one extra slice out of three equal slices in another pizza. The whole number counts the full pizzas and the fraction describes the part that remains.",
+    "explanation": "The example shows one full pizza and one extra slice out of three equal slices in another pizza. The whole number counts the full pizzas and the fraction describes the part that remains. In the question, one pizza is completely shaded, with one slice shaded in the next pizza. The extra pizza is divided into two equal slices.",
     "tip": {
       "title": "Mixed Numbers",
       "concept": "A mixed number shows how many wholes we have, together with a fraction of another whole. Imagine several pizzas cut into slices of the same size.",
@@ -22060,7 +22060,7 @@
     "type": "choice",
     "prompt": "Which fraction shows all the coloured pieces together?",
     "answer": "5/3",
-    "explanation": "In this example, each pizza has three equal slices. Count all the shaded slices, including those in the full pizzas. We have seven slices, and each whole still has three slices. An improper fraction keeps track of all the slices in one fraction.",
+    "explanation": "In this example, each pizza has three equal slices. Count all the shaded slices, including those in the full pizzas. We have seven slices, and each whole still has three slices. An improper fraction keeps track of all the slices in one fraction. In the question, each whole has three slices. Count the three shaded slices in the full pizza and the two extra slices. There are five shaded slices altogether.",
     "tip": {
       "title": "Improper Fractions",
       "concept": "The bottom number of a fraction tells us how many equal pieces make one whole. The top number tells us how many of those pieces we have. When the top number is equal to or bigger than the bottom number, it is called an improper fraction.",
@@ -22117,7 +22117,7 @@
     "type": "choice",
     "prompt": "What mixed number do the shaded parts show?",
     "answer": "2 1/4",
-    "explanation": "The example shows one full pizza and two extra slices out of five equal slices in another pizza. The whole number counts the full pizzas and the fraction describes the part that remains.",
+    "explanation": "The example shows one full pizza and two extra slices out of five equal slices in another pizza. The whole number counts the full pizzas and the fraction describes the part that remains. In the question, two pizzas are completely shaded, with one slice shaded in the next pizza. The extra pizza is divided into four equal slices.",
     "tip": {
       "title": "Mixed Numbers",
       "concept": "A mixed number shows how many wholes we have, together with a fraction of another whole. Imagine several pizzas cut into slices of the same size.",
@@ -22174,7 +22174,7 @@
     "type": "choice",
     "prompt": "Which fraction shows all the coloured pieces together?",
     "answer": "8/5",
-    "explanation": "In this example, each pizza has four equal slices. Count all the shaded slices, including those in the full pizza. We have six slices, and each whole still has four slices. An improper fraction keeps track of all the slices in one fraction.",
+    "explanation": "In this example, each pizza has four equal slices. Count all the shaded slices, including those in the full pizza. We have six slices, and each whole still has four slices. An improper fraction keeps track of all the slices in one fraction. In the question, each whole has five slices. Count the five shaded slices in the full pizza and the three extra slices. There are eight shaded slices altogether.",
     "tip": {
       "title": "Improper Fractions",
       "concept": "The bottom number of a fraction tells us how many equal pieces make one whole. The top number tells us how many of those pieces we have. When the top number is equal to or bigger than the bottom number, it is called an improper fraction.",
@@ -22226,7 +22226,7 @@
     "type": "choice",
     "prompt": "What mixed number do the shaded parts show?",
     "answer": "2 2/3",
-    "explanation": "The example shows two full pizzas and three extra slices out of five equal slices in another pizza. The whole number counts the full pizzas and the fraction describes the part that remains.",
+    "explanation": "The example shows two full pizzas and three extra slices out of five equal slices in another pizza. The whole number counts the full pizzas and the fraction describes the part that remains. In the question, two pizzas are completely shaded, with two slices shaded in the next pizza. The extra pizza is divided into three equal slices.",
     "tip": {
       "title": "Mixed Numbers",
       "concept": "A mixed number shows how many wholes we have, together with a fraction of another whole. Imagine several pizzas cut into slices of the same size.",
@@ -22288,7 +22288,7 @@
     "type": "choice",
     "prompt": "Which fraction shows all the coloured pieces together?",
     "answer": "7/2",
-    "explanation": "In this example, each pizza has six equal slices. Count all the shaded slices, including those in the full pizzas. We have fifteen slices, and each whole still has six slices. An improper fraction keeps track of all the slices in one fraction.",
+    "explanation": "In this example, each pizza has six equal slices. Count all the shaded slices, including those in the full pizzas. We have fifteen slices, and each whole still has six slices. An improper fraction keeps track of all the slices in one fraction. In the question, each whole has two slices. Count the six shaded slices in the full pizzas and the one extra slice. There are seven shaded slices altogether.",
     "tip": {
       "title": "Improper Fractions",
       "concept": "The bottom number of a fraction tells us how many equal pieces make one whole. The top number tells us how many of those pieces we have. When the top number is equal to or bigger than the bottom number, it is called an improper fraction.",
@@ -22355,7 +22355,7 @@
     "type": "choice",
     "prompt": "What mixed number do the shaded parts show?",
     "answer": "1 3/4",
-    "explanation": "The example shows two full pizzas and one extra slice out of six equal slices in another pizza. The whole number counts the full pizzas and the fraction describes the part that remains.",
+    "explanation": "The example shows two full pizzas and one extra slice out of six equal slices in another pizza. The whole number counts the full pizzas and the fraction describes the part that remains. In the question, one pizza is completely shaded, with three slices shaded in the next pizza. The extra pizza is divided into four equal slices.",
     "tip": {
       "title": "Mixed Numbers",
       "concept": "A mixed number shows how many wholes we have, together with a fraction of another whole. Imagine several pizzas cut into slices of the same size.",
@@ -22412,7 +22412,7 @@
     "type": "choice",
     "prompt": "Which fraction shows all the coloured pieces together?",
     "answer": "11/5",
-    "explanation": "In this example, each pizza has five equal slices. Count all the shaded slices, including those in the full pizza. We have nine slices, and each whole still has five slices. An improper fraction keeps track of all the slices in one fraction.",
+    "explanation": "In this example, each pizza has five equal slices. Count all the shaded slices, including those in the full pizza. We have nine slices, and each whole still has five slices. An improper fraction keeps track of all the slices in one fraction. In the question, each whole has five slices. Count the ten shaded slices in the full pizzas and the one extra slice. There are eleven shaded slices altogether.",
     "tip": {
       "title": "Improper Fractions",
       "concept": "The bottom number of a fraction tells us how many equal pieces make one whole. The top number tells us how many of those pieces we have. When the top number is equal to or bigger than the bottom number, it is called an improper fraction.",
@@ -22469,7 +22469,7 @@
     "type": "choice",
     "prompt": "What mixed number do the shaded parts show?",
     "answer": "1 5/6",
-    "explanation": "The example shows one full pizza and two extra slices out of seven equal slices in another pizza. The whole number counts the full pizzas and the fraction describes the part that remains.",
+    "explanation": "The example shows one full pizza and two extra slices out of seven equal slices in another pizza. The whole number counts the full pizzas and the fraction describes the part that remains. In the question, one pizza is completely shaded, with five slices shaded in the next pizza. The extra pizza is divided into six equal slices.",
     "tip": {
       "title": "Mixed Numbers",
       "concept": "A mixed number shows how many wholes we have, together with a fraction of another whole. Imagine several pizzas cut into slices of the same size.",
@@ -22521,7 +22521,7 @@
     "type": "choice",
     "prompt": "Which fraction shows all the coloured pieces together?",
     "answer": "11/4",
-    "explanation": "In this example, each pizza has seven equal slices. Count all the shaded slices, including those in the full pizza. We have ten slices, and each whole still has seven slices. An improper fraction keeps track of all the slices in one fraction.",
+    "explanation": "In this example, each pizza has seven equal slices. Count all the shaded slices, including those in the full pizza. We have ten slices, and each whole still has seven slices. An improper fraction keeps track of all the slices in one fraction. In the question, each whole has four slices. Count the eight shaded slices in the full pizzas and the three extra slices. There are eleven shaded slices altogether.",
     "tip": {
       "title": "Improper Fractions",
       "concept": "The bottom number of a fraction tells us how many equal pieces make one whole. The top number tells us how many of those pieces we have. When the top number is equal to or bigger than the bottom number, it is called an improper fraction.",
@@ -22578,7 +22578,7 @@
     "type": "choice",
     "prompt": "Which decimal shows the shaded part of this grid?",
     "answer": "0.07",
-    "explanation": "In the example, 1 full rows of ten squares are shaded, with 2 extra squares. The first digit after the decimal point counts the tenths (full rows), and the second counts the hundredths (extra squares).",
+    "explanation": "The example shows one row of ten squares and two squares left over. The first digit after the decimal point counts the tenths (full rows), and the second counts the hundredths (extra squares). In the question, there are no full shaded rows, only seven squares. That gives zero tenths and seven hundredths.",
     "tip": {
       "title": "Decimals",
       "concept": "A decimal is another way to show part of a whole. Imagine a square divided into 100 equal little squares. Each little square is one hundredth of the whole.",
@@ -22609,7 +22609,7 @@
     "type": "choice",
     "prompt": "Which decimal shows the shaded part of this grid?",
     "answer": "0.24",
-    "explanation": "In the example, 3 full rows of ten squares are shaded, with 6 extra squares. The first digit after the decimal point counts the tenths (full rows), and the second counts the hundredths (extra squares).",
+    "explanation": "The example shows three rows of ten squares and six squares left over. The first digit after the decimal point counts the tenths (full rows), and the second counts the hundredths (extra squares). In the question, two rows of ten are shaded, along with four squares. That gives two tenths and four hundredths.",
     "tip": {
       "title": "Decimals",
       "concept": "A decimal is another way to show part of a whole. Imagine a square divided into 100 equal little squares. Each little square is one hundredth of the whole.",
@@ -22640,7 +22640,7 @@
     "type": "choice",
     "prompt": "Which decimal shows the shaded part of this grid?",
     "answer": "0.58",
-    "explanation": "In the example, 6 full rows of ten squares are shaded, with 5 extra squares. The first digit after the decimal point counts the tenths (full rows), and the second counts the hundredths (extra squares).",
+    "explanation": "The example shows six rows of ten squares and five squares left over. The first digit after the decimal point counts the tenths (full rows), and the second counts the hundredths (extra squares). In the question, five rows of ten are shaded, along with eight squares. That gives five tenths and eight hundredths.",
     "tip": {
       "title": "Decimals",
       "concept": "A decimal is another way to show part of a whole. Imagine a square divided into 100 equal little squares. Each little square is one hundredth of the whole.",
@@ -22671,7 +22671,7 @@
     "type": "choice",
     "prompt": "Which decimal shows the shaded part of this grid?",
     "answer": "0.91",
-    "explanation": "In the example, 8 full rows of ten squares are shaded, with 2 extra squares. The first digit after the decimal point counts the tenths (full rows), and the second counts the hundredths (extra squares).",
+    "explanation": "The example shows eight rows of ten squares and two squares left over. The first digit after the decimal point counts the tenths (full rows), and the second counts the hundredths (extra squares). In the question, nine rows of ten are shaded, along with one square. That gives nine tenths and one hundredth.",
     "tip": {
       "title": "Decimals",
       "concept": "A decimal is another way to show part of a whole. Imagine a square divided into 100 equal little squares. Each little square is one hundredth of the whole.",
@@ -22702,7 +22702,7 @@
     "type": "choice",
     "prompt": "Which decimal is bigger?",
     "answer": "0.60",
-    "explanation": "When we compare decimals, we look at the tenths first. If those are the same, we compare the hundredths. For example, 0.42 has four tenths and 0.24 has two tenths, so 0.42 is bigger.",
+    "explanation": "The two shaded pictures show how much chocolate each decimal represents. 0.60 has six tenths, while 0.06 has zero tenths. Comparing the tenths first helps us see that 0.60 is bigger than 0.06. If the tenths are equal, we compare the hundredths next.",
     "tip": {
       "title": "Decimals",
       "concept": "Imagine two chocolate bars, each divided into 100 tiny pieces. If one has more pieces left than the other, the amount of chocolate is bigger.",
@@ -22735,7 +22735,7 @@
     "type": "choice",
     "prompt": "Which decimal is bigger?",
     "answer": "0.53",
-    "explanation": "When we compare decimals, we look at the tenths first. If those are the same, we compare the hundredths. For example, 0.42 has four tenths and 0.24 has two tenths, so 0.42 is bigger.",
+    "explanation": "The two shaded pictures show how much chocolate each decimal represents. 0.53 has five tenths, while 0.35 has three tenths. Comparing the tenths first helps us see that 0.53 is bigger than 0.35. If the tenths are equal, we compare the hundredths next.",
     "tip": {
       "title": "Decimals",
       "concept": "Imagine two chocolate bars, each divided into 100 tiny pieces. If one has more pieces left than the other, the amount of chocolate is bigger.",
@@ -22768,7 +22768,7 @@
     "type": "choice",
     "prompt": "Which decimal is bigger?",
     "answer": "0.82",
-    "explanation": "When we compare decimals, we look at the tenths first. If those are the same, we compare the hundredths. For example, 0.42 has four tenths and 0.24 has two tenths, so 0.42 is bigger.",
+    "explanation": "The two shaded pictures show how much chocolate each decimal represents. 0.82 has eight tenths, while 0.28 has two tenths. Comparing the tenths first helps us see that 0.82 is bigger than 0.28. If the tenths are equal, we compare the hundredths next.",
     "tip": {
       "title": "Decimals",
       "concept": "Imagine two chocolate bars, each divided into 100 tiny pieces. If one has more pieces left than the other, the amount of chocolate is bigger.",
@@ -22861,7 +22861,7 @@
     "type": "choice",
     "prompt": "What percentage of the grid is shaded?",
     "answer": "15%",
-    "explanation": "There are 30 shaded squares in the example. Since each square represents one percent, the shaded part is 30%. Percentages help us compare parts of a whole, even when the whole things have different sizes.",
+    "explanation": "There are 30 shaded squares in the example. Since each square represents one percent, the shaded part is 30%. Percentages help us compare parts of a whole, even when the whole things have different sizes. In the question, count the 15 shaded squares. Because each square is one percent, the number of shaded squares tells us the percentage directly.",
     "tip": {
       "title": "Percentages",
       "concept": "Percent means out of one hundred. Imagine a sheet with 100 equal squares. Each square is one percent of the whole sheet.",
@@ -22891,7 +22891,7 @@
     "type": "choice",
     "prompt": "What percentage of the grid is shaded?",
     "answer": "38%",
-    "explanation": "There are 45 shaded squares in the example. Since each square represents one percent, the shaded part is 45%. Percentages help us compare parts of a whole, even when the whole things have different sizes.",
+    "explanation": "There are 45 shaded squares in the example. Since each square represents one percent, the shaded part is 45%. Percentages help us compare parts of a whole, even when the whole things have different sizes. In the question, count the 38 shaded squares. Because each square is one percent, the number of shaded squares tells us the percentage directly.",
     "tip": {
       "title": "Percentages",
       "concept": "Percent means out of one hundred. Imagine a sheet with 100 equal squares. Each square is one percent of the whole sheet.",
@@ -22921,7 +22921,7 @@
     "type": "choice",
     "prompt": "What percentage of the grid is shaded?",
     "answer": "62%",
-    "explanation": "There are 70 shaded squares in the example. Since each square represents one percent, the shaded part is 70%. Percentages help us compare parts of a whole, even when the whole things have different sizes.",
+    "explanation": "There are 70 shaded squares in the example. Since each square represents one percent, the shaded part is 70%. Percentages help us compare parts of a whole, even when the whole things have different sizes. In the question, count the 62 shaded squares. Because each square is one percent, the number of shaded squares tells us the percentage directly.",
     "tip": {
       "title": "Percentages",
       "concept": "Percent means out of one hundred. Imagine a sheet with 100 equal squares. Each square is one percent of the whole sheet.",
@@ -22951,7 +22951,7 @@
     "type": "choice",
     "prompt": "What percentage of the grid is shaded?",
     "answer": "84%",
-    "explanation": "There are 95 shaded squares in the example. Since each square represents one percent, the shaded part is 95%. Percentages help us compare parts of a whole, even when the whole things have different sizes.",
+    "explanation": "There are 95 shaded squares in the example. Since each square represents one percent, the shaded part is 95%. Percentages help us compare parts of a whole, even when the whole things have different sizes. In the question, count the 84 shaded squares. Because each square is one percent, the number of shaded squares tells us the percentage directly.",
     "tip": {
       "title": "Percentages",
       "concept": "Percent means out of one hundred. Imagine a sheet with 100 equal squares. Each square is one percent of the whole sheet.",
@@ -23612,14 +23612,14 @@
     "area": "needs-and-wants",
     "type": "choice",
     "prompt": "You already have a ruler that works. Which of these would be something you want, not something you need?",
-    "answer": "A second ruler just because it looks pretty",
+    "answer": "A colourful new ruler",
     "explanation": "Knowing the difference between needs and wants helps us decide what to buy first, especially when we do not have enough money for everything.",
     "tip": {
       "title": "Needs and Wants",
       "concept": "A ruler is useful for school, but you already have one that works. A second ruler for decoration is a want, not an extra need."
     },
     "options": [
-      "A second ruler just because it looks pretty",
+      "A colourful new ruler",
       "Food for lunch",
       "Water to drink",
       "A school book you need for class"
@@ -23689,7 +23689,7 @@
     "type": "choice",
     "prompt": "What time is shown on the clock?",
     "answer": "2:05",
-    "explanation": "Look at the example. The short hand is between 4 and 5, so the hour is 4. The long hand is three small marks past the 4. Counting in fives from 12 brings us to 20 minutes at the 4. Add the three minutes to get 23 minutes past four.",
+    "explanation": "The example shows 4:23. Count in fives from 12 to 4, then count the three extra minute marks. On the clock in the question, the short hand has passed 2 but has not reached 3 yet. The long hand points to 1, which is one group of five minutes after the 12.",
     "tip": {
       "title": "Reading Clocks",
       "concept": "The short hand on a clock shows the hour and the long hand shows the minutes. The numbers around the clock are five minutes apart, and each small mark between them stands for one minute.",
@@ -23721,7 +23721,7 @@
     "type": "choice",
     "prompt": "What time is shown on the clock?",
     "answer": "3:12",
-    "explanation": "Look at the example. The short hand is between 4 and 5, so the hour is 4. The long hand is three small marks past the 4. Counting in fives from 12 brings us to 20 minutes at the 4. Add the three minutes to get 23 minutes past four.",
+    "explanation": "The example shows 4:23. Count in fives from 12 to 4, then count the three extra minute marks. On the clock in the question, the short hand has passed 3 but has not reached 4 yet. The long hand is two small marks past the 2. Counting in fives brings us to 10 minutes, with two extra.",
     "tip": {
       "title": "Reading Clocks",
       "concept": "The short hand on a clock shows the hour and the long hand shows the minutes. The numbers around the clock are five minutes apart, and each small mark between them stands for one minute.",
@@ -23753,7 +23753,7 @@
     "type": "choice",
     "prompt": "What time is shown on the clock?",
     "answer": "4:15",
-    "explanation": "Look at the example. The short hand is between 4 and 5, so the hour is 4. The long hand is three small marks past the 4. Counting in fives from 12 brings us to 20 minutes at the 4. Add the three minutes to get 23 minutes past four.",
+    "explanation": "The example shows 4:23. Count in fives from 12 to 4, then count the three extra minute marks. On the clock in the question, the short hand has passed 4 but has not reached 5 yet. The long hand points to 3, which is three groups of five minutes after the 12.",
     "tip": {
       "title": "Reading Clocks",
       "concept": "The short hand on a clock shows the hour and the long hand shows the minutes. The numbers around the clock are five minutes apart, and each small mark between them stands for one minute.",
@@ -23785,7 +23785,7 @@
     "type": "choice",
     "prompt": "What time is shown on the clock?",
     "answer": "5:23",
-    "explanation": "Look at the example. The short hand is between 4 and 5, so the hour is 4. The long hand is three small marks past the 4. Counting in fives from 12 brings us to 20 minutes at the 4. Add the three minutes to get 23 minutes past four.",
+    "explanation": "The example shows 4:23. Count in fives from 12 to 4, then count the three extra minute marks. On the clock in the question, the short hand has passed 5 but has not reached 6 yet. The long hand is three small marks past the 4. Counting in fives brings us to 20 minutes, with three extra.",
     "tip": {
       "title": "Reading Clocks",
       "concept": "The short hand on a clock shows the hour and the long hand shows the minutes. The numbers around the clock are five minutes apart, and each small mark between them stands for one minute.",
@@ -23817,7 +23817,7 @@
     "type": "choice",
     "prompt": "What time is shown on the clock?",
     "answer": "6:25",
-    "explanation": "Look at the example. The short hand is between 4 and 5, so the hour is 4. The long hand is three small marks past the 4. Counting in fives from 12 brings us to 20 minutes at the 4. Add the three minutes to get 23 minutes past four.",
+    "explanation": "The example shows 4:23. Count in fives from 12 to 4, then count the three extra minute marks. On the clock in the question, the short hand has passed 6 but has not reached 7 yet. The long hand points to 5, which is five groups of five minutes after the 12.",
     "tip": {
       "title": "Reading Clocks",
       "concept": "The short hand on a clock shows the hour and the long hand shows the minutes. The numbers around the clock are five minutes apart, and each small mark between them stands for one minute.",
@@ -23849,7 +23849,7 @@
     "type": "choice",
     "prompt": "What time is shown on the clock?",
     "answer": "7:34",
-    "explanation": "Look at the example. The short hand is between 4 and 5, so the hour is 4. The long hand is three small marks past the 4. Counting in fives from 12 brings us to 20 minutes at the 4. Add the three minutes to get 23 minutes past four.",
+    "explanation": "The example shows 4:23. Count in fives from 12 to 4, then count the three extra minute marks. On the clock in the question, the short hand has passed 7 but has not reached 8 yet. The long hand is four small marks past the 6. Counting in fives brings us to 30 minutes, with four extra.",
     "tip": {
       "title": "Reading Clocks",
       "concept": "The short hand on a clock shows the hour and the long hand shows the minutes. The numbers around the clock are five minutes apart, and each small mark between them stands for one minute.",
@@ -23881,7 +23881,7 @@
     "type": "choice",
     "prompt": "What time is shown on the clock?",
     "answer": "8:35",
-    "explanation": "Look at the example. The short hand is between 4 and 5, so the hour is 4. The long hand is three small marks past the 4. Counting in fives from 12 brings us to 20 minutes at the 4. Add the three minutes to get 23 minutes past four.",
+    "explanation": "The example shows 4:23. Count in fives from 12 to 4, then count the three extra minute marks. On the clock in the question, the short hand has passed 8 but has not reached 9 yet. The long hand points to 7, which is seven groups of five minutes after the 12.",
     "tip": {
       "title": "Reading Clocks",
       "concept": "The short hand on a clock shows the hour and the long hand shows the minutes. The numbers around the clock are five minutes apart, and each small mark between them stands for one minute.",
@@ -23913,7 +23913,7 @@
     "type": "choice",
     "prompt": "What time is shown on the clock?",
     "answer": "9:41",
-    "explanation": "Look at the example. The short hand is between 4 and 5, so the hour is 4. The long hand is three small marks past the 4. Counting in fives from 12 brings us to 20 minutes at the 4. Add the three minutes to get 23 minutes past four.",
+    "explanation": "The example shows 4:23. Count in fives from 12 to 4, then count the three extra minute marks. On the clock in the question, the short hand has passed 9 but has not reached 10 yet. The long hand is one small mark past the 8. Counting in fives brings us to 40 minutes, with one extra.",
     "tip": {
       "title": "Reading Clocks",
       "concept": "The short hand on a clock shows the hour and the long hand shows the minutes. The numbers around the clock are five minutes apart, and each small mark between them stands for one minute.",
@@ -23945,7 +23945,7 @@
     "type": "choice",
     "prompt": "What time is shown on the clock?",
     "answer": "10:47",
-    "explanation": "Look at the example. The short hand is between 4 and 5, so the hour is 4. The long hand is three small marks past the 4. Counting in fives from 12 brings us to 20 minutes at the 4. Add the three minutes to get 23 minutes past four.",
+    "explanation": "The example shows 4:23. Count in fives from 12 to 4, then count the three extra minute marks. On the clock in the question, the short hand has passed 10 but has not reached 11 yet. The long hand is two small marks past the 9. Counting in fives brings us to 45 minutes, with two extra.",
     "tip": {
       "title": "Reading Clocks",
       "concept": "The short hand on a clock shows the hour and the long hand shows the minutes. The numbers around the clock are five minutes apart, and each small mark between them stands for one minute.",
@@ -23977,7 +23977,7 @@
     "type": "choice",
     "prompt": "What time is shown on the clock?",
     "answer": "11:55",
-    "explanation": "Look at the example. The short hand is between 4 and 5, so the hour is 4. The long hand is three small marks past the 4. Counting in fives from 12 brings us to 20 minutes at the 4. Add the three minutes to get 23 minutes past four.",
+    "explanation": "The example shows 4:23. Count in fives from 12 to 4, then count the three extra minute marks. On the clock in the question, the short hand has passed 11 but has not reached 12 yet. The long hand points to 11, which is eleven groups of five minutes after the 12.",
     "tip": {
       "title": "Reading Clocks",
       "concept": "The short hand on a clock shows the hour and the long hand shows the minutes. The numbers around the clock are five minutes apart, and each small mark between them stands for one minute.",
@@ -24009,7 +24009,7 @@
     "type": "choice",
     "prompt": "Which day of the week is 13 January 2026?",
     "answer": "Tuesday",
-    "explanation": "Find 13 in the month of January. The day at the top of that column tells you which day of the week it is.",
+    "explanation": "Find 13 in the January calendar, then follow that column upwards. It sits in the column headed Tuesday, so that is the day of the week.",
     "tip": {
       "title": "Calendars",
       "concept": "A calendar helps us find dates and plan things, such as birthdays and school holidays. The names of the days are written across the top, and the dates fit into the columns below them."
@@ -24090,7 +24090,7 @@
     "type": "choice",
     "prompt": "Which day of the week is 21 February 2026?",
     "answer": "Saturday",
-    "explanation": "Find 21 in the month of February. The day at the top of that column tells you which day of the week it is.",
+    "explanation": "Find 21 in the February calendar, then follow that column upwards. It sits in the column headed Saturday, so that is the day of the week.",
     "tip": {
       "title": "Calendars",
       "concept": "A calendar helps us find dates and plan things, such as birthdays and school holidays. The names of the days are written across the top, and the dates fit into the columns below them."
@@ -24171,7 +24171,7 @@
     "type": "choice",
     "prompt": "Which day of the week is 9 March 2026?",
     "answer": "Monday",
-    "explanation": "Find 9 in the month of March. The day at the top of that column tells you which day of the week it is.",
+    "explanation": "Find 9 in the March calendar, then follow that column upwards. It sits in the column headed Monday, so that is the day of the week.",
     "tip": {
       "title": "Calendars",
       "concept": "A calendar helps us find dates and plan things, such as birthdays and school holidays. The names of the days are written across the top, and the dates fit into the columns below them."
@@ -24261,7 +24261,7 @@
     "type": "choice",
     "prompt": "Which day of the week is 18 April 2026?",
     "answer": "Saturday",
-    "explanation": "Find 18 in the month of April. The day at the top of that column tells you which day of the week it is.",
+    "explanation": "Find 18 in the April calendar, then follow that column upwards. It sits in the column headed Saturday, so that is the day of the week.",
     "tip": {
       "title": "Calendars",
       "concept": "A calendar helps us find dates and plan things, such as birthdays and school holidays. The names of the days are written across the top, and the dates fit into the columns below them."
@@ -24342,7 +24342,7 @@
     "type": "choice",
     "prompt": "Which day of the week is 26 May 2026?",
     "answer": "Tuesday",
-    "explanation": "Find 26 in the month of May. The day at the top of that column tells you which day of the week it is.",
+    "explanation": "Find 26 in the May calendar, then follow that column upwards. It sits in the column headed Tuesday, so that is the day of the week.",
     "tip": {
       "title": "Calendars",
       "concept": "A calendar helps us find dates and plan things, such as birthdays and school holidays. The names of the days are written across the top, and the dates fit into the columns below them."
@@ -24423,7 +24423,7 @@
     "type": "choice",
     "prompt": "Which day of the week is 12 June 2026?",
     "answer": "Friday",
-    "explanation": "Find 12 in the month of June. The day at the top of that column tells you which day of the week it is.",
+    "explanation": "Find 12 in the June calendar, then follow that column upwards. It sits in the column headed Friday, so that is the day of the week.",
     "tip": {
       "title": "Calendars",
       "concept": "A calendar helps us find dates and plan things, such as birthdays and school holidays. The names of the days are written across the top, and the dates fit into the columns below them."
@@ -24504,7 +24504,7 @@
     "type": "choice",
     "prompt": "Which day of the week is 15 July 2026?",
     "answer": "Wednesday",
-    "explanation": "Find 15 in the month of July. The day at the top of that column tells you which day of the week it is.",
+    "explanation": "Find 15 in the July calendar, then follow that column upwards. It sits in the column headed Wednesday, so that is the day of the week.",
     "tip": {
       "title": "Calendars",
       "concept": "A calendar helps us find dates and plan things, such as birthdays and school holidays. The names of the days are written across the top, and the dates fit into the columns below them."
@@ -24585,7 +24585,7 @@
     "type": "choice",
     "prompt": "Which day of the week is 23 August 2026?",
     "answer": "Sunday",
-    "explanation": "Find 23 in the month of August. The day at the top of that column tells you which day of the week it is.",
+    "explanation": "Find 23 in the August calendar, then follow that column upwards. It sits in the column headed Sunday, so that is the day of the week.",
     "tip": {
       "title": "Calendars",
       "concept": "A calendar helps us find dates and plan things, such as birthdays and school holidays. The names of the days are written across the top, and the dates fit into the columns below them."
@@ -24675,7 +24675,7 @@
     "type": "choice",
     "prompt": "Which day of the week is 7 September 2026?",
     "answer": "Monday",
-    "explanation": "Find 7 in the month of September. The day at the top of that column tells you which day of the week it is.",
+    "explanation": "Find 7 in the September calendar, then follow that column upwards. It sits in the column headed Monday, so that is the day of the week.",
     "tip": {
       "title": "Calendars",
       "concept": "A calendar helps us find dates and plan things, such as birthdays and school holidays. The names of the days are written across the top, and the dates fit into the columns below them."
@@ -24756,7 +24756,7 @@
     "type": "choice",
     "prompt": "Which day of the week is 19 October 2026?",
     "answer": "Monday",
-    "explanation": "Find 19 in the month of October. The day at the top of that column tells you which day of the week it is.",
+    "explanation": "Find 19 in the October calendar, then follow that column upwards. It sits in the column headed Monday, so that is the day of the week.",
     "tip": {
       "title": "Calendars",
       "concept": "A calendar helps us find dates and plan things, such as birthdays and school holidays. The names of the days are written across the top, and the dates fit into the columns below them."
@@ -24837,7 +24837,7 @@
     "type": "choice",
     "prompt": "What time does the maths lesson start?",
     "answer": "8:30 am",
-    "explanation": "In this example, reading starts at 8:00 am. Follow the row across from an activity to its time.",
+    "explanation": "In the example, Reading and 8:00 am share a row, so that is when reading begins. Use the same method on the question’s timetable. Look for “Maths” and follow its row across to 8:30 am.",
     "tip": {
       "title": "Timetables",
       "concept": "A timetable tells us when activities begin. It helps us know what to do next and when to get ready.",
@@ -24900,7 +24900,7 @@
     "type": "choice",
     "prompt": "What time does assembly start?",
     "answer": "7:30 am",
-    "explanation": "In this example, reading starts at 8:00 am. Follow the row across from an activity to its time.",
+    "explanation": "In the example, Reading and 8:00 am share a row, so that is when reading begins. Use the same method on the question’s timetable. Look for “Assembly” and follow its row across to 7:30 am.",
     "tip": {
       "title": "Timetables",
       "concept": "A timetable tells us when activities begin. It helps us know what to do next and when to get ready.",
@@ -24963,7 +24963,7 @@
     "type": "choice",
     "prompt": "What time do the games start?",
     "answer": "1:00 pm",
-    "explanation": "In this example, reading starts at 8:00 am. Follow the row across from an activity to its time.",
+    "explanation": "In the example, Reading and 8:00 am share a row, so that is when reading begins. Use the same method on the question’s timetable. Look for “Games” and follow its row across to 1:00 pm.",
     "tip": {
       "title": "Timetables",
       "concept": "A timetable tells us when activities begin. It helps us know what to do next and when to get ready.",
@@ -25026,7 +25026,7 @@
     "type": "choice",
     "prompt": "What time does the music lesson start?",
     "answer": "9:30 am",
-    "explanation": "In this example, reading starts at 8:00 am. Follow the row across from an activity to its time.",
+    "explanation": "In the example, Reading and 8:00 am share a row, so that is when reading begins. Use the same method on the question’s timetable. Look for “Music” and follow its row across to 9:30 am.",
     "tip": {
       "title": "Timetables",
       "concept": "A timetable tells us when activities begin. It helps us know what to do next and when to get ready.",
@@ -25089,7 +25089,7 @@
     "type": "choice",
     "prompt": "What time is lunch?",
     "answer": "12:30 pm",
-    "explanation": "In this example, reading starts at 8:00 am. Follow the row across from an activity to its time.",
+    "explanation": "In the example, Reading and 8:00 am share a row, so that is when reading begins. Use the same method on the question’s timetable. Look for “Lunch” and follow its row across to 12:30 pm.",
     "tip": {
       "title": "Timetables",
       "concept": "A timetable tells us when activities begin. It helps us know what to do next and when to get ready.",
@@ -25152,7 +25152,7 @@
     "type": "choice",
     "prompt": "What time does the bus arrive?",
     "answer": "7:15 am",
-    "explanation": "In this example, reading starts at 8:00 am. Follow the row across from an activity to its time.",
+    "explanation": "In the example, Reading and 8:00 am share a row, so that is when reading begins. Use the same method on the question’s timetable. Look for “Bus arrives” and follow its row across to 7:15 am.",
     "tip": {
       "title": "Timetables",
       "concept": "A timetable tells us when activities begin. It helps us know what to do next and when to get ready.",
@@ -25215,7 +25215,7 @@
     "type": "choice",
     "prompt": "What time does the maths lesson start?",
     "answer": "11:00 am",
-    "explanation": "In this example, reading starts at 8:00 am. Follow the row across from an activity to its time.",
+    "explanation": "In the example, Reading and 8:00 am share a row, so that is when reading begins. Use the same method on the question’s timetable. Look for “Maths” and follow its row across to 11:00 am.",
     "tip": {
       "title": "Timetables",
       "concept": "A timetable tells us when activities begin. It helps us know what to do next and when to get ready.",
@@ -25278,7 +25278,7 @@
     "type": "choice",
     "prompt": "What time is playtime?",
     "answer": "2:00 pm",
-    "explanation": "In this example, reading starts at 8:00 am. Follow the row across from an activity to its time.",
+    "explanation": "In the example, Reading and 8:00 am share a row, so that is when reading begins. Use the same method on the question’s timetable. Look for “Play” and follow its row across to 2:00 pm.",
     "tip": {
       "title": "Timetables",
       "concept": "A timetable tells us when activities begin. It helps us know what to do next and when to get ready.",
@@ -25341,7 +25341,7 @@
     "type": "choice",
     "prompt": "What time does the music lesson start?",
     "answer": "10:15 am",
-    "explanation": "In this example, reading starts at 8:00 am. Follow the row across from an activity to its time.",
+    "explanation": "In the example, Reading and 8:00 am share a row, so that is when reading begins. Use the same method on the question’s timetable. Look for “Music” and follow its row across to 10:15 am.",
     "tip": {
       "title": "Timetables",
       "concept": "A timetable tells us when activities begin. It helps us know what to do next and when to get ready.",
@@ -25404,7 +25404,7 @@
     "type": "choice",
     "prompt": "What time do we go home?",
     "answer": "3:15 pm",
-    "explanation": "In this example, reading starts at 8:00 am. Follow the row across from an activity to its time.",
+    "explanation": "In the example, Reading and 8:00 am share a row, so that is when reading begins. Use the same method on the question’s timetable. Look for “Home” and follow its row across to 3:15 pm.",
     "tip": {
       "title": "Timetables",
       "concept": "A timetable tells us when activities begin. It helps us know what to do next and when to get ready.",
@@ -25953,7 +25953,7 @@
     "type": "typing",
     "prompt": "How long is the line on the ruler? Give your answer in centimetres. Write only the number.",
     "answer": "4",
-    "explanation": "In this example, each space represents 2 cm. Count 4 spaces from zero, not the number of marks. That gives 8 cm.",
+    "explanation": "In the example, each space between marks represents 2 cm. Counting 4 spaces from zero gives 8 cm. On the scale in the question, the first two labelled marks are 0 and 2. They are two spaces apart, so each space represents 1 cm. The line reaches the mark four spaces from zero. Multiplying the number of spaces by 1 gives the amount.",
     "tip": {
       "title": "Reading Scales",
       "concept": "A measuring scale has marks that are the same distance apart. Look at the labelled numbers first to see how much each space between the marks is worth.",
@@ -25985,7 +25985,7 @@
     "prompt": "How many centimetres long is the line on the ruler?",
     "answer": "7",
     "answerUnit": "cm",
-    "explanation": "In this example, each space represents 2 cm. Count 4 spaces from zero, not the number of marks. That gives 8 cm.",
+    "explanation": "In the example, each space between marks represents 2 cm. Counting 4 spaces from zero gives 8 cm. On the scale in the question, the first two labelled marks are 0 and 2. They are two spaces apart, so each space represents 1 cm. The line reaches the mark seven spaces from zero. Multiplying the number of spaces by 1 gives the amount.",
     "tip": {
       "title": "Reading Scales",
       "concept": "A measuring scale has marks that are the same distance apart. Look at the labelled numbers first to see how much each space between the marks is worth.",
@@ -26016,7 +26016,7 @@
     "type": "typing",
     "prompt": "How long is the line on the ruler? Give your answer in centimetres. Write only the number.",
     "answer": "6",
-    "explanation": "In this example, each space represents 2 cm. Count 4 spaces from zero, not the number of marks. That gives 8 cm.",
+    "explanation": "In the example, each space between marks represents 2 cm. Counting 4 spaces from zero gives 8 cm. On the scale in the question, the first two labelled marks are 0 and 4. They are two spaces apart, so each space represents 2 cm. The line reaches the mark three spaces from zero. Multiplying the number of spaces by 2 gives the amount.",
     "tip": {
       "title": "Reading Scales",
       "concept": "A measuring scale has marks that are the same distance apart. Look at the labelled numbers first to see how much each space between the marks is worth.",
@@ -26047,7 +26047,7 @@
     "type": "typing",
     "prompt": "How long is the line on the ruler? Give your answer in centimetres. Write only the number.",
     "answer": "10",
-    "explanation": "In this example, each space represents 2 cm. Count 4 spaces from zero, not the number of marks. That gives 8 cm.",
+    "explanation": "In the example, each space between marks represents 2 cm. Counting 4 spaces from zero gives 8 cm. On the scale in the question, the first two labelled marks are 0 and 4. They are two spaces apart, so each space represents 2 cm. The line reaches the mark five spaces from zero. Multiplying the number of spaces by 2 gives the amount.",
     "tip": {
       "title": "Reading Scales",
       "concept": "A measuring scale has marks that are the same distance apart. Look at the labelled numbers first to see how much each space between the marks is worth.",
@@ -26078,7 +26078,7 @@
     "type": "typing",
     "prompt": "What weight does the scale show, in grams? Write only the number.",
     "answer": "300",
-    "explanation": "In this example, each space represents 100 g. Count 4 spaces from zero, not the number of marks. That gives 400 g.",
+    "explanation": "In the example, each space between marks represents 100 g. Counting 4 spaces from zero gives 400 g. On the scale in the question, the first two labelled marks are 0 and 200. They are two spaces apart, so each space represents 100 g. The pointer reaches the mark three spaces from zero. Multiplying the number of spaces by 100 gives the amount.",
     "tip": {
       "title": "Reading Scales",
       "concept": "A measuring scale has marks that are the same distance apart. Look at the labelled numbers first to see how much each space between the marks is worth.",
@@ -26109,7 +26109,7 @@
     "type": "typing",
     "prompt": "What weight does the scale show, in grams? Write only the number.",
     "answer": "700",
-    "explanation": "In this example, each space represents 100 g. Count 4 spaces from zero, not the number of marks. That gives 400 g.",
+    "explanation": "In the example, each space between marks represents 100 g. Counting 4 spaces from zero gives 400 g. On the scale in the question, the first two labelled marks are 0 and 200. They are two spaces apart, so each space represents 100 g. The pointer reaches the mark seven spaces from zero. Multiplying the number of spaces by 100 gives the amount.",
     "tip": {
       "title": "Reading Scales",
       "concept": "A measuring scale has marks that are the same distance apart. Look at the labelled numbers first to see how much each space between the marks is worth.",
@@ -26140,7 +26140,7 @@
     "type": "typing",
     "prompt": "What weight does the scale show, in grams? Write only the number.",
     "answer": "800",
-    "explanation": "In this example, each space represents 100 g. Count 4 spaces from zero, not the number of marks. That gives 400 g.",
+    "explanation": "In the example, each space between marks represents 100 g. Counting 4 spaces from zero gives 400 g. On the scale in the question, the first two labelled marks are 0 and 400. They are two spaces apart, so each space represents 200 g. The pointer reaches the mark four spaces from zero. Multiplying the number of spaces by 200 gives the amount.",
     "tip": {
       "title": "Reading Scales",
       "concept": "A measuring scale has marks that are the same distance apart. Look at the labelled numbers first to see how much each space between the marks is worth.",
@@ -26171,7 +26171,7 @@
     "type": "typing",
     "prompt": "How much water is in the jug, in millilitres? Write only the number.",
     "answer": "400",
-    "explanation": "In this example, each space represents 100 mL. Count 3 spaces from zero, not the number of marks. That gives 300 mL.",
+    "explanation": "In the example, each space between marks represents 100 mL. Counting 3 spaces from zero gives 300 mL. On the scale in the question, the first two labelled marks are 0 and 200. They are two spaces apart, so each space represents 100 mL. The water level reaches the mark four spaces from zero. Multiplying the number of spaces by 100 gives the amount.",
     "tip": {
       "title": "Reading Scales",
       "concept": "A measuring scale has marks that are the same distance apart. Look at the labelled numbers first to see how much each space between the marks is worth.",
@@ -26202,7 +26202,7 @@
     "type": "typing",
     "prompt": "How much water is in the jug, in millilitres? Write only the number.",
     "answer": "600",
-    "explanation": "In this example, each space represents 100 mL. Count 4 spaces from zero, not the number of marks. That gives 400 mL.",
+    "explanation": "In the example, each space between marks represents 100 mL. Counting 4 spaces from zero gives 400 mL. On the scale in the question, the first two labelled marks are 0 and 200. They are two spaces apart, so each space represents 100 mL. The water level reaches the mark six spaces from zero. Multiplying the number of spaces by 100 gives the amount.",
     "tip": {
       "title": "Reading Scales",
       "concept": "A measuring scale has marks that are the same distance apart. Look at the labelled numbers first to see how much each space between the marks is worth.",
@@ -26233,7 +26233,7 @@
     "type": "typing",
     "prompt": "How much water is in the jug, in millilitres? Write only the number.",
     "answer": "350",
-    "explanation": "In this example, each space represents 100 mL. Count 4 spaces from zero, not the number of marks. That gives 400 mL.",
+    "explanation": "In the example, each space between marks represents 100 mL. Counting 4 spaces from zero gives 400 mL. On the scale in the question, the first two labelled marks are 0 and 100. They are two spaces apart, so each space represents 50 mL. The water level reaches the mark seven spaces from zero. Multiplying the number of spaces by 50 gives the amount.",
     "tip": {
       "title": "Reading Scales",
       "concept": "A measuring scale has marks that are the same distance apart. Look at the labelled numbers first to see how much each space between the marks is worth.",
@@ -27008,7 +27008,7 @@
     "type": "choice",
     "prompt": "Is this a regular polygon?",
     "answer": "Regular polygon",
-    "explanation": "The shape in the example is regular because all its sides are the same length and all its corners have the same-sized angles. If even one side or angle is different, the polygon is not regular.",
+    "explanation": "The shape in the example is regular because its sides are all the same length and its angles are all the same size. The three-sided shape in the question also has equal sides and equal angles. It belongs to the family of regular polygons.",
     "tip": {
       "title": "Regular Polygons",
       "concept": "A polygon is a flat shape made of straight sides. A regular polygon has sides of the same length and angles of the same size. Angles tell us how wide the corners are.",
@@ -27038,7 +27038,7 @@
     "type": "choice",
     "prompt": "Is this a regular polygon?",
     "answer": "Regular polygon",
-    "explanation": "The shape in the example is regular because all its sides are the same length and all its corners have the same-sized angles. If even one side or angle is different, the polygon is not regular.",
+    "explanation": "The shape in the example is regular because its sides are all the same length and its angles are all the same size. The four-sided shape in the question also has equal sides and equal angles. It belongs to the family of regular polygons.",
     "tip": {
       "title": "Regular Polygons",
       "concept": "A polygon is a flat shape made of straight sides. A regular polygon has sides of the same length and angles of the same size. Angles tell us how wide the corners are.",
@@ -27068,7 +27068,7 @@
     "type": "choice",
     "prompt": "Is this a regular polygon?",
     "answer": "Regular polygon",
-    "explanation": "The shape in the example is regular because all its sides are the same length and all its corners have the same-sized angles. If even one side or angle is different, the polygon is not regular.",
+    "explanation": "The shape in the example is regular because its sides are all the same length and its angles are all the same size. The five-sided shape in the question also has equal sides and equal angles. It belongs to the family of regular polygons.",
     "tip": {
       "title": "Regular Polygons",
       "concept": "A polygon is a flat shape made of straight sides. A regular polygon has sides of the same length and angles of the same size. Angles tell us how wide the corners are.",
@@ -27098,7 +27098,7 @@
     "type": "choice",
     "prompt": "Is this a regular polygon?",
     "answer": "Regular polygon",
-    "explanation": "The shape in the example is regular because all its sides are the same length and all its corners have the same-sized angles. If even one side or angle is different, the polygon is not regular.",
+    "explanation": "The shape in the example is regular because its sides are all the same length and its angles are all the same size. The six-sided shape in the question also has equal sides and equal angles. It belongs to the family of regular polygons.",
     "tip": {
       "title": "Regular Polygons",
       "concept": "A polygon is a flat shape made of straight sides. A regular polygon has sides of the same length and angles of the same size. Angles tell us how wide the corners are.",
@@ -27128,7 +27128,7 @@
     "type": "choice",
     "prompt": "Is this a regular polygon?",
     "answer": "Not a regular polygon",
-    "explanation": "The shape in the example is regular because all its sides are the same length and all its corners have the same-sized angles. If even one side or angle is different, the polygon is not regular.",
+    "explanation": "The shape in the example is regular because its sides are all the same length and its angles are all the same size. Compare the sides and corners of the shape in the question. The sides are not all the same length. A polygon must have both equal sides and equal angles to be regular.",
     "tip": {
       "title": "Regular Polygons",
       "concept": "A polygon is a flat shape made of straight sides. A regular polygon has sides of the same length and angles of the same size. Angles tell us how wide the corners are.",
@@ -27158,7 +27158,7 @@
     "type": "choice",
     "prompt": "Is this a regular polygon?",
     "answer": "Not a regular polygon",
-    "explanation": "The shape in the example is regular because all its sides are the same length and all its corners have the same-sized angles. If even one side or angle is different, the polygon is not regular.",
+    "explanation": "The shape in the example is regular because its sides are all the same length and its angles are all the same size. Compare the sides and corners of the shape in the question. The sides are not all the same length. A polygon must have both equal sides and equal angles to be regular.",
     "tip": {
       "title": "Regular Polygons",
       "concept": "A polygon is a flat shape made of straight sides. A regular polygon has sides of the same length and angles of the same size. Angles tell us how wide the corners are.",
@@ -27188,7 +27188,7 @@
     "type": "choice",
     "prompt": "Is this a regular polygon?",
     "answer": "Not a regular polygon",
-    "explanation": "The shape in the example is regular because all its sides are the same length and all its corners have the same-sized angles. If even one side or angle is different, the polygon is not regular.",
+    "explanation": "The shape in the example is regular because its sides are all the same length and its angles are all the same size. Compare the sides and corners of the shape in the question. The sides are not all the same length. A polygon must have both equal sides and equal angles to be regular.",
     "tip": {
       "title": "Regular Polygons",
       "concept": "A polygon is a flat shape made of straight sides. A regular polygon has sides of the same length and angles of the same size. Angles tell us how wide the corners are.",
@@ -27218,7 +27218,7 @@
     "type": "choice",
     "prompt": "Is this a regular polygon?",
     "answer": "Not a regular polygon",
-    "explanation": "The shape in the example is regular because all its sides are the same length and all its corners have the same-sized angles. If even one side or angle is different, the polygon is not regular.",
+    "explanation": "The shape in the example is regular because its sides are all the same length and its angles are all the same size. Compare the sides and corners of the shape in the question. The sides are not all the same length. A polygon must have both equal sides and equal angles to be regular.",
     "tip": {
       "title": "Regular Polygons",
       "concept": "A polygon is a flat shape made of straight sides. A regular polygon has sides of the same length and angles of the same size. Angles tell us how wide the corners are.",
@@ -27248,7 +27248,7 @@
     "type": "choice",
     "prompt": "Is this a regular polygon?",
     "answer": "Regular polygon",
-    "explanation": "The shape in the example is regular because all its sides are the same length and all its corners have the same-sized angles. If even one side or angle is different, the polygon is not regular.",
+    "explanation": "The shape in the example is regular because its sides are all the same length and its angles are all the same size. The seven-sided shape in the question also has equal sides and equal angles. It belongs to the family of regular polygons.",
     "tip": {
       "title": "Regular Polygons",
       "concept": "A polygon is a flat shape made of straight sides. A regular polygon has sides of the same length and angles of the same size. Angles tell us how wide the corners are.",
@@ -27278,7 +27278,7 @@
     "type": "choice",
     "prompt": "Is this a regular polygon?",
     "answer": "Regular polygon",
-    "explanation": "The shape in the example is regular because all its sides are the same length and all its corners have the same-sized angles. If even one side or angle is different, the polygon is not regular.",
+    "explanation": "The shape in the example is regular because its sides are all the same length and its angles are all the same size. The eight-sided shape in the question also has equal sides and equal angles. It belongs to the family of regular polygons.",
     "tip": {
       "title": "Regular Polygons",
       "concept": "A polygon is a flat shape made of straight sides. A regular polygon has sides of the same length and angles of the same size. Angles tell us how wide the corners are.",
@@ -27308,7 +27308,7 @@
     "type": "choice",
     "prompt": "How many lines of symmetry does this shape have?",
     "answer": "4",
-    "explanation": "Some shapes have more than one way to fold so the halves match. The lines in the example show those folds. A fold that does not make matching halves is not a line of symmetry.",
+    "explanation": "A square folds in half across the middle both ways, and along both diagonals. That makes four matching folds.",
     "tip": {
       "title": "Symmetry",
       "concept": "Imagine cutting a shape out of paper and folding it. If both halves fit exactly on top of each other, the fold marks a line of symmetry.",
@@ -27340,7 +27340,7 @@
     "type": "choice",
     "prompt": "How many lines of symmetry does this shape have?",
     "answer": "2",
-    "explanation": "Some shapes have more than one way to fold so the halves match. The lines in the example show those folds. A fold that does not make matching halves is not a line of symmetry.",
+    "explanation": "The rectangle folds in half across the middle both ways. Folding along a diagonal does not give matching halves.",
     "tip": {
       "title": "Symmetry",
       "concept": "Imagine cutting a shape out of paper and folding it. If both halves fit exactly on top of each other, the fold marks a line of symmetry.",
@@ -27372,7 +27372,7 @@
     "type": "choice",
     "prompt": "How many lines of symmetry does this shape have?",
     "answer": "3",
-    "explanation": "Some shapes have more than one way to fold so the halves match. The lines in the example show those folds. A fold that does not make matching halves is not a line of symmetry.",
+    "explanation": "Each corner has a matching fold through the middle of the opposite side. There are three corners, so there are three matching folds.",
     "tip": {
       "title": "Symmetry",
       "concept": "Imagine cutting a shape out of paper and folding it. If both halves fit exactly on top of each other, the fold marks a line of symmetry.",
@@ -27404,7 +27404,7 @@
     "type": "choice",
     "prompt": "How many lines of symmetry does this shape have?",
     "answer": "5",
-    "explanation": "Some shapes have more than one way to fold so the halves match. The lines in the example show those folds. A fold that does not make matching halves is not a line of symmetry.",
+    "explanation": "Five lines through its five corners and the middle of the opposite sides split it into matching halves.",
     "tip": {
       "title": "Symmetry",
       "concept": "Imagine cutting a shape out of paper and folding it. If both halves fit exactly on top of each other, the fold marks a line of symmetry.",
@@ -27436,7 +27436,7 @@
     "type": "choice",
     "prompt": "How many lines of symmetry does this shape have?",
     "answer": "6",
-    "explanation": "Some shapes have more than one way to fold so the halves match. The lines in the example show those folds. A fold that does not make matching halves is not a line of symmetry.",
+    "explanation": "Three lines join opposite corners and three join the middle of opposite sides. All six divide the shape into matching halves.",
     "tip": {
       "title": "Symmetry",
       "concept": "Imagine cutting a shape out of paper and folding it. If both halves fit exactly on top of each other, the fold marks a line of symmetry.",
@@ -27468,7 +27468,7 @@
     "type": "choice",
     "prompt": "How many lines of symmetry does this shape have?",
     "answer": "1",
-    "explanation": "Some shapes have more than one way to fold so the halves match. The lines in the example show those folds. A fold that does not make matching halves is not a line of symmetry.",
+    "explanation": "The fold from the top corner to the middle of its base gives two matching halves. No other fold makes the halves match.",
     "tip": {
       "title": "Symmetry",
       "concept": "Imagine cutting a shape out of paper and folding it. If both halves fit exactly on top of each other, the fold marks a line of symmetry.",
@@ -27500,7 +27500,7 @@
     "type": "choice",
     "prompt": "How many lines of symmetry does this shape have?",
     "answer": "0",
-    "explanation": "Some shapes have more than one way to fold so the halves match. The lines in the example show those folds. A fold that does not make matching halves is not a line of symmetry.",
+    "explanation": "The three sides of this triangle are different lengths. There is no fold that makes the two halves match. The lines in the example show what a matching fold looks like on a different shape.",
     "tip": {
       "title": "Symmetry",
       "concept": "Imagine cutting a shape out of paper and folding it. If both halves fit exactly on top of each other, the fold marks a line of symmetry.",
@@ -27531,7 +27531,7 @@
     "type": "choice",
     "prompt": "How many lines of symmetry does this shape have?",
     "answer": "8",
-    "explanation": "Some shapes have more than one way to fold so the halves match. The lines in the example show those folds. A fold that does not make matching halves is not a line of symmetry.",
+    "explanation": "Four lines join opposite corners and four join the middle of opposite sides. Those eight folds all make matching halves.",
     "tip": {
       "title": "Symmetry",
       "concept": "Imagine cutting a shape out of paper and folding it. If both halves fit exactly on top of each other, the fold marks a line of symmetry.",
@@ -27563,7 +27563,7 @@
     "type": "choice",
     "prompt": "How many lines of symmetry does this shape have?",
     "answer": "7",
-    "explanation": "Some shapes have more than one way to fold so the halves match. The lines in the example show those folds. A fold that does not make matching halves is not a line of symmetry.",
+    "explanation": "Each of the seven corners has a matching fold through the middle of the opposite side.",
     "tip": {
       "title": "Symmetry",
       "concept": "Imagine cutting a shape out of paper and folding it. If both halves fit exactly on top of each other, the fold marks a line of symmetry.",
@@ -27595,7 +27595,7 @@
     "type": "choice",
     "prompt": "How many lines of symmetry does this shape have?",
     "answer": "0",
-    "explanation": "Some shapes have more than one way to fold so the halves match. The lines in the example show those folds. A fold that does not make matching halves is not a line of symmetry.",
+    "explanation": "The sides of this shape do not match in pairs across a line. No fold makes both halves fit exactly. The lines in the example show what a matching fold looks like on a different shape.",
     "tip": {
       "title": "Symmetry",
       "concept": "Imagine cutting a shape out of paper and folding it. If both halves fit exactly on top of each other, the fold marks a line of symmetry.",
@@ -27626,7 +27626,7 @@
     "type": "choice",
     "prompt": "What are the coordinates of the marked point?",
     "answer": "(1, 3)",
-    "explanation": "The arrows show how to get to the marked point. Start by following the horizontal arrow, then follow the vertical arrow. The two distances give the point’s coordinates in that order.",
+    "explanation": "Look at the marked point. From the origin, it is one step to the right and three steps up. Those two distances give us the coordinates (1, 3).",
     "tip": {
       "title": "Coordinates",
       "concept": "Coordinates help us find an exact place on a grid, like directions on a map. The starting point (0, 0) is called the origin. The first number tells us how far to move right, and the second tells us how far to move up.",
@@ -27668,7 +27668,7 @@
     "type": "choice",
     "prompt": "What are the coordinates of the marked point?",
     "answer": "(2, 4)",
-    "explanation": "The arrows show how to get to the marked point. Start by following the horizontal arrow, then follow the vertical arrow. The two distances give the point’s coordinates in that order.",
+    "explanation": "Look at the marked point. From the origin, it is two steps to the right and four steps up. Those two distances give us the coordinates (2, 4).",
     "tip": {
       "title": "Coordinates",
       "concept": "Coordinates help us find an exact place on a grid, like directions on a map. The starting point (0, 0) is called the origin. The first number tells us how far to move right, and the second tells us how far to move up.",
@@ -27710,7 +27710,7 @@
     "type": "choice",
     "prompt": "What are the coordinates of the marked point?",
     "answer": "(3, 1)",
-    "explanation": "The arrows show how to get to the marked point. Start by following the horizontal arrow, then follow the vertical arrow. The two distances give the point’s coordinates in that order.",
+    "explanation": "Look at the marked point. From the origin, it is three steps to the right and one step up. Those two distances give us the coordinates (3, 1).",
     "tip": {
       "title": "Coordinates",
       "concept": "Coordinates help us find an exact place on a grid, like directions on a map. The starting point (0, 0) is called the origin. The first number tells us how far to move right, and the second tells us how far to move up.",
@@ -27752,7 +27752,7 @@
     "type": "choice",
     "prompt": "What are the coordinates of the marked point?",
     "answer": "(4, 2)",
-    "explanation": "The arrows show how to get to the marked point. Start by following the horizontal arrow, then follow the vertical arrow. The two distances give the point’s coordinates in that order.",
+    "explanation": "Look at the marked point. From the origin, it is four steps to the right and two steps up. Those two distances give us the coordinates (4, 2).",
     "tip": {
       "title": "Coordinates",
       "concept": "Coordinates help us find an exact place on a grid, like directions on a map. The starting point (0, 0) is called the origin. The first number tells us how far to move right, and the second tells us how far to move up.",
@@ -27794,7 +27794,7 @@
     "type": "choice",
     "prompt": "What are the coordinates of the marked point?",
     "answer": "(5, 3)",
-    "explanation": "The arrows show how to get to the marked point. Start by following the horizontal arrow, then follow the vertical arrow. The two distances give the point’s coordinates in that order.",
+    "explanation": "Look at the marked point. From the origin, it is five steps to the right and three steps up. Those two distances give us the coordinates (5, 3).",
     "tip": {
       "title": "Coordinates",
       "concept": "Coordinates help us find an exact place on a grid, like directions on a map. The starting point (0, 0) is called the origin. The first number tells us how far to move right, and the second tells us how far to move up.",
@@ -27836,7 +27836,7 @@
     "type": "choice",
     "prompt": "What are the coordinates of the marked point?",
     "answer": "(0, 4)",
-    "explanation": "The arrows show how to get to the marked point. It is on the vertical axis, so there are no steps to the right.",
+    "explanation": "The marked point is directly above the origin. We do not need to move right at all, so the first number is zero. The point is four steps above the origin.",
     "tip": {
       "title": "Coordinates",
       "concept": "Coordinates help us find an exact place on a grid, like directions on a map. The starting point (0, 0) is called the origin. The first number tells us how far to move right, and the second tells us how far to move up.",
@@ -27878,7 +27878,7 @@
     "type": "choice",
     "prompt": "What are the coordinates of the marked point?",
     "answer": "(4, 0)",
-    "explanation": "The arrows show how to get to the marked point. It is on the horizontal axis, so there are no steps upwards.",
+    "explanation": "The marked point is four steps to the right of the origin. It lies on the bottom line of the grid, so we do not move up at all. The second number is zero.",
     "tip": {
       "title": "Coordinates",
       "concept": "Coordinates help us find an exact place on a grid, like directions on a map. The starting point (0, 0) is called the origin. The first number tells us how far to move right, and the second tells us how far to move up.",
@@ -27920,7 +27920,7 @@
     "type": "choice",
     "prompt": "What are the coordinates of the marked point?",
     "answer": "(2, 5)",
-    "explanation": "The arrows show how to get to the marked point. Start by following the horizontal arrow, then follow the vertical arrow. The two distances give the point’s coordinates in that order.",
+    "explanation": "Look at the marked point. From the origin, it is two steps to the right and five steps up. Those two distances give us the coordinates (2, 5).",
     "tip": {
       "title": "Coordinates",
       "concept": "Coordinates help us find an exact place on a grid, like directions on a map. The starting point (0, 0) is called the origin. The first number tells us how far to move right, and the second tells us how far to move up.",
@@ -27962,7 +27962,7 @@
     "type": "choice",
     "prompt": "What are the coordinates of the marked point?",
     "answer": "(5, 5)",
-    "explanation": "The arrows show how to get to the marked point. Start by following the horizontal arrow, then follow the vertical arrow. The two distances give the point’s coordinates in that order.",
+    "explanation": "Look at the marked point. From the origin, it is five steps to the right and five steps up. Those two distances give us the coordinates (5, 5).",
     "tip": {
       "title": "Coordinates",
       "concept": "Coordinates help us find an exact place on a grid, like directions on a map. The starting point (0, 0) is called the origin. The first number tells us how far to move right, and the second tells us how far to move up.",
@@ -28004,7 +28004,7 @@
     "type": "choice",
     "prompt": "What are the coordinates of the marked point?",
     "answer": "(0, 2)",
-    "explanation": "The arrows show how to get to the marked point. It is on the vertical axis, so there are no steps to the right.",
+    "explanation": "The marked point is directly above the origin. We do not need to move right at all, so the first number is zero. The point is two steps above the origin.",
     "tip": {
       "title": "Coordinates",
       "concept": "Coordinates help us find an exact place on a grid, like directions on a map. The starting point (0, 0) is called the origin. The first number tells us how far to move right, and the second tells us how far to move up.",
@@ -28046,7 +28046,7 @@
     "type": "choice",
     "prompt": "Which direction must you move to go from A to B?",
     "answer": "Right",
-    "explanation": "In the example, move three steps right to go from C to D. Both points are on the same row, so there is no need to move up or down.",
+    "explanation": "In the example, move three steps right to go from C to D. Both points are on the same row, so there is no need to move up or down. In the question, the two points are on the same row. B is one step to the right of A.",
     "tip": {
       "title": "Finding Positions",
       "concept": "A grid helps us give directions. Look to see whether two points are on the same row or in the same column.",
@@ -28098,7 +28098,7 @@
     "type": "choice",
     "prompt": "Which direction must you move to go from A to B?",
     "answer": "Left",
-    "explanation": "In the example, move three steps left to go from C to D. Both points are on the same row, so there is no need to move up or down.",
+    "explanation": "In the example, move three steps left to go from C to D. Both points are on the same row, so there is no need to move up or down. In the question, the two points are on the same row. B is one step to the left of A.",
     "tip": {
       "title": "Finding Positions",
       "concept": "A grid helps us give directions. Look to see whether two points are on the same row or in the same column.",
@@ -28150,7 +28150,7 @@
     "type": "choice",
     "prompt": "Which direction must you move to go from A to B?",
     "answer": "Up",
-    "explanation": "In the example, move three steps up to go from C to D. Both points are on the same column, so there is no need to move left or right.",
+    "explanation": "In the example, move three steps up to go from C to D. Both points are on the same column, so there is no need to move left or right. In the question, the two points are on the same column. B is one step above A.",
     "tip": {
       "title": "Finding Positions",
       "concept": "A grid helps us give directions. Look to see whether two points are on the same row or in the same column.",
@@ -28202,7 +28202,7 @@
     "type": "choice",
     "prompt": "Which direction must you move to go from A to B?",
     "answer": "Down",
-    "explanation": "In the example, move three steps down to go from C to D. Both points are on the same column, so there is no need to move left or right.",
+    "explanation": "In the example, move three steps down to go from C to D. Both points are on the same column, so there is no need to move left or right. In the question, the two points are on the same column. B is one step below A.",
     "tip": {
       "title": "Finding Positions",
       "concept": "A grid helps us give directions. Look to see whether two points are on the same row or in the same column.",
@@ -28254,7 +28254,7 @@
     "type": "choice",
     "prompt": "Which direction must you move to go from A to B?",
     "answer": "Right",
-    "explanation": "In the example, move three steps right to go from C to D. Both points are on the same row, so there is no need to move up or down.",
+    "explanation": "In the example, move three steps right to go from C to D. Both points are on the same row, so there is no need to move up or down. In the question, the two points are on the same row. B is two steps to the right of A.",
     "tip": {
       "title": "Finding Positions",
       "concept": "A grid helps us give directions. Look to see whether two points are on the same row or in the same column.",
@@ -28306,7 +28306,7 @@
     "type": "choice",
     "prompt": "Which direction must you move to go from A to B?",
     "answer": "Left",
-    "explanation": "In the example, move three steps left to go from C to D. Both points are on the same row, so there is no need to move up or down.",
+    "explanation": "In the example, move three steps left to go from C to D. Both points are on the same row, so there is no need to move up or down. In the question, the two points are on the same row. B is two steps to the left of A.",
     "tip": {
       "title": "Finding Positions",
       "concept": "A grid helps us give directions. Look to see whether two points are on the same row or in the same column.",
@@ -28358,7 +28358,7 @@
     "type": "choice",
     "prompt": "Which direction must you move to go from A to B?",
     "answer": "Up",
-    "explanation": "In the example, move three steps up to go from C to D. Both points are on the same column, so there is no need to move left or right.",
+    "explanation": "In the example, move three steps up to go from C to D. Both points are on the same column, so there is no need to move left or right. In the question, the two points are on the same column. B is two steps above A.",
     "tip": {
       "title": "Finding Positions",
       "concept": "A grid helps us give directions. Look to see whether two points are on the same row or in the same column.",
@@ -28410,7 +28410,7 @@
     "type": "choice",
     "prompt": "Which direction must you move to go from A to B?",
     "answer": "Down",
-    "explanation": "In the example, move three steps down to go from C to D. Both points are on the same column, so there is no need to move left or right.",
+    "explanation": "In the example, move three steps down to go from C to D. Both points are on the same column, so there is no need to move left or right. In the question, the two points are on the same column. B is two steps below A.",
     "tip": {
       "title": "Finding Positions",
       "concept": "A grid helps us give directions. Look to see whether two points are on the same row or in the same column.",
@@ -28462,7 +28462,7 @@
     "type": "choice",
     "prompt": "Which direction must you move to go from A to B?",
     "answer": "Right",
-    "explanation": "In the example, move three steps right to go from C to D. Both points are on the same row, so there is no need to move up or down.",
+    "explanation": "In the example, move three steps right to go from C to D. Both points are on the same row, so there is no need to move up or down. In the question, the two points are on the same row. B is three steps to the right of A.",
     "tip": {
       "title": "Finding Positions",
       "concept": "A grid helps us give directions. Look to see whether two points are on the same row or in the same column.",
@@ -28514,7 +28514,7 @@
     "type": "choice",
     "prompt": "Which direction must you move to go from A to B?",
     "answer": "Up",
-    "explanation": "In the example, move three steps up to go from C to D. Both points are on the same column, so there is no need to move left or right.",
+    "explanation": "In the example, move three steps up to go from C to D. Both points are on the same column, so there is no need to move left or right. In the question, the two points are on the same column. B is three steps above A.",
     "tip": {
       "title": "Finding Positions",
       "concept": "A grid helps us give directions. Look to see whether two points are on the same row or in the same column.",
@@ -28566,7 +28566,7 @@
     "type": "choice",
     "prompt": "Six people were asked to choose their favourite colour. Susan chose red, Peter chose blue, Michelle chose red, Natalie chose green, James chose blue and Emma chose red. How many people chose red?",
     "answer": "3",
-    "explanation": "Imagine five friends choose their favourite pet. Three choose cats and two choose dogs. We draw one tally mark for every answer. Putting the marks into groups helps us count how many people made each choice.",
+    "explanation": "Imagine five friends choose their favourite pet. Three choose cats and two choose dogs. We draw one tally mark for every answer. Putting the marks into groups helps us count how many people made each choice. For this question, make one tally mark each time someone chose red. There are three such marks, one for each person who made that choice.",
     "tip": {
       "title": "Collecting Data",
       "concept": "When we ask people a question and collect their answers, we are doing a survey. The information we collect is called data.",
@@ -28605,7 +28605,7 @@
     "type": "choice",
     "prompt": "Seven people were asked to choose their favourite pet. Susan chose a cat, Peter chose a dog, Michelle chose a cat, Natalie chose a bird, James chose a cat, Emma chose a cat and Oliver chose a dog. How many people chose a dog?",
     "answer": "2",
-    "explanation": "Imagine five friends choose their favourite pet. Three choose cats and two choose dogs. We draw one tally mark for every answer. Putting the marks into groups helps us count how many people made each choice.",
+    "explanation": "Imagine five friends choose their favourite pet. Three choose cats and two choose dogs. We draw one tally mark for every answer. Putting the marks into groups helps us count how many people made each choice. For this question, make one tally mark each time someone chose a dog. There are two such marks, one for each person who made that choice.",
     "tip": {
       "title": "Collecting Data",
       "concept": "When we ask people a question and collect their answers, we are doing a survey. The information we collect is called data.",
@@ -28644,7 +28644,7 @@
     "type": "choice",
     "prompt": "Six people were asked to choose their favourite fruit. Susan chose a pear, Peter chose a pear, Michelle chose an apple, Natalie chose a pear, James chose a pear and Emma chose an orange. How many people chose a pear?",
     "answer": "4",
-    "explanation": "Imagine five friends choose their favourite pet. Three choose cats and two choose dogs. We draw one tally mark for every answer. Putting the marks into groups helps us count how many people made each choice.",
+    "explanation": "Imagine five friends choose their favourite pet. Three choose cats and two choose dogs. We draw one tally mark for every answer. Putting the marks into groups helps us count how many people made each choice. For this question, make one tally mark each time someone chose a pear. There are four such marks, one for each person who made that choice.",
     "tip": {
       "title": "Collecting Data",
       "concept": "When we ask people a question and collect their answers, we are doing a survey. The information we collect is called data.",
@@ -28683,7 +28683,7 @@
     "type": "choice",
     "prompt": "Six people were asked to choose their favourite way to travel. Susan chose a car, Peter chose a bus, Michelle chose a bike, Natalie chose a bike, James chose a car and Emma chose a bus. How many people chose a car?",
     "answer": "2",
-    "explanation": "Imagine five friends choose their favourite pet. Three choose cats and two choose dogs. We draw one tally mark for every answer. Putting the marks into groups helps us count how many people made each choice.",
+    "explanation": "Imagine five friends choose their favourite pet. Three choose cats and two choose dogs. We draw one tally mark for every answer. Putting the marks into groups helps us count how many people made each choice. For this question, make one tally mark each time someone chose a car. There are two such marks, one for each person who made that choice.",
     "tip": {
       "title": "Collecting Data",
       "concept": "When we ask people a question and collect their answers, we are doing a survey. The information we collect is called data.",
@@ -28722,7 +28722,7 @@
     "type": "choice",
     "prompt": "Seven people were asked to choose their favourite school subject. Susan chose Art, Peter chose Music, Michelle chose Art, Natalie chose Art, James chose Sport, Emma chose Music and Oliver chose Art. How many people chose Art?",
     "answer": "4",
-    "explanation": "Imagine five friends choose their favourite pet. Three choose cats and two choose dogs. We draw one tally mark for every answer. Putting the marks into groups helps us count how many people made each choice.",
+    "explanation": "Imagine five friends choose their favourite pet. Three choose cats and two choose dogs. We draw one tally mark for every answer. Putting the marks into groups helps us count how many people made each choice. For this question, make one tally mark each time someone chose Art. There are four such marks, one for each person who made that choice.",
     "tip": {
       "title": "Collecting Data",
       "concept": "When we ask people a question and collect their answers, we are doing a survey. The information we collect is called data.",
@@ -28761,7 +28761,7 @@
     "type": "choice",
     "prompt": "Six people were asked to choose their favourite shape. Susan chose a circle, Peter chose a square, Michelle chose a triangle, Natalie chose a circle, James chose a square and Emma chose a circle. How many people chose a circle?",
     "answer": "3",
-    "explanation": "Imagine five friends choose their favourite pet. Three choose cats and two choose dogs. We draw one tally mark for every answer. Putting the marks into groups helps us count how many people made each choice.",
+    "explanation": "Imagine five friends choose their favourite pet. Three choose cats and two choose dogs. We draw one tally mark for every answer. Putting the marks into groups helps us count how many people made each choice. For this question, make one tally mark each time someone chose a circle. There are three such marks, one for each person who made that choice.",
     "tip": {
       "title": "Collecting Data",
       "concept": "When we ask people a question and collect their answers, we are doing a survey. The information we collect is called data.",
@@ -28800,7 +28800,7 @@
     "type": "choice",
     "prompt": "Six people were asked to choose their favourite day of the week. Susan chose Monday, Peter chose Tuesday, Michelle chose Friday, Natalie chose Friday, James chose Monday and Emma chose Tuesday. How many people chose Tuesday?",
     "answer": "2",
-    "explanation": "Imagine five friends choose their favourite pet. Three choose cats and two choose dogs. We draw one tally mark for every answer. Putting the marks into groups helps us count how many people made each choice.",
+    "explanation": "Imagine five friends choose their favourite pet. Three choose cats and two choose dogs. We draw one tally mark for every answer. Putting the marks into groups helps us count how many people made each choice. For this question, make one tally mark each time someone chose Tuesday. There are two such marks, one for each person who made that choice.",
     "tip": {
       "title": "Collecting Data",
       "concept": "When we ask people a question and collect their answers, we are doing a survey. The information we collect is called data.",
@@ -28839,7 +28839,7 @@
     "type": "choice",
     "prompt": "Six people were asked to choose their favourite colour. Susan chose yellow, Peter chose yellow, Michelle chose yellow, Natalie chose green, James chose yellow and Emma chose blue. How many people chose yellow?",
     "answer": "4",
-    "explanation": "Imagine five friends choose their favourite pet. Three choose cats and two choose dogs. We draw one tally mark for every answer. Putting the marks into groups helps us count how many people made each choice.",
+    "explanation": "Imagine five friends choose their favourite pet. Three choose cats and two choose dogs. We draw one tally mark for every answer. Putting the marks into groups helps us count how many people made each choice. For this question, make one tally mark each time someone chose yellow. There are four such marks, one for each person who made that choice.",
     "tip": {
       "title": "Collecting Data",
       "concept": "When we ask people a question and collect their answers, we are doing a survey. The information we collect is called data.",
@@ -28878,7 +28878,7 @@
     "type": "choice",
     "prompt": "Six people were asked to choose their favourite piece of stationery. Susan chose a pen, Peter chose a pencil, Michelle chose a pen, Natalie chose a ruler, James chose a pen and Emma chose a pencil. How many people chose a pen?",
     "answer": "3",
-    "explanation": "Imagine five friends choose their favourite pet. Three choose cats and two choose dogs. We draw one tally mark for every answer. Putting the marks into groups helps us count how many people made each choice.",
+    "explanation": "Imagine five friends choose their favourite pet. Three choose cats and two choose dogs. We draw one tally mark for every answer. Putting the marks into groups helps us count how many people made each choice. For this question, make one tally mark each time someone chose a pen. There are three such marks, one for each person who made that choice.",
     "tip": {
       "title": "Collecting Data",
       "concept": "When we ask people a question and collect their answers, we are doing a survey. The information we collect is called data.",
@@ -28917,7 +28917,7 @@
     "type": "choice",
     "prompt": "Six people were asked to choose their favourite pet. Susan chose a rabbit, Peter chose a rabbit, Michelle chose a cat, Natalie chose a rabbit, James chose a rabbit and Emma chose a dog. How many people chose a rabbit?",
     "answer": "4",
-    "explanation": "Imagine five friends choose their favourite pet. Three choose cats and two choose dogs. We draw one tally mark for every answer. Putting the marks into groups helps us count how many people made each choice.",
+    "explanation": "Imagine five friends choose their favourite pet. Three choose cats and two choose dogs. We draw one tally mark for every answer. Putting the marks into groups helps us count how many people made each choice. For this question, make one tally mark each time someone chose a rabbit. There are four such marks, one for each person who made that choice.",
     "tip": {
       "title": "Collecting Data",
       "concept": "When we ask people a question and collect their answers, we are doing a survey. The information we collect is called data.",
@@ -28956,7 +28956,7 @@
     "type": "choice",
     "prompt": "The pictograph shows pupils in three coloured teams. How many pupils are in the blue team?",
     "answer": "5",
-    "explanation": "In the example, each symbol stands for two pets. There are three symbols for dogs, so there are three groups of two dogs. If each symbol stands for more than one thing, counting only the symbols does not give us the total.",
+    "explanation": "In the example, each symbol stands for two pets. There are three symbols for dogs, so there are three groups of two dogs. If each symbol stands for more than one thing, counting only the symbols does not give us the total. In the question, the row marked “Blue” contains five symbols. Each symbol stands for one pupil, so counting the symbols gives us the total.",
     "tip": {
       "title": "Pictographs",
       "concept": "A pictograph uses pictures or symbols to show how many things there are. Look at the key to find out how many things each symbol stands for.",
@@ -29004,7 +29004,7 @@
     "type": "choice",
     "prompt": "How many apples does the pictograph show?",
     "answer": "8",
-    "explanation": "In the example, each symbol stands for two pets. There are three symbols for dogs, so there are three groups of two dogs. If each symbol stands for more than one thing, counting only the symbols does not give us the total.",
+    "explanation": "In the example, each symbol stands for two pets. There are three symbols for dogs, so there are three groups of two dogs. If each symbol stands for more than one thing, counting only the symbols does not give us the total. In the question, the row marked “Apples” contains four symbols. Each symbol stands for two apples, so multiplying 4 by 2 gives us 8.",
     "tip": {
       "title": "Pictographs",
       "concept": "A pictograph uses pictures or symbols to show how many things there are. Look at the key to find out how many things each symbol stands for.",
@@ -29025,7 +29025,7 @@
       "8",
       "10",
       "6",
-      "12"
+      "4"
     ],
     "promptVisual": {
       "kind": "figure",
@@ -29052,7 +29052,7 @@
     "type": "choice",
     "prompt": "How many dogs does the pictograph show?",
     "answer": "8",
-    "explanation": "In the example, each symbol stands for two pets. There are three symbols for dogs, so there are three groups of two dogs. If each symbol stands for more than one thing, counting only the symbols does not give us the total.",
+    "explanation": "In the example, each symbol stands for two pets. There are three symbols for dogs, so there are three groups of two dogs. If each symbol stands for more than one thing, counting only the symbols does not give us the total. In the question, the row marked “Dogs” contains four symbols. Each symbol stands for two dogs, so multiplying 4 by 2 gives us 8.",
     "tip": {
       "title": "Pictographs",
       "concept": "A pictograph uses pictures or symbols to show how many things there are. Look at the key to find out how many things each symbol stands for.",
@@ -29073,7 +29073,7 @@
       "8",
       "10",
       "6",
-      "12"
+      "4"
     ],
     "promptVisual": {
       "kind": "figure",
@@ -29100,7 +29100,7 @@
     "type": "choice",
     "prompt": "The pupils were asked to choose their favourite school subject. How many pupils chose sport?",
     "answer": "5",
-    "explanation": "In the example, each symbol stands for two pets. There are three symbols for dogs, so there are three groups of two dogs. If each symbol stands for more than one thing, counting only the symbols does not give us the total.",
+    "explanation": "In the example, each symbol stands for two pets. There are three symbols for dogs, so there are three groups of two dogs. If each symbol stands for more than one thing, counting only the symbols does not give us the total. In the question, the row marked “Sport” contains five symbols. Each symbol stands for one pupil, so counting the symbols gives us the total.",
     "tip": {
       "title": "Pictographs",
       "concept": "A pictograph uses pictures or symbols to show how many things there are. Look at the key to find out how many things each symbol stands for.",
@@ -29148,7 +29148,7 @@
     "type": "choice",
     "prompt": "The pictograph shows books returned to the library each day. How many books were returned on Tuesday?",
     "answer": "15",
-    "explanation": "In the example, each symbol stands for two pets. There are three symbols for dogs, so there are three groups of two dogs. If each symbol stands for more than one thing, counting only the symbols does not give us the total.",
+    "explanation": "In the example, each symbol stands for two pets. There are three symbols for dogs, so there are three groups of two dogs. If each symbol stands for more than one thing, counting only the symbols does not give us the total. In the question, the row marked “Tuesday” contains three symbols. Each symbol stands for five books, so multiplying 3 by 5 gives us 15.",
     "tip": {
       "title": "Pictographs",
       "concept": "A pictograph uses pictures or symbols to show how many things there are. Look at the key to find out how many things each symbol stands for.",
@@ -29169,7 +29169,7 @@
       "15",
       "20",
       "10",
-      "25"
+      "3"
     ],
     "promptVisual": {
       "kind": "figure",
@@ -29196,7 +29196,7 @@
     "type": "choice",
     "prompt": "How many buses does the pictograph show?",
     "answer": "2",
-    "explanation": "In the example, each symbol stands for two pets. There are three symbols for dogs, so there are three groups of two dogs. If each symbol stands for more than one thing, counting only the symbols does not give us the total.",
+    "explanation": "In the example, each symbol stands for two pets. There are three symbols for dogs, so there are three groups of two dogs. If each symbol stands for more than one thing, counting only the symbols does not give us the total. In the question, the row marked “Buses” contains one symbol. Each symbol stands for two buses, so multiplying 1 by 2 gives us 2.",
     "tip": {
       "title": "Pictographs",
       "concept": "A pictograph uses pictures or symbols to show how many things there are. Look at the key to find out how many things each symbol stands for.",
@@ -29217,7 +29217,7 @@
       "2",
       "4",
       "0",
-      "6"
+      "1"
     ],
     "promptVisual": {
       "kind": "figure",
@@ -29244,7 +29244,7 @@
     "type": "choice",
     "prompt": "How many pages were read on Monday?",
     "answer": "15",
-    "explanation": "In the example, each symbol stands for two pets. There are three symbols for dogs, so there are three groups of two dogs. If each symbol stands for more than one thing, counting only the symbols does not give us the total.",
+    "explanation": "In the example, each symbol stands for two pets. There are three symbols for dogs, so there are three groups of two dogs. If each symbol stands for more than one thing, counting only the symbols does not give us the total. In the question, the row marked “Monday” contains three symbols. Each symbol stands for five pages, so multiplying 3 by 5 gives us 15.",
     "tip": {
       "title": "Pictographs",
       "concept": "A pictograph uses pictures or symbols to show how many things there are. Look at the key to find out how many things each symbol stands for.",
@@ -29265,7 +29265,7 @@
       "15",
       "20",
       "10",
-      "25"
+      "3"
     ],
     "promptVisual": {
       "kind": "figure",
@@ -29292,7 +29292,7 @@
     "type": "choice",
     "prompt": "How many tulips does the pictograph show?",
     "answer": "5",
-    "explanation": "In the example, each symbol stands for two pets. There are three symbols for dogs, so there are three groups of two dogs. If each symbol stands for more than one thing, counting only the symbols does not give us the total.",
+    "explanation": "In the example, each symbol stands for two pets. There are three symbols for dogs, so there are three groups of two dogs. If each symbol stands for more than one thing, counting only the symbols does not give us the total. In the question, the row marked “Tulips” contains five symbols. Each symbol stands for one tulip, so counting the symbols gives us the total.",
     "tip": {
       "title": "Pictographs",
       "concept": "A pictograph uses pictures or symbols to show how many things there are. Look at the key to find out how many things each symbol stands for.",
@@ -29340,7 +29340,7 @@
     "type": "choice",
     "prompt": "How many stickers are in Group C?",
     "answer": "10",
-    "explanation": "In the example, each symbol stands for two pets. There are three symbols for dogs, so there are three groups of two dogs. If each symbol stands for more than one thing, counting only the symbols does not give us the total.",
+    "explanation": "In the example, each symbol stands for two pets. There are three symbols for dogs, so there are three groups of two dogs. If each symbol stands for more than one thing, counting only the symbols does not give us the total. In the question, the row marked “Group C” contains five symbols. Each symbol stands for two stickers, so multiplying 5 by 2 gives us 10.",
     "tip": {
       "title": "Pictographs",
       "concept": "A pictograph uses pictures or symbols to show how many things there are. Look at the key to find out how many things each symbol stands for.",
@@ -29361,7 +29361,7 @@
       "10",
       "12",
       "8",
-      "14"
+      "5"
     ],
     "promptVisual": {
       "kind": "figure",
@@ -29388,7 +29388,7 @@
     "type": "choice",
     "prompt": "The pupils were asked to choose a drink. How many chose water?",
     "answer": "4",
-    "explanation": "In the example, each symbol stands for two pets. There are three symbols for dogs, so there are three groups of two dogs. If each symbol stands for more than one thing, counting only the symbols does not give us the total.",
+    "explanation": "In the example, each symbol stands for two pets. There are three symbols for dogs, so there are three groups of two dogs. If each symbol stands for more than one thing, counting only the symbols does not give us the total. In the question, the row marked “Water” contains four symbols. Each symbol stands for one pupil, so counting the symbols gives us the total.",
     "tip": {
       "title": "Pictographs",
       "concept": "A pictograph uses pictures or symbols to show how many things there are. Look at the key to find out how many things each symbol stands for.",
@@ -29434,9 +29434,9 @@
     "topic": "Data",
     "area": "pie-charts",
     "type": "choice",
-    "prompt": "The pie chart shows the pupils’ favourite colours. Which group has the biggest slice?",
+    "prompt": "The pie chart shows the pupils’ favourite colours. Which colour was chosen by the most pupils?",
     "answer": "Red",
-    "explanation": "In the example, apples have the biggest slice, so there are more apples than any other fruit. Plums have the smallest slice, so there are fewer plums than any other fruit. The colour key tells us which group each slice belongs to.",
+    "explanation": "In the example, apples have the biggest slice, so there are more apples than any other fruit. Plums have the smallest slice, so there are fewer plums than any other fruit. The colour key tells us which group each slice belongs to. In the question, the slice for “Red” is the biggest slice. This tells us that more pupils chose it than either of the other options.",
     "tip": {
       "title": "Pie Charts",
       "concept": "A pie chart shows how a whole group is divided into smaller groups, like slices of a pie. The bigger the slice, the more items or people it represents.",
@@ -29481,9 +29481,9 @@
     "topic": "Data",
     "area": "pie-charts",
     "type": "choice",
-    "prompt": "The pie chart shows the pupils’ favourite school subjects. Which group has the biggest slice?",
+    "prompt": "The pie chart shows the pupils’ favourite school subjects. Which subject did the most pupils choose?",
     "answer": "Sport",
-    "explanation": "In the example, apples have the biggest slice, so there are more apples than any other fruit. Plums have the smallest slice, so there are fewer plums than any other fruit. The colour key tells us which group each slice belongs to.",
+    "explanation": "In the example, apples have the biggest slice, so there are more apples than any other fruit. Plums have the smallest slice, so there are fewer plums than any other fruit. The colour key tells us which group each slice belongs to. In the question, the slice for “Sport” is the biggest slice. This tells us that more pupils chose it than either of the other options.",
     "tip": {
       "title": "Pie Charts",
       "concept": "A pie chart shows how a whole group is divided into smaller groups, like slices of a pie. The bigger the slice, the more items or people it represents.",
@@ -29528,9 +29528,9 @@
     "topic": "Data",
     "area": "pie-charts",
     "type": "choice",
-    "prompt": "The pie chart shows the pets owned by pupils. Which group has the smallest slice?",
+    "prompt": "The pie chart shows the pets owned by pupils. Which type of pet do the pupils have the fewest of?",
     "answer": "Birds",
-    "explanation": "In the example, apples have the biggest slice, so there are more apples than any other fruit. Plums have the smallest slice, so there are fewer plums than any other fruit. The colour key tells us which group each slice belongs to.",
+    "explanation": "In the example, apples have the biggest slice, so there are more apples than any other fruit. Plums have the smallest slice, so there are fewer plums than any other fruit. The colour key tells us which group each slice belongs to. In the question, the slice for “Birds” is the smallest slice. This tells us that there are fewer birds than cats or dogs.",
     "tip": {
       "title": "Pie Charts",
       "concept": "A pie chart shows how a whole group is divided into smaller groups, like slices of a pie. The bigger the slice, the more items or people it represents.",
@@ -29575,9 +29575,9 @@
     "topic": "Data",
     "area": "pie-charts",
     "type": "choice",
-    "prompt": "The pie chart shows the fruit in a basket. Which group has the biggest slice?",
+    "prompt": "The pie chart shows the fruit in a basket. Which fruit is there the most of?",
     "answer": "Pears",
-    "explanation": "In the example, apples have the biggest slice, so there are more apples than any other fruit. Plums have the smallest slice, so there are fewer plums than any other fruit. The colour key tells us which group each slice belongs to.",
+    "explanation": "In the example, apples have the biggest slice, so there are more apples than any other fruit. Plums have the smallest slice, so there are fewer plums than any other fruit. The colour key tells us which group each slice belongs to. In the question, the slice for “Pears” is the biggest slice. This tells us that there are more pears than apples or oranges.",
     "tip": {
       "title": "Pie Charts",
       "concept": "A pie chart shows how a whole group is divided into smaller groups, like slices of a pie. The bigger the slice, the more items or people it represents.",
@@ -29622,9 +29622,9 @@
     "topic": "Data",
     "area": "pie-charts",
     "type": "choice",
-    "prompt": "The pie chart shows the pupils’ favourite activities. Which group has the smallest slice?",
+    "prompt": "The pie chart shows what pupils like best in their spare time. Which option was chosen by the fewest pupils?",
     "answer": "Books",
-    "explanation": "In the example, apples have the biggest slice, so there are more apples than any other fruit. Plums have the smallest slice, so there are fewer plums than any other fruit. The colour key tells us which group each slice belongs to.",
+    "explanation": "In the example, apples have the biggest slice, so there are more apples than any other fruit. Plums have the smallest slice, so there are fewer plums than any other fruit. The colour key tells us which group each slice belongs to. In the question, the slice for “Books” is the smallest slice. This tells us that fewer pupils chose it than the other options.",
     "tip": {
       "title": "Pie Charts",
       "concept": "A pie chart shows how a whole group is divided into smaller groups, like slices of a pie. The bigger the slice, the more items or people it represents.",
@@ -29669,9 +29669,9 @@
     "topic": "Data",
     "area": "pie-charts",
     "type": "choice",
-    "prompt": "The pie chart shows how pupils travel to school. Which group has the biggest slice?",
+    "prompt": "The pie chart shows how pupils travel to school. Which is the most popular way to travel to school?",
     "answer": "Car",
-    "explanation": "In the example, apples have the biggest slice, so there are more apples than any other fruit. Plums have the smallest slice, so there are fewer plums than any other fruit. The colour key tells us which group each slice belongs to.",
+    "explanation": "In the example, apples have the biggest slice, so there are more apples than any other fruit. Plums have the smallest slice, so there are fewer plums than any other fruit. The colour key tells us which group each slice belongs to. In the question, the slice for “Car” is the biggest slice. This tells us that more pupils chose it than either of the other options.",
     "tip": {
       "title": "Pie Charts",
       "concept": "A pie chart shows how a whole group is divided into smaller groups, like slices of a pie. The bigger the slice, the more items or people it represents.",
@@ -29716,9 +29716,9 @@
     "topic": "Data",
     "area": "pie-charts",
     "type": "choice",
-    "prompt": "The pie chart shows the pupils’ favourite drinks. Which group has the smallest slice?",
+    "prompt": "The pie chart shows the pupils’ favourite drinks. Which drink was chosen by the fewest pupils?",
     "answer": "Tea",
-    "explanation": "In the example, apples have the biggest slice, so there are more apples than any other fruit. Plums have the smallest slice, so there are fewer plums than any other fruit. The colour key tells us which group each slice belongs to.",
+    "explanation": "In the example, apples have the biggest slice, so there are more apples than any other fruit. Plums have the smallest slice, so there are fewer plums than any other fruit. The colour key tells us which group each slice belongs to. In the question, the slice for “Tea” is the smallest slice. This tells us that fewer pupils chose it than the other options.",
     "tip": {
       "title": "Pie Charts",
       "concept": "A pie chart shows how a whole group is divided into smaller groups, like slices of a pie. The bigger the slice, the more items or people it represents.",
@@ -29763,9 +29763,9 @@
     "topic": "Data",
     "area": "pie-charts",
     "type": "choice",
-    "prompt": "The pie chart shows the pupils’ favourite days of the week. Which group has the biggest slice?",
+    "prompt": "The pie chart shows the pupils’ favourite days of the week. Which day did the most pupils choose?",
     "answer": "Wednesday",
-    "explanation": "In the example, apples have the biggest slice, so there are more apples than any other fruit. Plums have the smallest slice, so there are fewer plums than any other fruit. The colour key tells us which group each slice belongs to.",
+    "explanation": "In the example, apples have the biggest slice, so there are more apples than any other fruit. Plums have the smallest slice, so there are fewer plums than any other fruit. The colour key tells us which group each slice belongs to. In the question, the slice for “Wednesday” is the biggest slice. This tells us that more pupils chose it than either of the other options.",
     "tip": {
       "title": "Pie Charts",
       "concept": "A pie chart shows how a whole group is divided into smaller groups, like slices of a pie. The bigger the slice, the more items or people it represents.",
@@ -29810,9 +29810,9 @@
     "topic": "Data",
     "area": "pie-charts",
     "type": "choice",
-    "prompt": "The pie chart shows the pupils’ favourite shapes. Which group has the smallest slice?",
+    "prompt": "The pie chart shows the pupils’ favourite shapes. Which shape did the fewest pupils choose?",
     "answer": "Triangle",
-    "explanation": "In the example, apples have the biggest slice, so there are more apples than any other fruit. Plums have the smallest slice, so there are fewer plums than any other fruit. The colour key tells us which group each slice belongs to.",
+    "explanation": "In the example, apples have the biggest slice, so there are more apples than any other fruit. Plums have the smallest slice, so there are fewer plums than any other fruit. The colour key tells us which group each slice belongs to. In the question, the slice for “Triangle” is the smallest slice. This tells us that fewer pupils chose it than the other options.",
     "tip": {
       "title": "Pie Charts",
       "concept": "A pie chart shows how a whole group is divided into smaller groups, like slices of a pie. The bigger the slice, the more items or people it represents.",
@@ -29857,9 +29857,9 @@
     "topic": "Data",
     "area": "pie-charts",
     "type": "choice",
-    "prompt": "The pie chart shows the pupils’ favourite colours. Which group has the biggest slice?",
+    "prompt": "The pie chart shows the pupils’ favourite colours. Which colour was chosen by the most pupils?",
     "answer": "Yellow",
-    "explanation": "In the example, apples have the biggest slice, so there are more apples than any other fruit. Plums have the smallest slice, so there are fewer plums than any other fruit. The colour key tells us which group each slice belongs to.",
+    "explanation": "In the example, apples have the biggest slice, so there are more apples than any other fruit. Plums have the smallest slice, so there are fewer plums than any other fruit. The colour key tells us which group each slice belongs to. In the question, the slice for “Yellow” is the biggest slice. This tells us that more pupils chose it than either of the other options.",
     "tip": {
       "title": "Pie Charts",
       "concept": "A pie chart shows how a whole group is divided into smaller groups, like slices of a pie. The bigger the slice, the more items or people it represents.",
@@ -29906,7 +29906,7 @@
     "type": "choice",
     "prompt": "The bar chart shows coloured balls in a box. How many red balls are there?",
     "answer": "3",
-    "explanation": "In this example, the Music bar ends at 4. Follow a bar to the number on the scale where it ends to find how many are in that group.",
+    "explanation": "In this example, the Music bar ends at 4. Follow a bar to the number on the scale where it ends to find how many are in that group. For this question, follow the bar marked “Red” to where it ends. It reaches 3 on the scale.",
     "tip": {
       "title": "Interpreting Graphs",
       "concept": "A bar chart helps us compare groups without counting each item. A longer bar shows a bigger number. The scale tells us what number each bar represents.",
@@ -29954,7 +29954,7 @@
     "type": "choice",
     "prompt": "The bar chart shows animals at a shelter. How many dogs are there?",
     "answer": "6",
-    "explanation": "In this example, the Music bar ends at 4. Follow a bar to the number on the scale where it ends to find how many are in that group.",
+    "explanation": "In this example, the Music bar ends at 4. Follow a bar to the number on the scale where it ends to find how many are in that group. For this question, follow the bar marked “Dogs” to where it ends. It reaches 6 on the scale.",
     "tip": {
       "title": "Interpreting Graphs",
       "concept": "A bar chart helps us compare groups without counting each item. A longer bar shows a bigger number. The scale tells us what number each bar represents.",
@@ -30002,7 +30002,7 @@
     "type": "choice",
     "prompt": "The pupils were asked to choose their favourite school subject. How many chose sport?",
     "answer": "5",
-    "explanation": "In this example, the Music bar ends at 4. Follow a bar to the number on the scale where it ends to find how many are in that group.",
+    "explanation": "In this example, the Music bar ends at 4. Follow a bar to the number on the scale where it ends to find how many are in that group. For this question, follow the bar marked “Sport” to where it ends. It reaches 5 on the scale.",
     "tip": {
       "title": "Interpreting Graphs",
       "concept": "A bar chart helps us compare groups without counting each item. A longer bar shows a bigger number. The scale tells us what number each bar represents.",
@@ -30049,7 +30049,7 @@
     "type": "choice",
     "prompt": "The bar chart shows books borrowed from the library each day. How many books were borrowed on Tuesday?",
     "answer": "7",
-    "explanation": "In this example, the Music bar ends at 4. Follow a bar to the number on the scale where it ends to find how many are in that group.",
+    "explanation": "In this example, the Music bar ends at 4. Follow a bar to the number on the scale where it ends to find how many are in that group. For this question, follow the bar marked “Tuesday” to where it ends. It reaches 7 on the scale.",
     "tip": {
       "title": "Interpreting Graphs",
       "concept": "A bar chart helps us compare groups without counting each item. A longer bar shows a bigger number. The scale tells us what number each bar represents.",
@@ -30097,7 +30097,7 @@
     "type": "choice",
     "prompt": "The bar chart shows fruit in a basket. How many oranges are there?",
     "answer": "6",
-    "explanation": "In this example, the Music bar ends at 4. Follow a bar to the number on the scale where it ends to find how many are in that group.",
+    "explanation": "In this example, the Music bar ends at 4. Follow a bar to the number on the scale where it ends to find how many are in that group. For this question, follow the bar marked “Oranges” to where it ends. It reaches 6 on the scale.",
     "tip": {
       "title": "Interpreting Graphs",
       "concept": "A bar chart helps us compare groups without counting each item. A longer bar shows a bigger number. The scale tells us what number each bar represents.",
@@ -30145,7 +30145,7 @@
     "type": "choice",
     "prompt": "The bar chart shows how many books Ali, Mia and Noor read. How many books did Ali read?",
     "answer": "8",
-    "explanation": "In this example, the Music bar ends at 4. Follow a bar to the number on the scale where it ends to find how many are in that group.",
+    "explanation": "In this example, the Music bar ends at 4. Follow a bar to the number on the scale where it ends to find how many are in that group. For this question, follow the bar marked “Ali” to where it ends. It reaches 8 on the scale.",
     "tip": {
       "title": "Interpreting Graphs",
       "concept": "A bar chart helps us compare groups without counting each item. A longer bar shows a bigger number. The scale tells us what number each bar represents.",
@@ -30193,7 +30193,7 @@
     "type": "choice",
     "prompt": "The bar chart shows vehicles passing a school. How many buses passed the school?",
     "answer": "2",
-    "explanation": "In this example, the Music bar ends at 4. Follow a bar to the number on the scale where it ends to find how many are in that group.",
+    "explanation": "In this example, the Music bar ends at 4. Follow a bar to the number on the scale where it ends to find how many are in that group. For this question, follow the bar marked “Buses” to where it ends. It reaches 2 on the scale.",
     "tip": {
       "title": "Interpreting Graphs",
       "concept": "A bar chart helps us compare groups without counting each item. A longer bar shows a bigger number. The scale tells us what number each bar represents.",
@@ -30241,7 +30241,7 @@
     "type": "choice",
     "prompt": "The bar chart shows coloured sheets of paper. How many green sheets are there?",
     "answer": "5",
-    "explanation": "In this example, the Music bar ends at 4. Follow a bar to the number on the scale where it ends to find how many are in that group.",
+    "explanation": "In this example, the Music bar ends at 4. Follow a bar to the number on the scale where it ends to find how many are in that group. For this question, follow the bar marked “Green” to where it ends. It reaches 5 on the scale.",
     "tip": {
       "title": "Interpreting Graphs",
       "concept": "A bar chart helps us compare groups without counting each item. A longer bar shows a bigger number. The scale tells us what number each bar represents.",
@@ -30289,7 +30289,7 @@
     "type": "choice",
     "prompt": "The bar chart shows items of stationery in a drawer. How many pencils are there?",
     "answer": "8",
-    "explanation": "In this example, the Music bar ends at 4. Follow a bar to the number on the scale where it ends to find how many are in that group.",
+    "explanation": "In this example, the Music bar ends at 4. Follow a bar to the number on the scale where it ends to find how many are in that group. For this question, follow the bar marked “Pencil” to where it ends. It reaches 8 on the scale.",
     "tip": {
       "title": "Interpreting Graphs",
       "concept": "A bar chart helps us compare groups without counting each item. A longer bar shows a bigger number. The scale tells us what number each bar represents.",
@@ -30337,7 +30337,7 @@
     "type": "choice",
     "prompt": "The pupils were asked to choose a drink. How many chose water?",
     "answer": "6",
-    "explanation": "In this example, the Music bar ends at 4. Follow a bar to the number on the scale where it ends to find how many are in that group.",
+    "explanation": "In this example, the Music bar ends at 4. Follow a bar to the number on the scale where it ends to find how many are in that group. For this question, follow the bar marked “Water” to where it ends. It reaches 6 on the scale.",
     "tip": {
       "title": "Interpreting Graphs",
       "concept": "A bar chart helps us compare groups without counting each item. A longer bar shows a bigger number. The scale tells us what number each bar represents.",
