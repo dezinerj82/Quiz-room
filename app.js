@@ -2530,6 +2530,27 @@ function quizTipVisual(spec, showGuides = false) {
   };
   const line=(x1,y1,x2,y2,stroke=accent,extra={})=>add("line",{x1,y1,x2,y2,stroke,"stroke-width":1,...extra});
   const rect=(x,y,width,height,fill=tint,extra={})=>add("rect",{x,y,width,height,fill,stroke:accent,"stroke-width":0.8,...extra});
+  if(kind==="word-diagram"){
+    // Shared, bank-authored schematic diagrams; no image files or embedded HTML.
+    // A fixed set of SVG primitives reuses the existing subject palette, labels,
+    // caption gaps and fitted tipsheet figure. The rest of the renderer is unchanged.
+    if(typeof a!=="string"||!Array.isArray(b))return null;
+    svg.setAttribute("aria-label",a);
+    const colours={none:"none",ink,tint,paper:"var(--paper)"};
+    const paint=role=>Object.prototype.hasOwnProperty.call(colours,role)?colours[role]:"none";
+    const outline={stroke:accent,"stroke-width":1,"stroke-linecap":"round","stroke-linejoin":"round"};
+    for(const part of b){
+      const [shape,...v]=part;
+      if(shape==="label")label(v[0],v[1],v[2]);
+      else if(shape==="caption")caption(v[0],v[1],v[2],v[3]);
+      else if(shape==="line")line(v[0],v[1],v[2],v[3],accent,{"stroke-linecap":"round"});
+      else if(shape==="circle")add("circle",{cx:v[0],cy:v[1],r:v[2],fill:paint(v[3]),...outline});
+      else if(shape==="ellipse")add("ellipse",{cx:v[0],cy:v[1],rx:v[2],ry:v[3],fill:paint(v[4]),...outline});
+      else if(shape==="rect")add("rect",{x:v[0],y:v[1],width:v[2],height:v[3],fill:paint(v[4]),...outline});
+      else if(shape==="path")add("path",{d:v[0],fill:paint(v[1]),...outline});
+    }
+    row.append(svg);return row;
+  }
   if(kind==="steps"){
     const flow=document.createElement("div");flow.className="quiz-tip-sequence";
     a.forEach((v,i)=>{if(i)flow.append(textPart("→"));const n=document.createElement("strong");addEnglishWordHints(n,v);flow.append(n);});

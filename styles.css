@@ -307,18 +307,18 @@ h1 {
 
 .wallet-nav { display:flex; align-items:center; gap:var(--gap); }
 
-/* Shared locked 45:55 Question/Tipsheet frames; every tipsheet title
+/* Shared locked 50:50 Question/Tipsheet frames with G1 outer and G2 middle gaps; every tipsheet title
    has its own text-height row independent of the question. */
 .math-quiz {
   display:grid;
-  grid-template-columns:minmax(0,45fr) minmax(0,55fr);
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
   grid-template-rows:minmax(calc(var(--subtitle) * var(--design-title-leading)),max-content) minmax(0,1fr) auto;
   column-gap:var(--design-wide-gap);
   row-gap:0;
   height:100%;
   min-height:0;
   min-width:0;
-  padding:0;
+  padding:0 var(--gap);
   font-family:var(--design-font);
   color:var(--teal);
   font-size:var(--normal);
@@ -1109,7 +1109,6 @@ svg.quiz-correction-underline {
 .math-basics-sort button.math-basics-slot {
   border-bottom:var(--design-t2-bottom,var(--design-underline-thickness) solid var(--design-blue));
 }
-.math-basics-sort button.math-basics-slot:is(.is-right,.is-wrong) { border-color:transparent; }
 .quiz-tip-sequence {
   display:flex;
   flex-wrap:wrap;
