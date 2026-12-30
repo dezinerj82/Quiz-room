@@ -7,104 +7,17 @@
     "type": "choice",
     "prompt": "What does enormous mean?",
     "answer": "Very large",
-    "explanation": "Enormous is a stronger word than big. It describes something much larger than usual.",
+    "explanation": "**Enormous** is a stronger word than big. It describes something much larger than usual.",
     "tip": {
       "title": "Word meaning: enormous",
-      "concept": "Imagine standing beside an elephant and looking up at how tall and wide it is. The elephant is enormous compared with you.",
+      "concept": "Imagine standing beside an elephant and looking up at how tall and wide it is. The elephant is **enormous** compared with you.",
       "visual": [
-        "word-diagram",
-        "An enormous elephant beside a much smaller child, standing on the same ground.",
+        "illustration",
+        "assets/illustrations/english/pm3-001-enormous.webp",
+        "An enormous elephant towering over a much smaller child.",
         [
-          [
-            "line",
-            6,
-            86,
-            165,
-            86
-          ],
-          [
-            "ellipse",
-            65,
-            48,
-            42,
-            26,
-            "tint"
-          ],
-          [
-            "rect",
-            35,
-            61,
-            13,
-            25,
-            "tint"
-          ],
-          [
-            "rect",
-            71,
-            61,
-            13,
-            25,
-            "tint"
-          ],
-          [
-            "path",
-            "M 28 45 Q 15 44 18 64",
-            "none"
-          ],
-          [
-            "ellipse",
-            101,
-            46,
-            24,
-            21,
-            "tint"
-          ],
-          [
-            "ellipse",
-            94,
-            47,
-            14,
-            19,
-            "paper"
-          ],
-          [
-            "path",
-            "M 119 45 Q 130 52 124 69 Q 122 78 133 76 L 133 82 Q 116 85 114 70 L 113 52 Z",
-            "none"
-          ],
-          [
-            "circle",
-            114,
-            41,
-            1.5,
-            "ink"
-          ],
-          [
-            "circle",
-            149,
-            65,
-            4.5,
-            "tint"
-          ],
-          [
-            "path",
-            "M 149 70 L 149 79 M 149 73 L 143 76 M 149 73 L 155 76 M 149 79 L 145 86 M 149 79 L 153 86",
-            "none"
-          ],
-          [
-            "caption",
-            68,
-            103,
-            "Enormous",
-            86
-          ],
-          [
-            "caption",
-            149,
-            103,
-            "Child",
-            86
-          ]
+          562,
+          474
         ]
       ]
     },
@@ -126,86 +39,17 @@
       "Small",
       "Little"
     ],
-    "explanation": "Words with the same or nearly the same meaning are called synonyms. They help us describe things without using the same word over and over.",
+    "explanation": "Words with the same or nearly the same meaning are called **synonyms**. They help us describe things without using the same word over and over.",
     "tip": {
       "title": "Synonyms",
-      "concept": "Imagine a writer describes a ladybird crawling on a leaf as tiny. Another writer describes a ladybird of the same size as little. Both writers help us picture a very small ladybird.",
+      "concept": "Imagine a writer describes a ladybird crawling on a leaf as **tiny**. Another writer describes a ladybird of the same size as **little**. Both writers help us picture a very small ladybird.",
       "visual": [
-        "word-diagram",
-        "One tiny ladybird on a leaf: tiny and little describe the same size.",
+        "illustration",
+        "assets/illustrations/english/pm3-002-tiny.webp",
+        "A tiny ladybird crawling on a large leaf.",
         [
-          [
-            "path",
-            "M 15 62 Q 65 5 141 30 Q 113 90 15 62 Z",
-            "tint"
-          ],
-          [
-            "path",
-            "M 17 62 Q 78 43 139 30",
-            "none"
-          ],
-          [
-            "ellipse",
-            80,
-            44,
-            9,
-            7,
-            "paper"
-          ],
-          [
-            "circle",
-            81,
-            35,
-            3.5,
-            "ink"
-          ],
-          [
-            "line",
-            80,
-            39,
-            80,
-            51
-          ],
-          [
-            "circle",
-            76,
-            43,
-            1.2,
-            "ink"
-          ],
-          [
-            "circle",
-            83,
-            46,
-            1.2,
-            "ink"
-          ],
-          [
-            "label",
-            28,
-            14,
-            "Tiny"
-          ],
-          [
-            "line",
-            38,
-            16,
-            69,
-            36
-          ],
-          [
-            "label",
-            135,
-            14,
-            "Little"
-          ],
-          [
-            "line",
-            125,
-            16,
-            90,
-            36
-          ]
+          510,
+          346
         ]
       ]
     },
@@ -230,75 +74,14 @@
     "explanation": "The words around a word help us understand which meaning the writer has in mind. In the two sentences, one meaning is a sound a dog makes and the other is the covering of a tree trunk.",
     "tip": {
       "title": "Words with more than one meaning",
-      "concept": "Some words have more than one meaning. Imagine reading a book about bats. In a story about animals, a bat is an animal that flies. In a story about cricket, a bat is the piece of equipment used to hit the ball.",
+      "concept": "Some words have **more than one meaning**. Imagine reading a book about bats. In a story about animals, a **bat is an animal** that flies. In a story about cricket, a **bat is the piece of equipment** used to hit the ball.",
       "visual": [
-        "word-diagram",
-        "The word bat can describe a flying animal or a cricket bat.",
+        "illustration",
+        "assets/illustrations/english/pm3-003-bat.webp",
+        "A flying bat and a cricket bat with a ball.",
         [
-          [
-            "path",
-            "M 39 29 L 31 20 L 31 30 Q 15 21 4 30 L 7 54 Q 17 42 27 58 Q 33 47 40 59 Q 47 47 53 58 Q 63 42 73 54 L 76 30 Q 65 21 49 30 L 49 20 L 41 29 Z",
-            "tint"
-          ],
-          [
-            "circle",
-            37,
-            35,
-            1.2,
-            "ink"
-          ],
-          [
-            "circle",
-            44,
-            35,
-            1.2,
-            "ink"
-          ],
-          [
-            "path",
-            "M 130 16 L 137 20 L 124 45 L 128 49 L 111 81 Q 106 84 92 77 L 109 44 L 116 40 Z",
-            "tint"
-          ],
-          [
-            "line",
-            126,
-            25,
-            133,
-            28
-          ],
-          [
-            "line",
-            124,
-            29,
-            131,
-            32
-          ],
-          [
-            "circle",
-            147,
-            77,
-            6,
-            "paper"
-          ],
-          [
-            "path",
-            "M 142 74 Q 147 79 152 76",
-            "none"
-          ],
-          [
-            "caption",
-            40,
-            96,
-            "Bat (animal)",
-            60
-          ],
-          [
-            "caption",
-            120,
-            96,
-            "Bat (cricket)",
-            84
-          ]
+          548,
+          347
         ]
       ]
     },
@@ -320,90 +103,17 @@
       "Empty",
       "Rough"
     ],
-    "explanation": "Full and empty have opposite meanings. We call words like these antonyms.",
+    "explanation": "Full and empty have opposite meanings. We call words like these **antonyms**.",
     "tip": {
       "title": "Antonyms",
-      "concept": "A box filled to the top with toys is full. When you take all the toys out, the box is empty.",
+      "concept": "A box filled to the top with toys is **full**. When you take all the toys out, the box is **empty**.",
       "visual": [
-        "word-diagram",
-        "Two identical toy boxes: one full of toys, the other empty.",
+        "illustration",
+        "assets/illustrations/english/pm3-004-full-empty.webp",
+        "Two identical toy boxes, one full of toys and one empty.",
         [
-          [
-            "rect",
-            6,
-            29,
-            68,
-            54,
-            "paper"
-          ],
-          [
-            "rect",
-            96,
-            29,
-            68,
-            54,
-            "paper"
-          ],
-          [
-            "rect",
-            9,
-            32,
-            22,
-            22,
-            "tint"
-          ],
-          [
-            "circle",
-            42,
-            42,
-            10,
-            "tint"
-          ],
-          [
-            "rect",
-            55,
-            34,
-            16,
-            16,
-            "tint"
-          ],
-          [
-            "rect",
-            9,
-            57,
-            22,
-            23,
-            "tint"
-          ],
-          [
-            "rect",
-            34,
-            55,
-            15,
-            25,
-            "tint"
-          ],
-          [
-            "circle",
-            61,
-            67,
-            10,
-            "tint"
-          ],
-          [
-            "caption",
-            40,
-            100,
-            "Full",
-            83
-          ],
-          [
-            "caption",
-            130,
-            100,
-            "Empty",
-            83
-          ]
+          566,
+          337
         ]
       ]
     },
@@ -434,71 +144,17 @@
       "Angry",
       "Furious"
     ],
-    "explanation": "Although all three words describe anger, they tell us how strong Oliver’s feelings are. When we read a story, these words help us understand how a character feels.",
+    "explanation": "Although all three words describe anger, they tell us **how strong** Oliver’s feelings are. When we read a story, these words help us understand how a character feels.",
     "tip": {
       "title": "Strength of meaning",
-      "concept": "Oliver is building a tower with his blocks. He feels annoyed when the blocks keep slipping. He gets angry when his brother knocks the tower down on purpose. After spending a long time building it again, his brother knocks it down once more. Oliver is now furious.",
+      "concept": "Oliver is building a tower with his blocks. He feels **annoyed** when the blocks keep slipping. He gets **angry** when his brother knocks the tower down on purpose. After spending a long time building it again, his brother knocks it down once more. Oliver is now **furious**.",
       "visual": [
-        "word-diagram",
-        "A rising staircase shows anger becoming stronger: annoyed, angry, furious.",
+        "illustration",
+        "assets/illustrations/english/pm3-005-strength-of-meaning.webp",
+        "Three expressions on the same child, from annoyed to angry to furious.",
         [
-          [
-            "rect",
-            9,
-            64,
-            47,
-            20,
-            "tint"
-          ],
-          [
-            "rect",
-            61,
-            45,
-            47,
-            39,
-            "tint"
-          ],
-          [
-            "rect",
-            113,
-            25,
-            47,
-            59,
-            "tint"
-          ],
-          [
-            "line",
-            9,
-            84,
-            160,
-            84
-          ],
-          [
-            "path",
-            "M 18 50 L 43 32 L 70 23 L 96 14 L 146 5 M 139 3 L 146 5 L 141 10",
-            "none"
-          ],
-          [
-            "caption",
-            32.5,
-            101,
-            "Annoyed",
-            84
-          ],
-          [
-            "caption",
-            84.5,
-            101,
-            "Angry",
-            84
-          ],
-          [
-            "caption",
-            136.5,
-            101,
-            "Furious",
-            84
-          ]
+          552,
+          316
         ]
       ]
     },
@@ -516,10 +172,10 @@
     "type": "true-false",
     "prompt": "The prefix un- in unhappy means not. Is this true or false?",
     "answer": "True",
-    "explanation": "For example, unfair means not fair. Knowing the meaning of a prefix helps us work out the meaning of a new word.",
+    "explanation": "For example, **unfair** means not fair. Knowing the meaning of a prefix helps us work out the meaning of a new word.",
     "tip": {
       "title": "Prefixes: un-",
-      "concept": "A prefix is a group of letters added to the beginning of a word to change its meaning. In unhappy, the prefix un- means not.",
+      "concept": "A **prefix** is a group of letters added to the beginning of a word to change its meaning. In unhappy, the prefix **un-** means **not**.",
       "visual": [
         "table",
         [
@@ -551,10 +207,19 @@
     "type": "typing",
     "prompt": "What do we call a place where we borrow books?",
     "answer": "library",
-    "explanation": "Borrowing a book means taking it home for a while and returning it by the day it is due, so someone else can read it.",
+    "explanation": "**Borrowing** a book means taking it home for a while and returning it by the day it is due, so someone else can read it.",
     "tip": {
       "title": "Word meaning: library",
-      "concept": "Imagine a room filled with books where you are welcome to sit and read. If you find a book you like, you can borrow it to take home."
+      "concept": "Imagine a room filled with books where you are welcome to sit and read. If you find a book you like, you can **borrow** it to take home.",
+      "visual": [
+        "illustration",
+        "assets/illustrations/english/pm3-007-library.webp",
+        "A child reading at a library table beside shelves filled with books.",
+        [
+          548,
+          503
+        ]
+      ]
     },
     "answerComparison": {
       "caseSensitive": false,
@@ -572,45 +237,14 @@
     "explanation": "The things a character does often help us understand a new word in a story. Mia holds the vase carefully because she does not want to break it.",
     "tip": {
       "title": "Word meaning: fragile",
-      "concept": "Fragile describes something that breaks or gets damaged easily. Think of an eggshell, which cracks if we press too hard on it.",
+      "concept": "**Fragile** describes something that **breaks or gets damaged easily**. Think of an eggshell, which cracks if we press too hard on it.",
       "visual": [
-        "word-diagram",
-        "A whole eggshell and an eggshell that has cracked, illustrating fragile.",
+        "illustration",
+        "assets/illustrations/english/pm3-008-fragile.webp",
+        "A whole eggshell beside a visibly cracked egg with a broken shell fragment.",
         [
-          [
-            "path",
-            "M 39 16 C 20 16 11 53 17 65 Q 23 80 39 80 Q 56 80 62 65 C 68 53 58 16 39 16 Z",
-            "tint"
-          ],
-          [
-            "path",
-            "M 127 16 C 108 16 99 53 105 65 Q 111 80 127 80 Q 144 80 150 65 C 156 53 146 16 127 16 Z",
-            "tint"
-          ],
-          [
-            "path",
-            "M 103 54 L 118 49 L 124 59 L 132 46 L 137 56 L 151 50 M 124 59 L 119 70",
-            "none"
-          ],
-          [
-            "path",
-            "M 72 47 L 94 47 M 89 42 L 94 47 L 89 52",
-            "none"
-          ],
-          [
-            "caption",
-            39,
-            97,
-            "Whole egg",
-            80
-          ],
-          [
-            "caption",
-            127,
-            97,
-            "Cracked egg",
-            80
-          ]
+          824,
+          464
         ]
       ]
     },
@@ -631,10 +265,10 @@
     "answer": [
       "re"
     ],
-    "explanation": "For example, repaint means to paint again. Knowing the meaning of re- helps us understand new words that begin with this prefix.",
+    "explanation": "For example, **repaint** means to paint again. Knowing the meaning of re- helps us understand new words that begin with this prefix.",
     "tip": {
       "title": "Prefixes: re-",
-      "concept": "A prefix is a group of letters added to the beginning of a word to change its meaning. Here, the prefix re- means again.",
+      "concept": "A **prefix** is a group of letters added to the beginning of a word to change its meaning. Here, the prefix **re-** means **again**.",
       "visual": [
         "table",
         [
@@ -671,10 +305,19 @@
       "Glad",
       "Silent"
     ],
-    "explanation": "Words with the same or nearly the same meaning are called synonyms. Some synonyms have a small difference in meaning. A quiet room has very little sound, while a silent room has no sound at all.",
+    "explanation": "Words with the same or nearly the same meaning are called **synonyms**. Some synonyms have a small difference in meaning. A **quiet** room has very little sound, while a **silent** room has no sound at all.",
     "tip": {
       "title": "Synonyms",
-      "concept": "A rabbit runs across the garden. Mia says it is quick, while Ben says it is fast. They use different words, but they mean the same thing."
+      "concept": "A rabbit runs across the garden. Mia says it is **quick**, while Ben says it is **fast**. They use different words, but they mean the same thing.",
+      "visual": [
+        "illustration",
+        "assets/illustrations/english/pm3-010-quick-fast.webp",
+        "A rabbit running quickly across a garden.",
+        [
+          536,
+          388
+        ]
+      ]
     },
     "pairs": [
       {
@@ -699,88 +342,17 @@
     "type": "choice",
     "prompt": "Which word is the opposite of ancient?",
     "answer": "Modern",
-    "explanation": "Words with opposite meanings are called antonyms. Other examples are empty and full, and early and late.",
+    "explanation": "Words with opposite meanings are called **antonyms**. Other examples are empty and full, and early and late.",
     "tip": {
       "title": "Antonyms: ancient and modern",
-      "concept": "Imagine two pots in a museum. One was made thousands of years ago, while the other was made this year. We describe the old pot as ancient and the new one as modern.",
+      "concept": "Imagine two pots in a museum. One was made thousands of years ago, while the other was made this year. We describe the old pot as **ancient** and the new one as **modern**.",
       "visual": [
-        "word-diagram",
-        "A timeline shows an ancient pot made long ago and a modern pot made today.",
+        "illustration",
+        "assets/illustrations/english/pm3-011-ancient-modern.webp",
+        "An ancient decorated pot beside a modern ceramic pot.",
         [
-          [
-            "path",
-            "M 28 12 L 52 12 L 48 19 Q 64 28 63 45 Q 61 57 40 57 Q 19 57 17 45 Q 16 28 32 19 Z",
-            "tint"
-          ],
-          [
-            "path",
-            "M 21 33 L 59 33 M 20 39 L 60 39 M 25 45 L 55 45",
-            "none"
-          ],
-          [
-            "path",
-            "M 122 20 L 146 20 L 142 55 L 126 55 Z",
-            "tint"
-          ],
-          [
-            "line",
-            126,
-            30,
-            142,
-            30
-          ],
-          [
-            "line",
-            15,
-            72,
-            157,
-            72
-          ],
-          [
-            "path",
-            "M 151 68 L 157 72 L 151 76",
-            "none"
-          ],
-          [
-            "circle",
-            40,
-            72,
-            2.3,
-            "ink"
-          ],
-          [
-            "circle",
-            134,
-            72,
-            2.3,
-            "ink"
-          ],
-          [
-            "caption",
-            40,
-            89,
-            "Long ago",
-            74
-          ],
-          [
-            "caption",
-            134,
-            89,
-            "Today",
-            74
-          ],
-          [
-            "label",
-            40,
-            103,
-            "Ancient"
-          ],
-          [
-            "label",
-            134,
-            103,
-            "Modern"
-          ]
+          550,
+          300
         ]
       ]
     },
@@ -802,99 +374,17 @@
       "Very tired",
       "Worn out"
     ],
-    "explanation": "After running a race, Dan has used a lot of his energy. We describe that very tired feeling as being exhausted or worn out. The events around the word help us understand it.",
+    "explanation": "After running a race, Dan has used a lot of his energy. We describe that very tired feeling as being exhausted or **worn out**. The events around the word help us understand it.",
     "tip": {
       "title": "Words in context: exhausted",
-      "concept": "Imagine spending the whole afternoon carrying boxes and tidying a room. By the time you finish, you are exhausted — too tired to do anything else.",
+      "concept": "Imagine spending the whole afternoon carrying boxes and tidying a room. By the time you finish, you are **exhausted** — **too tired to do anything else**.",
       "visual": [
-        "word-diagram",
-        "A simple energy meter compares feeling energetic before helping and exhausted after helping.",
+        "illustration",
+        "assets/illustrations/english/pm3-012-exhausted.webp",
+        "An exhausted child sitting beside boxes after tidying a room.",
         [
-          [
-            "label",
-            85,
-            9,
-            "Energy left"
-          ],
-          [
-            "rect",
-            8,
-            24,
-            58,
-            23,
-            "paper"
-          ],
-          [
-            "rect",
-            66,
-            30,
-            4,
-            11,
-            "tint"
-          ],
-          [
-            "rect",
-            11,
-            27,
-            52,
-            17,
-            "tint"
-          ],
-          [
-            "rect",
-            100,
-            24,
-            58,
-            23,
-            "paper"
-          ],
-          [
-            "rect",
-            158,
-            30,
-            4,
-            11,
-            "tint"
-          ],
-          [
-            "rect",
-            103,
-            27,
-            8,
-            17,
-            "tint"
-          ],
-          [
-            "path",
-            "M 78 35 L 90 35 M 86 31 L 90 35 L 86 39",
-            "none"
-          ],
-          [
-            "caption",
-            37,
-            65,
-            "Before helping",
-            47
-          ],
-          [
-            "caption",
-            129,
-            65,
-            "After helping",
-            47
-          ],
-          [
-            "label",
-            37,
-            79,
-            "Full of energy"
-          ],
-          [
-            "label",
-            129,
-            79,
-            "Exhausted"
-          ]
+          536,
+          500
         ]
       ]
     },
@@ -913,10 +403,19 @@
     "type": "true-false",
     "prompt": "A curious person never wants to learn about things. Is this true or false?",
     "answer": "False",
-    "explanation": "Ella is curious because she wants to find out more about the insect. Being curious helps us learn new things.",
+    "explanation": "Ella is **curious** because she wants to find out more about the insect. Being curious helps us learn new things.",
     "tip": {
       "title": "Word meaning: curious",
-      "concept": "Ella finds an unusual insect in her garden. She wonders what it is, where it lives and what it eats. She looks for a book to find out more."
+      "concept": "Ella finds an unusual insect in her garden. She wonders what it is, where it lives and what it eats. She looks for a book to find out more.",
+      "visual": [
+        "illustration",
+        "assets/illustrations/english/pm3-013-curious.webp",
+        "A curious child looking closely at a ladybird through a magnifying glass.",
+        [
+          565,
+          471
+        ]
+      ]
     },
     "options": [
       "True",
@@ -933,10 +432,10 @@
     "answer": [
       "silent"
     ],
-    "explanation": "Silent means there is no sound at all, while quiet describes very little sound. In a quiet room, you hear a whisper. In a silent room, you hear nothing.",
+    "explanation": "**Silent** means there is no sound at all, while **quiet** describes very little sound. In a quiet room, you hear a whisper. In a silent room, you hear nothing.",
     "tip": {
       "title": "Word meaning: silent",
-      "concept": "Imagine sitting in a room with no talking, music or footsteps. It is completely silent.",
+      "concept": "Imagine sitting in a room with no talking, music or footsteps. It is completely **silent**.",
       "visual": [
         "word-diagram",
         "Quiet means a little sound; silent means no sound at all. The flat line shows no sound.",
@@ -1006,73 +505,14 @@
     "explanation": "Ben is waiting for his turn to perform in front of an audience. The butterflies describe the nervous feeling in his tummy. A swimmer waiting for the starting whistle at a race feels the same way.",
     "tip": {
       "title": "Figurative language",
-      "concept": "Sometimes, when we feel nervous or excited, we have a funny flutter in our tummy. We describe that feeling by saying we have butterflies in our stomach. There are no real butterflies inside us!",
+      "concept": "Sometimes, when we feel **nervous** or excited, we have a funny flutter in our tummy. We describe that feeling by saying we have **butterflies in our stomach**. There are no real butterflies inside us!",
       "visual": [
-        "word-diagram",
-        "The fluttering feeling in the tummy when someone is nervous about performing; the wavy lines show a feeling, not real butterflies.",
+        "illustration",
+        "assets/illustrations/english/pm3-015-figurative-language.webp",
+        "A nervous child with a hand on his tummy, waiting backstage.",
         [
-          [
-            "circle",
-            51,
-            20,
-            12,
-            "paper"
-          ],
-          [
-            "circle",
-            47,
-            18,
-            1.3,
-            "ink"
-          ],
-          [
-            "circle",
-            55,
-            18,
-            1.3,
-            "ink"
-          ],
-          [
-            "path",
-            "M 47 25 Q 51 21 55 25",
-            "none"
-          ],
-          [
-            "path",
-            "M 37 35 Q 51 31 65 35 L 76 66 L 67 70 L 63 57 L 63 90 L 39 90 L 39 57 L 35 70 L 26 66 Z",
-            "tint"
-          ],
-          [
-            "path",
-            "M 43 66 Q 47 58 51 66 Q 55 74 59 66 M 43 73 Q 47 65 51 73 Q 55 81 59 73",
-            "none"
-          ],
-          [
-            "line",
-            62,
-            71,
-            100,
-            71
-          ],
-          [
-            "label",
-            128,
-            65,
-            "Fluttery"
-          ],
-          [
-            "label",
-            128,
-            77,
-            "feeling"
-          ],
-          [
-            "caption",
-            51,
-            106,
-            "Nervous",
-            90
-          ]
+          516,
+          529
         ]
       ]
     },

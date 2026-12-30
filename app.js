@@ -2508,6 +2508,20 @@ function quizTipVisual(spec, showGuides = false) {
   const ink="var(--teal)", accent="var(--accent,var(--design-green))", tint="var(--subject-colour,var(--marker))", muted="var(--design-field-border)";
   const row=document.createElement("div");
   row.className="quiz-tip-figure";
+  if(kind==="illustration"){
+    // Local, bank-authored illustration reference. The same left-aligned fitted figure
+    // wrapper holds the image; the answer frame and all SVG diagrams are unchanged.
+    if(typeof a!=="string"||!/^assets\/illustrations\/english\/[a-z0-9-]+\.webp$/.test(a)||typeof b!=="string"||!b.trim())return null;
+    const dimensions=c;
+    if(!Array.isArray(dimensions)||dimensions.length!==2||!dimensions.every(n=>Number.isInteger(n)&&n>0))return null;
+    const img=document.createElement("img");
+    img.setAttribute("src",a);
+    img.setAttribute("alt",b);
+    img.setAttribute("width",dimensions[0]);
+    img.setAttribute("height",dimensions[1]);
+    row.append(img);
+    return row;
+  }
   const svg=el("svg",{viewBox:"0 0 170 120",role:"img","aria-label":JSON.stringify(spec.slice(1))});
   const g=el("g",{fill:"none",stroke:"none"});
   svg.append(g);
@@ -2750,7 +2764,22 @@ function createSharedTipsheet(titleText = "") {
     if (!value) return;
     if (target.childNodes.length) target.append(document.createTextNode(separator));
     const fragment = document.createDocumentFragment();
-    addEnglishWordHints(fragment, value);
+    if(target===prose){
+      // Inline author-selected emphasis only. Keep quotation marks for real dialogue,
+      // and apply the existing word hints to both normal and bold text.
+      for(const part of value.split(/(\*\*[^*\n]+\*\*)/g)){
+        if(!part)continue;
+        if(/^\*\*[^*\n]+\*\*$/.test(part)){
+          const strong=document.createElement("strong");
+          addEnglishWordHints(strong,part.slice(2,-2));
+          fragment.append(strong);
+        }else{
+          const plain=document.createDocumentFragment();
+          addEnglishWordHints(plain,part);
+          fragment.append(plain);
+        }
+      }
+    }else addEnglishWordHints(fragment, value);
     target.append(fragment);
   }
   function appendProse(text, separator = "\n\n") {

@@ -41,7 +41,7 @@
   --radius: 24px;
   --white:#ffffff;
   --design-green-marker:#c5e3dc;
-  --design-blue:#8aaab7; /* C3 Support text */
+  --design-blue:#676767; /* C3 Support text */
   --design-blue-marker:#a6bad6;
   --design-inactive-button-text: #828282; /* C2 Inactive */
   font-family:var(--design-font);
@@ -823,7 +823,7 @@ svg.quiz-correction-underline {
   display:block;
   width:100%;
 }
-.quiz-tip-sheet .quiz-tip-prose { line-height:var(--design-note-leading); }
+.quiz-tip-sheet .quiz-tip-prose { line-height:var(--design-note-leading); color:var(--design-blue); }
 
 .quiz-tip-sheet h4 {
   margin:0;
@@ -1045,6 +1045,16 @@ svg.quiz-correction-underline {
   /* The 170 × 120 viewBox uses 8-unit labels, so the rendered text follows Normal. */
   width:var(--quiz-figure-width,21.25em);
   height:var(--quiz-tip-figure-height,15em);
+  flex:none;
+}
+.quiz-tip-figure > img {
+  display:block;
+  /* English illustration trial: fit without stretching within the existing figure frame. */
+  width:auto;
+  height:auto;
+  max-width:min(100%,21.25em);
+  max-height:15em;
+  object-fit:contain;
   flex:none;
 }
 .quiz-tip-figure-notes {
