@@ -71,17 +71,17 @@
       "bark",
       "bark"
     ],
-    "explanation": "The words around a word help us understand which meaning the writer has in mind. In the two sentences, one meaning is a sound a dog makes and the other is the covering of a tree trunk.",
+    "explanation": "The words around bark help us understand which meaning the writer has in mind.",
     "tip": {
       "title": "Words with more than one meaning",
-      "concept": "Some words have **more than one meaning**. Imagine reading a book about bats. In a story about animals, a **bat is an animal** that flies. In a story about cricket, a **bat is the piece of equipment** used to hit the ball.",
+      "concept": "Some words have **more than one meaning**. Imagine walking past a dog standing beside a tree. The sound the dog makes is its **bark**. The rough outer layer of the tree trunk is also called bark.",
       "visual": [
         "illustration",
-        "assets/illustrations/english/pm3-003-bat.webp",
-        "A flying bat and a cricket bat with a ball.",
+        "assets/illustrations/english/pm3-003-bark.webp",
+        "A dog barking beside a tree trunk with visibly rough bark.",
         [
-          548,
-          347
+          563,
+          446
         ]
       ]
     },
@@ -175,22 +175,14 @@
     "explanation": "For example, **unfair** means not fair. Knowing the meaning of a prefix helps us work out the meaning of a new word.",
     "tip": {
       "title": "Prefixes: un-",
-      "concept": "A **prefix** is a group of letters added to the beginning of a word to change its meaning. In unhappy, the prefix **un-** means **not**.",
+      "concept": "A **prefix** is a group of letters added to the beginning of a word to change its meaning. Adding **un-** to happy makes unhappy, which means **not happy**.",
       "visual": [
-        "table",
+        "illustration",
+        "assets/illustrations/english/pm3-006-prefix-un.webp",
+        "A happy child becomes an unhappy child when the prefix un- is added to happy.",
         [
-          "Prefix",
-          "Word",
-          "New word",
-          "Meaning"
-        ],
-        [
-          [
-            "un-",
-            "kind",
-            "unkind",
-            "Not kind"
-          ]
+          564,
+          347
         ]
       ]
     },
@@ -268,22 +260,14 @@
     "explanation": "For example, **repaint** means to paint again. Knowing the meaning of re- helps us understand new words that begin with this prefix.",
     "tip": {
       "title": "Prefixes: re-",
-      "concept": "A **prefix** is a group of letters added to the beginning of a word to change its meaning. Here, the prefix **re-** means **again**.",
+      "concept": "A **prefix** is a group of letters added to the beginning of a word to change its meaning. Adding **re-** to read makes reread, which means to read something **again**.",
       "visual": [
-        "table",
+        "illustration",
+        "assets/illustrations/english/pm3-009-prefix-re.webp",
+        "The same child reads a book and reads it again; the prefix re- is added to read to make reread.",
         [
-          "Prefix",
-          "Word",
-          "New word",
-          "Meaning"
-        ],
-        [
-          [
-            "re-",
-            "build",
-            "rebuild",
-            "Build again"
-          ]
+          585,
+          376
         ]
       ]
     },
@@ -437,54 +421,12 @@
       "title": "Word meaning: silent",
       "concept": "Imagine sitting in a room with no talking, music or footsteps. It is completely **silent**.",
       "visual": [
-        "word-diagram",
-        "Quiet means a little sound; silent means no sound at all. The flat line shows no sound.",
+        "illustration",
+        "assets/illustrations/english/pm3-014-silent.webp",
+        "Two children whisper softly, while a child reading alone makes no sound.",
         [
-          [
-            "line",
-            9,
-            32,
-            76,
-            32
-          ],
-          [
-            "path",
-            "M 9 32 L 22 32 L 26 28 L 30 36 L 34 32 L 40 32 L 44 29 L 48 35 L 52 32 L 76 32",
-            "none"
-          ],
-          [
-            "line",
-            94,
-            32,
-            161,
-            32
-          ],
-          [
-            "caption",
-            42,
-            55,
-            "Quiet",
-            36
-          ],
-          [
-            "caption",
-            127,
-            55,
-            "Silent",
-            32
-          ],
-          [
-            "label",
-            42,
-            68,
-            "A little sound"
-          ],
-          [
-            "label",
-            127,
-            68,
-            "No sound"
-          ]
+          601,
+          301
         ]
       ]
     },

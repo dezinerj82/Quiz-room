@@ -481,16 +481,14 @@ h1 {
 .math-quiz-answer:focus {
   border-color:var(--design-focus);
 }
-/* Checked answers: C5/C4 text and B1 paint only. Hide the existing input
-   underline without removing its border thickness or changing field geometry. */
+/* Checked answers: C5/C4 text and B1 paint only. Preserve the original T2
+   underline before and after marking, including all Equation and typed blanks. */
 input.math-quiz-answer:is(.is-right,[aria-invalid="false"]) {
   color:var(--design-balance-warning);
-  border-color:transparent;
   --equation-answer-paint:var(--design-complete);
 }
 input.math-quiz-answer:is(.is-wrong,[aria-invalid="true"]) {
   color:var(--design-error);
-  border-color:transparent;
   --equation-answer-paint:var(--design-pending);
 }
 /* Equation-only B1 width exception: paint inside the existing checked answer input,
