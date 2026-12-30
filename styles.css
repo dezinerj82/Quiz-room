@@ -526,6 +526,9 @@ input.math-quiz-answer:is(.is-wrong,[aria-invalid="true"]) {
   align-items:center;
   gap:var(--gap);
   margin-bottom:var(--design-wide-gap);
+  /* Align the painted B1 tips, not the text or button boxes, to the shared G1 edges. */
+  padding-inline-start:calc(var(--gap) + var(--design-marker-bleed) * tan(atan2(var(--subtitle),var(--normal))));
+  padding-inline-end:calc(var(--gap) + var(--design-marker-bleed) - var(--design-control-pad-x));
   font-family:var(--design-font);
   color:var(--teal);
   font-size:var(--normal);
