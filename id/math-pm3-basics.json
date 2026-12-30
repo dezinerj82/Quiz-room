@@ -4300,23 +4300,23 @@
     "type": "choice",
     "prompt": "What mixed number do the shaded parts show?",
     "answer": "1 1/2",
-    "explanation": "Look at the shaded shapes. One shape is fully shaded, and one of the two parts of another shape is shaded. Using a mixed number helps us see how many whole things we have and how much of another.",
+    "explanation": "A number that shows a whole number and a fraction together is called a mixed number. It helps us see how many whole pizzas we have without having to count all the slices.",
     "tip": {
       "title": "Mixed Numbers",
-      "concept": "Imagine you have one whole sandwich and half of another. You have one and a half sandwiches. A number that shows a whole number and a fraction together is called a mixed number.",
-      "example": "1 whole and 1/2 = 1 1/2",
+      "concept": "Imagine you have one whole pizza and one of the three equal slices of another pizza. Each full pizza counts as one, and the extra slices are part of another whole.",
+      "example": "1 whole + 1/3 = 1 1/3",
       "visual": [
         "fraction",
         [
           [
-            2,
-            2,
-            "One whole"
+            3,
+            3,
+            "Whole"
           ],
           [
             1,
-            2,
-            "1/2"
+            3,
+            "Part"
           ]
         ]
       ]
@@ -4352,23 +4352,28 @@
     "type": "choice",
     "prompt": "Which fraction shows all the coloured pieces together?",
     "answer": "5/3",
-    "explanation": "All the pieces in the picture are the same size. Each whole shape has three equal pieces. Counting the shaded pieces across all the shapes gives the top number of the fraction.",
+    "explanation": "Each slice is 1/3 of a pizza. When we have more than one whole, the top number of the fraction is bigger than the bottom number. We call this an improper fraction, which helps us count equal pieces across several whole things.",
     "tip": {
       "title": "Improper Fractions",
-      "concept": "A fraction does not have to be smaller than one whole. Imagine two identical cakes, each cut into four equal slices. If you have five slices altogether, you have 5/4 of a cake.",
-      "example": "5 shaded pieces of size 1/3 = 5/3",
+      "concept": "Imagine pizzas cut into three equal slices. Two whole pizzas give us six slices. With one more slice, we have seven slices altogether.",
+      "example": "6 + 1 = 7 equal pieces; 7/3",
       "visual": [
         "fraction",
         [
           [
             3,
             3,
-            "One whole"
+            "Whole"
           ],
           [
-            2,
             3,
-            "2/3"
+            3,
+            "Whole"
+          ],
+          [
+            1,
+            3,
+            "Part"
           ]
         ]
       ]
@@ -4405,28 +4410,23 @@
     "type": "choice",
     "prompt": "What mixed number do the shaded parts show?",
     "answer": "2 1/4",
-    "explanation": "Look at the shaded shapes. Two shapes are completely shaded, and one of the four parts of another shape is shaded. Using a mixed number helps us see how many whole things we have and how much of another.",
+    "explanation": "A number that shows a whole number and a fraction together is called a mixed number. It helps us see how many whole pizzas we have without having to count all the slices.",
     "tip": {
       "title": "Mixed Numbers",
-      "concept": "Imagine you have one whole sandwich and half of another. You have one and a half sandwiches. A number that shows a whole number and a fraction together is called a mixed number.",
-      "example": "2 wholes and 1/4 = 2 1/4",
+      "concept": "Imagine you have one whole pizza and two of the five equal slices of another pizza. Each full pizza counts as one, and the extra slices are part of another whole.",
+      "example": "1 whole + 2/5 = 1 2/5",
       "visual": [
         "fraction",
         [
           [
-            4,
-            4,
-            "One whole"
+            5,
+            5,
+            "Whole"
           ],
           [
-            4,
-            4,
-            "One whole"
-          ],
-          [
-            1,
-            4,
-            "1/4"
+            2,
+            5,
+            "Part"
           ]
         ]
       ]
@@ -4468,23 +4468,23 @@
     "type": "choice",
     "prompt": "Which fraction shows all the coloured pieces together?",
     "answer": "8/5",
-    "explanation": "All the pieces in the picture are the same size. Each whole shape has five equal pieces. Counting the shaded pieces across all the shapes gives the top number of the fraction.",
+    "explanation": "Each slice is 1/4 of a pizza. When we have more than one whole, the top number of the fraction is bigger than the bottom number. We call this an improper fraction, which helps us count equal pieces across several whole things.",
     "tip": {
       "title": "Improper Fractions",
-      "concept": "A fraction does not have to be smaller than one whole. Imagine two identical cakes, each cut into four equal slices. If you have five slices altogether, you have 5/4 of a cake.",
-      "example": "8 shaded pieces of size 1/5 = 8/5",
+      "concept": "Imagine pizzas cut into four equal slices. One whole pizza gives us four slices. With two more slices, we have six slices altogether.",
+      "example": "4 + 2 = 6 equal pieces; 6/4",
       "visual": [
         "fraction",
         [
           [
-            5,
-            5,
-            "One whole"
+            4,
+            4,
+            "Whole"
           ],
           [
-            3,
-            5,
-            "3/5"
+            2,
+            4,
+            "Part"
           ]
         ]
       ]
@@ -4521,28 +4521,28 @@
     "type": "choice",
     "prompt": "What mixed number do the shaded parts show?",
     "answer": "2 2/3",
-    "explanation": "Look at the shaded shapes. Two shapes are completely shaded, and two of the three parts of another shape are shaded. Using a mixed number helps us see how many whole things we have and how much of another.",
+    "explanation": "A number that shows a whole number and a fraction together is called a mixed number. It helps us see how many whole pizzas we have without having to count all the slices.",
     "tip": {
       "title": "Mixed Numbers",
-      "concept": "Imagine you have one whole sandwich and half of another. You have one and a half sandwiches. A number that shows a whole number and a fraction together is called a mixed number.",
-      "example": "2 wholes and 2/3 = 2 2/3",
+      "concept": "Imagine you have two whole pizzas and three of the five equal slices of another pizza. Each full pizza counts as one, and the extra slices are part of another whole.",
+      "example": "2 wholes + 3/5 = 2 3/5",
       "visual": [
         "fraction",
         [
           [
-            3,
-            3,
-            "One whole"
+            5,
+            5,
+            "Whole"
+          ],
+          [
+            5,
+            5,
+            "Whole"
           ],
           [
             3,
-            3,
-            "One whole"
-          ],
-          [
-            2,
-            3,
-            "2/3"
+            5,
+            "Part"
           ]
         ]
       ]
@@ -4584,33 +4584,28 @@
     "type": "choice",
     "prompt": "Which fraction shows all the coloured pieces together?",
     "answer": "7/2",
-    "explanation": "All the pieces in the picture are the same size. Each whole shape has two equal pieces. Counting the shaded pieces across all the shapes gives the top number of the fraction.",
+    "explanation": "Each slice is 1/6 of a pizza. When we have more than one whole, the top number of the fraction is bigger than the bottom number. We call this an improper fraction, which helps us count equal pieces across several whole things.",
     "tip": {
       "title": "Improper Fractions",
-      "concept": "A fraction does not have to be smaller than one whole. Imagine two identical cakes, each cut into four equal slices. If you have five slices altogether, you have 5/4 of a cake.",
-      "example": "7 shaded pieces of size 1/2 = 7/2",
+      "concept": "Imagine pizzas cut into six equal slices. Two whole pizzas give us twelve slices. With three more slices, we have fifteen slices altogether.",
+      "example": "12 + 3 = 15 equal pieces; 15/6",
       "visual": [
         "fraction",
         [
           [
-            2,
-            2,
-            "One whole"
+            6,
+            6,
+            "Whole"
           ],
           [
-            2,
-            2,
-            "One whole"
+            6,
+            6,
+            "Whole"
           ],
           [
-            2,
-            2,
-            "One whole"
-          ],
-          [
-            1,
-            2,
-            "1/2"
+            3,
+            6,
+            "Part"
           ]
         ]
       ]
@@ -4657,23 +4652,28 @@
     "type": "choice",
     "prompt": "What mixed number do the shaded parts show?",
     "answer": "1 3/4",
-    "explanation": "Look at the shaded shapes. One shape is fully shaded, and three of the four parts of another shape are shaded. Using a mixed number helps us see how many whole things we have and how much of another.",
+    "explanation": "A number that shows a whole number and a fraction together is called a mixed number. It helps us see how many whole pizzas we have without having to count all the slices.",
     "tip": {
       "title": "Mixed Numbers",
-      "concept": "Imagine you have one whole sandwich and half of another. You have one and a half sandwiches. A number that shows a whole number and a fraction together is called a mixed number.",
-      "example": "1 whole and 3/4 = 1 3/4",
+      "concept": "Imagine you have two whole pizzas and one of the six equal slices of another pizza. Each full pizza counts as one, and the extra slices are part of another whole.",
+      "example": "2 wholes + 1/6 = 2 1/6",
       "visual": [
         "fraction",
         [
           [
-            4,
-            4,
-            "One whole"
+            6,
+            6,
+            "Whole"
           ],
           [
-            3,
-            4,
-            "3/4"
+            6,
+            6,
+            "Whole"
+          ],
+          [
+            1,
+            6,
+            "Part"
           ]
         ]
       ]
@@ -4710,28 +4710,23 @@
     "type": "choice",
     "prompt": "Which fraction shows all the coloured pieces together?",
     "answer": "11/5",
-    "explanation": "All the pieces in the picture are the same size. Each whole shape has five equal pieces. Counting the shaded pieces across all the shapes gives the top number of the fraction.",
+    "explanation": "Each slice is 1/5 of a pizza. When we have more than one whole, the top number of the fraction is bigger than the bottom number. We call this an improper fraction, which helps us count equal pieces across several whole things.",
     "tip": {
       "title": "Improper Fractions",
-      "concept": "A fraction does not have to be smaller than one whole. Imagine two identical cakes, each cut into four equal slices. If you have five slices altogether, you have 5/4 of a cake.",
-      "example": "11 shaded pieces of size 1/5 = 11/5",
+      "concept": "Imagine pizzas cut into five equal slices. One whole pizza gives us five slices. With four more slices, we have nine slices altogether.",
+      "example": "5 + 4 = 9 equal pieces; 9/5",
       "visual": [
         "fraction",
         [
           [
             5,
             5,
-            "One whole"
+            "Whole"
           ],
           [
+            4,
             5,
-            5,
-            "One whole"
-          ],
-          [
-            1,
-            5,
-            "1/5"
+            "Part"
           ]
         ]
       ]
@@ -4773,23 +4768,23 @@
     "type": "choice",
     "prompt": "What mixed number do the shaded parts show?",
     "answer": "1 5/6",
-    "explanation": "Look at the two shaded shapes. The first shape has all six parts shaded, while the second shape has five of its six parts shaded. Using a mixed number helps us see how many whole things we have and how much of another.",
+    "explanation": "A number that shows a whole number and a fraction together is called a mixed number. It helps us see how many whole pizzas we have without having to count all the slices.",
     "tip": {
       "title": "Mixed Numbers",
-      "concept": "Imagine you have one whole sandwich and half of another. You have one and a half sandwiches. A number that shows a whole number and a fraction together is called a mixed number.",
-      "example": "1 whole and 5/6 = 1 5/6",
+      "concept": "Imagine you have one whole pizza and two of the seven equal slices of another pizza. Each full pizza counts as one, and the extra slices are part of another whole.",
+      "example": "1 whole + 2/7 = 1 2/7",
       "visual": [
         "fraction",
         [
           [
-            6,
-            6,
-            "One whole"
+            7,
+            7,
+            "Whole"
           ],
           [
-            5,
-            6,
-            "5/6"
+            2,
+            7,
+            "Part"
           ]
         ]
       ]
@@ -4826,28 +4821,23 @@
     "type": "choice",
     "prompt": "Which fraction shows all the coloured pieces together?",
     "answer": "11/4",
-    "explanation": "All the pieces in the picture are the same size. Each whole shape has four equal pieces. Counting the shaded pieces across all the shapes gives the top number of the fraction.",
+    "explanation": "Each slice is 1/7 of a pizza. When we have more than one whole, the top number of the fraction is bigger than the bottom number. We call this an improper fraction, which helps us count equal pieces across several whole things.",
     "tip": {
       "title": "Improper Fractions",
-      "concept": "A fraction does not have to be smaller than one whole. Imagine two identical cakes, each cut into four equal slices. If you have five slices altogether, you have 5/4 of a cake.",
-      "example": "11 shaded pieces of size 1/4 = 11/4",
+      "concept": "Imagine pizzas cut into seven equal slices. One whole pizza gives us seven slices. With three more slices, we have ten slices altogether.",
+      "example": "7 + 3 = 10 equal pieces; 10/7",
       "visual": [
         "fraction",
         [
           [
-            4,
-            4,
-            "One whole"
-          ],
-          [
-            4,
-            4,
-            "One whole"
+            7,
+            7,
+            "Whole"
           ],
           [
             3,
-            4,
-            "3/4"
+            7,
+            "Part"
           ]
         ]
       ]
@@ -4889,14 +4879,14 @@
     "type": "choice",
     "prompt": "Which decimal shows the shaded part of this grid?",
     "answer": "0.07",
-    "explanation": "The grid has 100 small squares. 7 of them are shaded, so they show 7 hundredths. The first digit after the decimal point counts tenths and the second counts hundredths.",
+    "explanation": "In this example, 12 squares are shaded. Each full shaded row of ten squares makes one tenth. The extra shaded squares make up the hundredths. The first digit after the decimal point counts the tenths, and the second counts the hundredths.",
     "tip": {
       "title": "Decimals",
-      "concept": "A decimal point separates whole numbers from parts of a whole. When a whole is divided into 100 equal pieces, each piece is one hundredth.",
-      "example": "7/100 = 0.07",
+      "concept": "A decimal helps us describe part of a whole. Imagine a square divided into 100 equal little squares. Each little square is one hundredth of the whole.",
+      "example": "12/100 = 0.12",
       "visual": [
         "grid-shaded",
-        7
+        12
       ]
     },
     "options": [
@@ -4920,14 +4910,14 @@
     "type": "choice",
     "prompt": "Which decimal shows the shaded part of this grid?",
     "answer": "0.24",
-    "explanation": "The grid has 100 small squares. 24 of them are shaded, so they show 24 hundredths. The first digit after the decimal point counts tenths and the second counts hundredths.",
+    "explanation": "In this example, 36 squares are shaded. Each full shaded row of ten squares makes one tenth. The extra shaded squares make up the hundredths. The first digit after the decimal point counts the tenths, and the second counts the hundredths.",
     "tip": {
       "title": "Decimals",
-      "concept": "A decimal point separates whole numbers from parts of a whole. When a whole is divided into 100 equal pieces, each piece is one hundredth.",
-      "example": "24/100 = 0.24",
+      "concept": "A decimal helps us describe part of a whole. Imagine a square divided into 100 equal little squares. Each little square is one hundredth of the whole.",
+      "example": "36/100 = 0.36",
       "visual": [
         "grid-shaded",
-        24
+        36
       ]
     },
     "options": [
@@ -4951,14 +4941,14 @@
     "type": "choice",
     "prompt": "Which decimal shows the shaded part of this grid?",
     "answer": "0.58",
-    "explanation": "The grid has 100 small squares. 58 of them are shaded, so they show 58 hundredths. The first digit after the decimal point counts tenths and the second counts hundredths.",
+    "explanation": "In this example, 65 squares are shaded. Each full shaded row of ten squares makes one tenth. The extra shaded squares make up the hundredths. The first digit after the decimal point counts the tenths, and the second counts the hundredths.",
     "tip": {
       "title": "Decimals",
-      "concept": "A decimal point separates whole numbers from parts of a whole. When a whole is divided into 100 equal pieces, each piece is one hundredth.",
-      "example": "58/100 = 0.58",
+      "concept": "A decimal helps us describe part of a whole. Imagine a square divided into 100 equal little squares. Each little square is one hundredth of the whole.",
+      "example": "65/100 = 0.65",
       "visual": [
         "grid-shaded",
-        58
+        65
       ]
     },
     "options": [
@@ -4982,14 +4972,14 @@
     "type": "choice",
     "prompt": "Which decimal shows the shaded part of this grid?",
     "answer": "0.91",
-    "explanation": "The grid has 100 small squares. 91 of them are shaded, so they show 91 hundredths. The first digit after the decimal point counts tenths and the second counts hundredths.",
+    "explanation": "In this example, 82 squares are shaded. Each full shaded row of ten squares makes one tenth. The extra shaded squares make up the hundredths. The first digit after the decimal point counts the tenths, and the second counts the hundredths.",
     "tip": {
       "title": "Decimals",
-      "concept": "A decimal point separates whole numbers from parts of a whole. When a whole is divided into 100 equal pieces, each piece is one hundredth.",
-      "example": "91/100 = 0.91",
+      "concept": "A decimal helps us describe part of a whole. Imagine a square divided into 100 equal little squares. Each little square is one hundredth of the whole.",
+      "example": "82/100 = 0.82",
       "visual": [
         "grid-shaded",
-        91
+        82
       ]
     },
     "options": [
@@ -5175,14 +5165,14 @@
     "type": "choice",
     "prompt": "What percentage of the grid is shaded?",
     "answer": "15%",
-    "explanation": "If you shade 30 squares, you have shaded 30 percent of the sheet. This is why percentages are useful: they give us a way to compare parts of a whole, even when the whole things are different sizes.",
+    "explanation": "In this example, 30 of the squares are shaded. That tells us the percentage of the sheet that is coloured. Percentages are useful because they give us a way to compare parts of a whole, even when the whole things are different sizes.",
     "tip": {
       "title": "Percentages",
       "concept": "Percent means out of one hundred. Imagine a sheet with 100 equal squares. Each square is one percent of the whole sheet.",
-      "example": "15 out of 100 = 15%",
+      "example": "30 out of 100 = 30%",
       "visual": [
         "grid-shaded",
-        15
+        30
       ]
     },
     "options": [
@@ -5206,14 +5196,14 @@
     "type": "choice",
     "prompt": "What percentage of the grid is shaded?",
     "answer": "38%",
-    "explanation": "If you shade 30 squares, you have shaded 30 percent of the sheet. This is why percentages are useful: they give us a way to compare parts of a whole, even when the whole things are different sizes.",
+    "explanation": "In this example, 45 of the squares are shaded. That tells us the percentage of the sheet that is coloured. Percentages are useful because they give us a way to compare parts of a whole, even when the whole things are different sizes.",
     "tip": {
       "title": "Percentages",
       "concept": "Percent means out of one hundred. Imagine a sheet with 100 equal squares. Each square is one percent of the whole sheet.",
-      "example": "38 out of 100 = 38%",
+      "example": "45 out of 100 = 45%",
       "visual": [
         "grid-shaded",
-        38
+        45
       ]
     },
     "options": [
@@ -5237,14 +5227,14 @@
     "type": "choice",
     "prompt": "What percentage of the grid is shaded?",
     "answer": "62%",
-    "explanation": "If you shade 30 squares, you have shaded 30 percent of the sheet. This is why percentages are useful: they give us a way to compare parts of a whole, even when the whole things are different sizes.",
+    "explanation": "In this example, 70 of the squares are shaded. That tells us the percentage of the sheet that is coloured. Percentages are useful because they give us a way to compare parts of a whole, even when the whole things are different sizes.",
     "tip": {
       "title": "Percentages",
       "concept": "Percent means out of one hundred. Imagine a sheet with 100 equal squares. Each square is one percent of the whole sheet.",
-      "example": "62 out of 100 = 62%",
+      "example": "70 out of 100 = 70%",
       "visual": [
         "grid-shaded",
-        62
+        70
       ]
     },
     "options": [
@@ -5268,14 +5258,14 @@
     "type": "choice",
     "prompt": "What percentage of the grid is shaded?",
     "answer": "84%",
-    "explanation": "If you shade 30 squares, you have shaded 30 percent of the sheet. This is why percentages are useful: they give us a way to compare parts of a whole, even when the whole things are different sizes.",
+    "explanation": "In this example, 95 of the squares are shaded. That tells us the percentage of the sheet that is coloured. Percentages are useful because they give us a way to compare parts of a whole, even when the whole things are different sizes.",
     "tip": {
       "title": "Percentages",
       "concept": "Percent means out of one hundred. Imagine a sheet with 100 equal squares. Each square is one percent of the whole sheet.",
-      "example": "84 out of 100 = 84%",
+      "example": "95 out of 100 = 95%",
       "visual": [
         "grid-shaded",
-        84
+        95
       ]
     },
     "options": [
@@ -9528,13 +9518,13 @@
     "type": "choice",
     "prompt": "How many lines of symmetry does this shape have?",
     "answer": "0",
-    "explanation": "There is no way to fold this shape into two halves that fit exactly on top of one another.",
+    "explanation": "The rectangle in this example has two lines of symmetry. The two halves match when we fold it along either line. A triangle with three sides of different lengths has no such fold, so it has no lines of symmetry.",
     "tip": {
       "title": "Symmetry",
       "concept": "Imagine cutting a shape out of paper and folding it. If both halves fit exactly on top of one another, the fold marks a line of symmetry.",
       "visual": [
         "symmetry-shape",
-        "scalene-triangle",
+        "rectangle",
         true
       ]
     },
@@ -9623,13 +9613,13 @@
     "type": "choice",
     "prompt": "How many lines of symmetry does this shape have?",
     "answer": "0",
-    "explanation": "There is no way to fold this shape into two halves that fit exactly on top of one another.",
+    "explanation": "The triangle in this example has one line of symmetry. Its two matching sides fold neatly over each other. The uneven four-sided shape in the question has no fold where the two halves match.",
     "tip": {
       "title": "Symmetry",
       "concept": "Imagine cutting a shape out of paper and folding it. If both halves fit exactly on top of one another, the fold marks a line of symmetry.",
       "visual": [
         "symmetry-shape",
-        "irregular-quadrilateral",
+        "isosceles-triangle",
         true
       ]
     },
