@@ -201,18 +201,18 @@ const EQUATION_BANKS = Object.freeze({
 });
 const PRIMARY3_BANKS = Object.freeze({
   Math: [
-    {id:"math.primary3.numbers",name:"Numbers",topic:"Numbers",legacyNames:["Numbers"],file:"math-pm3-numbers-bank.json"},
-    {id:"math.primary3.operations",name:"Operations",topic:"Operations",legacyNames:["Operations"],file:"math-pm3-basics.json"},
-    {id:"math.primary3.fractions",name:"Fractions",topic:"Fractions",legacyNames:["Fractions"],file:"math-pm3-basics.json"},
-    {id:"math.primary3.money",name:"Money",topic:"Money",legacyNames:["Money"],file:"math-pm3-basics.json"},
-    {id:"math.primary3.time",name:"Time",topic:"Time",legacyNames:["Time"],file:"math-pm3-basics.json"},
-    {id:"math.primary3.measurement",name:"Measurement",topic:"Measurement",legacyNames:["Measurement"],file:"math-pm3-basics.json"},
-    {id:"math.primary3.shapes",name:"Shapes",topic:"Shapes",legacyNames:["Shapes"],file:"math-pm3-basics.json"},
-    {id:"math.primary3.coordinates",name:"Coordinates",topic:"Coordinates",legacyNames:["Coordinates"],file:"math-pm3-basics.json"},
-    {id:"math.primary3.data",name:"Data",topic:"Data",legacyNames:["Data"],file:"math-pm3-basics.json"}
+    {id:"math.primary3.numbers",name:"Numbers",topic:"Numbers",legacyNames:["Numbers"],file:"math-pm3.json"},
+    {id:"math.primary3.operations",name:"Operations",topic:"Operations",legacyNames:["Operations"],file:"math-pm3.json"},
+    {id:"math.primary3.fractions",name:"Fractions",topic:"Fractions",legacyNames:["Fractions"],file:"math-pm3.json"},
+    {id:"math.primary3.money",name:"Money",topic:"Money",legacyNames:["Money"],file:"math-pm3.json"},
+    {id:"math.primary3.time",name:"Time",topic:"Time",legacyNames:["Time"],file:"math-pm3.json"},
+    {id:"math.primary3.measurement",name:"Measurement",topic:"Measurement",legacyNames:["Measurement"],file:"math-pm3.json"},
+    {id:"math.primary3.shapes",name:"Shapes",topic:"Shapes",legacyNames:["Shapes"],file:"math-pm3.json"},
+    {id:"math.primary3.coordinates",name:"Coordinates",topic:"Coordinates",legacyNames:["Coordinates"],file:"math-pm3.json"},
+    {id:"math.primary3.data",name:"Data",topic:"Data",legacyNames:["Data"],file:"math-pm3.json"}
   ],
   English: [
-    {id:"english.primary3.vocabulary",name:"Vocabulary",topic:"Vocabulary",legacyNames:["Vocabulary"],file:"english-pm3-vocabulary.json"}
+    {id:"english.primary3.vocabulary",name:"Vocabulary",topic:"Vocabulary",legacyNames:["Vocabulary"],file:"english-pm3.json"}
   ]
 });
 const quizCatalog = [
