@@ -1471,6 +1471,10 @@ function makeMathQuiz(questions, key, owner) {
       setQuizAnswerStatus(mark, correct);
       revise(question);
       tip.setAttribute("aria-hidden", "false");
+      // Each Equation answer creates a new SVG; apply the same fitted figure
+      // and approved caption spacing as every other quiz tipsheet.
+      fitQuizTipDiagrams(tip);
+      tipScroll.refresh();
 
       if (next) {
         next.focus({ preventScroll: true });
@@ -2660,16 +2664,24 @@ function quizTipVisual(spec, showGuides = false, questionSide = false) {
     label(85,top-13,"Total: "+fmt(sum));
   }
   function grouped(count,size){
+    const group="grouped-summary";
     if(count<=9&&size<=12){
       const cols=Math.min(3,count),rows=Math.ceil(count/cols),w=48,h=23,x0=(170-cols*w)/2;
-      for(let i=0;i<count;i++){const x=x0+(i%cols)*w,y=7+Math.floor(i/cols)*(h+8);tray(x+2,y,w-4,h,size);label(x+w/2,y+h+7,fmt(size)).setAttribute("font-size",6.7);}
-      label(85,Math.min(115,rows*(h+8)+10),`${fmt(count)} groups of ${fmt(size)}`);
+      for(let i=0;i<count;i++){
+        const x=x0+(i%cols)*w,y=7+Math.floor(i/cols)*(h+8);
+        tray(x+2,y,w-4,h,size);
+        const number=label(x+w/2,y+h+7,fmt(size));
+        number.setAttribute("font-size",6.7);
+        if(Math.floor(i/cols)===rows-1)number.setAttribute("data-quiz-caption-anchor",group);
+      }
+      const baseline=7+(rows-1)*(h+8)+h+7;
+      caption(85,baseline,`${fmt(count)} groups of ${fmt(size)}`,baseline,"below",group);
     }else{
       const draw=Math.min(3,count),w=43,x0=draw===1?63:7;
       for(let i=0;i<draw;i++){const x=x0+i*48;rect(x,27,w,30,white,{rx:3,"stroke-width":1});rect(x+1,28,w-2,7,soft,{stroke:"none"});label(x+w/2,46,fmt(size));}
       if(count>draw)label(158,45,"…");
-      label(85,72,`${fmt(count)} equal groups`);
-      label(85,86,`${fmt(size)} in each group`);
+      caption(85,57.5,`${fmt(count)} equal groups`,57.5,"below",group);
+      caption(85,71.5,`${fmt(size)} in each group`,57.5,"below",group);
     }
   }
   if(kind==="part-model"){partModel(a,b??-1);return done();}
@@ -2687,9 +2699,12 @@ function quizTipVisual(spec, showGuides = false, questionSide = false) {
       rect(x+2,y,w-4,h,white,{rx:3,stroke:accent,"stroke-width":1,"stroke-dasharray":"2 1"});
       const dotCols=Math.min(10,a),dotRows=Math.ceil(a/dotCols),pitch=Math.min((w-8)/dotCols,(h-6)/dotRows,6);
       for(let j=0;j<a;j++)circ(x+w/2+(j%dotCols-(dotCols-1)/2)*pitch,y+h/2+(Math.floor(j/dotCols)-(dotRows-1)/2)*pitch,pitch*.29,soft,edge,.28);
-      label(x+w/2,y+h+7,a).setAttribute("font-size",6.5);
+      const number=label(x+w/2,y+h+7,a);
+      number.setAttribute("font-size",6.5);
+      if(Math.floor(i/cols)===rows-1)number.setAttribute("data-quiz-caption-anchor","estimate-summary");
     }
-    label(85,8+rows*40+9,`About ${n} groups of ${a}`);return done();
+    const baseline=8+(rows-1)*40+h+7;
+    caption(85,baseline,`About ${n} groups of ${a}`,baseline,"below","estimate-summary");return done();
   }
   if(kind==="change-sequence"){
     const [,start,op1,v1,middle,op2,v2,end]=spec,nums=[start,middle,end],xs=[25,85,145];
@@ -3248,8 +3263,15 @@ function fitQuizTipDiagrams(card) {
           groups.get(key).push(node);
         }
         for (const nodes of groups.values()) {
-          const edge = Number(nodes[0].getAttribute("data-quiz-caption-edge"));
           const side = nodes[0].getAttribute("data-quiz-caption-side");
+          let edge = Number(nodes[0].getAttribute("data-quiz-caption-edge"));
+          // A caption under labelled groups is measured from the painted bottom
+          // of their number labels, not from the boxes or the text baseline.
+          if (side === "below") for (const anchor of svg.querySelectorAll("[data-quiz-caption-anchor]")) {
+            if (anchor.getAttribute("data-quiz-caption-anchor") !== nodes[0].getAttribute("data-quiz-caption-group")) continue;
+            const box=anchor.getBBox();
+            edge=Math.max(edge,box.y+box.height);
+          }
           const boxes = nodes.map(node=>node.getBBox());
           const delta = side==="above"
             ? Math.min(0, edge-captionGap/scale-Math.max(...boxes.map(box=>box.y+box.height)))
