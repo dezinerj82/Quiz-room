@@ -2628,10 +2628,11 @@ function quizTipVisual(spec, showGuides = false, questionSide = false) {
     const cols=Math.min(5,count),rows=Math.ceil(count/cols),p=Math.min((w-5)/cols,(h-4)/rows,5.2),r=Math.min(p*.34,1.7);
     for(let j=0;j<count;j++){const cx=x+w/2+(j%cols-(cols-1)/2)*p,cy=y+h/2+(Math.floor(j/cols)-(rows-1)/2)*p;circ(cx,cy,r,used?white:soft,edge,.35);if(used)line(cx-r,cy-r,cx+r,cy+r,edge,{"stroke-width":.4});}
   }
-  function paperCards(values,heads,highlight=-1){
+  function paperCards(values,heads,highlight=-1,highlightRow=-1){
     const cols=heads.length,rows=values.length,w=164/cols,x0=3,top=8,dy=15;
     let bottom=top+19+dy*rows;
     rect(x0,top,164,bottom-top,white,{rx:2,"stroke-width":1});
+    if(highlightRow>=0)rect(x0+.4,top+19+highlightRow*dy+.4,163.2,dy-.8,soft,{stroke:"none"});
     for(let i=0;i<cols;i++){
       const xx=x0+w*i;
       rect(xx+.4,top+.4,w-.8,18.2,i===highlight?accent:soft,{stroke:"none"});
@@ -2642,7 +2643,7 @@ function quizTipVisual(spec, showGuides = false, questionSide = false) {
       for(let j=0;j<rows;j++){
         if(i===0)line(x0,top+19+j*dy,x0+164,top+19+j*dy,edge,{"stroke-width":.5});
         const labelNode=label(xx+w/2,top+29+j*dy,values[j][i]??"");
-        if(i===highlight)labelNode.setAttribute("font-weight","600");
+        if(i===highlight||j===highlightRow)labelNode.setAttribute("font-weight","600");
         if(String(values[j][i]??"").length>Math.max(7,Math.floor(w/4)))labelNode.setAttribute("font-size",6.5);
       }
     }
@@ -2683,6 +2684,157 @@ function quizTipVisual(spec, showGuides = false, questionSide = false) {
       caption(85,57.5,`${fmt(count)} equal groups`,57.5,"below",group);
       caption(85,71.5,`${fmt(size)} in each group`,57.5,"below",group);
     }
+  }
+  // Maths teaching diagrams: information is taken from the actual bank entry,
+  // not from a decorative replacement picture.
+  const emphasis=(node)=>{node.setAttribute("fill",accent);node.setAttribute("font-weight","600");return node;};
+  const markedNumber=(x,y,n,highlight)=>{
+    const chars=String(n).split(""),node=label(x,y,"");
+    let di=0;
+    chars.forEach(ch=>{const selected=ch!==","&&highlight(di++);node.append(el("tspan",selected?{fill:accent,"font-weight":"600"}:{},ch));});
+    return node;
+  };
+  const shortLines=(x,y,value,max=18,fs=7)=>{
+    const words=String(value).split(" "),lines=[];let s="";
+    for(const word of words){if(s&&(s+" "+word).length>max){lines.push(s);s=word;}else s+=(s?" ":"")+word;}
+    if(s)lines.push(s);
+    lines.forEach((v,i)=>label(x,y+(i-(lines.length-1)/2)*8,v).setAttribute("font-size",fs));
+  };
+  if(kind==="pattern-guide"){
+    const w=a.length===2?62:43,gap=a.length===2?28:18,x0=(170-(a.length*w+(a.length-1)*gap))/2;
+    const digits=a.map(n=>String(n)),length=Math.max(...digits.map(s=>s.length));
+    const aligned=digits.map(s=>s.padStart(length," "));
+    const changes=Array.from({length},(_,i)=>new Set(aligned.map(s=>s[i])).size>1);
+    a.forEach((n,i)=>{
+      const x=x0+i*(w+gap);
+      rect(x,28,w,25,white,{rx:2,stroke:c&&i===c.error?accent:edge,"stroke-width":c&&i===c.error?1.5:.8});
+      markedNumber(x+w/2,43,fmt(n),j=>changes[length-digits[i].length+j]);
+      if(i<a.length-1){arrow(x+w+1,40,x+w+gap-1,40,accent,.85);label(x+w+gap/2,24,(b<0?"−":"+")+fmt(Math.abs(b))).setAttribute("font-size",7);}
+    });
+    if(c)caption(85,66,fmt(c.original)+" breaks the rule",54);
+    return done();
+  }
+  if(kind==="number-reading"||kind==="place-focus"){
+    const items=kind==="number-reading"?a:a.map((head,i)=>[head,b[i],c[i]]);
+    const w=164/items.length,top=8,x0=3,focus=kind==="place-focus"?spec[4]:[];
+    rect(x0,top,164,62,white,{rx:2});
+    items.forEach(([head,digit,value],i)=>{
+      const x=x0+i*w,m=x+w/2,selected=focus.includes(i);
+      rect(x+.4,top+.4,w-.8,21.4,soft,{stroke:"none"});
+      if(selected)rect(x+.4,top+22,w-.8,39.6,soft,{stroke:"none"});
+      if(i)line(x,top,x,top+62,edge,{"stroke-width":.65});
+      shortLines(m,top+13,head,Math.max(7,Math.floor(w/3.5)),6.75);
+      const number=label(m,top+35,digit);number.setAttribute("font-size",11);if(selected)emphasis(number);
+      shortLines(m,top+53,value,Math.max(7,Math.floor(w/3.5)),7);
+    });
+    line(x0,top+22,x0+164,top+22,edge,{"stroke-width":.6});
+    line(x0,top+40,x0+164,top+40,edge,{"stroke-width":.6});
+    return done();
+  }
+  if(kind==="pair-guide"){
+    let start=8;
+    if(b!==null){const n=String(b);markedNumber(85,15,n,i=>i===n.replace(/,/g,"").length-1).setAttribute("font-size",12);label(85,27,"Look at the last digit.");start=35;}
+    const pairs=Math.floor(a/2),extra=a%2,total=pairs+extra,col=Math.min(4,Math.max(total,1)),x0=(170-col*34)/2;
+    for(let i=0;i<total;i++){
+      const x=x0+i%col*34,y=start+Math.floor(i/col)*23;
+      const leftover=i>=pairs;
+      rect(x+1,y,32,17,"none",{rx:7,stroke:leftover?accent:edge,"stroke-width":leftover?1.2:.65,"stroke-dasharray":leftover?"2 1":"none"});
+      if(leftover)circ(x+17,y+8.5,3.6,accent,edge,.5);
+      else [10,24].forEach(o=>circ(x+o,y+8.5,3.6,soft,edge,.5));
+    }
+    if(total===0)label(85,start+13,"0 circles");
+    const bottom=total?start+Math.floor((total-1)/col)*23+17:start+15;
+    caption(85,bottom+12,pairs+" "+(pairs===1?"pair":"pairs")+" · "+(extra?"One left over":"None left over"),bottom);
+    return done();
+  }
+  if(kind==="ones-guide"){
+    const w=164/a.length;
+    a.forEach((value,i)=>{const x=3+i*w;rect(x+2,14,w-4,29,white,{rx:2});markedNumber(x+w/2,31,value,j=>j===String(value).replace(/,/g,"").length-1);caption(x+w/2,56,Number(String(value).slice(-1))%2?"Odd":"Even",43.5);});
+    return done();
+  }
+  if(kind==="rounding-guide"){
+    const x=15,w=140,y=49,mid=(b+c)/2,actual=x+w*(a-b)/(c-b),end=spec[4]===b?x:x+w;
+    line(x,y,x+w,y,edge,{"stroke-width":.8});
+    [x,x+w/2,x+w].forEach(t=>line(t,y-4,t,y+4,edge));
+    label(x,y+14,fmt(b));label(x+w,y+14,fmt(c));
+    label(x+w/2,y+14,fmt(mid));label(x+w/2,y+24,"Halfway").setAttribute("font-size",6.7);
+    line(actual,y-14,actual,y-4,accent,{"stroke-width":1.1});circ(actual,y,2.4,accent,edge,.55);
+    emphasis(label(actual,y-17,fmt(a)));
+    if(Math.abs(actual-end)>1)arrow(actual, y-7,end,y-7,accent,1.2);
+    return done();
+  }
+  if(kind==="fraction-strips"){
+    const x=37,w=122,h=12;
+    a.forEach(([num,den,name],i)=>{const y=8+i*23;label(29,y+8.5,name,"end");for(let j=0;j<den;j++)rect(x+j*w/den,y,w/den,h,j<num?soft:white,{"stroke-width":.65});});
+    return done();
+  }
+  if(kind==="grid-guide"){
+    const d=6,x=55,y=8,whole=Math.floor(a/10),extra=a%10;
+    for(let j=0;j<100;j++)rect(x+j%10*d,y+Math.floor(j/10)*d,d,d,j<a?tint:white,{"stroke-width":.35});
+    if(whole)rect(x,y,60,whole*d,"none",{stroke:accent,"stroke-width":1.1});
+    if(extra)rect(x,y+whole*d,extra*d,d,"none",{stroke:accent,"stroke-width":1.1});
+    caption(85,81,[whole?whole+" full "+(whole===1?"row":"rows"):"",extra?extra+" "+(extra===1?"square":"squares"):""].filter(Boolean).join(" + ")||"No shaded squares",68.5);
+    return done();
+  }
+  if(kind==="measure-guide"){
+    if(a==="mL"){
+      jugDrawing(b,c,spec[4]);const y=104-c*8.7;arrow(23,y,40,y,accent,.8);emphasis(label(20,y+2.5,fmt(b*c),"end"));
+    }else{
+      rulerDrawing(b,c,spec[4],a);
+      const x=12+145*c/spec[4];emphasis(caption(x,25,fmt(b*c)+" "+a,32,"above"));
+    }
+    return done();
+  }
+  if(kind==="clock-guide"){
+    clockDrawing(85,56,45,a,b);
+    const t=b*Math.PI/30;
+    if(b){path("M 85 6 A 50 50 0 "+(b>30?1:0)+" 1 "+(85+50*Math.sin(t))+" "+(56-50*Math.cos(t)),"none",accent,1.1);}
+    line(85,56,85+35.55*Math.sin(t),56-35.55*Math.cos(t),accent,{"stroke-width":1.8,"stroke-linecap":"round"});
+    circ(85,56,1.5,edge,edge,.3);
+    caption(85,119,b+" "+(b===1?"minute":"minutes")+" past the hour",107);
+    return done();
+  }
+  if(kind==="table-guide"){paperCards(b,a,-1,c);return done();}
+  if(kind==="shape-count"){
+    const pts={triangle:[[60,7],[114,93],[6,93]],rectangle:[[8,22],[112,22],[112,78],[8,78]],square:[[20,10],[100,10],[100,90],[20,90]],pentagon:[[60,5],[113,43],[93,95],[27,95],[7,43]],hexagon:[[35,6],[85,6],[115,50],[85,94],[35,94],[5,50]]}[a];
+    if(!pts){add("ellipse",{cx:85,cy:60,rx:a==="circle"?40:50,ry:a==="circle"?40:28,fill:soft,stroke:edge,"stroke-width":1.2});caption(85,114,b==="corners"?"No corners":"No straight sides",a==="circle"?101:89);return done();}
+    const coords=pts.map(([x,y])=>[x+25,y+10]);
+    add("polygon",{points:coords.map(p=>p.join(",")).join(" "),fill:soft,stroke:edge,"stroke-width":1.2});
+    coords.forEach(([x,y],i)=>{
+      const [xx,yy]=coords[(i+1)%coords.length],mx=b==="corners"?x:(x+xx)/2,my=b==="corners"?y:(y+yy)/2;
+      if(b==="corners")circ(x,y,2.6,accent,edge,.5);
+      else line(x,y,xx,yy,accent,{"stroke-width":1.7});
+      const angle=Math.atan2(my-60,mx-85);emphasis(label(mx+9*Math.cos(angle),my+9*Math.sin(angle)+2.5,i+1));
+    });
+    return done();
+  }
+  if(kind==="shape-examples"){
+    const n={triangle:3,square:4,rectangle:4,pentagon:5,hexagon:6}[a];
+    [28,85,142].forEach((cx,i)=>{
+      const cy=45;
+      if(!n){add("ellipse",{cx,cy,rx:a==="oval"?21:18,ry:a==="oval"?12:18,fill:soft,stroke:edge,"stroke-width":1.1});return;}
+      let pts;
+      if(a==="rectangle"||a==="square"){
+        const w=a==="rectangle"?20:15,h=a==="rectangle"?11:15;
+        pts=[[-w,-h],[w,-h],[w,h],[-w,h]];
+      }else if(a==="triangle"){pts=i===1?[[0,-21],[19,15],[-10,15]]:[[0,-20],[19,15],[-19,15]];}
+      else pts=Array.from({length:n},(_,j)=>[19*Math.cos(-Math.PI/2+2*Math.PI*j/n),19*Math.sin(-Math.PI/2+2*Math.PI*j/n)]);
+      const t=i===0?0:i===1?.35:.8;
+      add("polygon",{points:pts.map(([x,y])=>[cx+x*Math.cos(t)-y*Math.sin(t),cy+x*Math.sin(t)+y*Math.cos(t)].join(",")).join(" "),fill:soft,stroke:edge,"stroke-width":1.1});
+    });
+    caption(85,90,n?n+" straight sides":"A curved edge",72);
+    return done();
+  }
+  if(kind==="thousand-groups"){
+    for(let i=0;i<10;i++){const x=3+(i%5)*33,y=10+Math.floor(i/5)*29;rect(x,y,31,24,soft,{rx:1.5});label(x+15.5,y+14.5,"1,000").setAttribute("font-size",7);}
+    caption(85,79,"10 groups of 1,000",63.5);return done();
+  }
+  if(kind==="solid-net"){
+    const w=a==="cube"?23:32,h=23,d=a==="cube"?23:18,x=(170-2*(w+d))/2,y=40;
+    const faces=[[x,y,w,h],[x+w,y,d,h],[x+w+d,y,w,h],[x+2*w+d,y,d,h],[x,y-d,w,d],[x,y+h,w,d]];
+    faces.forEach(([px,py,pw,ph],i)=>{rect(px,py,pw,ph,i===0?soft:white,{"stroke-width":.8});label(px+pw/2,py+ph/2+2.5,i+1);});
+    caption(85,y+h+d+13,"Six flat faces",y+h+d+.5);
+    return done();
   }
   if(kind==="part-model"){partModel(a,b??-1);return done();}
   if(kind==="equation-groups"){grouped(a,b);return done();}
@@ -2852,20 +3004,38 @@ function quizTipVisual(spec, showGuides = false, questionSide = false) {
       if(odd)add("circle",{cx:x+38,cy:51,r:4,fill:tint,stroke:edge,"stroke-width":.5});
       caption(x+38,65,odd?"One left over":"None left over",55.25,"below","parity-summary");
     });
-  }else if(kind==="estimate-counters"){
+  }else if(kind==="estimate-counters"||kind==="estimate-guide"){
     const target=a.target,ref=a.reference,groups=ref?[ref,target]:[target];
     const cols=groups.reduce((n,g)=>n+g.columns,0);
     const gap=ref?12:0,pitch=Math.min(7,(154-gap)/cols,89/Math.max(...groups.map(g=>g.rows)));
     let x=(170-(cols*pitch+gap))/2;
+    let targetBottom=0;
     groups.forEach((g,i)=>{
+      const targetGroup=kind==="estimate-guide"&&i===groups.length-1;
+      if(targetGroup){
+        const regions=b.kind==="groups"?b.regions:Array.from({length:g.rows},(_,r)=>[0,r,g.columns,1,b.perRow]);
+        regions.forEach(([col,r,w,h,count])=>{
+          const xx=x+col*pitch,yy=10+r*pitch;
+          rect(xx+.25,yy+.25,w*pitch-.5,h*pitch-.5,"none",{rx:1,stroke:accent,"stroke-width":.8,"stroke-dasharray":"2 1"});
+          if(b.kind==="groups"&&regions.length===2&&regions[0][0]===regions[1][0]&&regions[0][2]===regions[1][2]){
+            label(xx+w*pitch+4,yy+h*pitch/2+2.5,count,"start").setAttribute("font-size",7);
+          }
+        });
+        targetBottom=10+g.rows*pitch+.5;
+      }
       g.cells.forEach(cell=>{const cx=x+(cell%g.columns+.5)*pitch,cy=10+(Math.floor(cell/g.columns)+.5)*pitch;add("circle",{cx,cy,r:pitch*.33,fill:tint,stroke:edge,"stroke-width":.4});});
       if(ref&&i===0){
         const lastRow=Math.max(...g.cells.map(cell=>Math.floor(cell/g.columns)));
         const bottom=10+(lastRow+.5)*pitch+pitch*.33+.2;
-        caption(x+g.columns*pitch/2,15+g.rows*pitch,ref.label,bottom);
+        const refLabel=caption(x+g.columns*pitch/2,15+g.rows*pitch,ref.label,bottom);
+        if(kind==="estimate-guide")refLabel.setAttribute("data-quiz-caption-anchor","estimate-guide-summary");
       }
       x+=g.columns*pitch+gap;
     });
+    if(kind==="estimate-guide"){
+      const value=b.kind==="groups"?"About "+b.regions.length+" groups of "+b.ref:target.rows+" rows × about "+b.perRow;
+      caption(85,targetBottom+13,value,targetBottom,"below","estimate-guide-summary");
+    }
   }else if(kind==="clock-face"){
     clockDrawing(85,56,45,a,b);
   }else if(kind==="grid-shaded"){
@@ -2876,7 +3046,7 @@ function quizTipVisual(spec, showGuides = false, questionSide = false) {
     const unit=a,step=b,level=c,max=spec[4];
     if(unit==="mL")jugDrawing(step,level,max);
     else rulerDrawing(step,level,max,unit);
-  }else if(kind==="solid"){
+  }else if(kind==="solid"||kind==="solid-guide"){
     const poly=(points,fill=tint)=>add("polygon",{points,fill,stroke:edge,"stroke-width":1.2,"stroke-linejoin":"round"});
     if(a==="cube"||a==="cuboid"){
       const w=a==="cube"?48:85,h=48,x=85-w/2-10,y=38,k=18;
@@ -2897,11 +3067,34 @@ function quizTipVisual(spec, showGuides = false, questionSide = false) {
     }else if(a==="square-pyramid"){
       poly("85,15 43,78 85,97");poly("85,15 85,97 127,78","var(--paper)");line(43,78,85,61,accent,{"stroke-dasharray":"3 2"});line(85,61,127,78,accent,{"stroke-dasharray":"3 2"});
     }
-  }else if(kind==="polygon"||kind==="symmetry-shape"){
+    if(kind==="solid-guide"){
+      if(a==="cube"||a==="cuboid"){
+        const w=a==="cube"?48:85,h=48,x=85-w/2-10,y=38,k=18;
+        rect(x+k,y-k,w,h,"none",{stroke:accent,"stroke-width":1.6,"stroke-dasharray":"3 2"});
+        rect(x,y,w,h,"none",{stroke:accent,"stroke-width":1.8});
+        caption(85,99,"Two matching flat ends",87);
+      }else if(a==="triangular-prism"){
+        path("M 58 69 L 98 11 L 138 69 Z","none",accent,1.6,{"stroke-dasharray":"3 2"});
+        path("M 22 84 L 62 26 L 102 84 Z","none",accent,1.8);
+        caption(85,98,"Two matching triangles",85);
+      }else if(a==="cylinder"){
+        add("ellipse",{cx:85,cy:30,rx:32,ry:11,fill:"none",stroke:accent,"stroke-width":1.7});
+        path("M 53 79 A 32 11 0 0 0 117 79","none",accent,1.7);
+        path("M 53 79 A 32 11 0 0 1 117 79","none",accent,1.2,{"stroke-dasharray":"3 2"});
+        caption(85,105,"Two circular ends",91);
+      }else if(a==="cone"||a==="square-pyramid"){
+        circ(85,a==="cone"?14:15,3,"none",accent,1.4);
+        caption(85,110,"One pointed top",a==="cone"?90:98);
+      }else if(a==="sphere"){
+        add("ellipse",{cx:85,cy:56,rx:40,ry:13,fill:"none",stroke:accent,"stroke-width":1.5});
+        caption(85,110,"One curved surface",97);
+      }
+    }
+  }else if(kind==="polygon"||kind==="polygon-guide"||kind==="symmetry-shape"||kind==="symmetry-guide"){
     const cx=85,cy=52,r=35;
     const regularPoints=n=>Array.from({length:n},(_,i)=>{const t=-Math.PI/2+(n===4?Math.PI/4:0)+i*2*Math.PI/n;return [cx+r*Math.cos(t),cy+r*Math.sin(t)];});
     let pts,axes=0;
-    if(kind==="polygon"){pts=regularPoints(a);if(!b){pts[0]=[cx+(pts[0][0]-cx)*.57+9,cy+(pts[0][1]-cy)*.7];}}
+    if(kind==="polygon"||kind==="polygon-guide"){pts=regularPoints(a);if(!b){pts[0]=[cx+(pts[0][0]-cx)*.57+9,cy+(pts[0][1]-cy)*.7];}}
     else if(a==="rectangle"){pts=[[43,29],[127,29],[127,75],[43,75]];axes=2;}
     else if(a==="isosceles-triangle"){pts=[[85,11],[53,80],[117,80]];axes=1;}
     else if(a==="scalene-triangle"){pts=[[68,16],[40,80],[129,73]];}
@@ -2921,30 +3114,51 @@ function quizTipVisual(spec, showGuides = false, questionSide = false) {
       return done();
     }
     add("polygon",{points:pts.map(p=>p.join(",")).join(" "),fill:tint,stroke:edge,"stroke-width":1.2});
+    if(kind==="polygon-guide"){
+      const sides=pts.map(([x,y],i)=>{const [xx,yy]=pts[(i+1)%pts.length];return {x,y,xx,yy,length:Math.hypot(xx-x,yy-y)};});
+      if(b){
+        sides.forEach(({x,y,xx,yy,length})=>{const mx=(x+xx)/2,my=(y+yy)/2,nx=-(yy-y)/length*3,ny=(xx-x)/length*3;line(mx-nx,my-ny,mx+nx,my+ny,accent,{"stroke-width":1.5});});
+      }else{
+        const lengths=sides.map(v=>v.length),indices=[lengths.indexOf(Math.min(...lengths)),lengths.indexOf(Math.max(...lengths))];
+        indices.forEach((i,j)=>{const {x,y,xx,yy,length}=sides[i];line(x,y,xx,yy,accent,{"stroke-width":1.8,"stroke-dasharray":j?"3 1":"none"});});
+      }
+      caption(85,105,b?"Equal sides and angles":"Different side lengths",Math.max(...pts.map(v=>v[1]))+1);
+    }
+    if(kind==="symmetry-guide"){
+      const midpoint=(p,q)=>[(p[0]+q[0])/2,(p[1]+q[1])/2];
+      const from=pts.length===3?pts[0]:midpoint(pts[0],pts[1]),to=pts.length===3?midpoint(pts[1],pts[2]):midpoint(pts[2],pts[3]);
+      line(...from,...to,accent,{"stroke-width":1.6,"stroke-dasharray":"3 2"});
+      caption(85,108,"The halves do not match",Math.max(...pts.map(v=>v[1]))+1);
+    }
     if(kind==="symmetry-shape"&&b){
       if(a==="rectangle"){line(cx,23,cx,81,ink,{"stroke-dasharray":"3 2"});line(37,cy,133,cy,ink,{"stroke-dasharray":"3 2"});}
       else if(a==="isosceles-triangle")line(cx,7,cx,85,ink,{"stroke-dasharray":"3 2"});
       else for(let i=0;i<axes;i++){const t=-Math.PI/2+(a==="square"?Math.PI/4:0)+i*Math.PI/axes;line(cx+r*1.15*Math.cos(t),cy+r*1.15*Math.sin(t),cx-r*1.15*Math.cos(t),cy-r*1.15*Math.sin(t),ink,{"stroke-dasharray":"3 2","stroke-width":.7});}
     }
-  }else if(kind==="labelled-points"){
+  }else if(kind==="labelled-points"||kind==="direction-guide"){
     const mx=5,my=5,s=15,ox=29,oy=95;
     for(let i=0;i<=mx;i++){line(ox+i*s,oy,ox+i*s,oy-my*s,muted);label(ox+i*s,oy+11,i);}
     for(let i=1;i<=my;i++){line(ox,oy-i*s,ox+mx*s,oy-i*s,muted);label(ox-6,oy-i*s+3,i,"end");}
     line(ox,oy,ox+mx*s+4,oy,ink);line(ox,oy,ox,oy-my*s-4,ink);
+    if(kind==="direction-guide"){
+      const [from,to]=a,dx=to[0]-from[0],dy=to[1]-from[1],distance=Math.hypot(dx,dy);arrow(ox+from[0]*s+3.3*dx/distance,oy-from[1]*s-3.3*dy/distance,ox+to[0]*s-3.3*dx/distance,oy-to[1]*s+3.3*dy/distance,accent,1.3);
+    }
     a.forEach(([x,y,name])=>{const px=ox+x*s,py=oy-y*s;add("circle",{cx:px,cy:py,r:3,fill:tint,stroke:edge});label(px+7,py-5,name);});
-  }else if(kind==="pictograph"){
-    a.forEach((name,i)=>{const y=13+i*20;label(55,y+3,name,"end");for(let j=0;j<b[i];j++)add("circle",{cx:65+j*12,cy:y,r:4,fill:tint,stroke:edge});});add("circle",{cx:57,cy:82,r:4,fill:tint,stroke:edge});label(66,85,"= "+c,"start");
-  }else if(kind==="pie"){
+  }else if(kind==="pictograph"||kind==="pictograph-guide"){
+    a.forEach((name,i)=>{const y=13+i*20,focus=kind==="pictograph-guide"&&i===spec[4];if(focus)rect(59,y-7,12*b[i],14,"none",{rx:2,stroke:accent,"stroke-width":.85});const title=label(55,y+3,name,"end");if(focus)emphasis(title);for(let j=0;j<b[i];j++)add("circle",{cx:65+j*12,cy:y,r:4,fill:tint,stroke:edge});});add("circle",{cx:57,cy:82,r:4,fill:tint,stroke:edge});label(66,85,"= "+c,"start");
+  }else if(kind==="pie"||kind==="pie-guide"){
     const palette=["var(--design-group-1,var(--subject-colour,var(--marker)))","var(--design-group-2)","var(--design-group-3)","var(--design-group-4)"],total=b.reduce((n,v)=>n+v,0),cx=49,cy=49,r=36;let start=-Math.PI/2;
     const namedColours={Red:"var(--design-pink)",Blue:"var(--design-purple)",Green:"var(--design-green)",Yellow:"var(--design-yellow)"};
-    const useNamedColours=showGuides&&a.every(name=>Object.hasOwn(namedColours,name));
-    a.forEach((name,i)=>{const end=start+b[i]/total*2*Math.PI;const x=cx+r*Math.cos(start),y=cy+r*Math.sin(start),ex=cx+r*Math.cos(end),ey=cy+r*Math.sin(end),fill=useNamedColours?namedColours[name]:palette[i];add("path",{d:`M ${cx} ${cy} L ${x} ${y} A ${r} ${r} 0 ${end-start>Math.PI?1:0} 1 ${ex} ${ey} Z`,fill,stroke:edge,"stroke-width":.7});rect(96,26+i*17,8,8,fill);label(108,33+i*17,name,"start");start=end;});
-  }else if(kind==="bar-plot"){
+    const useNamedColours=(showGuides||kind==="pie-guide")&&a.every(name=>Object.hasOwn(namedColours,name));
+    let selectedPath=null;
+    a.forEach((name,i)=>{const end=start+b[i]/total*2*Math.PI;const x=cx+r*Math.cos(start),y=cy+r*Math.sin(start),ex=cx+r*Math.cos(end),ey=cy+r*Math.sin(end),fill=useNamedColours?namedColours[name]:palette[i];add("path",{d:`M ${cx} ${cy} L ${x} ${y} A ${r} ${r} 0 ${end-start>Math.PI?1:0} 1 ${ex} ${ey} Z`,fill,stroke:edge,"stroke-width":.7});rect(96,26+i*17,8,8,fill);const legend=label(108,33+i*17,name,"start");if(kind==="pie-guide"&&i===c){emphasis(legend);selectedPath="M "+cx+" "+cy+" L "+x+" "+y+" A "+r+" "+r+" 0 "+(end-start>Math.PI?1:0)+" 1 "+ex+" "+ey+" Z";}start=end;});
+    if(selectedPath)path(selectedPath,"none",accent,2);
+  }else if(kind==="bar-plot"||kind==="bar-guide"){
     const max=Math.max(...b),x0=58,span=100,y0=18,step=19;
     for(let j=0;j<=max;j++){const x=x0+j/max*span;line(x,9,x,y0+(a.length-1)*step+11,muted);label(x,y0+a.length*step+3,j);}
-    a.forEach((name,i)=>{const y=y0+i*step;label(x0-6,y+3,name,"end");rect(x0,y-5,b[i]/max*span,10,!questionSide&&name==="Music"?accent:tint);});
+    a.forEach((name,i)=>{const y=y0+i*step,focus=kind==="bar-guide"?i===c:!questionSide&&name==="Music";const title=label(x0-6,y+3,name,"end");if(kind==="bar-guide"&&focus)emphasis(title);rect(x0,y-5,b[i]/max*span,10,focus?accent:tint);});
     line(x0,9,x0,y0+(a.length-1)*step+11,ink);
-    if(!questionSide&&a.includes("Music")){const i=a.indexOf("Music"),x=x0+b[i]/max*span;line(x,y0+i*step+5,x,y0+(a.length-1)*step+11,accent,{"stroke-dasharray":"2 2","stroke-width":1.3});}
+    if(kind==="bar-guide"||(!questionSide&&a.includes("Music"))){const i=kind==="bar-guide"?c:a.indexOf("Music"),x=x0+b[i]/max*span;line(x,y0+i*step+5,x,y0+(a.length-1)*step+11,accent,{"stroke-dasharray":"2 2","stroke-width":1.3});}
   }else
   if(kind==="bars"){
     const max=Math.max(...b,1), h=Math.min(17,88/a.length);
