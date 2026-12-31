@@ -1381,7 +1381,7 @@ function makeMathQuiz(questions, key, owner) {
     resetContent();
     // Preserve the original Times Tables small-group tip, avoiding thousands of dots for large equations.
     if (key === "multiply" && a <= 9 && b <= 9) {
-      appendProse("Multiplication means adding equal groups. " + a + " × " + b + " means " + a + " groups of " + b + ".");
+      appendProse("**Multiplication** means adding **equal groups**. " + a + " × " + b + " means " + a + " groups of " + b + ".");
       const groups = document.createElement("div");
       groups.className = "quiz-tip-groups";
       for (let i = 0; i < a; i++) {
@@ -1517,20 +1517,20 @@ function makeMathQuiz(questions, key, owner) {
 // The same missing-operand form explains each answer using the opposite operation.
 function equationTipStep(key, {a,b,blank}) {
   const result=EQUATION_BANKS[key].result(a,b), first=blank==="a";
-  if(key==="add") return {explanation:"To find the missing number, subtract the number you know from the total.",calculation:result+" − "+(first?b:a)+" = "+(first?a:b)};
+  if(key==="add") return {explanation:"To find the missing number, **subtract** the number you know from the total.",calculation:result+" − "+(first?b:a)+" = "+(first?a:b)};
   if(key==="subtract") return first ? {
-    explanation:"Add the amount taken away to the amount left to find the starting number.",
+    explanation:"**Add** the amount taken away to the amount left to find the starting number.",
     calculation:result+" + "+b+" = "+a
   } : {
-    explanation:"Subtract the amount left from the starting number to find how much was taken away.",
+    explanation:"**Subtract** the amount left from the starting number to find how much was taken away.",
     calculation:a+" − "+result+" = "+b
   };
-  if(key==="multiply") return {explanation:"Divide the total by the number you know to find the missing factor.",calculation:result+" ÷ "+(first?b:a)+" = "+(first?a:b)};
+  if(key==="multiply") return {explanation:"**Divide** the total by the number you know to find the missing factor.",calculation:result+" ÷ "+(first?b:a)+" = "+(first?a:b)};
   if(key==="divide") return first ? {
-    explanation:"Multiply the number of groups by the amount in each group to find the starting number.",
+    explanation:"**Multiply** the number of groups by the amount in each group to find the starting number.",
     calculation:b+" × "+result+" = "+a
   } : {
-    explanation:"Divide the starting number by the result to find the missing divisor.",
+    explanation:"**Divide** the starting number by the result to find the missing divisor.",
     calculation:a+" ÷ "+result+" = "+b
   };
   throw new Error("Unknown Equation operation.");
