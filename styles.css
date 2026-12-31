@@ -822,6 +822,8 @@ svg.quiz-correction-underline {
   width:100%;
 }
 .quiz-tip-sheet .quiz-tip-prose { line-height:var(--design-note-leading); color:var(--design-blue); }
+/* Exceptional inline emphasis: keep existing weight and use the current subject group ink. */
+.quiz-tip-sheet .quiz-tip-prose :is(strong,b) { color:var(--subject-colour,var(--design-blue)); }
 
 .quiz-tip-sheet h4 {
   margin:0;
