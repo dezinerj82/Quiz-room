@@ -23960,16 +23960,21 @@
       "30",
       "16"
     ],
-    "explanation": "For example, if you have ten stickers and give away three, you are left with seven. The same idea works with the crayons.",
+    "explanation": "There are 24 crayons at first. Cross out the six that have been used. Count the crayons that are left in the box.",
     "tip": {
       "title": "Subtraction",
-      "concept": "**Subtraction** helps us find out how much we have left after **taking something away**.",
+      "concept": "**Subtraction** helps us work out how many things are left when some are taken away. Each bead in the picture stands for one crayon.",
       "example": "24 − 6 = 18",
       "visual": [
-        "groups",
-        4,
-        6,
-        1
+        "bead-method",
+        "subtract",
+        {
+          "a": 24,
+          "b": 6,
+          "result": 18,
+          "blank": "result",
+          "smaller": false
+        }
       ]
     }
   },
@@ -23985,15 +23990,21 @@
       "9",
       "6"
     ],
-    "explanation": "Multiplication helps us check a division answer. Four groups of three make twelve. The same idea works for the seven groups of dots in the diagram.",
+    "explanation": "Share 56 beads among 7 people. Count the beads one person receives to find the amount in each group.",
     "tip": {
       "title": "Division",
-      "concept": "**Division** is a way of **sharing things equally**. Imagine sharing 12 biscuits among four friends. Each friend gets three biscuits.",
+      "concept": "**Division** means sharing an amount equally.",
       "example": "7 × 8 = 56, so 56 ÷ 7 = 8.",
       "visual": [
-        "groups",
-        7,
-        8
+        "bead-method",
+        "divide",
+        {
+          "a": 56,
+          "b": 7,
+          "result": 8,
+          "blank": "result",
+          "smaller": false
+        }
       ]
     }
   },
@@ -24058,15 +24069,21 @@
     "type": "typing",
     "prompt": "There are five bags with nine marbles in each. How many marbles are there altogether?",
     "answer": "45",
-    "explanation": "For example, three bags with four buttons in each make twelve buttons altogether. Instead of adding the same number three times, we multiply four by three.",
+    "explanation": "There are five bags with nine marbles in each. Count all five groups of nine to find how many marbles there are altogether.",
     "tip": {
       "title": "Multiplication",
-      "concept": "**Multiplication** is a quicker way of adding **equal groups**.",
+      "concept": "**Multiplication** is a quicker way of adding equal groups together. Each box in the picture stands for a bag of marbles.",
       "example": "9 + 9 + 9 + 9 + 9 = 45",
       "visual": [
-        "groups",
-        5,
-        9
+        "bead-method",
+        "multiply",
+        {
+          "a": 5,
+          "b": 9,
+          "result": 45,
+          "blank": "result",
+          "smaller": false
+        }
       ]
     }
   },
@@ -24102,15 +24119,21 @@
     "type": "typing",
     "prompt": "What is 96 ÷ 8?",
     "answer": "12",
-    "explanation": "Think of the matching multiplication. If eight equal groups make 96, the size of one group is the answer to the division.",
+    "explanation": "Share 96 beads among 8 people. Count the beads one person receives to find the amount in each group.",
     "tip": {
       "title": "Division",
-      "concept": "**Division** helps us find how many things belong in each group when we **share equally**.",
+      "concept": "**Division** means sharing an amount equally.",
       "example": "8 × 12 = 96",
       "visual": [
-        "groups",
-        8,
-        12
+        "bead-method",
+        "divide",
+        {
+          "a": 96,
+          "b": 8,
+          "result": 12,
+          "blank": "result",
+          "smaller": false
+        }
       ]
     }
   },
@@ -26669,18 +26692,21 @@
     "type": "typing",
     "prompt": "Find the missing number: ___ + 130 = 550",
     "answer": "420",
-    "explanation": "Here, one part of the addition is missing. Take the known part away from the total to find it.",
+    "explanation": "By **subtracting** the 4 beads we already have from the total of 12, we find how many beads are missing.\n\nThe same idea works with bigger numbers. Take away 130 from 550 to find the missing part.",
     "tip": {
       "title": "Missing Numbers",
-      "concept": "**Addition and subtraction are opposites**. Think of a box filled with two groups of objects. If we know how many there are altogether and how many are in one group, we can work out the other group by subtracting.",
+      "concept": "The diagram uses a smaller example. We need 12 beads altogether, but there are only 4 beads in the box. How many more beads do we need?",
       "example": "550 − 130 = 420",
       "visual": [
-        "part-model",
-        [
-          420,
-          130
-        ],
-        null
+        "bead-method",
+        "add",
+        {
+          "a": 8,
+          "b": 4,
+          "result": 12,
+          "blank": "a",
+          "smaller": true
+        }
       ]
     },
     "answerMode": "number"
@@ -26692,18 +26718,21 @@
     "type": "typing",
     "prompt": "Find the missing number: 3,500 + ___ = 4,200",
     "answer": "700",
-    "explanation": "Here, one part of the addition is missing. Take the known part away from the total to find it.",
+    "explanation": "By **subtracting** the 4 beads we already have from the total of 12, we find how many beads are missing.\n\nThe same idea works with bigger numbers. Take away 3,500 from 4,200 to find the missing part.",
     "tip": {
       "title": "Missing Numbers",
-      "concept": "**Addition and subtraction are opposites**. Think of a box filled with two groups of objects. If we know how many there are altogether and how many are in one group, we can work out the other group by subtracting.",
+      "concept": "The diagram uses a smaller example. We need 12 beads altogether, but there are only 4 beads in the box. How many more beads do we need?",
       "example": "4,200 − 3,500 = 700",
       "visual": [
-        "part-model",
-        [
-          3500,
-          700
-        ],
-        null
+        "bead-method",
+        "add",
+        {
+          "a": 4,
+          "b": 8,
+          "result": 12,
+          "blank": "b",
+          "smaller": true
+        }
       ]
     },
     "answerMode": "number"
@@ -26715,18 +26744,21 @@
     "type": "typing",
     "prompt": "Find the missing number: ___ − 240 = 620",
     "answer": "860",
-    "explanation": "Here, the number we started with is missing. We know how much was taken away and how much is left, so adding those two amounts tells us what we started with.",
+    "explanation": "If you put the 6 beads back into the box, you will have the same number of beads as you started with. This is why we use **addition** to find the missing number.\n\nThe same idea works with bigger numbers. Add 240 to 620 to find how many there were at the start.",
     "tip": {
       "title": "Missing Numbers",
-      "concept": "**Addition and subtraction are opposites**. Think of a box filled with two groups of objects. If we know how many there are altogether and how many are in one group, we can work out the other group by subtracting.",
+      "concept": "The diagram uses a smaller example. Imagine taking 6 beads out of a box and finding 12 beads left inside.",
       "example": "620 + 240 = 860",
       "visual": [
-        "part-model",
-        [
-          240,
-          620
-        ],
-        null
+        "bead-method",
+        "subtract",
+        {
+          "a": 18,
+          "b": 6,
+          "result": 12,
+          "blank": "a",
+          "smaller": true
+        }
       ]
     },
     "answerMode": "number"
@@ -26738,18 +26770,21 @@
     "type": "typing",
     "prompt": "Find the missing number: 1,500 − ___ = 1,150",
     "answer": "350",
-    "explanation": "Here, we know the amount we started with and the amount left. The difference between those numbers tells us how much was taken away.",
+    "explanation": "The **difference** between the two amounts tells us how many beads were taken away.\n\nThe same idea works with bigger numbers. Find the difference between 1,500 and 1,150.",
     "tip": {
       "title": "Missing Numbers",
-      "concept": "**Addition and subtraction are opposites**. Think of a box filled with two groups of objects. If we know how many there are altogether and how many are in one group, we can work out the other group by subtracting.",
+      "concept": "The diagram uses a smaller example. There were 24 beads in the box. Someone took some beads out, leaving only 10 beads behind.",
       "example": "1,500 − 1,150 = 350",
       "visual": [
-        "part-model",
-        [
-          350,
-          1150
-        ],
-        null
+        "bead-method",
+        "subtract",
+        {
+          "a": 24,
+          "b": 14,
+          "result": 10,
+          "blank": "b",
+          "smaller": true
+        }
       ]
     },
     "answerMode": "number"
@@ -26761,18 +26796,21 @@
     "type": "typing",
     "prompt": "Find the missing number: ___ + 1,150 = 2,750",
     "answer": "1600",
-    "explanation": "Here, one part of the addition is missing. Take the known part away from the total to find it.",
+    "explanation": "By **subtracting** the 4 beads we already have from the total of 12, we find how many beads are missing.\n\nThe same idea works with bigger numbers. Take away 1,150 from 2,750 to find the missing part.",
     "tip": {
       "title": "Missing Numbers",
-      "concept": "**Addition and subtraction are opposites**. Think of a box filled with two groups of objects. If we know how many there are altogether and how many are in one group, we can work out the other group by subtracting.",
+      "concept": "The diagram uses a smaller example. We need 12 beads altogether, but there are only 4 beads in the box. How many more beads do we need?",
       "example": "2,750 − 1,150 = 1,600",
       "visual": [
-        "part-model",
-        [
-          1600,
-          1150
-        ],
-        null
+        "bead-method",
+        "add",
+        {
+          "a": 8,
+          "b": 4,
+          "result": 12,
+          "blank": "a",
+          "smaller": true
+        }
       ]
     },
     "answerMode": "number"
@@ -26784,18 +26822,21 @@
     "type": "typing",
     "prompt": "Find the missing number: ___ − 2,300 = 4,700",
     "answer": "7000",
-    "explanation": "Here, the number we started with is missing. We know how much was taken away and how much is left, so adding those two amounts tells us what we started with.",
+    "explanation": "If you put the 6 beads back into the box, you will have the same number of beads as you started with. This is why we use **addition** to find the missing number.\n\nThe same idea works with bigger numbers. Add 2,300 to 4,700 to find how many there were at the start.",
     "tip": {
       "title": "Missing Numbers",
-      "concept": "**Addition and subtraction are opposites**. Think of a box filled with two groups of objects. If we know how many there are altogether and how many are in one group, we can work out the other group by subtracting.",
+      "concept": "The diagram uses a smaller example. Imagine taking 6 beads out of a box and finding 12 beads left inside.",
       "example": "4,700 + 2,300 = 7,000",
       "visual": [
-        "part-model",
-        [
-          2300,
-          4700
-        ],
-        null
+        "bead-method",
+        "subtract",
+        {
+          "a": 18,
+          "b": 6,
+          "result": 12,
+          "blank": "a",
+          "smaller": true
+        }
       ]
     },
     "answerMode": "number"
@@ -26807,15 +26848,21 @@
     "type": "typing",
     "prompt": "Find the missing number: ___ × 8 = 48",
     "answer": "6",
-    "explanation": "Here, the number of groups is missing. Dividing the total by the amount in each group tells us how many groups there are.",
+    "explanation": "There are 48 beads in the box. Make groups of 8 until all the beads have been grouped. Count the groups to find the missing number.",
     "tip": {
       "title": "Missing Numbers",
-      "concept": "**Multiplication and division are opposites**. If three bags each hold four biscuits, there are twelve biscuits in all. Dividing twelve by four tells us how many bags there are.",
+      "concept": "**Multiplication** is a quicker way of adding equal groups together.",
       "example": "48 ÷ 8 = 6",
       "visual": [
-        "equation-groups",
-        6,
-        8
+        "bead-method",
+        "multiply",
+        {
+          "a": 6,
+          "b": 8,
+          "result": 48,
+          "blank": "a",
+          "smaller": false
+        }
       ]
     },
     "answerMode": "number"
@@ -26827,15 +26874,21 @@
     "type": "typing",
     "prompt": "Find the missing number: ___ × 9 = 63",
     "answer": "7",
-    "explanation": "Here, the number of groups is missing. Dividing the total by the amount in each group tells us how many groups there are.",
+    "explanation": "There are 63 beads in the box. Make groups of 9 until all the beads have been grouped. Count the groups to find the missing number.",
     "tip": {
       "title": "Missing Numbers",
-      "concept": "**Multiplication and division are opposites**. If three bags each hold four biscuits, there are twelve biscuits in all. Dividing twelve by four tells us how many bags there are.",
+      "concept": "**Multiplication** is a quicker way of adding equal groups together.",
       "example": "63 ÷ 9 = 7",
       "visual": [
-        "equation-groups",
-        7,
-        9
+        "bead-method",
+        "multiply",
+        {
+          "a": 7,
+          "b": 9,
+          "result": 63,
+          "blank": "a",
+          "smaller": false
+        }
       ]
     },
     "answerMode": "number"
@@ -26847,15 +26900,21 @@
     "type": "typing",
     "prompt": "Find the missing number: ___ ÷ 8 = 12",
     "answer": "96",
-    "explanation": "Here, the total amount is missing. We know the number of groups and the amount in each group, so multiplying them gives the total.",
+    "explanation": "We need 8 groups of 12 beads. By using **multiplication**, we find out how many beads we need altogether.",
     "tip": {
       "title": "Missing Numbers",
-      "concept": "**Multiplication and division are opposites**. If three bags each hold four biscuits, there are twelve biscuits in all. Dividing twelve by four tells us how many bags there are.",
+      "concept": "You want to share beads among 8 people, and each person needs to receive 12 beads.",
       "example": "12 × 8 = 96",
       "visual": [
-        "equation-groups",
-        8,
-        12
+        "bead-method",
+        "divide",
+        {
+          "a": 96,
+          "b": 8,
+          "result": 12,
+          "blank": "a",
+          "smaller": false
+        }
       ]
     },
     "answerMode": "number"
@@ -26867,15 +26926,21 @@
     "type": "typing",
     "prompt": "Find the missing number: 72 ÷ ___ = 8",
     "answer": "9",
-    "explanation": "Here, 72 is divided into groups of the same size, and the result is 8 groups. Dividing 72 by 8 gives the size of each group.",
+    "explanation": "Share the beads 8 at a time until there are none left. Count how many people have received beads. This is how we find the number of **equal groups**.",
     "tip": {
       "title": "Missing Numbers",
-      "concept": "**Multiplication and division are opposites**. If three bags each hold four biscuits, there are twelve biscuits in all. Dividing twelve by four tells us how many bags there are.",
+      "concept": "You have 72 beads to share, but each person receives 8 beads.",
       "example": "72 ÷ 8 = 9",
       "visual": [
-        "equation-groups",
-        9,
-        8
+        "bead-method",
+        "divide",
+        {
+          "a": 72,
+          "b": 9,
+          "result": 8,
+          "blank": "b",
+          "smaller": false
+        }
       ]
     },
     "answerMode": "number"
@@ -27167,15 +27232,21 @@
     "type": "typing",
     "prompt": "What is 8 × 1,000?",
     "answer": "8000",
-    "explanation": "We have eight groups of one thousand. Adding groups of the same size is what multiplication does.",
+    "explanation": "There are eight groups in the picture. If each group has 1,000 beads instead of 10, there are eight thousands altogether.",
     "tip": {
       "title": "Multiplication",
-      "concept": "Multiplying a big number is easier when we **break it into smaller parts**, such as hundreds, tens and ones.",
+      "concept": "The diagram uses groups of ten as a smaller example. **Multiplication** helps us work with equal groups, even when the groups are very large.",
       "example": "8 × 1,000 = 8,000",
       "visual": [
-        "equation-groups",
-        8,
-        1000
+        "bead-method",
+        "multiply",
+        {
+          "a": 8,
+          "b": 10,
+          "result": 80,
+          "blank": "result",
+          "smaller": true
+        }
       ]
     },
     "answerMode": "number"
@@ -27499,15 +27570,21 @@
     "type": "typing",
     "prompt": "What is 8,000 ÷ 1,000?",
     "answer": "8",
-    "explanation": "Imagine making groups of one thousand. Each thousand makes one group, so the number of thousands tells us the result.",
+    "explanation": "In the picture, we can split 80 beads into eight groups of ten. In the question, we have 8,000 beads. Each group holds 1,000, so count how many thousands there are in 8,000.",
     "tip": {
       "title": "Division",
-      "concept": "Division means **sharing equally**. When a big number is difficult to divide, break it into smaller amounts that **divide evenly**.",
+      "concept": "The diagram uses groups of ten as a smaller example. **Division** helps us find how many equal groups fit into an amount.",
       "example": "8,000 ÷ 1,000 = 8",
       "visual": [
-        "equation-groups",
-        8,
-        1000
+        "bead-method",
+        "divide",
+        {
+          "a": 80,
+          "b": 10,
+          "result": 8,
+          "blank": "b",
+          "smaller": true
+        }
       ]
     },
     "answerMode": "number"

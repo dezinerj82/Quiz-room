@@ -1376,25 +1376,12 @@ function makeMathQuiz(questions, key, owner) {
   const answers = [];
   const {tip, tipBody, tipScroll, appendProse, appendVisual, workedExample, resetContent, finishContent} = createSharedTipsheet(operation.title);
   function revise(question) {
-    const {a,b,blank} = question;
-    const result = operation.result(a,b),missing = blank === "a" ? a : b;
     resetContent();
-    // Preserve the original Times Tables small-group tip, avoiding thousands of dots for large equations.
-    if (key === "multiply" && a <= 9 && b <= 9) {
-      appendProse("**Multiplication** means adding **equal groups**. " + a + " × " + b + " means " + a + " groups of " + b + ".");
-      appendVisual(quizTipVisual(["equation-groups",a,b]));
-      workedExample(Array(a).fill(b).join(" + ") + " = " + result);
-    } else {
-      const step = equationTipStep(key, question);
-      appendProse(step.explanation);
-      workedExample(step.calculation);
-      const visual=key==="add"?["part-model",[a,b],blank==="a"?0:1]:
-        key==="subtract"?["part-model",[b,result],blank==="b"?0:-1]:
-        key==="multiply"?["equation-groups",a,b]:["equation-groups",b,result];
-      appendVisual(quizTipVisual(visual));
-
-    }
-    appendProse("So " + a + " " + operation.symbol + " " + b + " = " + result + ". The missing number is " + missing + ".");
+    const step = equationTipStep(key, question);
+    workedExample(step.worked);
+    appendVisual(quizTipVisual(step.visual));
+    appendProse(step.concept);
+    appendProse(step.explanation);
     finishContent();
     tipBody.scrollTop = 0;
     tipScroll.refresh();
@@ -1511,26 +1498,86 @@ function makeMathQuiz(questions, key, owner) {
   tipScroll.refresh();
 }
 
-// The same missing-operand form explains each answer using the opposite operation.
+// The tipsheet uses the given quantities and the position of the missing number.
+// For hundreds and larger, the diagram explicitly teaches with a smaller example.
 function equationTipStep(key, {a,b,blank}) {
-  const result=EQUATION_BANKS[key].result(a,b), first=blank==="a";
-  if(key==="add") return {explanation:"To find the missing number, **subtract** the number you know from the total.",calculation:result+" − "+(first?b:a)+" = "+(first?a:b)};
-  if(key==="subtract") return first ? {
-    explanation:"**Add** the amount taken away to the amount left to find the starting number.",
-    calculation:result+" + "+b+" = "+a
-  } : {
-    explanation:"**Subtract** the amount left from the starting number to find how much was taken away.",
-    calculation:a+" − "+result+" = "+b
-  };
-  if(key==="multiply") return {explanation:"**Divide** the total by the number you know to find the missing factor.",calculation:result+" ÷ "+(first?b:a)+" = "+(first?a:b)};
-  if(key==="divide") return first ? {
-    explanation:"**Multiply** the number of groups by the amount in each group to find the starting number.",
-    calculation:b+" × "+result+" = "+a
-  } : {
-    explanation:"**Divide** the starting number by the result to find the missing divisor.",
-    calculation:a+" ÷ "+result+" = "+b
-  };
-  throw new Error("Unknown Equation operation.");
+  const result=EQUATION_BANKS[key].result(a,b),first=blank==="a",direct=blank==="result"||blank==="c";
+  const fmt=n=>Number(n).toLocaleString("en-GB"),beads=n=>fmt(n)+" "+(n===1?"bead":"beads"),people=n=>fmt(n)+" "+(n===1?"person":"people"),groups=n=>fmt(n)+" "+(n===1?"group":"groups");
+  const total=key==="add"||key==="multiply"?result:a,smaller=total>=100;
+  let sa=a,sb=b;
+  if(smaller){
+    if(key==="add"){sa=first?8:4;sb=first?4:8;}
+    else if(key==="subtract"){sa=first?18:24;sb=first?6:14;}
+    else if(key==="multiply"){sa=6;sb=8;}
+    else{sa=24;sb=first?4:8;}
+  }
+  const sr=EQUATION_BANKS[key].result(sa,sb);
+  let concept,explanation,calculation,worked,actual;
+  const eq=(x,op,y,z)=>x+" "+op+" "+y+" = "+z;
+  if(key==="add"){
+    const given=first?sb:sa;
+    if(direct){
+      concept="**Addition** means putting two or more amounts together to make a total.";
+      explanation="Put "+beads(sa)+" and "+beads(sb)+" together in the box. Count both groups to find how many beads there are altogether.";
+      calculation=eq(a,"+",b,result);actual="Put "+fmt(a)+" and "+fmt(b)+" together to find their total.";
+    }else{
+      concept="We need "+beads(sr)+" altogether, but there "+(given===1?"is only ":"are only ")+beads(given)+" in the box. How many more beads do we need?";
+      explanation="By **subtracting** the "+beads(given)+" we already have from the total of "+fmt(sr)+", we find how many beads are missing.";
+      calculation=eq(result,"−",first?b:a,first?a:b);
+      actual="Take away "+fmt(first?b:a)+" from "+fmt(result)+" to find the missing part.";
+    }
+  }else if(key==="subtract"){
+    if(first){
+      concept="Imagine taking "+beads(sb)+" out of a box and finding "+(sr===0?"no beads":beads(sr))+" left inside.";
+      explanation="If you put the "+beads(sb)+" back into the box, you will have the same number of beads as you started with. This is why we use **addition** to find the missing number.";
+      calculation=eq(result,"+",b,a);
+      actual="Add "+fmt(b)+" to "+fmt(result)+" to find how many there were at the start.";
+    }else if(direct){
+      concept="**Subtraction** means taking an amount away from another amount.";
+      explanation="Start with "+beads(sa)+". Take away "+beads(sb)+" and count how many beads are left in the box.";
+      calculation=eq(a,"−",b,result);
+      actual="Take away "+fmt(b)+" from "+fmt(a)+" to find how many are left.";
+    }else{
+      concept="There were "+beads(sa)+" in the box. Someone took some beads out, "+(sr===0?"leaving none behind.":"leaving only "+beads(sr)+" behind.");
+      explanation="The **difference** between the two amounts tells us how many beads were taken away.";
+      calculation=eq(a,"−",result,b);
+      actual="Find the difference between "+fmt(a)+" and "+fmt(result)+".";
+    }
+  }else if(key==="multiply"){
+    concept="**Multiplication** is a quicker way of adding equal groups together.";
+    if(first){
+      explanation="There "+(sr===1?"is ":"are ")+beads(sr)+" in the box. Make "+(sb===1?"groups of one bead":"groups of "+fmt(sb))+" until all the beads have been grouped. Count the groups to find the missing number.";
+    }else if(direct){
+      explanation="Make "+groups(sa)+" with "+beads(sb)+" in each. Add the equal groups together to find the total.";
+    }else{
+      explanation="There "+(sr===1?"is ":"are ")+beads(sr)+" in the box and "+groups(sa)+". Share the beads equally among the groups. Count the beads in one group to find the missing number.";
+    }
+    calculation=direct?eq(a,"×",b,result):eq(result,"÷",first?b:a,first?a:b);
+    if(!smaller&&(direct||first)&&a>=2&&a<=9&&b<=10)worked=Array(a).fill(b).join(" + ")+" = "+result;
+    actual=direct?"Multiply "+fmt(a)+" by "+fmt(b)+" to find the total.":first?"Divide "+fmt(result)+" by "+fmt(b)+" to find the number of groups.":"Divide "+fmt(result)+" by "+fmt(a)+" to find the amount in each group.";
+  }else if(key==="divide"){
+    if(first){
+      concept="You want to share beads "+(sb===1?"with one person":"among "+people(sb))+", and each person needs to receive "+beads(sr)+".";
+      explanation="We need "+groups(sb)+" of "+beads(sr)+". By using **multiplication**, we find out how many beads we need altogether.";
+      calculation=eq(b,"×",result,a);
+      actual="Multiply "+fmt(b)+" by "+fmt(result)+" to find the starting amount.";
+    }else if(direct){
+      concept="**Division** means sharing an amount equally.";
+      explanation="Share "+beads(sa)+" "+(sb===1?"with one person":"among "+people(sb))+". Count the beads one person receives to find the amount in each group.";
+      calculation=eq(a,"÷",b,result);
+      actual="Share "+fmt(a)+" equally among "+fmt(b)+" to find the amount each receives.";
+    }else{
+      concept="You have "+beads(sa)+" to share, but each person receives "+(sr===1?"only one bead":beads(sr))+".";
+      explanation="Share the beads "+(sr===1?"one at a time":fmt(sr)+" at a time")+" until there are none left. Count how many people have received "+(sr===1?"a bead":"beads")+". This is how we find the number of **equal groups**.";
+      calculation=eq(a,"÷",result,b);
+      actual="Divide "+fmt(a)+" by "+fmt(result)+" to find the number of people.";
+    }
+  }else throw new Error("Unknown Equation operation.");
+  if(smaller){
+    concept="The diagram uses a smaller example. "+concept;
+    explanation+="\n\nThe same idea works with bigger numbers. "+actual;
+  }
+  return {concept,explanation,calculation,worked:worked||calculation,visual:["bead-method",key,{a:sa,b:sb,result:sr,blank:direct?"result":blank,smaller}]};
 }
 function validateEquationBank(bank,key) {
   if(!Array.isArray(bank)||bank.length!==EQUATION_SETTINGS.bankSize||
@@ -2836,6 +2883,123 @@ function quizTipVisual(spec, showGuides = false, questionSide = false) {
     const faces=[[x,y,w,h],[x+w,y,d,h],[x+w+d,y,w,h],[x+2*w+d,y,d,h],[x,y-d,w,d],[x,y+h,w,d]];
     faces.forEach(([px,py,pw,ph],i)=>{rect(px,py,pw,ph,i===0?soft:white,{"stroke-width":.8});label(px+pw/2,py+ph/2+2.5,i+1);});
     caption(85,y+h+d+13,"Six flat faces",y+h+d+.5);
+    return done();
+  }
+  if(kind==="bead-method"){
+    // One box-and-beads teaching language. Solid outlines mark known quantities;
+    // dotted marks show the part to be worked out or an individual share.
+    const op=a,m=b,first=m.blank==="a",direct=m.blank==="result",top=m.smaller?35:23;
+    const given=n=>fmt(n)+" "+(n===1?"bead":"beads");
+    const small=(node)=>{node.setAttribute("font-size",7);return node;};
+    const focus=node=>{node.setAttribute("fill",accent);node.setAttribute("font-weight","600");return node;};
+    if(m.smaller)small(label(85,4,"Smaller example"));
+    const title=(value)=>{const node=caption(85,top-12,value,top-.75,"above");return value.length>36?small(node):node;};
+    const foot=(value,y,em=false)=>{const node=caption(85,y+14,value,y+.75);if(em)focus(node);return node;};
+    const box=(x,y,w,h,dotted=false,highlight=false)=>rect(x,y,w,h,"none",{rx:1.8,stroke:edge,"stroke-width":highlight?1.3:.8,...(dotted?{"stroke-dasharray":"2.3 1.7"}:{})});
+    const field=(x,y,w,h,count,unknown=()=>false,removed=()=>false)=>{
+      if(count===0){small(label(x+w/2,y+h/2+2,"No beads"));return;}
+      // The dimensions adapt, never the number of dots. Keep the picture compact
+      // even for a two-digit number of individual beads.
+      let cols=Math.max(1,Math.min(15,Math.ceil(Math.sqrt(count*w/h)))),rows=Math.ceil(count/cols);
+      cols=Math.ceil(count/rows);
+      const pitch=Math.min((w-4)/cols,(h-4)/rows,10),r=Math.min(3.7,pitch*.33);
+      const x0=x+w/2-(cols-1)*pitch/2,y0=y+h/2-(rows-1)*pitch/2;
+      for(let i=0;i<count;i++){
+        const cx=x0+Math.floor(i/rows)*pitch,cy=y0+(i%rows)*pitch,miss=unknown(i),taken=removed(i);
+        add("circle",{cx,cy,r,fill:miss?white:soft,stroke:edge,"stroke-width":.55,"data-quiz-bead":miss?"dotted":"solid",...(miss?{"stroke-dasharray":Math.max(.45,r*.6)+" "+Math.max(.4,r*.5)}:{})});
+        if(taken)line(cx-r,cy+r,cx+r,cy-r,edge,{"stroke-width":.7});
+      }
+    };
+    const person=(x,y,s,dotted=false)=>{
+      const props=dotted?{"stroke-dasharray":"1.4 1"}:{};
+      add("circle",{cx:x,cy:y+2.3*s,r:2.2*s,fill:white,stroke:edge,"stroke-width":.75,...props});
+      path("M "+(x-4*s)+" "+(y+10*s)+" Q "+(x-4*s)+" "+(y+5.5*s)+" "+x+" "+(y+5.5*s)+" Q "+(x+4*s)+" "+(y+5.5*s)+" "+(x+4*s)+" "+(y+10*s)+" Z",white,edge,.75,props);
+    };
+    if(op==="add"&&!direct){
+      const known=first?m.b:m.a,h=44;
+      title(given(m.result)+" altogether");box(3,top,164,h);
+      field(5,top+2,160,h-4,m.result,i=>i>=known);
+      const capGroup="missing-beads";
+      small(caption(42,top+h+14,given(known),top+h+.5,"below",capGroup));
+      focus(small(caption(126,top+h+14,"Missing beads",top+h+.5,"below",capGroup)));
+    }else if((op==="subtract"&&first)||(op==="add"&&direct)){
+      const left=op==="subtract"?m.result:m.a,right=m.b,h=43;
+      title("How many beads are there altogether?");
+      box(3,top,164,h);line(85,top,85,top+h,edge,{"stroke-width":.8});
+      field(5,top+2,78,h-4,left);field(87,top+2,78,h-4,right);
+      const capGroup="known-parts";
+      small(caption(44,top+h+14,op==="subtract"?fmt(left)+" left":given(left),top+h+.5,"below",capGroup));
+      small(caption(126,top+h+14,op==="subtract"?fmt(right)+" taken away":given(right),top+h+.5,"below",capGroup));
+    }else if(op==="subtract"&&!direct){
+      const h=42,w=57,y=top+5;
+      caption(31.5,y-12,"Before",y-.5,"above","before-after-top");
+      caption(138.5,y-12,"After",y-.5,"above","before-after-top");
+      box(3,y,w,h);box(110,y,w,h);
+      field(5,y+2,w-4,h-4,m.a);field(112,y+2,w-4,h-4,m.result);
+      small(label(85,y+8,"Some beads"));
+      small(label(85,y+16,"taken away"));
+      arrow(63,y+26,107,y+26,edge,.85);
+      small(caption(31.5,y+h+14,given(m.a),y+h+.5,"below","before-after-bottom"));
+      small(caption(138.5,y+h+14,given(m.result),y+h+.5,"below","before-after-bottom"));
+    }else if(op==="subtract"&&direct){
+      title(given(m.a)+" at the start");
+      box(3,top,164,44);
+      line(85,top,85,top+44,edge,{"stroke-width":.8});
+      field(5,top+2,78,40,m.result);
+      field(87,top+2,78,40,m.b,()=>false,()=>true);
+      focus(small(caption(42,top+58,"Count the beads left",top+44.5,"below","subtraction-remaining")));
+      small(caption(126,top+58,fmt(m.b)+" taken away",top+44.5,"below","subtraction-remaining"));
+    }else if(op==="divide"&&!first&&!direct&&m.b<=5){
+      const count=m.b,size=m.result,h=35,w=158/count;
+      title(given(m.a)+" to share");box(3,top,164,h);
+      for(let i=0;i<count;i++){
+        const x=6+i*w,y=top+3,cx=x+(w-3)/2;
+        if(size>1)box(x,y,w-3,h-6,i>0,i===0);
+        field(x+1,y+1,w-5,h-8,size);
+        arrow(cx,top+h+2,cx,top+h+10,edge,.6);
+        person(cx,top+h+13,1.15,i>0);
+      }
+      const bottom=top+h+25,group="division-count-label";
+      small(caption(85,bottom+13,(size===1?"Only 1 bead":given(size))+" for each person",bottom+.5,"below",group));
+      focus(small(caption(85,bottom+23,"How many people are needed?",bottom+.5,"below",group)));
+    }else{
+      const div=op==="divide",count=div?m.b:m.a,size=div?m.result:m.b,unknownCount=first&&!div||!first&&!direct&&div;
+      const missingTotal=first&&div||direct&&!div;
+      const askEach=(!first&&!direct&&!div)||(direct&&div);
+      const cols=div?(count<=5?count:Math.ceil(count/2)):(count<=9?Math.min(3,count):Math.min(11,Math.ceil(Math.sqrt(count*1.7))));
+      const rows=Math.ceil(count/cols),cellW=158/cols;
+      const iconH=div?12:0,beadH=Math.max(7,Math.min(34,Math.floor(79/rows)-iconH-4)),cellH=beadH+iconH+4,chartH=rows*cellH+4;
+      title(missingTotal?(div?"How many beads do you need to share altogether?":"How many beads are there altogether?"):given(count*size)+(div?" to share":" altogether"));
+      box(3,top,164,chartH);
+      for(let i=0;i<count;i++){
+        const x=6+(i%cols)*cellW,y=top+3+Math.floor(i/cols)*cellH,w=cellW-3;
+        // A division share is associated with a person. For the unknown number
+        // of people, one known share is solid and the other shares are dotted.
+        const unknownGroup=div?(first||unknownCount&&i>0):(unknownCount&&i>0);
+        const personAbove=div&&(first||direct);
+        if(personAbove)person(x+w/2,y,.9,false);
+        const by=y+(personAbove?iconH:0);
+        box(x,by,w,beadH,unknownGroup,unknownCount&&i===0);
+        field(x+1,by+.8,w-2,beadH-1.6,size);
+        if(askEach&&i===0)box(x+1,by+1,w-2,beadH-2,true,true);
+        if(div&&!personAbove){line(x+w/2,by+beadH,x+w/2,by+beadH+2.3,edge,{"stroke-width":.5});person(x+w/2,by+beadH+2.3,.83,i>0);}
+      }
+      const bottom=top+chartH;
+      if(div&&!first&&!direct){
+        const group="division-count-label";
+        small(caption(85,bottom+13,(size===1?"Only 1 bead":given(size))+" for each person",bottom+.5,"below",group));
+        focus(small(caption(85,bottom+23,"How many people are needed?",bottom+.5,"below",group)));
+      }else if(div&&first){
+        // The total has a solid frame; each individual share is dotted.
+        foot(given(size)+" for each of the "+fmt(count)+" "+(count===1?"person":"people"),bottom);
+      }else if(unknownCount){
+        foot("How many groups of "+fmt(size)+"?",bottom,true);
+      }else if(askEach){
+        foot(fmt(count)+" "+(count===1?"group":"groups")+" · How many beads in each?",bottom,true);
+      }else{
+        foot(fmt(count)+" "+(count===1?"group":"groups")+" of "+fmt(size),bottom);
+      }
+    }
     return done();
   }
   if(kind==="part-model"){partModel(a,b??-1);return done();}
