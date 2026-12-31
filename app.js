@@ -2689,7 +2689,7 @@ function quizTipVisual(spec, showGuides = false, questionSide = false) {
   if(kind==="estimate-rows"){
     const rows=a,cols=b,p=Math.min(9,145/cols,83/rows),x=(170-cols*p)/2,y=8;
     for(let r=0;r<rows;r++){rect(x-2,y+r*p-1,cols*p+4,p,"none",{rx:p*.35,stroke:accent,"stroke-width":.5});for(let j=0;j<cols;j++)circ(x+(j+.5)*p,y+(r+.42)*p,p*.29,soft,edge,.35);}
-    label(85,y+rows*p+10,`${rows} rows × about ${cols}`);
+    caption(85,y+rows*p+10,`${rows} rows × about ${cols}`,y+rows*p-.75);
     return done();
   }
   if(kind==="estimate-groups"){
@@ -2718,7 +2718,7 @@ function quizTipVisual(spec, showGuides = false, questionSide = false) {
     values.forEach((v,i)=>{
       const m=Math.round(Number(v)*100),sz=39,d=sz/10,x=x0+i*55,y=25;
       for(let j=0;j<100;j++)rect(x+j%10*d,y+Math.floor(j/10)*d,d,d,j<m?soft:white,{"stroke-width":.32});
-      label(x+sz/2,y+52,v);
+      caption(x+sz/2,y+52,v,y+sz+.16);
       if(i===0)label(x+w+3,48,b);if(i===1)label(x+w+3,48,"=");
     });return done();
   }
@@ -2746,7 +2746,7 @@ function quizTipVisual(spec, showGuides = false, questionSide = false) {
     return done();
   }
   if(kind==="seconds-clock"){
-    clockDrawing(85,52,38,12,0,false,true);label(85,104,"One full turn = 60 seconds");return done();
+    clockDrawing(85,52,38,12,0,false,true);caption(85,104,"One full turn = 60 seconds",92.55);return done();
   }
   if(kind==="kilometre-path"){
     path("M 9 64 Q 48 60 85 64 T 161 64 L 161 79 Q 122 75 85 79 T 9 79 Z",soft,edge,1);
@@ -2761,7 +2761,7 @@ function quizTipVisual(spec, showGuides = false, questionSide = false) {
     line(left[0],left[1],back[0],back[1],edge,{"stroke-dasharray":"2 2","stroke-width":.7});
     line(back[0],back[1],right[0],right[1],edge,{"stroke-dasharray":"2 2","stroke-width":.7});
     line(top[0],top[1],back[0],back[1],edge,{"stroke-dasharray":"2 2","stroke-width":.6});
-    rect(114,39,37,37,soft,{"stroke-width":1.05});label(132.5,87,"Square base");
+    rect(114,39,37,37,soft,{"stroke-width":1.05});caption(132.5,87,"Square base",76.525);
     return done();
   }
   if(kind==="unit-rice"){
@@ -2769,12 +2769,17 @@ function quizTipVisual(spec, showGuides = false, questionSide = false) {
       path(`M ${x-17} 38 Q ${x-26} 65 ${x-19} 84 Q ${x} 92 ${x+19} 84 Q ${x+26} 65 ${x+17} 38 L ${x+12} 26 L ${x-12} 26 Z`,white,edge,1.1);
       rect(x-18,34,36,5,soft,{rx:2});label(x,65,"500 g");
     }
-    label(85,105,"1,000 g = 1 kg");return done();
+    caption(85,105,"1,000 g = 1 kg",88.55);return done();
   }
   if(kind==="unit-ribbon"){
     path("M 9 29 L 161 29 L 157 37 L 161 45 L 9 45 L 13 37 Z",soft,edge,1);
     for(let j=0;j<=10;j++)line(9+15.2*j,49,9+15.2*j,j%5===0?59:55,edge,{"stroke-width":.6});
-    line(9,49,161,49,edge);label(9,70,"0 cm","start");label(85,70,"50 cm");label(161,70,"100 cm","end");label(85,88,"1 metre");return done();
+    line(9,49,161,49,edge);
+    const ribbonSummary="ribbon-summary";
+    for(const [x,value,anchor] of [[9,"0 cm","start"],[85,"50 cm","middle"],[161,"100 cm","end"]]){
+      label(x,70,value,anchor).setAttribute("data-quiz-caption-anchor",ribbonSummary);
+    }
+    caption(85,88,"1 metre",70,"below",ribbonSummary);return done();
   }
   if(kind==="shape-reference"){
     const s=a,n={triangle:3,rectangle:4,pentagon:5,hexagon:6,square:4}[s];
@@ -2786,7 +2791,7 @@ function quizTipVisual(spec, showGuides = false, questionSide = false) {
       add("polygon",{points:corners.map(p=>p.join(",")).join(" "),fill:soft,stroke:edge,"stroke-width":1.1});
       corners.forEach(([x,y])=>circ(x,y,1.8,accent,edge,.45));
     }
-    label(85,86,s==="circle"?"One curved edge":`${n} sides · ${n} corners`);return done();
+    caption(85,86,s==="circle"?"One curved edge":`${n} sides · ${n} corners`,s==="circle"?69.55:71.1);return done();
   }
   if(kind==="place"){
     const five=!b&&a.some(v=>String(v).replace(/,/g,"").length===5),heads=b?["Ringgit","Tenths","Hundredths","Amount"]:five?["Ten thousands","Thousands","Hundreds","Tens","Ones"]:["Thousands","Hundreds","Tens","Ones"];
@@ -2845,7 +2850,7 @@ function quizTipVisual(spec, showGuides = false, questionSide = false) {
         [8,22].forEach(offset=>add("circle",{cx:left+offset,cy:31,r:4,fill:tint,stroke:edge,"stroke-width":.5}));
       }
       if(odd)add("circle",{cx:x+38,cy:51,r:4,fill:tint,stroke:edge,"stroke-width":.5});
-      label(x+38,65,odd?"One left over":"None left over");
+      caption(x+38,65,odd?"One left over":"None left over",55.25,"below","parity-summary");
     });
   }else if(kind==="estimate-counters"){
     const target=a.target,ref=a.reference,groups=ref?[ref,target]:[target];
@@ -2912,7 +2917,7 @@ function quizTipVisual(spec, showGuides = false, questionSide = false) {
         const axes=[[x+l/2,y,x+l/2,y+l],[x,y+l/2,x+l,y+l/2],[x,y,x+l,y+l],[x+l,y,x,y+l]];
         line(...axes[i],accent,{"stroke-width":1.6,"stroke-dasharray":"2 1"});
       }
-      label(85,82,"4 matching folds");
+      caption(85,82,"4 matching folds",65.5);
       return done();
     }
     add("polygon",{points:pts.map(p=>p.join(",")).join(" "),fill:tint,stroke:edge,"stroke-width":1.2});
@@ -2956,7 +2961,7 @@ function quizTipVisual(spec, showGuides = false, questionSide = false) {
         for(let j=0;j<den;j++){const t=2*Math.PI*(j+.5)/den-Math.PI/2;circ(cx+r*.56*Math.cos(t),cy+r*.56*Math.sin(t),Math.min(1.7,r*.11),j<num?accent:white,edge,.45);}
       }}
       else {const side=Math.min(29,w*.76),d=side/10;for(let j=0;j<100;j++)rect(cx-side/2+j%10*d,cy-side/2+Math.floor(j/10)*d,d,d,j<num?tint:"var(--paper)",{"stroke-width":.25,...(showGuides?{stroke:ink}:{})});}
-      const bottom=den<=10?cy+r+.5:cy+Math.min(29,w*.76)/2+.125;
+      const bottom=den<=10?cy+r+(b==="pizza"&&!questionSide?2.55:.5):cy+Math.min(29,w*.76)/2+.125;
       caption(cx,82,name,bottom,"below","fraction-"+i);
       if(den<=10&&String(name).replace(/\s/g,"")!==num+"/"+den)caption(cx,95,num+" / "+den,bottom,"below","fraction-"+i);
     });
