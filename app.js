@@ -1169,7 +1169,7 @@ const englishWordMeanings = new Map([["sen", "cent"]]);
 
 function quizInlineSymbol(value) {
   const symbol = document.createElement("span");
-  symbol.className = value === "→" ? "quiz-inline-symbol quiz-inline-arrow" : "quiz-inline-symbol quiz-inline-blank";
+  symbol.className = value === "→" ? "quiz-inline-symbol quiz-inline-arrow" : /^_{3,}$/.test(value) ? "quiz-inline-symbol quiz-inline-blank" : "quiz-math-symbol";
   symbol.textContent = value;
   return symbol;
 }
@@ -1178,10 +1178,10 @@ function addEnglishWordHints(element, text) {
   const words = [...englishWordMeanings.keys()]
     .sort((a, b) => b.length - a.length);
   const pattern = new RegExp(
-    "((?<![\\p{L}\\p{N}])(?:" + words.join("|") + ")(?![\\p{L}\\p{N}])|→|_{3,})", "giu"
+    "((?<![\\p{L}\\p{N}])(?:" + words.join("|") + ")(?![\\p{L}\\p{N}])|→|_{3,}|[+−×÷=<>≤≥≠])", "giu"
   );
   element.replaceChildren(...phrase.split(pattern).map(part => {
-    if (part==="→" || /^_{3,}$/.test(part)) return quizInlineSymbol(part);
+    if (/^[→+−×÷=<>≤≥≠]$/.test(part) || /^_{3,}$/.test(part)) return quizInlineSymbol(part);
     const meaning = englishWordMeanings.get(part.toLowerCase());
     if (!meaning) return document.createTextNode(part);
     const word = document.createElement("span");
@@ -1286,7 +1286,7 @@ function createAnswerExplanation(question) {
 
 function textPart(value) {
   const text=String(value);
-  if(text==="→"||/^_{3,}$/.test(text)) return quizInlineSymbol(text);
+  if(/^[→+−×÷=<>≤≥≠]$/.test(text)||/^_{3,}$/.test(text)) return quizInlineSymbol(text);
   const item = document.createElement("span");
   item.textContent = text;
   return item;
@@ -1857,10 +1857,9 @@ function pm3Shape(shape) {
     element.setAttribute("points", points[shape]);
   }
   element.setAttribute("fill", "var(--marker,var(--design-green-marker))");
-  element.setAttribute("stroke", "#252927");
+  element.setAttribute("stroke", "var(--subject-colour,var(--accent,var(--design-green)))");
   element.setAttribute("stroke-width", "1.2");
   element.style.setProperty("fill", "var(--marker,var(--design-green-marker))");
-  element.style.setProperty("stroke", "#252927");
   element.style.setProperty("stroke-width", "1.2");
   svg.append(element);
   return svg;
@@ -2507,7 +2506,7 @@ function quizTipVisual(spec, showGuides = false, questionSide = false) {
     if(content!==undefined)n.textContent=String(content);
     return n;
   };
-  const accent="var(--subject-colour,var(--accent,var(--design-green)))", edge=kind==="word-diagram"?accent:"#252927", ink=kind==="word-diagram"?"var(--teal)":edge, tint=kind==="word-diagram"?"var(--subject-colour,var(--marker))":"var(--marker,var(--design-green-marker))", muted="var(--design-field-border)";
+  const accent="var(--subject-colour,var(--accent,var(--design-green)))", edge=accent, ink=kind==="word-diagram"?"var(--teal)":"#252927", tint=kind==="word-diagram"?"var(--subject-colour,var(--marker))":"var(--marker,var(--design-green-marker))";
   const row=document.createElement("div");
   row.className="quiz-tip-figure";
   if(kind==="illustration"){
@@ -2530,7 +2529,10 @@ function quizTipVisual(spec, showGuides = false, questionSide = false) {
   const add=(tag,attrs,value)=>g.append(el(tag,attrs,value));
   // The SVG viewBox is scaled by the shared Normal font (8 internal units per label).
   const label=(x,y,value,anchor="middle")=>{
-    const node=el("text",{x,y,fill:ink,stroke:"none","font-size":8,"text-anchor":anchor},value);
+    const node=el("text",{x,y,fill:ink,stroke:"none","font-size":8,"text-anchor":anchor});
+    const parts=(value===undefined?"":String(value)).split(/([+−×÷=<>≤≥≠→])/g);
+    if(parts.length===1)node.textContent=parts[0];
+    else for(const part of parts)if(part)node.append(el("tspan",/^[+−×÷=<>≤≥≠→]$/.test(part)?{fill:accent}:{},part));
     g.append(node);
     return node;
   };
@@ -2567,8 +2569,8 @@ function quizTipVisual(spec, showGuides = false, questionSide = false) {
     }
     row.append(svg);return row;
   }
-  // One precise, black-ink visual language. The painted subject accent is reserved
-  // for teaching highlights; measurements and position are derived from bank data.
+  // The approved diagram style uses subject-colour outlines, grids and scales.
+  // Keep numeric labels in normal ink and keep the local raster illustrations unchanged.
   const white="#ffffff", soft="var(--marker,var(--design-green-marker))";
   const fmt=n=>Number(n).toLocaleString("en-GB",{maximumFractionDigits:8});
   const path=(d,fill="none",stroke=edge,width=.9,extra={})=>add("path",{d,fill,stroke,"stroke-width":width,"stroke-linecap":"round","stroke-linejoin":"round",...extra});
@@ -2593,10 +2595,10 @@ function quizTipVisual(spec, showGuides = false, questionSide = false) {
       if(small)n.setAttribute("font-size",r<21?5.5:6.5);
     }
     for(const [v,len,weight] of [[(h%12+m/60)/12,r*.51,small?1.5:2.6],[m/60,r*.79,small?1:1.6]]){
-      const t=v*2*Math.PI;line(cx,cy,cx+len*Math.sin(t),cy-len*Math.cos(t),edge,{"stroke-width":weight,"stroke-linecap":"round"});
+      const t=v*2*Math.PI;line(cx,cy,cx+len*Math.sin(t),cy-len*Math.cos(t),ink,{"stroke-width":weight,"stroke-linecap":"round"});
     }
     if(seconds){line(cx,cy,cx,cy-r*.88,accent,{"stroke-width":1.1});path(`M ${cx-r*.67} ${cy-r*.75} A ${r*1.02} ${r*1.02} 0 1 1 ${cx-r*.79} ${cy-r*.62}`,"none",accent,1.1);arrow(cx-r*.79,cy-r*.62,cx-r*.65,cy-r*.76,accent);}
-    circ(cx,cy,small?.9:1.5,edge,edge,.3);
+    circ(cx,cy,small?.9:1.5,ink,ink,.3);
   }
   function rulerDrawing(step,level,max,unit="cm"){
     const x0=12,x1=157,y=45,dx=(x1-x0)/max,point=x0+dx*level;
@@ -2790,7 +2792,7 @@ function quizTipVisual(spec, showGuides = false, questionSide = false) {
     const t=b*Math.PI/30;
     if(b){path("M 85 6 A 50 50 0 "+(b>30?1:0)+" 1 "+(85+50*Math.sin(t))+" "+(56-50*Math.cos(t)),"none",accent,1.1);}
     line(85,56,85+35.55*Math.sin(t),56-35.55*Math.cos(t),accent,{"stroke-width":1.8,"stroke-linecap":"round"});
-    circ(85,56,1.5,edge,edge,.3);
+    circ(85,56,1.5,ink,ink,.3);
     caption(85,119,b+" "+(b===1?"minute":"minutes")+" past the hour",107);
     return done();
   }
@@ -3040,7 +3042,7 @@ function quizTipVisual(spec, showGuides = false, questionSide = false) {
     clockDrawing(85,56,45,a,b);
   }else if(kind==="grid-shaded"){
     const side=60,d=side/10,x=55,y=8;
-    for(let j=0;j<100;j++)rect(x+j%10*d,y+Math.floor(j/10)*d,d,d,j<a?tint:"var(--paper)",{"stroke-width":.35,...(showGuides?{stroke:ink}:{})});
+    for(let j=0;j<100;j++)rect(x+j%10*d,y+Math.floor(j/10)*d,d,d,j<a?tint:"var(--paper)",{"stroke-width":.35});
     if(showGuides)caption(x+side/2,y+side+12,"10 × 10",y+side+.4);
   }else if(kind==="measure-scale"){
     const unit=a,step=b,level=c,max=spec[4];
@@ -3131,15 +3133,15 @@ function quizTipVisual(spec, showGuides = false, questionSide = false) {
       caption(85,108,"The halves do not match",Math.max(...pts.map(v=>v[1]))+1);
     }
     if(kind==="symmetry-shape"&&b){
-      if(a==="rectangle"){line(cx,23,cx,81,ink,{"stroke-dasharray":"3 2"});line(37,cy,133,cy,ink,{"stroke-dasharray":"3 2"});}
-      else if(a==="isosceles-triangle")line(cx,7,cx,85,ink,{"stroke-dasharray":"3 2"});
-      else for(let i=0;i<axes;i++){const t=-Math.PI/2+(a==="square"?Math.PI/4:0)+i*Math.PI/axes;line(cx+r*1.15*Math.cos(t),cy+r*1.15*Math.sin(t),cx-r*1.15*Math.cos(t),cy-r*1.15*Math.sin(t),ink,{"stroke-dasharray":"3 2","stroke-width":.7});}
+      if(a==="rectangle"){line(cx,23,cx,81,edge,{"stroke-dasharray":"3 2"});line(37,cy,133,cy,edge,{"stroke-dasharray":"3 2"});}
+      else if(a==="isosceles-triangle")line(cx,7,cx,85,edge,{"stroke-dasharray":"3 2"});
+      else for(let i=0;i<axes;i++){const t=-Math.PI/2+(a==="square"?Math.PI/4:0)+i*Math.PI/axes;line(cx+r*1.15*Math.cos(t),cy+r*1.15*Math.sin(t),cx-r*1.15*Math.cos(t),cy-r*1.15*Math.sin(t),edge,{"stroke-dasharray":"3 2","stroke-width":.7});}
     }
   }else if(kind==="labelled-points"||kind==="direction-guide"){
     const mx=5,my=5,s=15,ox=29,oy=95;
-    for(let i=0;i<=mx;i++){line(ox+i*s,oy,ox+i*s,oy-my*s,muted);label(ox+i*s,oy+11,i);}
-    for(let i=1;i<=my;i++){line(ox,oy-i*s,ox+mx*s,oy-i*s,muted);label(ox-6,oy-i*s+3,i,"end");}
-    line(ox,oy,ox+mx*s+4,oy,ink);line(ox,oy,ox,oy-my*s-4,ink);
+    for(let i=0;i<=mx;i++){line(ox+i*s,oy,ox+i*s,oy-my*s,edge);label(ox+i*s,oy+11,i);}
+    for(let i=1;i<=my;i++){line(ox,oy-i*s,ox+mx*s,oy-i*s,edge);label(ox-6,oy-i*s+3,i,"end");}
+    line(ox,oy,ox+mx*s+4,oy,edge);line(ox,oy,ox,oy-my*s-4,edge);
     if(kind==="direction-guide"){
       const [from,to]=a,dx=to[0]-from[0],dy=to[1]-from[1],distance=Math.hypot(dx,dy);arrow(ox+from[0]*s+3.3*dx/distance,oy-from[1]*s-3.3*dy/distance,ox+to[0]*s-3.3*dx/distance,oy-to[1]*s+3.3*dy/distance,accent,1.3);
     }
@@ -3155,9 +3157,9 @@ function quizTipVisual(spec, showGuides = false, questionSide = false) {
     if(selectedPath)path(selectedPath,"none",accent,2);
   }else if(kind==="bar-plot"||kind==="bar-guide"){
     const max=Math.max(...b),x0=58,span=100,y0=18,step=19;
-    for(let j=0;j<=max;j++){const x=x0+j/max*span;line(x,9,x,y0+(a.length-1)*step+11,muted);label(x,y0+a.length*step+3,j);}
+    for(let j=0;j<=max;j++){const x=x0+j/max*span;line(x,9,x,y0+(a.length-1)*step+11,edge);label(x,y0+a.length*step+3,j);}
     a.forEach((name,i)=>{const y=y0+i*step,focus=kind==="bar-guide"?i===c:!questionSide&&name==="Music";const title=label(x0-6,y+3,name,"end");if(kind==="bar-guide"&&focus)emphasis(title);rect(x0,y-5,b[i]/max*span,10,focus?accent:tint);});
-    line(x0,9,x0,y0+(a.length-1)*step+11,ink);
+    line(x0,9,x0,y0+(a.length-1)*step+11,edge);
     if(kind==="bar-guide"||(!questionSide&&a.includes("Music"))){const i=kind==="bar-guide"?c:a.indexOf("Music"),x=x0+b[i]/max*span;line(x,y0+i*step+5,x,y0+(a.length-1)*step+11,accent,{"stroke-dasharray":"2 2","stroke-width":1.3});}
   }else
   if(kind==="bars"){
@@ -3170,11 +3172,11 @@ function quizTipVisual(spec, showGuides = false, questionSide = false) {
   } else if(kind==="fraction"){
     const n=a.length,w=154/n;
     a.forEach(([num,den,name],i)=>{const x=8+i*w;const r=Math.min(25,w*.40),cx=x+w/2,cy=46;
-      if(den<=10){add("circle",{cx,cy,r,fill:"var(--paper)",stroke:edge});if(num===den){add("circle",{cx,cy,r,fill:tint,stroke:edge});}else if(num>0){const t=2*Math.PI*num/den-Math.PI/2;add("path",{d:"M "+cx+" "+cy+" L "+cx+" "+(cy-r)+" A "+r+" "+r+" 0 "+(num/den>.5?1:0)+" 1 "+(cx+r*Math.cos(t))+" "+(cy+r*Math.sin(t))+" Z",fill:tint,stroke:edge});}for(let j=0;j<den;j++){const t=2*Math.PI*j/den-Math.PI/2;line(cx,cy,cx+r*Math.cos(t),cy+r*Math.sin(t),showGuides?ink:accent,showGuides?{"stroke-width":.8}:{});}if(b==="pizza"&&!questionSide){
+      if(den<=10){add("circle",{cx,cy,r,fill:"var(--paper)",stroke:edge});if(num===den){add("circle",{cx,cy,r,fill:tint,stroke:edge});}else if(num>0){const t=2*Math.PI*num/den-Math.PI/2;add("path",{d:"M "+cx+" "+cy+" L "+cx+" "+(cy-r)+" A "+r+" "+r+" 0 "+(num/den>.5?1:0)+" 1 "+(cx+r*Math.cos(t))+" "+(cy+r*Math.sin(t))+" Z",fill:tint,stroke:edge});}for(let j=0;j<den;j++){const t=2*Math.PI*j/den-Math.PI/2;line(cx,cy,cx+r*Math.cos(t),cy+r*Math.sin(t),edge,showGuides?{"stroke-width":.8}:{});}if(b==="pizza"&&!questionSide){
         add("circle",{cx,cy,r:r+2,fill:"none",stroke:edge,"stroke-width":1.1});
         for(let j=0;j<den;j++){const t=2*Math.PI*(j+.5)/den-Math.PI/2;circ(cx+r*.56*Math.cos(t),cy+r*.56*Math.sin(t),Math.min(1.7,r*.11),j<num?accent:white,edge,.45);}
       }}
-      else {const side=Math.min(29,w*.76),d=side/10;for(let j=0;j<100;j++)rect(cx-side/2+j%10*d,cy-side/2+Math.floor(j/10)*d,d,d,j<num?tint:"var(--paper)",{"stroke-width":.25,...(showGuides?{stroke:ink}:{})});}
+      else {const side=Math.min(29,w*.76),d=side/10;for(let j=0;j<100;j++)rect(cx-side/2+j%10*d,cy-side/2+Math.floor(j/10)*d,d,d,j<num?tint:"var(--paper)",{"stroke-width":.25});}
       const bottom=den<=10?cy+r+(b==="pizza"&&!questionSide?2.55:.5):cy+Math.min(29,w*.76)/2+.125;
       caption(cx,82,name,bottom,"below","fraction-"+i);
       if(den<=10&&String(name).replace(/\s/g,"")!==num+"/"+den)caption(cx,95,num+" / "+den,bottom,"below","fraction-"+i);
@@ -3188,9 +3190,9 @@ function quizTipVisual(spec, showGuides = false, questionSide = false) {
     rulerDrawing(1,a,a,"cm");
   } else if(kind==="points"){
     const mx=Math.max(5,...a.map(p=>p[0])),my=Math.max(5,...a.map(p=>p[1])),s=Math.min(18,115/mx,85/my),ox=24,oy=100;
-    for(let i=0;i<=mx;i++){line(ox+i*s,oy,ox+i*s,oy-my*s,muted);label(ox+i*s,oy+11,i);}
-    for(let i=0;i<=my;i++){line(ox,oy-i*s,ox+mx*s,oy-i*s,muted);if(i)label(ox-6,oy-i*s+3,i,"end");}
-    line(ox,oy,ox+mx*s+4,oy,ink);line(ox,oy,ox,oy-my*s-4,ink);
+    for(let i=0;i<=mx;i++){line(ox+i*s,oy,ox+i*s,oy-my*s,edge);label(ox+i*s,oy+11,i);}
+    for(let i=0;i<=my;i++){line(ox,oy-i*s,ox+mx*s,oy-i*s,edge);if(i)label(ox-6,oy-i*s+3,i,"end");}
+    line(ox,oy,ox+mx*s+4,oy,edge);line(ox,oy,ox,oy-my*s-4,edge);
     a.forEach(([x,y])=>{const px=ox+x*s,py=oy-y*s;if(b){arrow(ox,oy,px,oy,accent,1.8);arrow(px,oy,px,py,accent,1.8);}add("circle",{cx:px,cy:py,r:3,fill:tint,stroke:edge});});
     label(ox+mx*s+8,oy+3,"x");label(ox,oy-my*s-7,"y");
   } else return null;
@@ -3313,8 +3315,8 @@ function createQuizQuestionForm(question, prompt, answers, pictures = []) {
     const calculation = document.createElement("strong");
     calculation.className = "quiz-tip-calculation";
     for (const value of ["2,400", "+", "300", "=", "2,700"]) {
-      const part = document.createElement(value === "2,700" ? "strong" : "span");
-      part.textContent = value;
+      const part = value === "2,700" ? document.createElement("strong") : textPart(value);
+      if(value==="2,700")part.textContent = value;
       calculation.append(part);
     }
     if (!revision?.concept) appendProse("Adding 300 means increasing the number by three hundreds.");

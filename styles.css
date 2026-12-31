@@ -185,7 +185,6 @@ h1 {
   --design-note-min-lines: 2;
   --design-note-max-lines: 5;
   --design-t2-border: 0;
-  --design-t2-bottom: var(--design-underline-thickness,2px) solid var(--design-blue);
   --design-t2-radius: 0;
   --design-t2-bg: transparent;
 }
@@ -324,6 +323,7 @@ h1 {
   font-size:var(--normal);
   font-weight:var(--design-regular-weight);
   line-height:var(--design-body-leading);
+  --design-t2-bottom:var(--design-underline-thickness,2px) solid var(--subject-colour,var(--design-blue));
 }
 #quiz-content:has(> .math-quiz) { overflow:hidden; }
 .math-quiz > .math-quiz-frame {
@@ -472,14 +472,14 @@ h1 {
   background:var(--design-t2-bg,transparent);
   color:inherit;
   border:var(--design-t2-border,0);
-  border-bottom:var(--design-t2-bottom,var(--design-underline-thickness) solid var(--design-blue));
+  border-bottom:var(--design-t2-bottom,var(--design-underline-thickness) solid var(--subject-colour,var(--design-blue)));
   border-radius:var(--design-t2-radius,0);
   text-align:center;
   font:inherit;
   outline:0;
 }
 .math-quiz-answer:focus {
-  border-color:var(--design-focus);
+  border-color:var(--subject-colour,var(--design-blue));
 }
 /* Checked answers: C5/C4 text and B1 paint only. Preserve the original T2
    underline before and after marking, including all Equation and typed blanks. */
@@ -657,6 +657,8 @@ input.math-quiz-answer:is(.is-wrong,[aria-invalid="true"]) {
   vertical-align:-.08em;
 }
 .quiz-inline-arrow { width:1em; }
+.math-quiz :is(.quiz-math-symbol,.quiz-inline-arrow) { color:var(--subject-colour,var(--design-blue)); }
+.math-quiz :is(.is-right,.is-wrong) :is(.quiz-math-symbol,.quiz-inline-arrow) { color:inherit; }
 .quiz-inline-arrow::after {
   content:"";
   position:absolute;
@@ -844,7 +846,7 @@ svg.quiz-correction-underline {
   flex-direction:column;
   align-items:center;
   gap:var(--gap);
-  border-bottom:var(--design-card-border) solid var(--design-blue);
+  border-bottom:var(--design-card-border) solid var(--subject-colour,var(--design-blue));
 }
 .quiz-tip-values strong { font-size:var(--normal); font-weight:var(--design-tip-bold-weight); }
 .quiz-choice-answers {
@@ -1022,7 +1024,7 @@ svg.quiz-correction-underline {
 }
 .math-basics-picture svg > :first-child,.quiz-tip-figure svg > :first-child,.math-basics-image-options button > svg:not(.quiz-correction-underline) > :first-child,.quiz-matching button svg > :first-child {
   fill:var(--subject-colour,var(--marker));
-  stroke:var(--accent);
+  stroke:var(--subject-colour,var(--accent));
   stroke-width:var(--design-card-border);
   stroke-linejoin:round;
 }
@@ -1120,7 +1122,7 @@ svg.quiz-correction-underline {
 }
 .math-basics-sort button.math-basics-used { visibility:hidden; }
 .math-basics-sort button.math-basics-slot {
-  border-bottom:var(--design-t2-bottom,var(--design-underline-thickness) solid var(--design-blue));
+  border-bottom:var(--design-t2-bottom,var(--design-underline-thickness) solid var(--subject-colour,var(--design-blue)));
 }
 .quiz-tip-sequence {
   display:flex;
@@ -1129,7 +1131,7 @@ svg.quiz-correction-underline {
   gap:var(--gap);
   font-size:var(--normal);
 }
-.quiz-tip-sequence > span:nth-child(even) { color:var(--design-blue); }
+.quiz-tip-sequence > span:nth-child(even) { color:var(--subject-colour,var(--design-blue)); }
 .quiz-tip-groups {
   display:flex;
   flex-wrap:wrap;
@@ -1155,7 +1157,7 @@ svg.quiz-correction-underline {
   height:0.76em;
   box-sizing:border-box;
   background:var(--subject-colour,var(--marker));
-  border:var(--design-card-border) solid var(--accent,var(--design-green));
+  border:var(--design-card-border) solid var(--subject-colour,var(--accent,var(--design-green)));
   border-radius:50%;
 }
 
