@@ -14,7 +14,13 @@
     "explanation": "Here we have four thousands, two hundreds and five ones, but no tens. A zero in the tens place keeps the other digits in the right places.",
     "tip": {
       "title": "Place Value",
-      "concept": "Each digit in a number has its own place. The places in a four-digit number are **thousands, hundreds, tens and ones**."
+      "concept": "Each digit in a number has its own place. The places in a four-digit number are **thousands, hundreds, tens and ones**.",
+      "visual": [
+        "place",
+        [
+          "4,205"
+        ]
+      ]
     },
     "area": "place-value"
   },
@@ -104,7 +110,14 @@
     "explanation": "Breaking numbers into their places makes it easier to add large numbers in your head.",
     "tip": {
       "title": "Addition",
-      "concept": "Think of 2,400 as two thousands and four hundreds. **Adding another three hundreds** makes seven hundreds."
+      "concept": "Think of 2,400 as two thousands and four hundreds. **Adding another three hundreds** makes seven hundreds.",
+      "visual": [
+        "place",
+        [
+          "2,400",
+          "2,700"
+        ]
+      ]
     },
     "area": "number-patterns"
   },
@@ -14072,7 +14085,12 @@
     "explanation": "There are six rows with about eight circles in each. Thinking of each row as a group gives us about 6 × 8 circles, or 48. This is close to 50, the best estimate of the choices.",
     "tip": {
       "title": "Estimating by Grouping",
-      "concept": "An **estimate** is an amount close to the actual number. It is useful when counting every item would take too long, or when we only need roughly how many there are."
+      "concept": "An **estimate** is an amount close to the actual number. It is useful when counting every item would take too long, or when we only need roughly how many there are.",
+      "visual": [
+        "estimate-rows",
+        6,
+        8
+      ]
     },
     "promptVisual": {
       "kind": "estimate-counters",
@@ -14158,7 +14176,12 @@
     "explanation": "There are four rows with about six circles in each. Thinking of each row as a group gives us about 4 × 6 circles, or 24. This is close to 20, the best estimate of the choices.",
     "tip": {
       "title": "Estimating by Grouping",
-      "concept": "An **estimate** is an amount close to the actual number. It is useful when counting every item would take too long, or when we only need roughly how many there are."
+      "concept": "An **estimate** is an amount close to the actual number. It is useful when counting every item would take too long, or when we only need roughly how many there are.",
+      "visual": [
+        "estimate-rows",
+        4,
+        6
+      ]
     },
     "promptVisual": {
       "kind": "estimate-counters",
@@ -14220,7 +14243,12 @@
     "explanation": "There are five rows with about seven circles in each. Thinking of each row as a group gives us about 5 × 7 circles, or 35. This is close to 30, the best estimate of the choices.",
     "tip": {
       "title": "Estimating by Grouping",
-      "concept": "An **estimate** is an amount close to the actual number. It is useful when counting every item would take too long, or when we only need roughly how many there are."
+      "concept": "An **estimate** is an amount close to the actual number. It is useful when counting every item would take too long, or when we only need roughly how many there are.",
+      "visual": [
+        "estimate-rows",
+        5,
+        7
+      ]
     },
     "promptVisual": {
       "kind": "estimate-counters",
@@ -14293,7 +14321,12 @@
     "explanation": "There are seven rows with about ten circles in each. Thinking of each row as a group gives us about 7 × 10 circles, or 70. This is close to 70, the best estimate of the choices.",
     "tip": {
       "title": "Estimating by Grouping",
-      "concept": "An **estimate** is an amount close to the actual number. It is useful when counting every item would take too long, or when we only need roughly how many there are."
+      "concept": "An **estimate** is an amount close to the actual number. It is useful when counting every item would take too long, or when we only need roughly how many there are.",
+      "visual": [
+        "estimate-rows",
+        7,
+        10
+      ]
     },
     "promptVisual": {
       "kind": "estimate-counters",
@@ -14400,7 +14433,12 @@
     "explanation": "There are eight rows with about ten circles in each. Thinking of each row as a group gives us about 8 × 10 circles, or 80. This is close to 80, the best estimate of the choices.",
     "tip": {
       "title": "Estimating by Grouping",
-      "concept": "An **estimate** is an amount close to the actual number. It is useful when counting every item would take too long, or when we only need roughly how many there are."
+      "concept": "An **estimate** is an amount close to the actual number. It is useful when counting every item would take too long, or when we only need roughly how many there are.",
+      "visual": [
+        "estimate-rows",
+        8,
+        11
+      ]
     },
     "promptVisual": {
       "kind": "estimate-counters",
@@ -14521,7 +14559,12 @@
     "explanation": "There are four rows with about four circles in each. Thinking of each row as a group gives us about 4 × 4 circles, or 16. This is close to 20, the best estimate of the choices.",
     "tip": {
       "title": "Estimating by Grouping",
-      "concept": "An **estimate** is an amount close to the actual number. It is useful when counting every item would take too long, or when we only need roughly how many there are."
+      "concept": "An **estimate** is an amount close to the actual number. It is useful when counting every item would take too long, or when we only need roughly how many there are.",
+      "visual": [
+        "estimate-rows",
+        4,
+        5
+      ]
     },
     "promptVisual": {
       "kind": "estimate-counters",
@@ -14576,7 +14619,12 @@
     "explanation": "There are eight rows with about twelve circles in each. Thinking of each row as a group gives us about 8 × 12 circles, or 96. This is close to 100, the best estimate of the choices.",
     "tip": {
       "title": "Estimating by Grouping",
-      "concept": "An **estimate** is an amount close to the actual number. It is useful when counting every item would take too long, or when we only need roughly how many there are."
+      "concept": "An **estimate** is an amount close to the actual number. It is useful when counting every item would take too long, or when we only need roughly how many there are.",
+      "visual": [
+        "estimate-rows",
+        8,
+        12
+      ]
     },
     "promptVisual": {
       "kind": "estimate-counters",
@@ -14710,7 +14758,12 @@
     "explanation": "There are nine rows with about thirteen circles in each. Thinking of each row as a group gives us about 9 × 13 circles, or 117. This is close to 120, the best estimate of the choices.",
     "tip": {
       "title": "Estimating by Grouping",
-      "concept": "An **estimate** is an amount close to the actual number. It is useful when counting every item would take too long, or when we only need roughly how many there are."
+      "concept": "An **estimate** is an amount close to the actual number. It is useful when counting every item would take too long, or when we only need roughly how many there are.",
+      "visual": [
+        "estimate-rows",
+        9,
+        13
+      ]
     },
     "promptVisual": {
       "kind": "estimate-counters",
@@ -14865,7 +14918,12 @@
     "explanation": "There are eleven rows with about thirteen circles in each. Thinking of each row as a group gives us about 11 × 13 circles, or 143. This is close to 150, the best estimate of the choices.",
     "tip": {
       "title": "Estimating by Grouping",
-      "concept": "An **estimate** is an amount close to the actual number. It is useful when counting every item would take too long, or when we only need roughly how many there are."
+      "concept": "An **estimate** is an amount close to the actual number. It is useful when counting every item would take too long, or when we only need roughly how many there are.",
+      "visual": [
+        "estimate-rows",
+        11,
+        14
+      ]
     },
     "promptVisual": {
       "kind": "estimate-counters",
@@ -15046,7 +15104,12 @@
     "explanation": "There are seven rows with about eight circles in each. Thinking of each row as a group gives us about 7 × 8 circles, or 56. This is close to 60, the best estimate of the choices.",
     "tip": {
       "title": "Estimating by Grouping",
-      "concept": "An **estimate** is an amount close to the actual number. It is useful when counting every item would take too long, or when we only need roughly how many there are."
+      "concept": "An **estimate** is an amount close to the actual number. It is useful when counting every item would take too long, or when we only need roughly how many there are.",
+      "visual": [
+        "estimate-rows",
+        7,
+        9
+      ]
     },
     "promptVisual": {
       "kind": "estimate-counters",
@@ -15142,7 +15205,12 @@
     "explanation": "There are five rows with about eight circles in each. Thinking of each row as a group gives us about 5 × 8 circles, or 40. This is close to 40, the best estimate of the choices.",
     "tip": {
       "title": "Estimating by Grouping",
-      "concept": "An **estimate** is an amount close to the actual number. It is useful when counting every item would take too long, or when we only need roughly how many there are."
+      "concept": "An **estimate** is an amount close to the actual number. It is useful when counting every item would take too long, or when we only need roughly how many there are.",
+      "visual": [
+        "estimate-rows",
+        5,
+        8
+      ]
     },
     "promptVisual": {
       "kind": "estimate-counters",
@@ -15220,7 +15288,12 @@
     "explanation": "There are eight rows with about nine circles in each. Thinking of each row as a group gives us about 8 × 9 circles, or 72. This is close to 70, the best estimate of the choices.",
     "tip": {
       "title": "Estimating by Grouping",
-      "concept": "An **estimate** is an amount close to the actual number. It is useful when counting every item would take too long, or when we only need roughly how many there are."
+      "concept": "An **estimate** is an amount close to the actual number. It is useful when counting every item would take too long, or when we only need roughly how many there are.",
+      "visual": [
+        "estimate-rows",
+        8,
+        10
+      ]
     },
     "promptVisual": {
       "kind": "estimate-counters",
@@ -15333,7 +15406,12 @@
     "explanation": "About three groups of 10 fit. Multiplying gives about 30 circles. This is the best estimate of the choices.",
     "tip": {
       "title": "Estimating by Comparing Groups",
-      "concept": "**Estimating** is easier when we have a small group to **compare** with a bigger group. Imagine moving copies of the small group into the bigger one to see roughly how many would fit."
+      "concept": "**Estimating** is easier when we have a small group to **compare** with a bigger group. Imagine moving copies of the small group into the bigger one to see roughly how many would fit.",
+      "visual": [
+        "estimate-groups",
+        10,
+        3
+      ]
     },
     "promptVisual": {
       "kind": "estimate-counters",
@@ -15420,7 +15498,12 @@
     "explanation": "About four groups of 10 fit. Multiplying gives about 40 circles. This is the best estimate of the choices.",
     "tip": {
       "title": "Estimating by Comparing Groups",
-      "concept": "**Estimating** is easier when we have a small group to **compare** with a bigger group. Imagine moving copies of the small group into the bigger one to see roughly how many would fit."
+      "concept": "**Estimating** is easier when we have a small group to **compare** with a bigger group. Imagine moving copies of the small group into the bigger one to see roughly how many would fit.",
+      "visual": [
+        "estimate-groups",
+        10,
+        4
+      ]
     },
     "promptVisual": {
       "kind": "estimate-counters",
@@ -15522,7 +15605,12 @@
     "explanation": "The bigger group looks larger than three copies of the small group, but smaller than four. That puts the total between 15 and 20, so 20 is a sensible estimate.",
     "tip": {
       "title": "Estimating by Comparing Groups",
-      "concept": "**Estimating** is easier when we have a small group to **compare** with a bigger group. Imagine moving copies of the small group into the bigger one to see roughly how many would fit."
+      "concept": "**Estimating** is easier when we have a small group to **compare** with a bigger group. Imagine moving copies of the small group into the bigger one to see roughly how many would fit.",
+      "visual": [
+        "estimate-groups",
+        5,
+        4
+      ]
     },
     "promptVisual": {
       "kind": "estimate-counters",
@@ -15593,7 +15681,12 @@
     "explanation": "About three groups of 20 fit. Multiplying gives about 60 circles. This is the best estimate of the choices.",
     "tip": {
       "title": "Estimating by Comparing Groups",
-      "concept": "**Estimating** is easier when we have a small group to **compare** with a bigger group. Imagine moving copies of the small group into the bigger one to see roughly how many would fit."
+      "concept": "**Estimating** is easier when we have a small group to **compare** with a bigger group. Imagine moving copies of the small group into the bigger one to see roughly how many would fit.",
+      "visual": [
+        "estimate-groups",
+        20,
+        3
+      ]
     },
     "promptVisual": {
       "kind": "estimate-counters",
@@ -15720,7 +15813,12 @@
     "explanation": "About four groups of 20 fit. Multiplying gives about 80 circles. This is the best estimate of the choices.",
     "tip": {
       "title": "Estimating by Comparing Groups",
-      "concept": "**Estimating** is easier when we have a small group to **compare** with a bigger group. Imagine moving copies of the small group into the bigger one to see roughly how many would fit."
+      "concept": "**Estimating** is easier when we have a small group to **compare** with a bigger group. Imagine moving copies of the small group into the bigger one to see roughly how many would fit.",
+      "visual": [
+        "estimate-groups",
+        20,
+        4
+      ]
     },
     "promptVisual": {
       "kind": "estimate-counters",
@@ -15872,7 +15970,12 @@
     "explanation": "About three groups of 25 fit. Multiplying gives about 75 circles. This is the best estimate of the choices.",
     "tip": {
       "title": "Estimating by Comparing Groups",
-      "concept": "**Estimating** is easier when we have a small group to **compare** with a bigger group. Imagine moving copies of the small group into the bigger one to see roughly how many would fit."
+      "concept": "**Estimating** is easier when we have a small group to **compare** with a bigger group. Imagine moving copies of the small group into the bigger one to see roughly how many would fit.",
+      "visual": [
+        "estimate-groups",
+        25,
+        3
+      ]
     },
     "promptVisual": {
       "kind": "estimate-counters",
@@ -16018,7 +16121,12 @@
     "explanation": "About five groups of 25 fit. Multiplying gives about 125 circles. This is the best estimate of the choices.",
     "tip": {
       "title": "Estimating by Comparing Groups",
-      "concept": "**Estimating** is easier when we have a small group to **compare** with a bigger group. Imagine moving copies of the small group into the bigger one to see roughly how many would fit."
+      "concept": "**Estimating** is easier when we have a small group to **compare** with a bigger group. Imagine moving copies of the small group into the bigger one to see roughly how many would fit.",
+      "visual": [
+        "estimate-groups",
+        25,
+        5
+      ]
     },
     "promptVisual": {
       "kind": "estimate-counters",
@@ -16215,7 +16323,12 @@
     "explanation": "About three groups of 50 fit. Multiplying gives about 150 circles. This is the best estimate of the choices.",
     "tip": {
       "title": "Estimating by Comparing Groups",
-      "concept": "**Estimating** is easier when we have a small group to **compare** with a bigger group. Imagine moving copies of the small group into the bigger one to see roughly how many would fit."
+      "concept": "**Estimating** is easier when we have a small group to **compare** with a bigger group. Imagine moving copies of the small group into the bigger one to see roughly how many would fit.",
+      "visual": [
+        "estimate-groups",
+        50,
+        3
+      ]
     },
     "promptVisual": {
       "kind": "estimate-counters",
@@ -16460,7 +16573,12 @@
     "explanation": "About two groups of 10 fit. Multiplying gives about 20 circles. This is the best estimate of the choices.",
     "tip": {
       "title": "Estimating by Comparing Groups",
-      "concept": "**Estimating** is easier when we have a small group to **compare** with a bigger group. Imagine moving copies of the small group into the bigger one to see roughly how many would fit."
+      "concept": "**Estimating** is easier when we have a small group to **compare** with a bigger group. Imagine moving copies of the small group into the bigger one to see roughly how many would fit.",
+      "visual": [
+        "estimate-groups",
+        10,
+        2
+      ]
     },
     "promptVisual": {
       "kind": "estimate-counters",
@@ -16538,7 +16656,12 @@
     "explanation": "The bigger group looks larger than six copies of the small group, but smaller than seven. That puts the total between 60 and 70, so 70 is a sensible estimate.",
     "tip": {
       "title": "Estimating by Comparing Groups",
-      "concept": "**Estimating** is easier when we have a small group to **compare** with a bigger group. Imagine moving copies of the small group into the bigger one to see roughly how many would fit."
+      "concept": "**Estimating** is easier when we have a small group to **compare** with a bigger group. Imagine moving copies of the small group into the bigger one to see roughly how many would fit.",
+      "visual": [
+        "estimate-groups",
+        10,
+        7
+      ]
     },
     "promptVisual": {
       "kind": "estimate-counters",
@@ -16663,7 +16786,12 @@
     "explanation": "About five groups of 20 fit. Multiplying gives about 100 circles. This is the best estimate of the choices.",
     "tip": {
       "title": "Estimating by Comparing Groups",
-      "concept": "**Estimating** is easier when we have a small group to **compare** with a bigger group. Imagine moving copies of the small group into the bigger one to see roughly how many would fit."
+      "concept": "**Estimating** is easier when we have a small group to **compare** with a bigger group. Imagine moving copies of the small group into the bigger one to see roughly how many would fit.",
+      "visual": [
+        "estimate-groups",
+        20,
+        5
+      ]
     },
     "promptVisual": {
       "kind": "estimate-counters",
@@ -16830,7 +16958,12 @@
     "explanation": "The bigger group looks larger than six copies of the small group, but smaller than seven. That puts the total between 30 and 35, so 35 is a sensible estimate.",
     "tip": {
       "title": "Estimating by Comparing Groups",
-      "concept": "**Estimating** is easier when we have a small group to **compare** with a bigger group. Imagine moving copies of the small group into the bigger one to see roughly how many would fit."
+      "concept": "**Estimating** is easier when we have a small group to **compare** with a bigger group. Imagine moving copies of the small group into the bigger one to see roughly how many would fit.",
+      "visual": [
+        "estimate-groups",
+        5,
+        7
+      ]
     },
     "promptVisual": {
       "kind": "estimate-counters",
@@ -17507,15 +17640,13 @@
       "title": "Estimating",
       "concept": "An **estimate** is an amount close to the actual number. It is useful when counting every item would take too long, or when we only need roughly how many there are.",
       "visual": [
-        "parts",
+        "illustration",
+        "assets/illustrations/math/bead-boxes.webp",
+        "Two large open boxes, both nearly full of beads.",
         [
-          500,
-          500
-        ],
-        [
-          "About 500 in each box"
-        ],
-        "About 1,000"
+          760,
+          380
+        ]
       ]
     },
     "candidateValues": [
@@ -17583,7 +17714,16 @@
     "explanation": "Imagine choosing a box to hold a pile of beads. We only need a rough idea of the size of the pile. When we count pupils or add the amount on a receipt, we need to know the exact number.",
     "tip": {
       "title": "Estimates and Exact Counts",
-      "concept": "An **estimate** is useful when a rough idea is enough. When missing even one item would cause a problem, we need an **exact count**."
+      "concept": "An **estimate** is useful when a rough idea is enough. When missing even one item would cause a problem, we need an **exact count**.",
+      "visual": [
+        "illustration",
+        "assets/illustrations/math/bead-boxes.webp",
+        "Two boxes of beads, for estimating the size of a container.",
+        [
+          760,
+          380
+        ]
+      ]
     },
     "requiresExact": false
   },
@@ -17604,7 +17744,16 @@
     "explanation": "An attendance list tells a teacher exactly who is in class. If the teacher simply guesses the number of pupils, someone who is absent may be missed.",
     "tip": {
       "title": "Estimates and Exact Counts",
-      "concept": "An **estimate** is useful when a rough idea is enough. When missing even one item would cause a problem, we need an **exact count**."
+      "concept": "An **estimate** is useful when a rough idea is enough. When missing even one item would cause a problem, we need an **exact count**.",
+      "visual": [
+        "illustration",
+        "assets/illustrations/math/attendance.webp",
+        "A teacher’s clipboard with attendance check marks.",
+        [
+          254,
+          353
+        ]
+      ]
     },
     "requiresExact": true
   },
@@ -17625,7 +17774,16 @@
     "explanation": "A jar needs to be large enough for the marbles, but we do not need to know the exact count to choose it. A close guess helps us choose a jar quickly.",
     "tip": {
       "title": "Estimates and Exact Counts",
-      "concept": "An **estimate** is useful when a rough idea is enough. When missing even one item would cause a problem, we need an **exact count**."
+      "concept": "An **estimate** is useful when a rough idea is enough. When missing even one item would cause a problem, we need an **exact count**.",
+      "visual": [
+        "illustration",
+        "assets/illustrations/math/marbles-jar.webp",
+        "A jar beside a pile of marbles.",
+        [
+          669,
+          403
+        ]
+      ]
     },
     "requiresExact": false
   },
@@ -17646,7 +17804,16 @@
     "explanation": "The teacher wants one worksheet for every pupil, with no sheets left over. Counting the pupils tells the teacher how many worksheets to print.",
     "tip": {
       "title": "Estimates and Exact Counts",
-      "concept": "An **estimate** is useful when a rough idea is enough. When missing even one item would cause a problem, we need an **exact count**."
+      "concept": "An **estimate** is useful when a rough idea is enough. When missing even one item would cause a problem, we need an **exact count**.",
+      "visual": [
+        "illustration",
+        "assets/illustrations/math/worksheets.webp",
+        "A stack of worksheets ready for pupils.",
+        [
+          404,
+          334
+        ]
+      ]
     },
     "requiresExact": true
   },
@@ -17667,7 +17834,16 @@
     "explanation": "When choosing a bucket for shells, looking at the size of the pile is enough to choose a suitable bucket. Counting every shell would take extra time.",
     "tip": {
       "title": "Estimates and Exact Counts",
-      "concept": "An **estimate** is useful when a rough idea is enough. When missing even one item would cause a problem, we need an **exact count**."
+      "concept": "An **estimate** is useful when a rough idea is enough. When missing even one item would cause a problem, we need an **exact count**.",
+      "visual": [
+        "illustration",
+        "assets/illustrations/math/shells-bucket.webp",
+        "A bucket beside a pile of shells.",
+        [
+          361,
+          342
+        ]
+      ]
     },
     "requiresExact": false
   },
@@ -17688,7 +17864,16 @@
     "explanation": "A library keeps a record of each book. An exact count tells the librarian how many are missing so each missing book can be followed up.",
     "tip": {
       "title": "Estimates and Exact Counts",
-      "concept": "An **estimate** is useful when a rough idea is enough. When missing even one item would cause a problem, we need an **exact count**."
+      "concept": "An **estimate** is useful when a rough idea is enough. When missing even one item would cause a problem, we need an **exact count**.",
+      "visual": [
+        "illustration",
+        "assets/illustrations/math/library-checklist.webp",
+        "A bookshelf with a space and a checklist for keeping track of books.",
+        [
+          415,
+          247
+        ]
+      ]
     },
     "requiresExact": true
   },
@@ -17709,7 +17894,16 @@
     "explanation": "Imagine organising an outdoor event. A sensible estimate of the crowd size helps you leave enough space for people, even when it is difficult to count them all.",
     "tip": {
       "title": "Estimates and Exact Counts",
-      "concept": "An **estimate** is useful when a rough idea is enough. When missing even one item would cause a problem, we need an **exact count**."
+      "concept": "An **estimate** is useful when a rough idea is enough. When missing even one item would cause a problem, we need an **exact count**.",
+      "visual": [
+        "illustration",
+        "assets/illustrations/math/crowd.webp",
+        "A crowd of people gathered in an open space.",
+        [
+          729,
+          468
+        ]
+      ]
     },
     "requiresExact": false
   },
@@ -17728,7 +17922,16 @@
     "explanation": "A label is needed for every pupil. Counting the pupils tells the teacher how many labels to make so everyone gets one.",
     "tip": {
       "title": "Estimates and Exact Counts",
-      "concept": "An **estimate** is useful when a rough idea is enough. When missing even one item would cause a problem, we need an **exact count**."
+      "concept": "An **estimate** is useful when a rough idea is enough. When missing even one item would cause a problem, we need an **exact count**.",
+      "visual": [
+        "illustration",
+        "assets/illustrations/math/name-labels.webp",
+        "Sheets of blank labels ready for pupils.",
+        [
+          372,
+          321
+        ]
+      ]
     },
     "requiresExact": true
   },
@@ -19562,7 +19765,11 @@
     "explanation": "Even if we turn a triangle around or draw it larger, it still has the same number of sides.",
     "tip": {
       "title": "Triangles",
-      "concept": "A **triangle** is a flat shape with **three straight sides** and three corners."
+      "concept": "A **triangle** is a flat shape with **three straight sides** and three corners.",
+      "visual": [
+        "shape-reference",
+        "triangle"
+      ]
     }
   },
   {
@@ -19581,7 +19788,11 @@
     "explanation": "Look at the corners of a door or a book. They have the same shape as the corners of a rectangle.",
     "tip": {
       "title": "Rectangles",
-      "concept": "A corner is where two sides of a flat shape meet. A **rectangle** has four straight sides that meet to make four square corners, called **right angles**."
+      "concept": "A corner is where two sides of a flat shape meet. A **rectangle** has four straight sides that meet to make four square corners, called **right angles**.",
+      "visual": [
+        "shape-reference",
+        "rectangle"
+      ]
     }
   },
   {
@@ -19600,7 +19811,11 @@
     "explanation": "A pentagon does not have to look exactly like this one. Its sides can have different lengths, but there are always five.",
     "tip": {
       "title": "Pentagons",
-      "concept": "A **pentagon** is a flat shape with **five straight sides**. Its name tells us which family of shapes it belongs to."
+      "concept": "A **pentagon** is a flat shape with **five straight sides**. Its name tells us which family of shapes it belongs to.",
+      "visual": [
+        "shape-reference",
+        "pentagon"
+      ]
     }
   },
   {
@@ -19619,7 +19834,11 @@
     "explanation": "Look at the shape of a honeycomb cell. Even when we draw hexagons of different sizes, they still have six sides.",
     "tip": {
       "title": "Hexagons",
-      "concept": "A **hexagon** is a flat shape with **six straight sides** and six corners."
+      "concept": "A **hexagon** is a flat shape with **six straight sides** and six corners.",
+      "visual": [
+        "shape-reference",
+        "hexagon"
+      ]
     }
   },
   {
@@ -19638,7 +19857,11 @@
     "explanation": "The edge of a circle curves smoothly all the way around, just like the edge of a coin. There is no place where two straight sides meet to make a corner.",
     "tip": {
       "title": "Circles",
-      "concept": "A corner is where two straight sides meet. A **circle** has a **smooth curved edge**."
+      "concept": "A corner is where two straight sides meet. A **circle** has a **smooth curved edge**.",
+      "visual": [
+        "shape-reference",
+        "circle"
+      ]
     }
   },
   {
@@ -19656,7 +19879,11 @@
     "explanation": "Whether a triangle points upwards, downwards or sideways, it still has three sides. Its direction and size do not change the kind of shape it is.",
     "tip": {
       "title": "Triangles",
-      "concept": "A **triangle** has three straight sides that meet to make **three corners**."
+      "concept": "A **triangle** has three straight sides that meet to make **three corners**.",
+      "visual": [
+        "shape-reference",
+        "triangle"
+      ]
     }
   },
   {
@@ -19674,7 +19901,11 @@
     "explanation": "Even when we turn a square so that one corner points upwards, its sides and corners stay the same.",
     "tip": {
       "title": "Squares",
-      "concept": "A **square** has four straight sides of **equal length** and four square corners, called **right angles**."
+      "concept": "A **square** has four straight sides of **equal length** and four square corners, called **right angles**.",
+      "visual": [
+        "shape-reference",
+        "square"
+      ]
     }
   },
   {
@@ -19692,7 +19923,11 @@
     "explanation": "The rectangle in this question has two long sides and two short sides, like a book cover. A square is a special kind of rectangle with all four sides equal.",
     "tip": {
       "title": "Rectangles",
-      "concept": "A rectangle has four square corners, called **right angles**. **Opposite sides** are equal in length."
+      "concept": "A rectangle has four square corners, called **right angles**. **Opposite sides** are equal in length.",
+      "visual": [
+        "shape-reference",
+        "rectangle"
+      ]
     }
   },
   {
@@ -19710,7 +19945,11 @@
     "explanation": "Changing the size of a pentagon does not change how many sides it has. Count the sides to recognise the shape.",
     "tip": {
       "title": "Pentagons",
-      "concept": "A **pentagon** is a flat shape with five straight sides and **five corners**."
+      "concept": "A **pentagon** is a flat shape with five straight sides and **five corners**.",
+      "visual": [
+        "shape-reference",
+        "pentagon"
+      ]
     }
   },
   {
@@ -19728,7 +19967,11 @@
     "explanation": "Look at a cell in a honeycomb. Its shape is a familiar example of a hexagon.",
     "tip": {
       "title": "Hexagons",
-      "concept": "A **hexagon** is a flat shape with **six straight sides** and six corners."
+      "concept": "A **hexagon** is a flat shape with **six straight sides** and six corners.",
+      "visual": [
+        "shape-reference",
+        "hexagon"
+      ]
     }
   },
   {
@@ -20383,7 +20626,17 @@
     "tip": {
       "title": "Mixed Operations",
       "concept": "Imagine putting money into a savings box and later taking some out. The amount in the box changes each time. In an equation that contains only **addition and subtraction**, we work from **left to right**.",
-      "example": "1,240 + 560 = 1,800; 1,800 − 300 = 1,500"
+      "example": "1,240 + 560 = 1,800; 1,800 − 300 = 1,500",
+      "visual": [
+        "change-sequence",
+        1240,
+        "+",
+        560,
+        1800,
+        "−",
+        300,
+        1500
+      ]
     },
     "answerMode": "number"
   },
@@ -20398,7 +20651,17 @@
     "tip": {
       "title": "Mixed Operations",
       "concept": "Imagine putting money into a savings box and later taking some out. The amount in the box changes each time. In an equation that contains only **addition and subtraction**, we work from **left to right**.",
-      "example": "4,500 − 1,200 = 3,300; 3,300 + 700 = 4,000"
+      "example": "4,500 − 1,200 = 3,300; 3,300 + 700 = 4,000",
+      "visual": [
+        "change-sequence",
+        4500,
+        "−",
+        1200,
+        3300,
+        "+",
+        700,
+        4000
+      ]
     },
     "answerMode": "number"
   },
@@ -20413,7 +20676,17 @@
     "tip": {
       "title": "Mixed Operations",
       "concept": "Imagine putting money into a savings box and later taking some out. The amount in the box changes each time. In an equation that contains only **addition and subtraction**, we work from **left to right**.",
-      "example": "980 + 245 = 1,225; 1,225 − 130 = 1,095"
+      "example": "980 + 245 = 1,225; 1,225 − 130 = 1,095",
+      "visual": [
+        "change-sequence",
+        980,
+        "+",
+        245,
+        1225,
+        "−",
+        130,
+        1095
+      ]
     },
     "answerMode": "number"
   },
@@ -20428,7 +20701,17 @@
     "tip": {
       "title": "Mixed Operations",
       "concept": "Imagine putting money into a savings box and later taking some out. The amount in the box changes each time. In an equation that contains only **addition and subtraction**, we work from **left to right**.",
-      "example": "6,040 − 2,150 = 3,890; 3,890 + 500 = 4,390"
+      "example": "6,040 − 2,150 = 3,890; 3,890 + 500 = 4,390",
+      "visual": [
+        "change-sequence",
+        6040,
+        "−",
+        2150,
+        3890,
+        "+",
+        500,
+        4390
+      ]
     },
     "answerMode": "number"
   },
@@ -20443,7 +20726,17 @@
     "tip": {
       "title": "Mixed Operations",
       "concept": "Imagine putting money into a savings box and later taking some out. The amount in the box changes each time. In an equation that contains only **addition and subtraction**, we work from **left to right**.",
-      "example": "2,400 + 1,700 = 4,100; 4,100 − 900 = 3,200"
+      "example": "2,400 + 1,700 = 4,100; 4,100 − 900 = 3,200",
+      "visual": [
+        "change-sequence",
+        2400,
+        "+",
+        1700,
+        4100,
+        "−",
+        900,
+        3200
+      ]
     },
     "answerMode": "number"
   },
@@ -20458,7 +20751,17 @@
     "tip": {
       "title": "Mixed Operations",
       "concept": "Imagine putting money into a savings box and later taking some out. The amount in the box changes each time. In an equation that contains only **addition and subtraction**, we work from **left to right**.",
-      "example": "9,000 − 2,500 = 6,500; 6,500 + 1,000 = 7,500"
+      "example": "9,000 − 2,500 = 6,500; 6,500 + 1,000 = 7,500",
+      "visual": [
+        "change-sequence",
+        9000,
+        "−",
+        2500,
+        6500,
+        "+",
+        1000,
+        7500
+      ]
     },
     "answerMode": "number"
   },
@@ -20473,7 +20776,17 @@
     "tip": {
       "title": "Mixed Operations",
       "concept": "Imagine putting money into a savings box and later taking some out. The amount in the box changes each time. In an equation that contains only **addition and subtraction**, we work from **left to right**.",
-      "example": "1,356 + 430 = 1,786; 1,786 − 215 = 1,571"
+      "example": "1,356 + 430 = 1,786; 1,786 − 215 = 1,571",
+      "visual": [
+        "change-sequence",
+        1356,
+        "+",
+        430,
+        1786,
+        "−",
+        215,
+        1571
+      ]
     },
     "answerMode": "number"
   },
@@ -20488,7 +20801,17 @@
     "tip": {
       "title": "Mixed Operations",
       "concept": "Imagine putting money into a savings box and later taking some out. The amount in the box changes each time. In an equation that contains only **addition and subtraction**, we work from **left to right**.",
-      "example": "4,000 − 1,300 = 2,700; 2,700 + 950 = 3,650"
+      "example": "4,000 − 1,300 = 2,700; 2,700 + 950 = 3,650",
+      "visual": [
+        "change-sequence",
+        4000,
+        "−",
+        1300,
+        2700,
+        "+",
+        950,
+        3650
+      ]
     },
     "answerMode": "number"
   },
@@ -20503,7 +20826,17 @@
     "tip": {
       "title": "Mixed Operations",
       "concept": "Imagine putting money into a savings box and later taking some out. The amount in the box changes each time. In an equation that contains only **addition and subtraction**, we work from **left to right**.",
-      "example": "7,250 + 450 = 7,700; 7,700 − 320 = 7,380"
+      "example": "7,250 + 450 = 7,700; 7,700 − 320 = 7,380",
+      "visual": [
+        "change-sequence",
+        7250,
+        "+",
+        450,
+        7700,
+        "−",
+        320,
+        7380
+      ]
     },
     "answerMode": "number"
   },
@@ -20518,7 +20851,17 @@
     "tip": {
       "title": "Mixed Operations",
       "concept": "Imagine putting money into a savings box and later taking some out. The amount in the box changes each time. In an equation that contains only **addition and subtraction**, we work from **left to right**.",
-      "example": "3,200 − 1,400 = 1,800; 1,800 + 650 = 2,450"
+      "example": "3,200 − 1,400 = 1,800; 1,800 + 650 = 2,450",
+      "visual": [
+        "change-sequence",
+        3200,
+        "−",
+        1400,
+        1800,
+        "+",
+        650,
+        2450
+      ]
     },
     "answerMode": "number"
   },
@@ -20533,7 +20876,15 @@
     "tip": {
       "title": "Missing Numbers",
       "concept": "**Addition and subtraction are opposites**. Think of a box filled with two groups of objects. If we know how many there are altogether and how many are in one group, we can work out the other group by subtracting.",
-      "example": "550 − 130 = 420"
+      "example": "550 − 130 = 420",
+      "visual": [
+        "part-model",
+        [
+          420,
+          130
+        ],
+        null
+      ]
     },
     "answerMode": "number"
   },
@@ -20548,7 +20899,15 @@
     "tip": {
       "title": "Missing Numbers",
       "concept": "**Addition and subtraction are opposites**. Think of a box filled with two groups of objects. If we know how many there are altogether and how many are in one group, we can work out the other group by subtracting.",
-      "example": "4,200 − 3,500 = 700"
+      "example": "4,200 − 3,500 = 700",
+      "visual": [
+        "part-model",
+        [
+          3500,
+          700
+        ],
+        null
+      ]
     },
     "answerMode": "number"
   },
@@ -20563,7 +20922,15 @@
     "tip": {
       "title": "Missing Numbers",
       "concept": "**Addition and subtraction are opposites**. Think of a box filled with two groups of objects. If we know how many there are altogether and how many are in one group, we can work out the other group by subtracting.",
-      "example": "620 + 240 = 860"
+      "example": "620 + 240 = 860",
+      "visual": [
+        "part-model",
+        [
+          240,
+          620
+        ],
+        null
+      ]
     },
     "answerMode": "number"
   },
@@ -20578,7 +20945,15 @@
     "tip": {
       "title": "Missing Numbers",
       "concept": "**Addition and subtraction are opposites**. Think of a box filled with two groups of objects. If we know how many there are altogether and how many are in one group, we can work out the other group by subtracting.",
-      "example": "1,500 − 1,150 = 350"
+      "example": "1,500 − 1,150 = 350",
+      "visual": [
+        "part-model",
+        [
+          350,
+          1150
+        ],
+        null
+      ]
     },
     "answerMode": "number"
   },
@@ -20593,7 +20968,15 @@
     "tip": {
       "title": "Missing Numbers",
       "concept": "**Addition and subtraction are opposites**. Think of a box filled with two groups of objects. If we know how many there are altogether and how many are in one group, we can work out the other group by subtracting.",
-      "example": "2,750 − 1,150 = 1,600"
+      "example": "2,750 − 1,150 = 1,600",
+      "visual": [
+        "part-model",
+        [
+          1600,
+          1150
+        ],
+        null
+      ]
     },
     "answerMode": "number"
   },
@@ -20608,7 +20991,15 @@
     "tip": {
       "title": "Missing Numbers",
       "concept": "**Addition and subtraction are opposites**. Think of a box filled with two groups of objects. If we know how many there are altogether and how many are in one group, we can work out the other group by subtracting.",
-      "example": "4,700 + 2,300 = 7,000"
+      "example": "4,700 + 2,300 = 7,000",
+      "visual": [
+        "part-model",
+        [
+          2300,
+          4700
+        ],
+        null
+      ]
     },
     "answerMode": "number"
   },
@@ -20623,7 +21014,12 @@
     "tip": {
       "title": "Missing Numbers",
       "concept": "**Multiplication and division are opposites**. If three bags each hold four biscuits, there are twelve biscuits in all. Dividing twelve by four tells us how many bags there are.",
-      "example": "48 ÷ 8 = 6"
+      "example": "48 ÷ 8 = 6",
+      "visual": [
+        "equation-groups",
+        6,
+        8
+      ]
     },
     "answerMode": "number"
   },
@@ -20638,7 +21034,12 @@
     "tip": {
       "title": "Missing Numbers",
       "concept": "**Multiplication and division are opposites**. If three bags each hold four biscuits, there are twelve biscuits in all. Dividing twelve by four tells us how many bags there are.",
-      "example": "63 ÷ 9 = 7"
+      "example": "63 ÷ 9 = 7",
+      "visual": [
+        "equation-groups",
+        7,
+        9
+      ]
     },
     "answerMode": "number"
   },
@@ -20653,7 +21054,12 @@
     "tip": {
       "title": "Missing Numbers",
       "concept": "**Multiplication and division are opposites**. If three bags each hold four biscuits, there are twelve biscuits in all. Dividing twelve by four tells us how many bags there are.",
-      "example": "12 × 8 = 96"
+      "example": "12 × 8 = 96",
+      "visual": [
+        "equation-groups",
+        8,
+        12
+      ]
     },
     "answerMode": "number"
   },
@@ -20668,7 +21074,12 @@
     "tip": {
       "title": "Missing Numbers",
       "concept": "**Multiplication and division are opposites**. If three bags each hold four biscuits, there are twelve biscuits in all. Dividing twelve by four tells us how many bags there are.",
-      "example": "72 ÷ 8 = 9"
+      "example": "72 ÷ 8 = 9",
+      "visual": [
+        "equation-groups",
+        9,
+        8
+      ]
     },
     "answerMode": "number"
   },
@@ -20963,7 +21374,12 @@
     "tip": {
       "title": "Multiplication",
       "concept": "Multiplying a big number is easier when we **break it into smaller parts**, such as hundreds, tens and ones.",
-      "example": "8 × 1,000 = 8,000"
+      "example": "8 × 1,000 = 8,000",
+      "visual": [
+        "equation-groups",
+        8,
+        1000
+      ]
     },
     "answerMode": "number"
   },
@@ -21290,7 +21706,12 @@
     "tip": {
       "title": "Division",
       "concept": "Division means **sharing equally**. When a big number is difficult to divide, break it into smaller amounts that **divide evenly**.",
-      "example": "8,000 ÷ 1,000 = 8"
+      "example": "8,000 ÷ 1,000 = 8",
+      "visual": [
+        "equation-groups",
+        8,
+        1000
+      ]
     },
     "answerMode": "number"
   },
@@ -21350,7 +21771,8 @@
             4,
             "2/4"
           ]
-        ]
+        ],
+        "pizza"
       ]
     },
     "options": [
@@ -21383,7 +21805,8 @@
             6,
             "3/6"
           ]
-        ]
+        ],
+        "pizza"
       ]
     },
     "options": [
@@ -21417,7 +21840,8 @@
             6,
             "2/6"
           ]
-        ]
+        ],
+        "pizza"
       ]
     },
     "options": [
@@ -21450,7 +21874,8 @@
             9,
             "6/9"
           ]
-        ]
+        ],
+        "pizza"
       ]
     },
     "options": [
@@ -21484,7 +21909,8 @@
             8,
             "2/8"
           ]
-        ]
+        ],
+        "pizza"
       ]
     },
     "options": [
@@ -21517,7 +21943,8 @@
             8,
             "6/8"
           ]
-        ]
+        ],
+        "pizza"
       ]
     },
     "options": [
@@ -21551,7 +21978,8 @@
             10,
             "2/10"
           ]
-        ]
+        ],
+        "pizza"
       ]
     },
     "options": [
@@ -21584,7 +22012,8 @@
             10,
             "4/10"
           ]
-        ]
+        ],
+        "pizza"
       ]
     },
     "options": [
@@ -21618,7 +22047,8 @@
             10,
             "6/10"
           ]
-        ]
+        ],
+        "pizza"
       ]
     },
     "options": [
@@ -21652,7 +22082,8 @@
             9,
             "3/9"
           ]
-        ]
+        ],
+        "pizza"
       ]
     },
     "options": [
@@ -21686,7 +22117,8 @@
             2,
             "1/2"
           ]
-        ]
+        ],
+        "pizza"
       ]
     },
     "options": [
@@ -21720,7 +22152,8 @@
             2,
             "1/2"
           ]
-        ]
+        ],
+        "pizza"
       ]
     },
     "options": [
@@ -21754,7 +22187,8 @@
             3,
             "2/3"
           ]
-        ]
+        ],
+        "pizza"
       ]
     },
     "options": [
@@ -21788,7 +22222,8 @@
             4,
             "1/4"
           ]
-        ]
+        ],
+        "pizza"
       ]
     },
     "options": [
@@ -21822,7 +22257,8 @@
             2,
             "1/2"
           ]
-        ]
+        ],
+        "pizza"
       ]
     },
     "options": [
@@ -21856,7 +22292,8 @@
             4,
             "3/4"
           ]
-        ]
+        ],
+        "pizza"
       ]
     },
     "options": [
@@ -21890,7 +22327,8 @@
             5,
             "1/5"
           ]
-        ]
+        ],
+        "pizza"
       ]
     },
     "options": [
@@ -21924,7 +22362,8 @@
             5,
             "2/5"
           ]
-        ]
+        ],
+        "pizza"
       ]
     },
     "options": [
@@ -21958,7 +22397,8 @@
             5,
             "3/5"
           ]
-        ]
+        ],
+        "pizza"
       ]
     },
     "options": [
@@ -21992,7 +22432,8 @@
             5,
             "4/5"
           ]
-        ]
+        ],
+        "pizza"
       ]
     },
     "options": [
@@ -22026,7 +22467,8 @@
             3,
             "Part"
           ]
-        ]
+        ],
+        "pizza"
       ]
     },
     "options": [
@@ -22134,7 +22576,8 @@
             5,
             "Part"
           ]
-        ]
+        ],
+        "pizza"
       ]
     },
     "options": [
@@ -22248,7 +22691,8 @@
             5,
             "Part"
           ]
-        ]
+        ],
+        "pizza"
       ]
     },
     "options": [
@@ -22377,7 +22821,8 @@
             6,
             "Part"
           ]
-        ]
+        ],
+        "pizza"
       ]
     },
     "options": [
@@ -22486,7 +22931,8 @@
             7,
             "Part"
           ]
-        ]
+        ],
+        "pizza"
       ]
     },
     "options": [
@@ -22805,7 +23251,14 @@
     "tip": {
       "title": "Decimals",
       "concept": "Think of the **tenths and hundredths** in a decimal as different-sized pieces of the same chocolate bar. Ten hundredths make one tenth. When we add or subtract, we keep pieces of the same size together.",
-      "example": "0.24 + 0.15 = 0.39"
+      "example": "0.24 + 0.15 = 0.39",
+      "visual": [
+        "decimal-model",
+        "0.24",
+        "+",
+        "0.15",
+        "0.39"
+      ]
     },
     "options": [
       "0.39",
@@ -22825,7 +23278,14 @@
     "tip": {
       "title": "Decimals",
       "concept": "Think of the **tenths and hundredths** in a decimal as different-sized pieces of the same chocolate bar. Ten hundredths make one tenth. When we add or subtract, we keep pieces of the same size together.",
-      "example": "0.62 − 0.30 = 0.32"
+      "example": "0.62 − 0.30 = 0.32",
+      "visual": [
+        "decimal-model",
+        "0.62",
+        "−",
+        "0.30",
+        "0.32"
+      ]
     },
     "options": [
       "0.32",
@@ -22845,7 +23305,14 @@
     "tip": {
       "title": "Decimals",
       "concept": "Think of the **tenths and hundredths** in a decimal as different-sized pieces of the same chocolate bar. Ten hundredths make one tenth. When we add or subtract, we keep pieces of the same size together.",
-      "example": "0.43 + 0.36 = 0.79"
+      "example": "0.43 + 0.36 = 0.79",
+      "visual": [
+        "decimal-model",
+        "0.43",
+        "+",
+        "0.36",
+        "0.79"
+      ]
     },
     "options": [
       "0.79",
@@ -23122,7 +23589,12 @@
     "explanation": "In Malaysia, we use ringgit and sen. When we see RM on a price tag, we know the price is written in Malaysian ringgit.",
     "tip": {
       "title": "Currencies",
-      "concept": "Different countries use different kinds of money. The money a country uses is called its **currency**. Knowing their currencies helps us when we travel to other countries."
+      "concept": "Different countries use different kinds of money. The money a country uses is called its **currency**. Knowing their currencies helps us when we travel to other countries.",
+      "visual": [
+        "currency-tags",
+        "Malaysia",
+        "Ringgit"
+      ]
     },
     "options": [
       "Ringgit",
@@ -23141,7 +23613,12 @@
     "explanation": "The currency of Singapore is the Singapore dollar. For example, a shop in Malaysia gives its prices in ringgit.",
     "tip": {
       "title": "Currencies",
-      "concept": "Different countries use different kinds of money. The money a country uses is called its **currency**. Knowing their currencies helps us when we travel to other countries."
+      "concept": "Different countries use different kinds of money. The money a country uses is called its **currency**. Knowing their currencies helps us when we travel to other countries.",
+      "visual": [
+        "currency-tags",
+        "Singapore",
+        "Singapore dollar"
+      ]
     },
     "options": [
       "Dollar",
@@ -23160,7 +23637,12 @@
     "explanation": "The currency of Indonesia is the Indonesian rupiah. For example, a shop in Malaysia gives its prices in ringgit.",
     "tip": {
       "title": "Currencies",
-      "concept": "Different countries use different kinds of money. The money a country uses is called its **currency**. Knowing their currencies helps us when we travel to other countries."
+      "concept": "Different countries use different kinds of money. The money a country uses is called its **currency**. Knowing their currencies helps us when we travel to other countries.",
+      "visual": [
+        "currency-tags",
+        "Indonesia",
+        "Rupiah"
+      ]
     },
     "options": [
       "Rupiah",
@@ -23179,7 +23661,12 @@
     "explanation": "The currency of Thailand is the Thai baht. For example, a shop in Malaysia gives its prices in ringgit.",
     "tip": {
       "title": "Currencies",
-      "concept": "Different countries use different kinds of money. The money a country uses is called its **currency**. Knowing their currencies helps us when we travel to other countries."
+      "concept": "Different countries use different kinds of money. The money a country uses is called its **currency**. Knowing their currencies helps us when we travel to other countries.",
+      "visual": [
+        "currency-tags",
+        "Thailand",
+        "Baht"
+      ]
     },
     "options": [
       "Baht",
@@ -23198,7 +23685,12 @@
     "explanation": "The currency of the Philippines is the Philippine peso. For example, a shop in Malaysia gives its prices in ringgit.",
     "tip": {
       "title": "Currencies",
-      "concept": "Different countries use different kinds of money. The money a country uses is called its **currency**. Knowing their currencies helps us when we travel to other countries."
+      "concept": "Different countries use different kinds of money. The money a country uses is called its **currency**. Knowing their currencies helps us when we travel to other countries.",
+      "visual": [
+        "currency-tags",
+        "Philippines",
+        "Peso"
+      ]
     },
     "options": [
       "Peso",
@@ -23217,7 +23709,12 @@
     "explanation": "The currency of Vietnam is the Vietnamese dong. For example, a shop in Malaysia gives its prices in ringgit.",
     "tip": {
       "title": "Currencies",
-      "concept": "Different countries use different kinds of money. The money a country uses is called its **currency**. Knowing their currencies helps us when we travel to other countries."
+      "concept": "Different countries use different kinds of money. The money a country uses is called its **currency**. Knowing their currencies helps us when we travel to other countries.",
+      "visual": [
+        "currency-tags",
+        "Vietnam",
+        "Dong"
+      ]
     },
     "options": [
       "Dong",
@@ -23236,7 +23733,12 @@
     "explanation": "The currency of Brunei is the Brunei dollar. For example, a shop in Malaysia gives its prices in ringgit.",
     "tip": {
       "title": "Currencies",
-      "concept": "Different countries use different kinds of money. The money a country uses is called its **currency**. Knowing their currencies helps us when we travel to other countries."
+      "concept": "Different countries use different kinds of money. The money a country uses is called its **currency**. Knowing their currencies helps us when we travel to other countries.",
+      "visual": [
+        "currency-tags",
+        "Brunei",
+        "Brunei dollar"
+      ]
     },
     "options": [
       "Dollar",
@@ -23255,7 +23757,12 @@
     "explanation": "The currency of Cambodia is the Cambodian riel. For example, a shop in Malaysia gives its prices in ringgit.",
     "tip": {
       "title": "Currencies",
-      "concept": "Different countries use different kinds of money. The money a country uses is called its **currency**. Knowing their currencies helps us when we travel to other countries."
+      "concept": "Different countries use different kinds of money. The money a country uses is called its **currency**. Knowing their currencies helps us when we travel to other countries.",
+      "visual": [
+        "currency-tags",
+        "Cambodia",
+        "Riel"
+      ]
     },
     "options": [
       "Riel",
@@ -23274,7 +23781,12 @@
     "explanation": "The currency of Laos is the Lao kip. For example, a shop in Malaysia gives its prices in ringgit.",
     "tip": {
       "title": "Currencies",
-      "concept": "Different countries use different kinds of money. The money a country uses is called its **currency**. Knowing their currencies helps us when we travel to other countries."
+      "concept": "Different countries use different kinds of money. The money a country uses is called its **currency**. Knowing their currencies helps us when we travel to other countries.",
+      "visual": [
+        "currency-tags",
+        "Laos",
+        "Kip"
+      ]
     },
     "options": [
       "Kip",
@@ -23293,7 +23805,12 @@
     "explanation": "The currency of Myanmar is the Myanmar kyat. For example, a shop in Malaysia gives its prices in ringgit.",
     "tip": {
       "title": "Currencies",
-      "concept": "Different countries use different kinds of money. The money a country uses is called its **currency**. Knowing their currencies helps us when we travel to other countries."
+      "concept": "Different countries use different kinds of money. The money a country uses is called its **currency**. Knowing their currencies helps us when we travel to other countries.",
+      "visual": [
+        "currency-tags",
+        "Myanmar",
+        "Kyat"
+      ]
     },
     "options": [
       "Kyat",
@@ -23312,7 +23829,16 @@
     "explanation": "**Saving** means **keeping money to use later**, instead of spending all of it today.",
     "tip": {
       "title": "Saving",
-      "concept": "Imagine a football costs RM15 and you receive RM5 each week. If you put aside part of your money each week, your savings grow until you have enough for the football."
+      "concept": "Imagine a football costs RM15 and you receive RM5 each week. If you put aside part of your money each week, your savings grow until you have enough for the football.",
+      "visual": [
+        "illustration",
+        "assets/illustrations/math/save-football.webp",
+        "A coin going into savings beside a football.",
+        [
+          455,
+          267
+        ]
+      ]
     },
     "options": [
       "Keep some money for the book",
@@ -23331,7 +23857,16 @@
     "explanation": "**Saving a little money now** gives us more to spend on something we need in the future.",
     "tip": {
       "title": "Saving",
-      "concept": "When something we own still works, using it for longer saves the money we would spend on replacing it."
+      "concept": "When something we own still works, using it for longer saves the money we would spend on replacing it.",
+      "visual": [
+        "illustration",
+        "assets/illustrations/math/pencil-case.webp",
+        "An intact pencil case with pencils, ready to keep using.",
+        [
+          482,
+          273
+        ]
+      ]
     },
     "options": [
       "Keep using your old pencil case",
@@ -23350,7 +23885,16 @@
     "explanation": "The amount you keep grows over time. We call this **saving money**.",
     "tip": {
       "title": "Saving",
-      "concept": "Imagine you want a book but do not have enough money yet. You put a little of your pocket money away each week."
+      "concept": "Imagine you want a book but do not have enough money yet. You put a little of your pocket money away each week.",
+      "visual": [
+        "illustration",
+        "assets/illustrations/math/save-book.webp",
+        "A savings box beside a book.",
+        [
+          498,
+          250
+        ]
+      ]
     },
     "options": [
       "Keeping money for later use",
@@ -23369,7 +23913,16 @@
     "explanation": "Even small amounts add up if we **put money away regularly**. This helps us buy something important later.",
     "tip": {
       "title": "Saving",
-      "concept": "A **savings box** is a place to keep money that we do not want to spend yet."
+      "concept": "A **savings box** is a place to keep money that we do not want to spend yet.",
+      "visual": [
+        "illustration",
+        "assets/illustrations/math/save-coin.webp",
+        "A coin being put aside in a savings box.",
+        [
+          319,
+          249
+        ]
+      ]
     },
     "options": [
       "Put it in your savings box",
@@ -23388,7 +23941,16 @@
     "explanation": "**Putting a little away regularly** helps us build up enough money for something we need in the future.",
     "tip": {
       "title": "Saving",
-      "concept": "Imagine saving RM2 every week. After five weeks, you have RM10."
+      "concept": "Imagine saving RM2 every week. After five weeks, you have RM10.",
+      "visual": [
+        "illustration",
+        "assets/illustrations/math/save-coin.webp",
+        "A coin being put aside in a savings box.",
+        [
+          319,
+          249
+        ]
+      ]
     },
     "options": [
       "To have money ready for something you need later",
@@ -23407,7 +23969,16 @@
     "explanation": "Each time you **put some money aside**, you get a little closer to your goal.",
     "tip": {
       "title": "Saving",
-      "concept": "Imagine you want to buy a football next month. Instead of spending all your pocket money today, you keep a little in a **savings box** every week. The money in the box grows until you have enough."
+      "concept": "Imagine you want to buy a football next month. Instead of spending all your pocket money today, you keep a little in a **savings box** every week. The money in the box grows until you have enough.",
+      "visual": [
+        "illustration",
+        "assets/illustrations/math/save-football.webp",
+        "A coin going into savings beside a football.",
+        [
+          455,
+          267
+        ]
+      ]
     },
     "options": [
       "Putting money aside for a school bag",
@@ -23426,7 +23997,16 @@
     "explanation": "If you keep some of it in a savings box, the amount grows each time you add more money.",
     "tip": {
       "title": "Saving",
-      "concept": "Pocket money can be kept for everyday spending or **set aside** for something else later."
+      "concept": "Pocket money can be kept for everyday spending or **set aside** for something else later.",
+      "visual": [
+        "illustration",
+        "assets/illustrations/math/save-coin.webp",
+        "A coin being put aside in a savings box.",
+        [
+          319,
+          249
+        ]
+      ]
     },
     "options": [
       "Keep part of your pocket money for later",
@@ -23445,7 +24025,16 @@
     "explanation": "Adding up those amounts helps you **keep track of your savings** without having to count the coins every time.",
     "tip": {
       "title": "Saving",
-      "concept": "Imagine keeping a little notebook beside your savings box. Every time you add money, write down the amount."
+      "concept": "Imagine keeping a little notebook beside your savings box. Every time you add money, write down the amount.",
+      "visual": [
+        "illustration",
+        "assets/illustrations/math/savings-notebook.webp",
+        "A notebook for recording money saved beside a savings box.",
+        [
+          581,
+          209
+        ]
+      ]
     },
     "options": [
       "Write down how much you save",
@@ -23464,7 +24053,16 @@
     "explanation": "Remembering the goal helps us decide which purchase is more important and keep the money we need for it.",
     "tip": {
       "title": "Saving",
-      "concept": "Saving for a book means you have a **goal for your money**. Sometimes we see another thing we would like while we are saving."
+      "concept": "Saving for a book means you have a **goal for your money**. Sometimes we see another thing we would like while we are saving.",
+      "visual": [
+        "illustration",
+        "assets/illustrations/math/save-book.webp",
+        "A savings box beside the book that is the savings goal.",
+        [
+          498,
+          250
+        ]
+      ]
     },
     "options": [
       "Keep your money for the book",
@@ -23483,7 +24081,16 @@
     "explanation": "It helps us keep enough for important things, then decide how much we have left for the things we want.",
     "tip": {
       "title": "Saving",
-      "concept": "A **spending plan** helps us decide what to do with our money before we go shopping."
+      "concept": "A **spending plan** helps us decide what to do with our money before we go shopping.",
+      "visual": [
+        "illustration",
+        "assets/illustrations/math/spending-plan.webp",
+        "A purse, shopping list and groceries for planning spending.",
+        [
+          570,
+          244
+        ]
+      ]
     },
     "options": [
       "So you have enough for the things you need",
@@ -23502,7 +24109,16 @@
     "explanation": "Knowing the difference between **needs and wants** helps us decide what to buy first, especially when we do not have enough money for everything.",
     "tip": {
       "title": "Needs and Wants",
-      "concept": "Clean water helps us stay healthy, so it is something we need. A new toy is enjoyable, but we can live without it."
+      "concept": "Clean water helps us stay healthy, so it is something we need. A new toy is enjoyable, but we can live without it.",
+      "visual": [
+        "illustration",
+        "assets/illustrations/math/water-toy.webp",
+        "A glass of drinking water beside a toy robot.",
+        [
+          354,
+          213
+        ]
+      ]
     },
     "options": [
       "Clean drinking water",
@@ -23521,7 +24137,16 @@
     "explanation": "Knowing the difference between **needs and wants** helps us decide what to buy first, especially when we do not have enough money for everything.",
     "tip": {
       "title": "Needs and Wants",
-      "concept": "We need food to grow and stay healthy. An extra game or toy is enjoyable, but food comes first."
+      "concept": "We need food to grow and stay healthy. An extra game or toy is enjoyable, but food comes first.",
+      "visual": [
+        "illustration",
+        "assets/illustrations/math/food-game.webp",
+        "A meal beside a toy game controller.",
+        [
+          575,
+          179
+        ]
+      ]
     },
     "options": [
       "Food for meals",
@@ -23540,7 +24165,16 @@
     "explanation": "Knowing the difference helps us decide how to spend our money. If you have only enough money to buy lunch or a new toy, lunch comes first.",
     "tip": {
       "title": "Needs and Wants",
-      "concept": "Food, clean water and a safe place to live are things we need to stay healthy and safe. We call these our **needs**. Toys and games are things we enjoy having but can live without. These are our **wants**."
+      "concept": "Food, clean water and a safe place to live are things we need to stay healthy and safe. We call these our **needs**. Toys and games are things we enjoy having but can live without. These are our **wants**.",
+      "visual": [
+        "illustration",
+        "assets/illustrations/math/needs-home.webp",
+        "A safe home, food and clean drinking water.",
+        [
+          447,
+          537
+        ]
+      ]
     },
     "options": [
       "A safe home",
@@ -23559,7 +24193,16 @@
     "explanation": "Knowing the difference between needs and wants helps us decide what to buy first, especially when we do not have enough money for everything.",
     "tip": {
       "title": "Needs and Wants",
-      "concept": "A toy robot is fun to play with, but we do not need one to stay healthy or safe. This is the difference between **wanting something and needing it**."
+      "concept": "A toy robot is fun to play with, but we do not need one to stay healthy or safe. This is the difference between **wanting something and needing it**.",
+      "visual": [
+        "illustration",
+        "assets/illustrations/math/water-toy.webp",
+        "A glass of drinking water beside a toy robot.",
+        [
+          354,
+          213
+        ]
+      ]
     },
     "options": [
       "A new toy robot",
@@ -23578,7 +24221,16 @@
     "explanation": "Knowing the difference between **needs and wants** helps us decide what to buy first, especially when we do not have enough money for everything.",
     "tip": {
       "title": "Needs and Wants",
-      "concept": "A school bag helps us carry the things we need for school. An extra bag that is only for decoration is something we would like rather than something we need."
+      "concept": "A school bag helps us carry the things we need for school. An extra bag that is only for decoration is something we would like rather than something we need.",
+      "visual": [
+        "illustration",
+        "assets/illustrations/math/school-bag.webp",
+        "A useful school bag beside a decorative extra bag.",
+        [
+          595,
+          412
+        ]
+      ]
     },
     "options": [
       "An extra bag you like the look of",
@@ -23597,7 +24249,16 @@
     "explanation": "Knowing the difference between **needs and wants** helps us decide what to buy first, especially when we do not have enough money for everything.",
     "tip": {
       "title": "Needs and Wants",
-      "concept": "A pencil is needed for doing schoolwork. If the money is only enough for one thing, it makes sense to buy the pencil and save the toy for another day."
+      "concept": "A pencil is needed for doing schoolwork. If the money is only enough for one thing, it makes sense to buy the pencil and save the toy for another day.",
+      "visual": [
+        "illustration",
+        "assets/illustrations/math/pencil-toy.webp",
+        "A pencil for school beside a small toy.",
+        [
+          397,
+          445
+        ]
+      ]
     },
     "options": [
       "A pencil",
@@ -23616,7 +24277,16 @@
     "explanation": "Knowing the difference between needs and wants helps us decide what to buy first, especially when we do not have enough money for everything.",
     "tip": {
       "title": "Needs and Wants",
-      "concept": "A ruler is useful for school, but you already have one that works. A second ruler for decoration is a **want, not an extra need**."
+      "concept": "A ruler is useful for school, but you already have one that works. A second ruler for decoration is a **want, not an extra need**.",
+      "visual": [
+        "illustration",
+        "assets/illustrations/math/rulers.webp",
+        "A working ruler beside an extra colourful ruler.",
+        [
+          554,
+          279
+        ]
+      ]
     },
     "options": [
       "A colourful new ruler",
@@ -23635,7 +24305,16 @@
     "explanation": "Knowing the difference between needs and wants helps us decide what to buy first, especially when we do not have enough money for everything.",
     "tip": {
       "title": "Needs and Wants",
-      "concept": "We need things such as food, clean water and a safe home. A **want** is something we would enjoy having, but can **manage without**."
+      "concept": "We need things such as food, clean water and a safe home. A **want** is something we would enjoy having, but can **manage without**.",
+      "visual": [
+        "illustration",
+        "assets/illustrations/math/needs-home.webp",
+        "A safe home, food and clean drinking water.",
+        [
+          447,
+          537
+        ]
+      ]
     },
     "options": [
       "A need is something you must have; a want is something you would like.",
@@ -23654,7 +24333,16 @@
     "explanation": "Knowing the difference between needs and wants helps us decide what to buy first, especially when we do not have enough money for everything.",
     "tip": {
       "title": "Needs and Wants",
-      "concept": "If we have only a little money, buying food and other **things we need** comes before spending money on **things we want**."
+      "concept": "If we have only a little money, buying food and other **things we need** comes before spending money on **things we want**.",
+      "visual": [
+        "illustration",
+        "assets/illustrations/math/food-game.webp",
+        "A meal beside a toy game controller.",
+        [
+          575,
+          179
+        ]
+      ]
     },
     "options": [
       "Food for meals",
@@ -23673,7 +24361,16 @@
     "explanation": "Knowing the difference between **needs and wants** helps us decide what to buy first, especially when we do not have enough money for everything.",
     "tip": {
       "title": "Needs and Wants",
-      "concept": "Shoes that fit help protect our feet. When old shoes no longer fit, replacing them is more important than buying another toy."
+      "concept": "Shoes that fit help protect our feet. When old shoes no longer fit, replacing them is more important than buying another toy.",
+      "visual": [
+        "illustration",
+        "assets/illustrations/math/shoes-toy.webp",
+        "School shoes that fit beside a small toy.",
+        [
+          550,
+          190
+        ]
+      ]
     },
     "options": [
       "Shoes that fit",
@@ -24012,7 +24709,68 @@
     "explanation": "Find 13 in the January calendar, then follow that column upwards. It sits in the column headed Tuesday, so that is the day of the week.",
     "tip": {
       "title": "Calendars",
-      "concept": "A **calendar** helps us find **dates** and plan things, such as birthdays and school holidays. The names of the days are written across the top, and the dates fit into the columns below them."
+      "concept": "A **calendar** helps us find **dates** and plan things, such as birthdays and school holidays. The names of the days are written across the top, and the dates fit into the columns below them.",
+      "visual": [
+        "calendar-guide",
+        [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        [
+          [
+            "",
+            "",
+            "",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          [
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11"
+          ],
+          [
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18"
+          ],
+          [
+            "19",
+            "20",
+            "21",
+            "22",
+            "23",
+            "24",
+            "25"
+          ],
+          [
+            "26",
+            "27",
+            "28",
+            "29",
+            "30",
+            "31",
+            ""
+          ]
+        ],
+        13,
+        "January 2026"
+      ]
     },
     "options": [
       "Tuesday",
@@ -24093,7 +24851,68 @@
     "explanation": "Find 21 in the February calendar, then follow that column upwards. It sits in the column headed Saturday, so that is the day of the week.",
     "tip": {
       "title": "Calendars",
-      "concept": "A **calendar** helps us find **dates** and plan things, such as birthdays and school holidays. The names of the days are written across the top, and the dates fit into the columns below them."
+      "concept": "A **calendar** helps us find **dates** and plan things, such as birthdays and school holidays. The names of the days are written across the top, and the dates fit into the columns below them.",
+      "visual": [
+        "calendar-guide",
+        [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        [
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "1"
+          ],
+          [
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          [
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15"
+          ],
+          [
+            "16",
+            "17",
+            "18",
+            "19",
+            "20",
+            "21",
+            "22"
+          ],
+          [
+            "23",
+            "24",
+            "25",
+            "26",
+            "27",
+            "28",
+            ""
+          ]
+        ],
+        21,
+        "February 2026"
+      ]
     },
     "options": [
       "Saturday",
@@ -24174,7 +24993,77 @@
     "explanation": "Find 9 in the March calendar, then follow that column upwards. It sits in the column headed Monday, so that is the day of the week.",
     "tip": {
       "title": "Calendars",
-      "concept": "A **calendar** helps us find **dates** and plan things, such as birthdays and school holidays. The names of the days are written across the top, and the dates fit into the columns below them."
+      "concept": "A **calendar** helps us find **dates** and plan things, such as birthdays and school holidays. The names of the days are written across the top, and the dates fit into the columns below them.",
+      "visual": [
+        "calendar-guide",
+        [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        [
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "1"
+          ],
+          [
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8"
+          ],
+          [
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15"
+          ],
+          [
+            "16",
+            "17",
+            "18",
+            "19",
+            "20",
+            "21",
+            "22"
+          ],
+          [
+            "23",
+            "24",
+            "25",
+            "26",
+            "27",
+            "28",
+            "29"
+          ],
+          [
+            "30",
+            "31",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ],
+        9,
+        "March 2026"
+      ]
     },
     "options": [
       "Monday",
@@ -24264,7 +25153,68 @@
     "explanation": "Find 18 in the April calendar, then follow that column upwards. It sits in the column headed Saturday, so that is the day of the week.",
     "tip": {
       "title": "Calendars",
-      "concept": "A **calendar** helps us find **dates** and plan things, such as birthdays and school holidays. The names of the days are written across the top, and the dates fit into the columns below them."
+      "concept": "A **calendar** helps us find **dates** and plan things, such as birthdays and school holidays. The names of the days are written across the top, and the dates fit into the columns below them.",
+      "visual": [
+        "calendar-guide",
+        [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        [
+          [
+            "",
+            "",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          [
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12"
+          ],
+          [
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19"
+          ],
+          [
+            "20",
+            "21",
+            "22",
+            "23",
+            "24",
+            "25",
+            "26"
+          ],
+          [
+            "27",
+            "28",
+            "29",
+            "30",
+            "",
+            "",
+            ""
+          ]
+        ],
+        18,
+        "April 2026"
+      ]
     },
     "options": [
       "Saturday",
@@ -24345,7 +25295,68 @@
     "explanation": "Find 26 in the May calendar, then follow that column upwards. It sits in the column headed Tuesday, so that is the day of the week.",
     "tip": {
       "title": "Calendars",
-      "concept": "A **calendar** helps us find **dates** and plan things, such as birthdays and school holidays. The names of the days are written across the top, and the dates fit into the columns below them."
+      "concept": "A **calendar** helps us find **dates** and plan things, such as birthdays and school holidays. The names of the days are written across the top, and the dates fit into the columns below them.",
+      "visual": [
+        "calendar-guide",
+        [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        [
+          [
+            "",
+            "",
+            "",
+            "",
+            "1",
+            "2",
+            "3"
+          ],
+          [
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10"
+          ],
+          [
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17"
+          ],
+          [
+            "18",
+            "19",
+            "20",
+            "21",
+            "22",
+            "23",
+            "24"
+          ],
+          [
+            "25",
+            "26",
+            "27",
+            "28",
+            "29",
+            "30",
+            "31"
+          ]
+        ],
+        26,
+        "May 2026"
+      ]
     },
     "options": [
       "Tuesday",
@@ -24426,7 +25437,68 @@
     "explanation": "Find 12 in the June calendar, then follow that column upwards. It sits in the column headed Friday, so that is the day of the week.",
     "tip": {
       "title": "Calendars",
-      "concept": "A **calendar** helps us find **dates** and plan things, such as birthdays and school holidays. The names of the days are written across the top, and the dates fit into the columns below them."
+      "concept": "A **calendar** helps us find **dates** and plan things, such as birthdays and school holidays. The names of the days are written across the top, and the dates fit into the columns below them.",
+      "visual": [
+        "calendar-guide",
+        [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        [
+          [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7"
+          ],
+          [
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14"
+          ],
+          [
+            "15",
+            "16",
+            "17",
+            "18",
+            "19",
+            "20",
+            "21"
+          ],
+          [
+            "22",
+            "23",
+            "24",
+            "25",
+            "26",
+            "27",
+            "28"
+          ],
+          [
+            "29",
+            "30",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ],
+        12,
+        "June 2026"
+      ]
     },
     "options": [
       "Friday",
@@ -24507,7 +25579,68 @@
     "explanation": "Find 15 in the July calendar, then follow that column upwards. It sits in the column headed Wednesday, so that is the day of the week.",
     "tip": {
       "title": "Calendars",
-      "concept": "A **calendar** helps us find **dates** and plan things, such as birthdays and school holidays. The names of the days are written across the top, and the dates fit into the columns below them."
+      "concept": "A **calendar** helps us find **dates** and plan things, such as birthdays and school holidays. The names of the days are written across the top, and the dates fit into the columns below them.",
+      "visual": [
+        "calendar-guide",
+        [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        [
+          [
+            "",
+            "",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          [
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12"
+          ],
+          [
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19"
+          ],
+          [
+            "20",
+            "21",
+            "22",
+            "23",
+            "24",
+            "25",
+            "26"
+          ],
+          [
+            "27",
+            "28",
+            "29",
+            "30",
+            "31",
+            "",
+            ""
+          ]
+        ],
+        15,
+        "July 2026"
+      ]
     },
     "options": [
       "Wednesday",
@@ -24588,7 +25721,77 @@
     "explanation": "Find 23 in the August calendar, then follow that column upwards. It sits in the column headed Sunday, so that is the day of the week.",
     "tip": {
       "title": "Calendars",
-      "concept": "A **calendar** helps us find **dates** and plan things, such as birthdays and school holidays. The names of the days are written across the top, and the dates fit into the columns below them."
+      "concept": "A **calendar** helps us find **dates** and plan things, such as birthdays and school holidays. The names of the days are written across the top, and the dates fit into the columns below them.",
+      "visual": [
+        "calendar-guide",
+        [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        [
+          [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "1",
+            "2"
+          ],
+          [
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9"
+          ],
+          [
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16"
+          ],
+          [
+            "17",
+            "18",
+            "19",
+            "20",
+            "21",
+            "22",
+            "23"
+          ],
+          [
+            "24",
+            "25",
+            "26",
+            "27",
+            "28",
+            "29",
+            "30"
+          ],
+          [
+            "31",
+            "",
+            "",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ],
+        23,
+        "August 2026"
+      ]
     },
     "options": [
       "Sunday",
@@ -24678,7 +25881,68 @@
     "explanation": "Find 7 in the September calendar, then follow that column upwards. It sits in the column headed Monday, so that is the day of the week.",
     "tip": {
       "title": "Calendars",
-      "concept": "A **calendar** helps us find **dates** and plan things, such as birthdays and school holidays. The names of the days are written across the top, and the dates fit into the columns below them."
+      "concept": "A **calendar** helps us find **dates** and plan things, such as birthdays and school holidays. The names of the days are written across the top, and the dates fit into the columns below them.",
+      "visual": [
+        "calendar-guide",
+        [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        [
+          [
+            "",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          [
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13"
+          ],
+          [
+            "14",
+            "15",
+            "16",
+            "17",
+            "18",
+            "19",
+            "20"
+          ],
+          [
+            "21",
+            "22",
+            "23",
+            "24",
+            "25",
+            "26",
+            "27"
+          ],
+          [
+            "28",
+            "29",
+            "30",
+            "",
+            "",
+            "",
+            ""
+          ]
+        ],
+        7,
+        "September 2026"
+      ]
     },
     "options": [
       "Monday",
@@ -24759,7 +26023,68 @@
     "explanation": "Find 19 in the October calendar, then follow that column upwards. It sits in the column headed Monday, so that is the day of the week.",
     "tip": {
       "title": "Calendars",
-      "concept": "A **calendar** helps us find **dates** and plan things, such as birthdays and school holidays. The names of the days are written across the top, and the dates fit into the columns below them."
+      "concept": "A **calendar** helps us find **dates** and plan things, such as birthdays and school holidays. The names of the days are written across the top, and the dates fit into the columns below them.",
+      "visual": [
+        "calendar-guide",
+        [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        [
+          [
+            "",
+            "",
+            "",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          [
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11"
+          ],
+          [
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "17",
+            "18"
+          ],
+          [
+            "19",
+            "20",
+            "21",
+            "22",
+            "23",
+            "24",
+            "25"
+          ],
+          [
+            "26",
+            "27",
+            "28",
+            "29",
+            "30",
+            "31",
+            ""
+          ]
+        ],
+        19,
+        "October 2026"
+      ]
     },
     "options": [
       "Monday",
@@ -25471,7 +26796,10 @@
     "tip": {
       "title": "Seconds and Minutes",
       "concept": "The **second hand** on a clock takes **60 seconds** to make one full turn. That is one minute.",
-      "example": "1 × 60 = 60 seconds"
+      "example": "1 × 60 = 60 seconds",
+      "visual": [
+        "seconds-clock"
+      ]
     },
     "answerMode": "number"
   },
@@ -25746,7 +27074,10 @@
     "tip": {
       "title": "Kilometres",
       "concept": "We use **metres** to measure lengths such as a room or a playground. **Kilometres** are useful for much longer distances, like the distance between two towns.",
-      "example": "1 km = 1,000 m"
+      "example": "1 km = 1,000 m",
+      "visual": [
+        "kilometre-path"
+      ]
     },
     "answerMode": "number"
   },
@@ -25843,7 +27174,10 @@
     "tip": {
       "title": "Kilometres",
       "concept": "We use **metres** to measure lengths such as a room or a playground. **Kilometres** are useful for much longer distances, like the distance between two towns.",
-      "example": "7 km = 7,000 m"
+      "example": "7 km = 7,000 m",
+      "visual": [
+        "kilometre-path"
+      ]
     },
     "answerMode": "number"
   },
@@ -25858,7 +27192,10 @@
     "tip": {
       "title": "Kilometres",
       "concept": "We use **metres** to measure lengths such as a room or a playground. **Kilometres** are useful for much longer distances, like the distance between two towns.",
-      "example": "1,000 m = 1 km"
+      "example": "1,000 m = 1 km",
+      "visual": [
+        "kilometre-path"
+      ]
     },
     "answerMode": "number"
   },
@@ -25927,7 +27264,10 @@
     "tip": {
       "title": "Kilometres",
       "concept": "We use **metres** to measure lengths such as a room or a playground. **Kilometres** are useful for much longer distances, like the distance between two towns.",
-      "example": "6,000 m = 6 km"
+      "example": "6,000 m = 6 km",
+      "visual": [
+        "kilometre-path"
+      ]
     },
     "answerMode": "number"
   },
@@ -25942,7 +27282,10 @@
     "tip": {
       "title": "Kilometres",
       "concept": "We use **metres** to measure lengths such as a room or a playground. **Kilometres** are useful for much longer distances, like the distance between two towns.",
-      "example": "9,000 m = 9 km"
+      "example": "9,000 m = 9 km",
+      "visual": [
+        "kilometre-path"
+      ]
     },
     "answerMode": "number"
   },
@@ -26329,7 +27672,10 @@
     "tip": {
       "title": "Unit Conversions",
       "concept": "A kilogram is made up of **1,000 grams**. Two bags of rice weighing 500 grams each weigh one kilogram altogether.",
-      "example": "6 kg = 6,000 g"
+      "example": "6 kg = 6,000 g",
+      "visual": [
+        "unit-rice"
+      ]
     },
     "answerMode": "number"
   },
@@ -26427,7 +27773,10 @@
     "tip": {
       "title": "Unit Conversions",
       "concept": "A metre is made up of **100 centimetres**. Imagine a long ribbon marked into centimetres. Every hundred centimetres makes one metre.",
-      "example": "8 m = 800 cm"
+      "example": "8 m = 800 cm",
+      "visual": [
+        "unit-ribbon"
+      ]
     },
     "answerMode": "number"
   },
@@ -26442,7 +27791,10 @@
     "tip": {
       "title": "Unit Conversions",
       "concept": "A kilogram is made up of **1,000 grams**. Two bags of rice weighing 500 grams each weigh one kilogram altogether.",
-      "example": "7 kg = 7,000 g"
+      "example": "7 kg = 7,000 g",
+      "visual": [
+        "unit-rice"
+      ]
     },
     "answerMode": "number"
   },
@@ -26484,7 +27836,10 @@
     "tip": {
       "title": "Unit Conversions",
       "concept": "A metre is made up of **100 centimetres**. Imagine a long ribbon marked into centimetres. Every hundred centimetres makes one metre.",
-      "example": "900 cm = 9 m"
+      "example": "900 cm = 9 m",
+      "visual": [
+        "unit-ribbon"
+      ]
     },
     "answerMode": "number"
   },
@@ -26498,7 +27853,16 @@
     "explanation": "Think of a building block shaped like a cube. Whichever way you turn it, each face is a square.",
     "tip": {
       "title": "3D Shapes",
-      "concept": "A **cube** has **six square faces** of the same size."
+      "concept": "A **cube** has **six square faces** of the same size.",
+      "visual": [
+        "illustration",
+        "assets/illustrations/math/cube.webp",
+        "Cube-shaped blocks with square faces.",
+        [
+          359,
+          225
+        ]
+      ]
     },
     "options": [
       "Cube",
@@ -26524,7 +27888,16 @@
     "explanation": "A cereal box is a familiar example. It has a top, bottom, front, back and two sides.",
     "tip": {
       "title": "3D Shapes",
-      "concept": "A **cuboid** has **six flat rectangular faces**, with opposite faces the same shape and size."
+      "concept": "A **cuboid** has **six flat rectangular faces**, with opposite faces the same shape and size.",
+      "visual": [
+        "illustration",
+        "assets/illustrations/math/cuboid.webp",
+        "A cereal carton shaped like a cuboid.",
+        [
+          377,
+          449
+        ]
+      ]
     },
     "options": [
       "Cuboid",
@@ -26550,7 +27923,16 @@
     "explanation": "Imagine stretching a triangle into a long solid shape, like the shape of a triangular tent.",
     "tip": {
       "title": "3D Shapes",
-      "concept": "A **triangular prism** has **two matching triangular ends** and three rectangular faces joining them."
+      "concept": "A **triangular prism** has **two matching triangular ends** and three rectangular faces joining them.",
+      "visual": [
+        "illustration",
+        "assets/illustrations/math/triangular-prism.webp",
+        "A triangular tent with matching triangular ends.",
+        [
+          403,
+          249
+        ]
+      ]
     },
     "options": [
       "Triangular prism",
@@ -26576,7 +27958,16 @@
     "explanation": "A tin of beans is shaped like a cylinder. It rolls when it is on its side and stands on either circular end.",
     "tip": {
       "title": "3D Shapes",
-      "concept": "A **cylinder** has two matching flat circular faces and **one curved surface** joining them."
+      "concept": "A **cylinder** has two matching flat circular faces and **one curved surface** joining them.",
+      "visual": [
+        "illustration",
+        "assets/illustrations/math/cylinder.webp",
+        "A tin with circular ends and a curved side.",
+        [
+          237,
+          337
+        ]
+      ]
     },
     "options": [
       "Cylinder",
@@ -26602,7 +27993,16 @@
     "explanation": "An ice cream cone is a familiar example of this shape.",
     "tip": {
       "title": "3D Shapes",
-      "concept": "A **cone** has a **flat circular base** and a curved surface that narrows to a point."
+      "concept": "A **cone** has a **flat circular base** and a curved surface that narrows to a point.",
+      "visual": [
+        "illustration",
+        "assets/illustrations/math/cone.webp",
+        "A cone with a circular rim and pointed end.",
+        [
+          215,
+          332
+        ]
+      ]
     },
     "options": [
       "Cone",
@@ -26628,7 +28028,16 @@
     "explanation": "Think of a football or a marble. It has much the same round shape whichever way you turn it.",
     "tip": {
       "title": "3D Shapes",
-      "concept": "A **sphere** has a curved surface all the way around and **no flat faces or corners**."
+      "concept": "A **sphere** has a curved surface all the way around and **no flat faces or corners**.",
+      "visual": [
+        "illustration",
+        "assets/illustrations/math/sphere.webp",
+        "A football and a marble with round spherical surfaces.",
+        [
+          387,
+          253
+        ]
+      ]
     },
     "options": [
       "Sphere",
@@ -26654,7 +28063,10 @@
     "explanation": "Imagine a square at the bottom with four triangles rising from its edges to meet at the top.",
     "tip": {
       "title": "3D Shapes",
-      "concept": "A **square-based pyramid** has one square base and **four triangular faces** that meet at a point."
+      "concept": "A **square-based pyramid** has one square base and **four triangular faces** that meet at a point.",
+      "visual": [
+        "pyramid-reference"
+      ]
     },
     "options": [
       "Square-based pyramid",
@@ -26680,7 +28092,16 @@
     "explanation": "Think of a dice or a Rubik’s Cube. Whichever way you turn it, each face is a square.",
     "tip": {
       "title": "3D Shapes",
-      "concept": "A **cube** has **six square faces** of the same size."
+      "concept": "A **cube** has **six square faces** of the same size.",
+      "visual": [
+        "illustration",
+        "assets/illustrations/math/cube.webp",
+        "Cube-shaped blocks with square faces.",
+        [
+          359,
+          225
+        ]
+      ]
     },
     "options": [
       "6",
@@ -26706,7 +28127,16 @@
     "explanation": "A cereal box is a familiar example. It has a top, bottom, front, back and two sides.",
     "tip": {
       "title": "3D Shapes",
-      "concept": "A **cuboid** has **six flat rectangular faces**, with opposite faces the same shape and size."
+      "concept": "A **cuboid** has **six flat rectangular faces**, with opposite faces the same shape and size.",
+      "visual": [
+        "illustration",
+        "assets/illustrations/math/cuboid.webp",
+        "A cereal carton shaped like a cuboid.",
+        [
+          377,
+          449
+        ]
+      ]
     },
     "options": [
       "6",
@@ -26732,7 +28162,16 @@
     "explanation": "A tin of beans is shaped like a cylinder. It rolls when it is on its side and stands on either circular end.",
     "tip": {
       "title": "3D Shapes",
-      "concept": "A **cylinder** has two matching flat circular faces and **one curved surface** joining them."
+      "concept": "A **cylinder** has two matching flat circular faces and **one curved surface** joining them.",
+      "visual": [
+        "illustration",
+        "assets/illustrations/math/cylinder.webp",
+        "A tin with circular ends and a curved side.",
+        [
+          237,
+          337
+        ]
+      ]
     },
     "options": [
       "Circles",
@@ -26758,7 +28197,16 @@
     "explanation": "A cube has matching square faces at opposite ends. Its other faces join those ends without changing their shape or size.",
     "tip": {
       "title": "Prisms",
-      "concept": "A **prism** is a solid shape with **two matching flat ends** made of straight sides. Flat faces join those ends together. Imagine cutting slices from a long block: each slice straight across a prism has the same shape and size."
+      "concept": "A **prism** is a solid shape with **two matching flat ends** made of straight sides. Flat faces join those ends together. Imagine cutting slices from a long block: each slice straight across a prism has the same shape and size.",
+      "visual": [
+        "illustration",
+        "assets/illustrations/math/cube.webp",
+        "Cube-shaped blocks showing square faces.",
+        [
+          359,
+          225
+        ]
+      ]
     },
     "options": [
       "Prism",
@@ -26782,7 +28230,16 @@
     "explanation": "A cuboid has matching rectangular faces at opposite ends. The other flat faces join these ends.",
     "tip": {
       "title": "Prisms",
-      "concept": "A **prism** is a solid shape with **two matching flat ends** made of straight sides. Flat faces join those ends together. Imagine cutting slices from a long block: each slice straight across a prism has the same shape and size."
+      "concept": "A **prism** is a solid shape with **two matching flat ends** made of straight sides. Flat faces join those ends together. Imagine cutting slices from a long block: each slice straight across a prism has the same shape and size.",
+      "visual": [
+        "illustration",
+        "assets/illustrations/math/cuboid.webp",
+        "A cereal carton with matching rectangular ends.",
+        [
+          377,
+          449
+        ]
+      ]
     },
     "options": [
       "Prism",
@@ -26806,7 +28263,16 @@
     "explanation": "The triangular ends are the same shape and size, with flat faces joining them.",
     "tip": {
       "title": "Prisms",
-      "concept": "A **prism** is a solid shape with **two matching flat ends** made of straight sides. Flat faces join those ends together. Imagine cutting slices from a long block: each slice straight across a prism has the same shape and size."
+      "concept": "A **prism** is a solid shape with **two matching flat ends** made of straight sides. Flat faces join those ends together. Imagine cutting slices from a long block: each slice straight across a prism has the same shape and size.",
+      "visual": [
+        "illustration",
+        "assets/illustrations/math/triangular-prism.webp",
+        "A triangular tent with matching triangular ends.",
+        [
+          403,
+          249
+        ]
+      ]
     },
     "options": [
       "Prism",

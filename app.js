@@ -1382,24 +1382,17 @@ function makeMathQuiz(questions, key, owner) {
     // Preserve the original Times Tables small-group tip, avoiding thousands of dots for large equations.
     if (key === "multiply" && a <= 9 && b <= 9) {
       appendProse("**Multiplication** means adding **equal groups**. " + a + " × " + b + " means " + a + " groups of " + b + ".");
-      const groups = document.createElement("div");
-      groups.className = "quiz-tip-groups";
-      for (let i = 0; i < a; i++) {
-        const group = document.createElement("div");
-        group.className = "quiz-tip-group";
-        const dots = document.createElement("div");
-        dots.className = "quiz-tip-dots";
-        dots.setAttribute("aria-hidden", "true");
-        for (let j = 0; j < b; j++) dots.append(document.createElement("span"));
-        group.append(dots, textPart(b));
-        groups.append(group);
-      }
-      appendVisual(groups);
+      appendVisual(quizTipVisual(["equation-groups",a,b]));
       workedExample(Array(a).fill(b).join(" + ") + " = " + result);
     } else {
       const step = equationTipStep(key, question);
       appendProse(step.explanation);
       workedExample(step.calculation);
+      const visual=key==="add"?["part-model",[a,b],blank==="a"?0:1]:
+        key==="subtract"?["part-model",[b,result],blank==="b"?0:-1]:
+        key==="multiply"?["equation-groups",a,b]:["equation-groups",b,result];
+      appendVisual(quizTipVisual(visual));
+
     }
     appendProse("So " + a + " " + operation.symbol + " " + b + " = " + result + ". The missing number is " + missing + ".");
     finishContent();
@@ -1859,7 +1852,12 @@ function pm3Shape(shape) {
     element = document.createElementNS(ns, "polygon");
     element.setAttribute("points", points[shape]);
   }
-  element.setAttribute("fill", "#171717");
+  element.setAttribute("fill", "var(--marker,var(--design-green-marker))");
+  element.setAttribute("stroke", "#252927");
+  element.setAttribute("stroke-width", "1.2");
+  element.style.setProperty("fill", "var(--marker,var(--design-green-marker))");
+  element.style.setProperty("stroke", "#252927");
+  element.style.setProperty("stroke-width", "1.2");
   svg.append(element);
   return svg;
 }
@@ -2495,7 +2493,7 @@ function pm3MatchingAnswer(question) {
 // All future quiz banks use tip.title, tip.concept, tip.visual and tip.example.
 // A tip teaches the concept with a meaningful diagram, worked steps and the reason,
 // using the shared tip sheet and subject colours. Keep questions and scoring separate.
-function quizTipVisual(spec, showGuides = false) {
+function quizTipVisual(spec, showGuides = false, questionSide = false) {
   if (!Array.isArray(spec)) return null;
   const [kind, a, b, c] = spec;
   const ns = "http://www.w3.org/2000/svg";
@@ -2505,13 +2503,13 @@ function quizTipVisual(spec, showGuides = false) {
     if(content!==undefined)n.textContent=String(content);
     return n;
   };
-  const ink="var(--teal)", accent="var(--accent,var(--design-green))", tint="var(--subject-colour,var(--marker))", muted="var(--design-field-border)";
+  const accent="var(--subject-colour,var(--accent,var(--design-green)))", edge=kind==="word-diagram"?accent:"#252927", ink=kind==="word-diagram"?"var(--teal)":edge, tint=kind==="word-diagram"?"var(--subject-colour,var(--marker))":"var(--marker,var(--design-green-marker))", muted="var(--design-field-border)";
   const row=document.createElement("div");
   row.className="quiz-tip-figure";
   if(kind==="illustration"){
     // Local, bank-authored illustration reference. The same left-aligned fitted figure
     // wrapper holds the image; the answer frame and all SVG diagrams are unchanged.
-    if(typeof a!=="string"||!/^assets\/illustrations\/english\/[a-z0-9-]+\.webp$/.test(a)||typeof b!=="string"||!b.trim())return null;
+    if(typeof a!=="string"||!/^assets\/illustrations\/(?:english|math)\/[a-z0-9-]+\.webp$/.test(a)||typeof b!=="string"||!b.trim())return null;
     const dimensions=c;
     if(!Array.isArray(dimensions)||dimensions.length!==2||!dimensions.every(n=>Number.isInteger(n)&&n>0))return null;
     const img=document.createElement("img");
@@ -2522,7 +2520,7 @@ function quizTipVisual(spec, showGuides = false) {
     row.append(img);
     return row;
   }
-  const svg=el("svg",{viewBox:"0 0 170 120",role:"img","aria-label":JSON.stringify(spec.slice(1))});
+  const svg=el("svg",{viewBox:"0 0 170 120",role:"img","aria-label":kind.replace(/-/g," ")+": "+JSON.stringify(spec.slice(1))});
   const g=el("g",{fill:"none",stroke:"none"});
   svg.append(g);
   const add=(tag,attrs,value)=>g.append(el(tag,attrs,value));
@@ -2542,8 +2540,8 @@ function quizTipVisual(spec, showGuides = false) {
     node.setAttribute("data-quiz-caption-side",side);
     return node;
   };
-  const line=(x1,y1,x2,y2,stroke=accent,extra={})=>add("line",{x1,y1,x2,y2,stroke,"stroke-width":1,...extra});
-  const rect=(x,y,width,height,fill=tint,extra={})=>add("rect",{x,y,width,height,fill,stroke:accent,"stroke-width":0.8,...extra});
+  const line=(x1,y1,x2,y2,stroke=edge,extra={})=>add("line",{x1,y1,x2,y2,stroke,"stroke-width":1,...extra});
+  const rect=(x,y,width,height,fill=tint,extra={})=>add("rect",{x,y,width,height,fill,stroke:edge,"stroke-width":0.8,...extra});
   if(kind==="word-diagram"){
     // Shared, bank-authored schematic diagrams; no image files or embedded HTML.
     // A fixed set of SVG primitives reuses the existing subject palette, labels,
@@ -2565,27 +2563,244 @@ function quizTipVisual(spec, showGuides = false) {
     }
     row.append(svg);return row;
   }
-  if(kind==="steps"){
-    const flow=document.createElement("div");flow.className="quiz-tip-sequence";
-    a.forEach((v,i)=>{if(i)flow.append(textPart("→"));const n=document.createElement("strong");addEnglishWordHints(n,v);flow.append(n);});
-    return flow;
+  // One precise, black-ink visual language. The painted subject accent is reserved
+  // for teaching highlights; measurements and position are derived from bank data.
+  const white="#ffffff", soft="var(--marker,var(--design-green-marker))";
+  const fmt=n=>Number(n).toLocaleString("en-GB",{maximumFractionDigits:8});
+  const path=(d,fill="none",stroke=edge,width=.9,extra={})=>add("path",{d,fill,stroke,"stroke-width":width,"stroke-linecap":"round","stroke-linejoin":"round",...extra});
+  const arrow=(x1,y1,x2,y2,colour=edge,width=1.15)=>{
+    line(x1,y1,x2,y2,colour,{"stroke-width":width,"stroke-linecap":"round"});
+    const t=Math.atan2(y2-y1,x2-x1),l=3.5;
+    path(`M ${x2-l*Math.cos(t-.48)} ${y2-l*Math.sin(t-.48)} L ${x2} ${y2} L ${x2-l*Math.cos(t+.48)} ${y2-l*Math.sin(t+.48)}`,"none",colour,width);
+  };
+  const circ=(cx,cy,r,fill=soft,stroke=edge,width=.65)=>add("circle",{cx,cy,r,fill,stroke,"stroke-width":width});
+  const done=()=>{row.append(svg);return row;};
+  const useBox=(w,h)=>svg.setAttribute("viewBox",`0 0 ${w} ${h}`);
+  function clockDrawing(cx,cy,r,h,m,small=false,seconds=false){
+    circ(cx,cy,r+2,soft,edge,1.1);
+    circ(cx,cy,r,white,edge,.95);
+    for(let j=0;j<60;j++){
+      const t=j*Math.PI/30,len=j%5===0?r*.11:r*.045;
+      line(cx+(r-len)*Math.sin(t),cy-(r-len)*Math.cos(t),cx+r*Math.sin(t),cy-r*Math.cos(t),edge,{"stroke-width":j%5===0?.9:.38});
+    }
+    for(let j=1;j<=12;j++){
+      if(small&&r<21&&j%3!==0)continue;
+      const t=j*Math.PI/6,n=label(cx+(r-r*.24)*Math.sin(t),cy-(r-r*.24)*Math.cos(t)+2.3,j);
+      if(small)n.setAttribute("font-size",r<21?5.5:6.5);
+    }
+    for(const [v,len,weight] of [[(h%12+m/60)/12,r*.51,small?1.5:2.6],[m/60,r*.79,small?1:1.6]]){
+      const t=v*2*Math.PI;line(cx,cy,cx+len*Math.sin(t),cy-len*Math.cos(t),edge,{"stroke-width":weight,"stroke-linecap":"round"});
+    }
+    if(seconds){line(cx,cy,cx,cy-r*.88,accent,{"stroke-width":1.1});path(`M ${cx-r*.67} ${cy-r*.75} A ${r*1.02} ${r*1.02} 0 1 1 ${cx-r*.79} ${cy-r*.62}`,"none",accent,1.1);arrow(cx-r*.79,cy-r*.62,cx-r*.65,cy-r*.76,accent);}
+    circ(cx,cy,small?.9:1.5,edge,edge,.3);
+  }
+  function rulerDrawing(step,level,max,unit="cm"){
+    const x0=12,x1=157,y=45,dx=(x1-x0)/max,point=x0+dx*level;
+    rect(x0-3,y,x1-x0+6,21,white,{rx:1.5,"stroke-width":1});
+    rect(x0-2,y+17,x1-x0+4,3,soft,{stroke:"none"});
+    for(let j=0;j<=max;j++){const x=x0+j*dx;line(x,y,x,y+(j%2===0||j===max?8:5),edge,{"stroke-width":j%2===0?.8:.5});if(j%2===0||j===max)label(x,y+14+2,j*step);}
+    if(unit==="cm"){
+      line(x0,y-9,point,y-9,questionSide?edge:accent,{"stroke-width":2.7,"stroke-linecap":"round"});
+      line(x0,y-13,x0,y-5,edge,{"stroke-width":.9});line(point,y-13,point,y-5,edge,{"stroke-width":.9});
+    }else{
+      // A marked pointer on a linear measuring scale, not a guessed dial angle.
+      path(`M ${point-3} ${y-9} L ${point+3} ${y-9} L ${point} ${y-1} Z`,accent,edge,.7);
+    }
+    label(x1,y+31,unit,"end");
+  }
+  function jugDrawing(step,level,max){
+    // Identical vessel outline and graduation pitch in question and tipsheet.
+    const x=40,y0=104,dy=8.7,surface=y0-level*dy;
+    path("M 111 32 C 128 27 141 36 141 52 L 141 72 Q 141 88 111 87 L 111 81 Q 135 83 135 69 L 135 52 Q 135 37 111 39 Z",white,edge,1.2);
+    const body="M 40 15 L 30 8 Q 31 18 40 26 L 40 101 Q 40 108 48 109 L 104 109 Q 111 108 111 101 L 111 15 Z";
+    path(body,white,edge,1.3);rect(x+.7,surface,69.6,y0-surface,soft,{stroke:"none"});
+    line(x+.7,surface,110.3,surface,accent,{"stroke-width":1.6});
+    path(body,"none",edge,1.25);path("M 42 24 L 108 24 M 44 95 L 44 101 Q 44 105 49 105","none",edge,.5);
+    label(108,13,"mL","end");
+    for(let j=0;j<=max;j++){const y=y0-dy*j,major=j%2===0||j===max;line(111,y,major?101:105,y,edge,{"stroke-width":major?.8:.5});if(major)label(98,y+2.4,j*step,"end");}
+  }
+  function tray(x,y,w,h,count,used=false){
+    rect(x,y,w,h,white,{rx:2.5,"stroke-width":.9});
+    const cols=Math.min(5,count),rows=Math.ceil(count/cols),p=Math.min((w-5)/cols,(h-4)/rows,5.2),r=Math.min(p*.34,1.7);
+    for(let j=0;j<count;j++){const cx=x+w/2+(j%cols-(cols-1)/2)*p,cy=y+h/2+(Math.floor(j/cols)-(rows-1)/2)*p;circ(cx,cy,r,used?white:soft,edge,.35);if(used)line(cx-r,cy-r,cx+r,cy+r,edge,{"stroke-width":.4});}
+  }
+  function paperCards(values,heads,highlight=-1){
+    const cols=heads.length,rows=values.length,w=164/cols,x0=3,top=8,dy=15;
+    let bottom=top+19+dy*rows;
+    rect(x0,top,164,bottom-top,white,{rx:2,"stroke-width":1});
+    for(let i=0;i<cols;i++){
+      const xx=x0+w*i;
+      rect(xx+.4,top+.4,w-.8,18.2,i===highlight?accent:soft,{stroke:"none"});
+      if(i)line(xx,top,xx,bottom,edge,{"stroke-width":.6});
+      const words=String(heads[i]).split(" "),fs=words.some(v=>v.length>11)?6.5:7;
+      if(words.length>1&&String(heads[i]).length>11){label(xx+w/2,top+7,words[0]).setAttribute("font-size",fs);label(xx+w/2,top+15,words.slice(1).join(" ")).setAttribute("font-size",fs);}
+      else label(xx+w/2,top+11.5,heads[i]).setAttribute("font-size",fs);
+      for(let j=0;j<rows;j++){
+        if(i===0)line(x0,top+19+j*dy,x0+164,top+19+j*dy,edge,{"stroke-width":.5});
+        const labelNode=label(xx+w/2,top+29+j*dy,values[j][i]??"");
+        if(i===highlight)labelNode.setAttribute("font-weight","600");
+        if(String(values[j][i]??"").length>Math.max(7,Math.floor(w/4)))labelNode.setAttribute("font-size",6.5);
+      }
+    }
+    return bottom;
+  }
+  function partModel(values,highlight=-1){
+    const sum=values.reduce((x,y)=>x+y,0),x0=6,w=158,top=42;
+    if(!(sum>0))return;
+    let x=x0;
+    values.forEach((v,i)=>{
+      const width=w*v/sum;
+      if(width>0)rect(x,top,width,23,i===highlight?soft:white,{"stroke-width":.9});
+      // Tiny proportional parts keep their exact width; labels go above/below the bar.
+      if(width>=Math.max(14,fmt(v).length*4.2))label(x+width/2,top+14,fmt(v));
+      else {const cx=x+width/2,anchor=i===0?"start":"end";line(cx,top+23,cx,top+28,edge,{"stroke-width":.6});label(cx,top+37,fmt(v),anchor).setAttribute("font-size",7);}
+      x+=width;
+    });
+    line(x0,top-7,x0+w,top-7,edge,{"stroke-width":.7});line(x0,top-10,x0,top-4);line(x0+w,top-10,x0+w,top-4);
+    label(85,top-13,"Total: "+fmt(sum));
+  }
+  function grouped(count,size){
+    if(count<=9&&size<=12){
+      const cols=Math.min(3,count),rows=Math.ceil(count/cols),w=48,h=23,x0=(170-cols*w)/2;
+      for(let i=0;i<count;i++){const x=x0+(i%cols)*w,y=7+Math.floor(i/cols)*(h+8);tray(x+2,y,w-4,h,size);label(x+w/2,y+h+7,fmt(size)).setAttribute("font-size",6.7);}
+      label(85,Math.min(115,rows*(h+8)+10),`${fmt(count)} groups of ${fmt(size)}`);
+    }else{
+      const draw=Math.min(3,count),w=43,x0=draw===1?63:7;
+      for(let i=0;i<draw;i++){const x=x0+i*48;rect(x,27,w,30,white,{rx:3,"stroke-width":1});rect(x+1,28,w-2,7,soft,{stroke:"none"});label(x+w/2,46,fmt(size));}
+      if(count>draw)label(158,45,"…");
+      label(85,72,`${fmt(count)} equal groups`);
+      label(85,86,`${fmt(size)} in each group`);
+    }
+  }
+  if(kind==="part-model"){partModel(a,b??-1);return done();}
+  if(kind==="equation-groups"){grouped(a,b);return done();}
+  if(kind==="estimate-rows"){
+    const rows=a,cols=b,p=Math.min(9,145/cols,83/rows),x=(170-cols*p)/2,y=8;
+    for(let r=0;r<rows;r++){rect(x-2,y+r*p-1,cols*p+4,p,"none",{rx:p*.35,stroke:accent,"stroke-width":.5});for(let j=0;j<cols;j++)circ(x+(j+.5)*p,y+(r+.42)*p,p*.29,soft,edge,.35);}
+    label(85,y+rows*p+10,`${rows} rows × about ${cols}`);
+    return done();
+  }
+  if(kind==="estimate-groups"){
+    const n=b,cols=Math.min(4,n),rows=Math.ceil(n/cols),w=40,h=28,x0=(170-cols*w)/2;
+    for(let i=0;i<n;i++){
+      const x=x0+i%cols*w,y=8+Math.floor(i/cols)*40;
+      rect(x+2,y,w-4,h,white,{rx:3,stroke:accent,"stroke-width":1,"stroke-dasharray":"2 1"});
+      const dotCols=Math.min(10,a),dotRows=Math.ceil(a/dotCols),pitch=Math.min((w-8)/dotCols,(h-6)/dotRows,6);
+      for(let j=0;j<a;j++)circ(x+w/2+(j%dotCols-(dotCols-1)/2)*pitch,y+h/2+(Math.floor(j/dotCols)-(dotRows-1)/2)*pitch,pitch*.29,soft,edge,.28);
+      label(x+w/2,y+h+7,a).setAttribute("font-size",6.5);
+    }
+    label(85,8+rows*40+9,`About ${n} groups of ${a}`);return done();
+  }
+  if(kind==="change-sequence"){
+    const [,start,op1,v1,middle,op2,v2,end]=spec,nums=[start,middle,end],xs=[25,85,145];
+    nums.forEach((v,i)=>{rect(xs[i]-22,43,44,27,white,{rx:3,"stroke-width":1.1});rect(xs[i]-21,44,42,7,soft,{stroke:"none"});label(xs[i],60,fmt(v));});
+    arrow(48,56,62,56,accent);arrow(108,56,122,56,accent);
+    label(55,35,op1+fmt(v1)).setAttribute("font-size",7);label(115,35,op2+fmt(v2)).setAttribute("font-size",7);
+    return done();
+  }
+  if(kind==="decimal-model"){
+    const values=[a,c,spec[4]],x0=7,w=47;
+    values.forEach((v,i)=>{
+      const m=Math.round(Number(v)*100),sz=39,d=sz/10,x=x0+i*55,y=25;
+      for(let j=0;j<100;j++)rect(x+j%10*d,y+Math.floor(j/10)*d,d,d,j<m?soft:white,{"stroke-width":.32});
+      label(x+sz/2,y+52,v);
+      if(i===0)label(x+w+3,48,b);if(i===1)label(x+w+3,48,"=");
+    });return done();
+  }
+  if(kind==="currency-tags"){
+    // Stylised money/price tags; never pretend an invented drawing is a real banknote.
+    const tag=(x,top,country,name)=>{
+      path(`M ${x} ${top} L ${x+59} ${top} L ${x+68} ${top+13} L ${x+59} ${top+26} L ${x} ${top+26} Z`,white,edge,1);
+      circ(x+59,top+13,2,soft,edge,.7);path(`M ${x+61} ${top+13} Q ${x+76} ${top+17} ${x+72} ${top-1}`,"none",edge,.8);
+      label(x+31,top+11,country).setAttribute("font-size",7);
+      label(x+31,top+21,name).setAttribute("font-size",name.length>13?6.2:7.3);
+    };
+    if(a==="Malaysia"){tag(50,51,a,"Ringgit (RM)");rect(38,8,54,24,white,{rx:2});rect(41,11,48,18,soft,{rx:2});label(65,23,"RM");circ(109,20,10,soft);label(109,23,"sen").setAttribute("font-size",6.6);}
+    else {tag(7,51,a,b);tag(89,51,"Malaysia","Ringgit (RM)");rect(59,9,52,24,white,{rx:2});rect(62,12,46,18,soft,{rx:2});circ(85,21,5,white);circ(119,29,5,soft);circ(128,32,5,soft);}
+    return done();
+  }
+  if(kind==="calendar-guide"||(kind==="table"&&a.length===7&&a[0]==="Monday")){
+    const day=kind==="calendar-guide"?c:null,rows=b,heads=a,dy=12,w=164/7,x=3,y=17;
+    if(kind==="calendar-guide")label(85,10,spec[4]||"Calendar");rect(x,y,164,13+dy*rows.length,white,{rx:2});
+    for(let i=0;i<7;i++){
+      const col=day!==null&&rows.some(r=>String(r[i])===String(day))&&rows.find(r=>r.some(v=>String(v)===String(day)))?.[i]===String(day);
+      rect(x+w*i+.3,y+.3,w-.6,12.4,col?accent:soft,{stroke:"none"});label(x+w*(i+.5),y+8.5,heads[i].slice(0,3)).setAttribute("font-size",7);
+      if(i)line(x+w*i,y,x+w*i,y+13+dy*rows.length,edge,{"stroke-width":.45});
+      rows.forEach((r,j)=>{if(i===0)line(x,y+13+j*dy,x+164,y+13+j*dy,edge,{"stroke-width":.45});const v=r[i];if(String(v)===String(day))rect(x+w*i+1,y+13+j*dy+1,w-2,dy-2,soft,{rx:2,stroke:accent,"stroke-width":.8});label(x+w*(i+.5),y+21+j*dy,v||"");});
+    }
+    return done();
+  }
+  if(kind==="seconds-clock"){
+    clockDrawing(85,52,38,12,0,false,true);label(85,104,"One full turn = 60 seconds");return done();
+  }
+  if(kind==="kilometre-path"){
+    path("M 9 64 Q 48 60 85 64 T 161 64 L 161 79 Q 122 75 85 79 T 9 79 Z",soft,edge,1);
+    for(const [x,name] of [[9,"0 m"],[85,"1,000 m"],[161,"2,000 m"]]){line(x,48,x,80,edge,{"stroke-width":1});label(x,43,name,x===9?"start":x===161?"end":"middle");}
+    arrow(15,94,79,94,accent);arrow(91,94,155,94,accent);label(47,106,"1 km");label(123,106,"1 km");return done();
+  }
+  if(kind==="pyramid-reference"){
+    // The hidden back edges and separate square base make the exact solid unambiguous.
+    const top=[47,12],front=[47,85],left=[12,62],right=[82,62],back=[47,39];
+    const face=(points,fill)=>add("polygon",{points:points.map(p=>p.join(",")).join(" "),fill,stroke:edge,"stroke-width":1.1});
+    face([top,left,front],white);face([top,front,right],soft);
+    line(left[0],left[1],back[0],back[1],edge,{"stroke-dasharray":"2 2","stroke-width":.7});
+    line(back[0],back[1],right[0],right[1],edge,{"stroke-dasharray":"2 2","stroke-width":.7});
+    line(top[0],top[1],back[0],back[1],edge,{"stroke-dasharray":"2 2","stroke-width":.6});
+    rect(114,39,37,37,soft,{"stroke-width":1.05});label(132.5,87,"Square base");
+    return done();
+  }
+  if(kind==="unit-rice"){
+    for(const x of [33,111]){
+      path(`M ${x-17} 38 Q ${x-26} 65 ${x-19} 84 Q ${x} 92 ${x+19} 84 Q ${x+26} 65 ${x+17} 38 L ${x+12} 26 L ${x-12} 26 Z`,white,edge,1.1);
+      rect(x-18,34,36,5,soft,{rx:2});label(x,65,"500 g");
+    }
+    label(85,105,"1,000 g = 1 kg");return done();
+  }
+  if(kind==="unit-ribbon"){
+    path("M 9 29 L 161 29 L 157 37 L 161 45 L 9 45 L 13 37 Z",soft,edge,1);
+    for(let j=0;j<=10;j++)line(9+15.2*j,49,9+15.2*j,j%5===0?59:55,edge,{"stroke-width":.6});
+    line(9,49,161,49,edge);label(9,70,"0 cm","start");label(85,70,"50 cm");label(161,70,"100 cm","end");label(85,88,"1 metre");return done();
+  }
+  if(kind==="shape-reference"){
+    const s=a,n={triangle:3,rectangle:4,pentagon:5,hexagon:6,square:4}[s];
+    const regular=(cx,cy,r,n,angle)=>Array.from({length:n},(_,i)=>[cx+r*Math.cos(angle+i*2*Math.PI/n),cy+r*Math.sin(angle+i*2*Math.PI/n)]);
+    for(let i=0;i<2;i++){
+      const cx=42+i*83,cy=43,r=i?26:23;
+      if(s==="circle"){circ(cx,cy,r,soft,edge,1.1);circ(cx,cy,r-3,white,edge,.5);continue;}
+      const corners=s==="rectangle"?[[cx-29,cy-18],[cx+29,cy-18],[cx+29,cy+18],[cx-29,cy+18]]:regular(cx,cy,r,n,-Math.PI/2+(s==="square"&&i===0?Math.PI/4:0)+(i&&s!=="square"?.35:0));
+      add("polygon",{points:corners.map(p=>p.join(",")).join(" "),fill:soft,stroke:edge,"stroke-width":1.1});
+      corners.forEach(([x,y])=>circ(x,y,1.8,accent,edge,.45));
+    }
+    label(85,86,s==="circle"?"One curved edge":`${n} sides · ${n} corners`);return done();
   }
   if(kind==="place"){
-    const table=document.createElement("div");table.className="quiz-tip-values";
-    const five=!b&&a.some(v=>String(v).replace(/,/g,"").length===5);
-    const titles=b?["Ringgit","Tenths","Hundredths","Amount"]:five?["Ten thousands","Thousands","Hundreds","Tens","Ones"]:["Thousands","Hundreds","Tens","Ones"];
-    if(five)table.style.setProperty("--quiz-tip-columns","5");
-    titles.forEach((name,i)=>{const cell=document.createElement("div");cell.append(textPart(name));a.forEach(v=>{const n=document.createElement("strong");const s=String(v);n.textContent=b?(i===0?s.split(".")[0]:i===3?s:s.split(".")[1]?.[i-1]||"0"):s.replace(/,/g,"").padStart(five?5:4,"0")[i];cell.append(n);});table.append(cell);});return table;
+    const five=!b&&a.some(v=>String(v).replace(/,/g,"").length===5),heads=b?["Ringgit","Tenths","Hundredths","Amount"]:five?["Ten thousands","Thousands","Hundreds","Tens","Ones"]:["Thousands","Hundreds","Tens","Ones"];
+    const values=a.map(v=>{const s=String(v);return heads.map((_,i)=>b?(i===0?s.split(".")[0]:i===3?s:s.split(".")[1]?.[i-1]||"0"):s.replace(/,/g,"").padStart(five?5:4,"0")[i]);});
+    const highlight=values.length>1?heads.findIndex((_,i)=>new Set(values.map(r=>r[i])).size>1):-1;
+    const bottom=paperCards(values,heads,highlight);
+    if(values.length===1&&!b&&!five){
+      // Labelled base-ten blocks connect abstract digits to actual place values.
+      const counts=values[0].map(Number);
+      counts.forEach((n,i)=>{
+        const x=9+i*41,y=bottom+7,step=10;
+        for(let j=0;j<n;j++){
+          const u=x+j%3*step,v=y+Math.floor(j/3)*11;
+          if(i===0){rect(u,v+3,6,6,soft,{"stroke-width":.45});path(`M ${u} ${v+3} L ${u+3} ${v} L ${u+9} ${v} L ${u+6} ${v+3} Z`,white,edge,.4);path(`M ${u+6} ${v+3} L ${u+9} ${v} L ${u+9} ${v+6} L ${u+6} ${v+9} Z`,soft,edge,.4);}
+          else if(i===1){rect(u,v,7,7,soft,{"stroke-width":.45});for(let z=1;z<10;z++){line(u+z*.7,v,u+z*.7,v+7,edge,{"stroke-width":.10});line(u,v+z*.7,u+7,v+z*.7,edge,{"stroke-width":.10});}}
+          else if(i===2){rect(u+2,v,2.7,9,soft,{"stroke-width":.4});for(let z=1;z<10;z++)line(u+2,v+z*.9,u+4.7,v+z*.9,edge,{"stroke-width":.12});}
+          else rect(u+2,v+2,4,4,soft,{"stroke-width":.5});
+        }
+      });
+    }
+    return done();
   }
-  if(kind==="groups"){
-    const groups=document.createElement("div");groups.className="quiz-tip-groups";
-    for(let i=0;i<a;i++){const group=document.createElement("div");group.className="quiz-tip-group";const dots=document.createElement("div");dots.className="quiz-tip-dots";dots.setAttribute("aria-hidden","true");for(let j=0;j<b;j++){const dot=document.createElement("span");if(c&&i<c){dot.style.background="transparent";dot.style.borderColor="var(--design-pending)";}dots.append(dot);}group.append(dots,textPart(c&&i<c?"Used "+b:b));groups.append(group);}return groups;
+  if(kind==="steps"){
+    const values=a,cols=Math.min(values.length,values.some(x=>String(x).length>11)?2:3),w=158/cols,h=23,x0=6,y0=13;
+    values.forEach((v,i)=>{const col=i%cols,r=Math.floor(i/cols),x=x0+col*w,y=y0+r*35;rect(x,y,w-7,h,white,{rx:2.5});rect(x+1,y+1,w-9,4,soft,{stroke:"none"});const t=label(x+(w-7)/2,y+15,String(v));if(String(v).length>8)t.setAttribute("font-size",6.4);if(col<cols-1&&i<values.length-1)arrow(x+w-6,y+h/2,x+w-1,y+h/2,accent,.8);});
+    return done();
   }
-  if(kind==="table"){
-    const table=document.createElement("div");table.className="quiz-tip-values";
-    table.style.setProperty("--quiz-tip-columns",String(a.length));
-    a.forEach((name,i)=>{const cell=document.createElement("div");cell.append(textPart(name));b.forEach(r=>{const item=document.createElement("strong");item.textContent=r[i]||"\u00a0";cell.append(item);});table.append(cell);});return table;
-  }
+  if(kind==="groups"){const count=a,size=b,cols=Math.min(3,count),w=49,h=19,x0=(170-cols*w)/2;for(let i=0;i<count;i++){const x=x0+i%cols*w,y=6+Math.floor(i/cols)*26;tray(x+2,y,w-4,h,size,c&&i<c);label(x+w/2,y+h+6,c&&i<c?"Used "+size:size).setAttribute("font-size",6);}return done();}
+  if(kind==="table"){paperCards(b,a);return done();}
   if(kind==="base-ten-blocks"){
     const names=["Thousands","Hundreds","Tens","Ones"];
     a.forEach((p,i)=>{
@@ -2594,9 +2809,9 @@ function quizTipVisual(spec, showGuides = false) {
       for(let j=0;j<p.count;j++){
         const x=x0+(j%3)*12,y=24+Math.floor(j/3)*17;
         if(p.unit===1000){
-          add("polygon",{points:`${x},${y+3} ${x+7},${y+3} ${x+7},${y+10} ${x},${y+10}`,fill:tint,stroke:accent,"stroke-width":.5});
-          add("polygon",{points:`${x},${y+3} ${x+3},${y} ${x+10},${y} ${x+7},${y+3}`,fill:"var(--paper)",stroke:accent,"stroke-width":.5});
-          add("polygon",{points:`${x+7},${y+3} ${x+10},${y} ${x+10},${y+7} ${x+7},${y+10}`,fill:tint,stroke:accent,"stroke-width":.5});
+          add("polygon",{points:`${x},${y+3} ${x+7},${y+3} ${x+7},${y+10} ${x},${y+10}`,fill:tint,stroke:edge,"stroke-width":.5});
+          add("polygon",{points:`${x},${y+3} ${x+3},${y} ${x+10},${y} ${x+7},${y+3}`,fill:"var(--paper)",stroke:edge,"stroke-width":.5});
+          add("polygon",{points:`${x+7},${y+3} ${x+10},${y} ${x+10},${y+7} ${x+7},${y+10}`,fill:tint,stroke:edge,"stroke-width":.5});
         }else if(p.unit===100){
           rect(x,y,9,9,tint,{"stroke-width":.5});for(let z=1;z<10;z++){line(x+z*.9,y,x+z*.9,y+9,accent,{"stroke-width":.15});line(x,y+z*.9,x+9,y+z*.9,accent,{"stroke-width":.15});}
         }else if(p.unit===10){
@@ -2612,9 +2827,9 @@ function quizTipVisual(spec, showGuides = false) {
       for(let pair=0;pair<2;pair++){
         const left=x+5+pair*34;
         rect(left,22,30,18,"none",{rx:8});
-        [8,22].forEach(offset=>add("circle",{cx:left+offset,cy:31,r:4,fill:tint,stroke:accent,"stroke-width":.5}));
+        [8,22].forEach(offset=>add("circle",{cx:left+offset,cy:31,r:4,fill:tint,stroke:edge,"stroke-width":.5}));
       }
-      if(odd)add("circle",{cx:x+38,cy:51,r:4,fill:tint,stroke:accent,"stroke-width":.5});
+      if(odd)add("circle",{cx:x+38,cy:51,r:4,fill:tint,stroke:edge,"stroke-width":.5});
       label(x+38,65,odd?"One left over":"None left over");
     });
   }else if(kind==="estimate-counters"){
@@ -2623,7 +2838,7 @@ function quizTipVisual(spec, showGuides = false) {
     const gap=ref?12:0,pitch=Math.min(7,(154-gap)/cols,89/Math.max(...groups.map(g=>g.rows)));
     let x=(170-(cols*pitch+gap))/2;
     groups.forEach((g,i)=>{
-      g.cells.forEach(cell=>{const cx=x+(cell%g.columns+.5)*pitch,cy=10+(Math.floor(cell/g.columns)+.5)*pitch;add("circle",{cx,cy,r:pitch*.33,fill:tint,stroke:accent,"stroke-width":.4});});
+      g.cells.forEach(cell=>{const cx=x+(cell%g.columns+.5)*pitch,cy=10+(Math.floor(cell/g.columns)+.5)*pitch;add("circle",{cx,cy,r:pitch*.33,fill:tint,stroke:edge,"stroke-width":.4});});
       if(ref&&i===0){
         const lastRow=Math.max(...g.cells.map(cell=>Math.floor(cell/g.columns)));
         const bottom=10+(lastRow+.5)*pitch+pitch*.33+.2;
@@ -2632,31 +2847,17 @@ function quizTipVisual(spec, showGuides = false) {
       x+=g.columns*pitch+gap;
     });
   }else if(kind==="clock-face"){
-    const cx=85,cy=56,r=45;
-    add("circle",{cx,cy,r,fill:"var(--paper)",stroke:accent,"stroke-width":1.4});
-    for(let j=0;j<60;j++){const t=j*Math.PI/30,len=j%5===0?4:1.6;line(cx+(r-len)*Math.sin(t),cy-(r-len)*Math.cos(t),cx+r*Math.sin(t),cy-r*Math.cos(t),accent,{"stroke-width":j%5===0?1:.5});}
-    for(let j=1;j<=12;j++){const t=j*Math.PI/6;label(cx+(r-10)*Math.sin(t),cy-(r-10)*Math.cos(t)+2.6,j);}
-    for(const [v,len,weight] of [[(a%12+b/60)/12,r*.53,2.2],[b/60,r*.85,1.4]]){const t=v*2*Math.PI;line(cx,cy,cx+len*Math.sin(t),cy-len*Math.cos(t),ink,{"stroke-width":weight,"stroke-linecap":"round"});}
-    add("circle",{cx,cy,r:1.5,fill:ink});
+    clockDrawing(85,56,45,a,b);
   }else if(kind==="grid-shaded"){
     const side=60,d=side/10,x=55,y=8;
     for(let j=0;j<100;j++)rect(x+j%10*d,y+Math.floor(j/10)*d,d,d,j<a?tint:"var(--paper)",{"stroke-width":.35,...(showGuides?{stroke:ink}:{})});
     if(showGuides)caption(x+side/2,y+side+12,"10 × 10",y+side+.4);
   }else if(kind==="measure-scale"){
     const unit=a,step=b,level=c,max=spec[4];
-    if(unit==="mL"){
-      rect(65,10,56,95,"var(--paper)");rect(65,105-95*level/max,56,95*level/max,tint,{"stroke-width":.3});
-      for(let j=0;j<=max;j++){const y=105-j*95/max;line(65,y,75,y);if(j%2===0||j===max)label(58,y+2.5,j*step,"end");}
-      label(99,8,unit);
-    }else{
-      const x0=12,x1=154,y=44;rect(x0,y,x1-x0,22,"var(--paper)");for(let j=0;j<=max;j++){const x=x0+(x1-x0)*j/max;line(x,y,x,y+8);if(j%2===0||j===max)label(x,y+17,j*step);}
-      const x=x0+(x1-x0)*level/max;
-      if(unit==="cm"){line(x0,y-9,x,y-9,ink,{"stroke-width":4,"stroke-linecap":"round"});line(x,y-15,x,y-2,ink,{"stroke-width":1.8});}
-      else{add("polygon",{points:`${x-3},${y-10} ${x+3},${y-10} ${x},${y}`,fill:ink});}
-      label(85,y+33,unit);
-    }
+    if(unit==="mL")jugDrawing(step,level,max);
+    else rulerDrawing(step,level,max,unit);
   }else if(kind==="solid"){
-    const poly=(points,fill=tint)=>add("polygon",{points,fill,stroke:accent,"stroke-width":1.2,"stroke-linejoin":"round"});
+    const poly=(points,fill=tint)=>add("polygon",{points,fill,stroke:edge,"stroke-width":1.2,"stroke-linejoin":"round"});
     if(a==="cube"||a==="cuboid"){
       const w=a==="cube"?48:85,h=48,x=85-w/2-10,y=38,k=18;
       poly(`${x},${y} ${x+w},${y} ${x+w},${y+h} ${x},${y+h}`);
@@ -2665,14 +2866,14 @@ function quizTipVisual(spec, showGuides = false) {
     }else if(a==="triangular-prism"){
       poly("62,26 98,11 138,69 102,84","var(--paper)");poly("22,84 62,26 102,84");poly("102,84 138,69 98,11 62,26",tint);line(22,84,58,69,accent,{"stroke-dasharray":"3 2"});line(58,69,98,11,accent,{"stroke-dasharray":"3 2"});
     }else if(a==="cylinder"){
-      add("path",{d:"M 53 30 L 53 79 A 32 11 0 0 0 117 79 L 117 30 Z",fill:tint,stroke:accent,"stroke-width":1.2});
-      add("ellipse",{cx:85,cy:30,rx:32,ry:11,fill:"var(--paper)",stroke:accent});
+      add("path",{d:"M 53 30 L 53 79 A 32 11 0 0 0 117 79 L 117 30 Z",fill:tint,stroke:edge,"stroke-width":1.2});
+      add("ellipse",{cx:85,cy:30,rx:32,ry:11,fill:"var(--paper)",stroke:edge});
     }else if(a==="cone"){
-      add("path",{d:"M 85 14 L 48 78 A 37 11 0 0 0 122 78 Z",fill:tint,stroke:accent,"stroke-width":1.2});
-      add("path",{d:"M 48 78 A 37 11 0 0 1 122 78",fill:"none",stroke:accent,"stroke-dasharray":"3 2"});
+      add("path",{d:"M 85 14 L 48 78 A 37 11 0 0 0 122 78 Z",fill:tint,stroke:edge,"stroke-width":1.2});
+      add("path",{d:"M 48 78 A 37 11 0 0 1 122 78",fill:"none",stroke:edge,"stroke-dasharray":"3 2"});
     }else if(a==="sphere"){
-      add("circle",{cx:85,cy:56,r:40,fill:tint,stroke:accent,"stroke-width":1.2});
-      add("ellipse",{cx:85,cy:56,rx:40,ry:13,fill:"none",stroke:accent});
+      add("circle",{cx:85,cy:56,r:40,fill:tint,stroke:edge,"stroke-width":1.2});
+      add("ellipse",{cx:85,cy:56,rx:40,ry:13,fill:"none",stroke:edge});
     }else if(a==="square-pyramid"){
       poly("85,15 43,78 85,97");poly("85,15 85,97 127,78","var(--paper)");line(43,78,85,61,accent,{"stroke-dasharray":"3 2"});line(85,61,127,78,accent,{"stroke-dasharray":"3 2"});
     }
@@ -2686,7 +2887,20 @@ function quizTipVisual(spec, showGuides = false) {
     else if(a==="scalene-triangle"){pts=[[68,16],[40,80],[129,73]];}
     else if(a==="irregular-quadrilateral"){pts=[[47,16],[114,23],[129,77],[40,86]];}
     else{const n={"square":4,"equilateral-triangle":3,"regular-pentagon":5,"regular-hexagon":6,"regular-heptagon":7,"regular-octagon":8}[a];pts=regularPoints(n);axes=n;}
-    add("polygon",{points:pts.map(p=>p.join(",")).join(" "),fill:tint,stroke:accent,"stroke-width":1.2});
+    if(kind==="symmetry-shape"&&b&&a==="square"){
+      for(let i=0;i<4;i++){
+        const x=4+41*i,y=31,l=34;
+        rect(x,y,l,l,white,{"stroke-width":1});
+        const p=i===0?[[x,y],[x+l/2,y],[x+l/2,y+l],[x,y+l]]:i===1?[[x,y],[x+l,y],[x+l,y+l/2],[x,y+l/2]]:i===2?[[x,y],[x+l,y],[x+l,y+l]]:[[x,y],[x+l,y],[x,y+l]];
+        add("polygon",{points:p.map(v=>v.join(",")).join(" "),fill:soft,stroke:"none"});
+        rect(x,y,l,l,"none",{"stroke-width":1});
+        const axes=[[x+l/2,y,x+l/2,y+l],[x,y+l/2,x+l,y+l/2],[x,y,x+l,y+l],[x+l,y,x,y+l]];
+        line(...axes[i],accent,{"stroke-width":1.6,"stroke-dasharray":"2 1"});
+      }
+      label(85,82,"4 matching folds");
+      return done();
+    }
+    add("polygon",{points:pts.map(p=>p.join(",")).join(" "),fill:tint,stroke:edge,"stroke-width":1.2});
     if(kind==="symmetry-shape"&&b){
       if(a==="rectangle"){line(cx,23,cx,81,ink,{"stroke-dasharray":"3 2"});line(37,cy,133,cy,ink,{"stroke-dasharray":"3 2"});}
       else if(a==="isosceles-triangle")line(cx,7,cx,85,ink,{"stroke-dasharray":"3 2"});
@@ -2697,19 +2911,20 @@ function quizTipVisual(spec, showGuides = false) {
     for(let i=0;i<=mx;i++){line(ox+i*s,oy,ox+i*s,oy-my*s,muted);label(ox+i*s,oy+11,i);}
     for(let i=1;i<=my;i++){line(ox,oy-i*s,ox+mx*s,oy-i*s,muted);label(ox-6,oy-i*s+3,i,"end");}
     line(ox,oy,ox+mx*s+4,oy,ink);line(ox,oy,ox,oy-my*s-4,ink);
-    a.forEach(([x,y,name])=>{const px=ox+x*s,py=oy-y*s;add("circle",{cx:px,cy:py,r:3,fill:tint,stroke:accent});label(px+7,py-5,name);});
+    a.forEach(([x,y,name])=>{const px=ox+x*s,py=oy-y*s;add("circle",{cx:px,cy:py,r:3,fill:tint,stroke:edge});label(px+7,py-5,name);});
   }else if(kind==="pictograph"){
-    a.forEach((name,i)=>{const y=13+i*20;label(55,y+3,name,"end");for(let j=0;j<b[i];j++)add("circle",{cx:65+j*12,cy:y,r:4,fill:tint,stroke:accent});});add("circle",{cx:57,cy:82,r:4,fill:tint,stroke:accent});label(66,85,"= "+c,"start");
+    a.forEach((name,i)=>{const y=13+i*20;label(55,y+3,name,"end");for(let j=0;j<b[i];j++)add("circle",{cx:65+j*12,cy:y,r:4,fill:tint,stroke:edge});});add("circle",{cx:57,cy:82,r:4,fill:tint,stroke:edge});label(66,85,"= "+c,"start");
   }else if(kind==="pie"){
     const palette=["var(--design-group-1,var(--subject-colour,var(--marker)))","var(--design-group-2)","var(--design-group-3)","var(--design-group-4)"],total=b.reduce((n,v)=>n+v,0),cx=49,cy=49,r=36;let start=-Math.PI/2;
     const namedColours={Red:"var(--design-pink)",Blue:"var(--design-purple)",Green:"var(--design-green)",Yellow:"var(--design-yellow)"};
     const useNamedColours=showGuides&&a.every(name=>Object.hasOwn(namedColours,name));
-    a.forEach((name,i)=>{const end=start+b[i]/total*2*Math.PI;const x=cx+r*Math.cos(start),y=cy+r*Math.sin(start),ex=cx+r*Math.cos(end),ey=cy+r*Math.sin(end),fill=useNamedColours?namedColours[name]:palette[i];add("path",{d:`M ${cx} ${cy} L ${x} ${y} A ${r} ${r} 0 ${end-start>Math.PI?1:0} 1 ${ex} ${ey} Z`,fill,stroke:accent,"stroke-width":.7});rect(96,26+i*17,8,8,fill);label(108,33+i*17,name,"start");start=end;});
+    a.forEach((name,i)=>{const end=start+b[i]/total*2*Math.PI;const x=cx+r*Math.cos(start),y=cy+r*Math.sin(start),ex=cx+r*Math.cos(end),ey=cy+r*Math.sin(end),fill=useNamedColours?namedColours[name]:palette[i];add("path",{d:`M ${cx} ${cy} L ${x} ${y} A ${r} ${r} 0 ${end-start>Math.PI?1:0} 1 ${ex} ${ey} Z`,fill,stroke:edge,"stroke-width":.7});rect(96,26+i*17,8,8,fill);label(108,33+i*17,name,"start");start=end;});
   }else if(kind==="bar-plot"){
     const max=Math.max(...b),x0=58,span=100,y0=18,step=19;
     for(let j=0;j<=max;j++){const x=x0+j/max*span;line(x,9,x,y0+(a.length-1)*step+11,muted);label(x,y0+a.length*step+3,j);}
-    a.forEach((name,i)=>{const y=y0+i*step;label(x0-6,y+3,name,"end");rect(x0,y-5,b[i]/max*span,10);});
+    a.forEach((name,i)=>{const y=y0+i*step;label(x0-6,y+3,name,"end");rect(x0,y-5,b[i]/max*span,10,!questionSide&&name==="Music"?accent:tint);});
     line(x0,9,x0,y0+(a.length-1)*step+11,ink);
+    if(!questionSide&&a.includes("Music")){const i=a.indexOf("Music"),x=x0+b[i]/max*span;line(x,y0+i*step+5,x,y0+(a.length-1)*step+11,accent,{"stroke-dasharray":"2 2","stroke-width":1.3});}
   }else
   if(kind==="bars"){
     const max=Math.max(...b,1), h=Math.min(17,88/a.length);
@@ -2721,25 +2936,28 @@ function quizTipVisual(spec, showGuides = false) {
   } else if(kind==="fraction"){
     const n=a.length,w=154/n;
     a.forEach(([num,den,name],i)=>{const x=8+i*w;const r=Math.min(25,w*.40),cx=x+w/2,cy=46;
-      if(den<=10){add("circle",{cx,cy,r,fill:"var(--paper)",stroke:accent});if(num===den){add("circle",{cx,cy,r,fill:tint,stroke:accent});}else if(num>0){const t=2*Math.PI*num/den-Math.PI/2;add("path",{d:"M "+cx+" "+cy+" L "+cx+" "+(cy-r)+" A "+r+" "+r+" 0 "+(num/den>.5?1:0)+" 1 "+(cx+r*Math.cos(t))+" "+(cy+r*Math.sin(t))+" Z",fill:tint,stroke:accent});}for(let j=0;j<den;j++){const t=2*Math.PI*j/den-Math.PI/2;line(cx,cy,cx+r*Math.cos(t),cy+r*Math.sin(t),showGuides?ink:accent,showGuides?{"stroke-width":.8}:{});}}
+      if(den<=10){add("circle",{cx,cy,r,fill:"var(--paper)",stroke:edge});if(num===den){add("circle",{cx,cy,r,fill:tint,stroke:edge});}else if(num>0){const t=2*Math.PI*num/den-Math.PI/2;add("path",{d:"M "+cx+" "+cy+" L "+cx+" "+(cy-r)+" A "+r+" "+r+" 0 "+(num/den>.5?1:0)+" 1 "+(cx+r*Math.cos(t))+" "+(cy+r*Math.sin(t))+" Z",fill:tint,stroke:edge});}for(let j=0;j<den;j++){const t=2*Math.PI*j/den-Math.PI/2;line(cx,cy,cx+r*Math.cos(t),cy+r*Math.sin(t),showGuides?ink:accent,showGuides?{"stroke-width":.8}:{});}if(b==="pizza"&&!questionSide){
+        add("circle",{cx,cy,r:r+2,fill:"none",stroke:edge,"stroke-width":1.1});
+        for(let j=0;j<den;j++){const t=2*Math.PI*(j+.5)/den-Math.PI/2;circ(cx+r*.56*Math.cos(t),cy+r*.56*Math.sin(t),Math.min(1.7,r*.11),j<num?accent:white,edge,.45);}
+      }}
       else {const side=Math.min(29,w*.76),d=side/10;for(let j=0;j<100;j++)rect(cx-side/2+j%10*d,cy-side/2+Math.floor(j/10)*d,d,d,j<num?tint:"var(--paper)",{"stroke-width":.25,...(showGuides?{stroke:ink}:{})});}
       const bottom=den<=10?cy+r+.5:cy+Math.min(29,w*.76)/2+.125;
       caption(cx,82,name,bottom,"below","fraction-"+i);
-      if(den<=10)caption(cx,95,num+" / "+den,bottom,"below","fraction-"+i);
+      if(den<=10&&String(name).replace(/\s/g,"")!==num+"/"+den)caption(cx,95,num+" / "+den,bottom,"below","fraction-"+i);
     });
   } else if(kind==="line"){
-    const min=a[0],max=a[a.length-1];line(12,55,158,55);a.forEach((v,i)=>{const x=12+(v-min)/(max-min)*146;line(x,49,x,61);label(x,i%2?39:76,b[i]);if(i===1)add("circle",{cx:x,cy:55,r:3,fill:tint,stroke:accent});});
+    const min=a[0],max=a[a.length-1];line(12,55,158,55);a.forEach((v,i)=>{const x=12+(v-min)/(max-min)*146;line(x,49,x,61);label(x,i%2?39:76,b[i]);if(i===1)add("circle",{cx:x,cy:55,r:3,fill:tint,stroke:edge});});
   } else if(kind==="clock"){
     const w=164/a.length,r=Math.min(25,w*.38);
-    a.forEach(([h,m,name],i)=>{const cx=3+w*(i+.5),cy=45;add("circle",{cx,cy,r,fill:"var(--paper)",stroke:accent});for(let j=0;j<12;j++){const t=j*Math.PI/6;line(cx+(r-3)*Math.sin(t),cy-(r-3)*Math.cos(t),cx+r*Math.sin(t),cy-r*Math.cos(t));}for(const [v,len] of [[(h%12+m/60)/12,r*.52],[m/60,r*.82]]){const t=v*2*Math.PI;line(cx,cy,cx+len*Math.sin(t),cy-len*Math.cos(t),ink,{"stroke-width":1.6,"stroke-linecap":"round"});}label(cx,cy-r-3,"12");caption(cx,cy+r+13,name,cy+r+.5);});
+    a.forEach(([h,m,name],i)=>{const cx=3+w*(i+.5),cy=45;clockDrawing(cx,cy,r,h,m,true);caption(cx,cy+r+13,name,cy+r+2);});
   } else if(kind==="ruler"){
-    rect(8,42,150,20,"var(--paper)");for(let i=0;i<=a;i++){const x=8+150*i/a;line(x,42,x,i%5===0?52:48);if(i%5===0)label(x,74,i);}line(8,31,158,31,ink,{"stroke-width":5,"stroke-linecap":"round"});label(83,20,"15 cm");
+    rulerDrawing(1,a,a,"cm");
   } else if(kind==="points"){
     const mx=Math.max(5,...a.map(p=>p[0])),my=Math.max(5,...a.map(p=>p[1])),s=Math.min(18,115/mx,85/my),ox=24,oy=100;
     for(let i=0;i<=mx;i++){line(ox+i*s,oy,ox+i*s,oy-my*s,muted);label(ox+i*s,oy+11,i);}
     for(let i=0;i<=my;i++){line(ox,oy-i*s,ox+mx*s,oy-i*s,muted);if(i)label(ox-6,oy-i*s+3,i,"end");}
     line(ox,oy,ox+mx*s+4,oy,ink);line(ox,oy,ox,oy-my*s-4,ink);
-    a.forEach(([x,y])=>{const px=ox+x*s,py=oy-y*s;if(b){line(ox,oy,px,oy,accent,{"stroke-width":2});line(px,oy,px,py,accent,{"stroke-width":2,"stroke-dasharray":"3 2"});}add("circle",{cx:px,cy:py,r:3,fill:tint,stroke:accent});});
+    a.forEach(([x,y])=>{const px=ox+x*s,py=oy-y*s;if(b){arrow(ox,oy,px,oy,accent,1.8);arrow(px,oy,px,py,accent,1.8);}add("circle",{cx:px,cy:py,r:3,fill:tint,stroke:edge});});
     label(ox+mx*s+8,oy+3,"x");label(ox,oy-my*s-7,"y");
   } else return null;
   row.append(svg);return row;
@@ -2849,7 +3067,7 @@ function createQuizQuestionForm(question, prompt, answers, pictures = []) {
       table.append(cell);
     });
     if (!revision?.concept) appendProse("Each digit has a value depending on its position.");
-    appendVisual(table);
+    if(!revision?.visual)appendVisual(table);
     const equation = digits.map((digit, i) => (Number(digit) * 10 ** (3 - i)).toLocaleString("en-GB")).join(" + ") + " = " + question.answer;
     if (revision?.concept) {
       workedExample(equation);
@@ -2882,7 +3100,7 @@ function createQuizQuestionForm(question, prompt, answers, pictures = []) {
     appendVisual(sequence);
     if (!revision?.concept) explanation = "When the thousands are the same, compare the hundreds, then the tens and ones.";
   }
-  if (shapeFacts) {
+  if (shapeFacts && !revision?.visual) {
     const row = document.createElement("div");
     row.className = "quiz-tip-figure";
     const figure = pm3Shape(revisionShape);
@@ -3075,7 +3293,7 @@ function fitQuizTipDiagrams(card) {
 function pm3PromptVisual(spec){
   if(!spec)return null;
   const data=spec.kind==="figure"?spec.spec:spec.kind==="base-ten-blocks"?["base-ten-blocks",spec.places]:spec.kind==="estimate-counters"?["estimate-counters",spec]:null;
-  const element=quizTipVisual(data, data?.[0]==="fraction"||data?.[0]==="grid-shaded"||data?.[0]==="pie");
+  const element=quizTipVisual(data, data?.[0]==="fraction"||data?.[0]==="grid-shaded"||data?.[0]==="pie", true);
   if(element){
     if(data[0]==="fraction")element.querySelectorAll("text").forEach(t=>t.remove());
     element.querySelectorAll("svg").forEach(svg=>svg.setAttribute("aria-label","Picture for this question"));
